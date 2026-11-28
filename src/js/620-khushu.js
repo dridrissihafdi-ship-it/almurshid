@@ -26,6 +26,7 @@ function khPrep(){const X=KL(),N=khNow(),k=khPr||N.k,pt=prayerTimes(new Date()),
   const ring=`<div class="kh-still">${alhRing('khAlh',khStill?(60-khStill)/60*100:0)}<div class="kh-tm"><b id="khSec" dir="ltr">${khStill?'0:'+String(khStill).padStart(2,'0'):'1:00'}</b><small class="notr" dir="auto">${KU('still')}</small></div></div>`;
   const card=(c,i)=>`<div class="box pad kh-c tts-s"><h3 class="notr" dir="auto">${c.t}</h3><p class="notr" dir="auto">${c.x}</p>${c.q?`<p class="kh-q notr" dir="auto">${c.q}</p><small class="notr" dir="auto">${c.src}</small>`:''}</div>`;
   return `<div class="box pad kh-hd"><small class="notr" dir="auto">${!khPr||khPr===N.k?(N.due?KU('now'):KU('next')):KU('pick')}</small><b class="notr" dir="auto">${KU('prepH')} · ${khPN(k)}</b><span dir="ltr">${hm(pt[k])}</span></div>${chips}
+   <button class="bw-entry" data-go="bawwaba"><b>بوابة الحضور</b><small>دقيقتان قبل التكبير: المفاتيح الثلاثة ودعاء النور مع التنفّس</small></button>
    <div class="box pad kh-c kh-go"><h3>كيف تتهيّأ للصلاة، وما تستحضره في كل ركن</h3><p>من كتاب «دليل لعيش الصلاة طريقًا للتحول»، في تبويبة الصلاة.</p>
     <div class="btns"><button class="btn" data-slgo="prep">قبل الصلاة</button><button class="btn" data-slgo="steps">خطوة خطوة</button><button class="btn" data-slgo="lv">مراتب الخشوع</button></div></div>
    ${ring}<div class="btns kh-btns">${khStill?'':`<button class="btn" data-khstill="1">${khS(KU('startStill'))}</button>`}<button class="btn primary" data-khready="${k}">${khS(KU('ready'))}</button></div>
