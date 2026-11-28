@@ -15,20 +15,19 @@ function khStats(){const W=khLogs(7),per={},dist={},rk={};let sum=0,cnt=0;
   const pa=Object.entries(per).map(([k,a])=>[k,avgOf(a)]).sort((a,b)=>a[1]-b[1]);
   return{cnt,avg:cnt?sum/cnt:0,per:Object.fromEntries(pa),weak:pa.length>1?pa[0][0]:null,dist:top(dist),rk:top(rk)}}
 const khF1=v=>(Math.round(v*10)/10).toString();
-function khTabs(){const T=[['prep','tPrep'],['arkan','tArkan'],['mine','tMine'],['prog','tProg']];
+function khTabs(){const T=[['prep','tPrep'],['mine','tMine'],['prog','tProg']];
   return `<div class="rtabs kh-tabs" role="tablist">${T.map(([k,l])=>`<button role="tab" class="${khTab===k?'on':''}" aria-selected="${khTab===k}" data-khtab="${k}">${khS(KU(l))}</button>`).join('')}</div>`}
 function viewKhushu(){const X=KL();
   const head=LANG!=='ar'?`<div class="box pad kh-ay"><p class="notr" dir="auto">${X.ayahT}</p><small class="notr" dir="auto">${X.ayahSrc}</small></div>`:'';
-  const body=khTab==='arkan'?khArkan():khTab==='mine'?khMine():khTab==='prog'?khProg():khPrep();
+  const body=khTab==='mine'?khMine():khTab==='prog'?khProg():khPrep();
   return `<section class="kh kh-${LANG}">${khTabs()}${khTab==='prep'?head:''}${body}</section>`}
 function khPrep(){const X=KL(),N=khNow(),k=khPr||N.k,pt=prayerTimes(new Date()),ri=khRuknOf(k),R=KA.rukn[ri],RX=X.rukn[ri];
   const chips=`<div class="kh-chips">${FIVE.map(([p])=>`<button class="kh-chip${p===k?' on':''}" data-khpr="${p}">${khS(Tx(FIVE.find(x=>x[0]===p)[1]))}<small dir="ltr">${hm(pt[p])}</small></button>`).join('')}</div>`;
   const ring=`<div class="kh-still">${alhRing('khAlh',khStill?(60-khStill)/60*100:0)}<div class="kh-tm"><b id="khSec" dir="ltr">${khStill?'0:'+String(khStill).padStart(2,'0'):'1:00'}</b><small class="notr" dir="auto">${KU('still')}</small></div></div>`;
   const card=(c,i)=>`<div class="box pad kh-c tts-s"><h3 class="notr" dir="auto">${c.t}</h3><p class="notr" dir="auto">${c.x}</p>${c.q?`<p class="kh-q notr" dir="auto">${c.q}</p><small class="notr" dir="auto">${c.src}</small>`:''}</div>`;
   return `<div class="box pad kh-hd"><small class="notr" dir="auto">${!khPr||khPr===N.k?(N.due?KU('now'):KU('next')):KU('pick')}</small><b class="notr" dir="auto">${KU('prepH')} · ${khPN(k)}</b><span dir="ltr">${hm(pt[k])}</span></div>${chips}
-   ${ttsBtn()}<p class="muted notr tts-s" dir="auto">${X.lead}</p>
-   ${X.prep.map(card).join('')}
-   <div class="box pad kh-c kh-focus tts-s"><h3 class="notr" dir="auto">◆ ${KU('prepRukn')}</h3><p class="notr" dir="auto">${KU('prepRuknX')} <b>${RX.n}</b> — ${RX.hal}.</p><button class="btn small" data-khrk="${ri}">${khS(KU('openRukn'))}</button></div>
+   <div class="box pad kh-c kh-go"><h3>كيف تتهيّأ للصلاة، وما تستحضره في كل ركن</h3><p>من كتاب «دليل لعيش الصلاة طريقًا للتحول»، في تبويبة الصلاة.</p>
+    <div class="btns"><button class="btn" data-slgo="prep">قبل الصلاة</button><button class="btn" data-slgo="steps">خطوة خطوة</button><button class="btn" data-slgo="lv">مراتب الخشوع</button></div></div>
    ${ring}<div class="btns kh-btns">${khStill?'':`<button class="btn" data-khstill="1">${khS(KU('startStill'))}</button>`}<button class="btn primary" data-khready="${k}">${khS(KU('ready'))}</button></div>
    ${(dayLog().khp||[]).includes(k)?`<p class="logged notr" dir="auto">${KU('readyDone')}</p>`:''}`}
 function khArkan(){const X=KL(),i=khRk==null?0:khRk,R=KA.rukn[i],RX=X.rukn[i],n=KA.rukn.length;

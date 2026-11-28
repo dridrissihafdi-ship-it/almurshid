@@ -119,11 +119,11 @@ function uyUjbBox(){return `<div class="sh"><h2>بماذا تُعجَب؟</h2></
 
 function uyIntro(){return `<article class="box uy-intro">${ilSvg('uyub')}<div class="pad">
   <p class="uy-lead">قال الغزالي: إذا أراد الله بعبد خيرًا بصّره بعيوب نفسه.</p>
-  <p class="muted">تعرف عيوبك هنا من أربعة أبواب، كلها بينك وبين نفسك:</p>
+  <div class="btns"><button class="btn ok" data-uystart="1">ابدأ باب النفس</button></div>
+  <details class="rv-more"><summary>كيف يعمل؟</summary><p class="muted">تعرف عيوبك هنا من أربعة أبواب، كلها بينك وبين نفسك:</p>
   <ol class="uy-ol"><li><b>باب النفس:</b> <span>39 سؤالًا عن الأسبوعين الأخيرين.</span></li><li><b>باب المنتقدين:</b> <span>تسجّل ما انتُقدت به، ثم تحكم عليه بعد يوم.</span></li>
    <li><b>باب المرآة:</b> <span>كل عيب تراه في غيرك تسأل عنه نفسك.</span></li><li><b>شاهد المحاسبة:</b> <span>يُحسب تلقائيًا من زلّات محاسبة الليلة.</span></li></ol>
-  <p class="meta">يبقى كل شيء في هاتفك، ولا تُحفظ أسماء الناس.</p>
-  <div class="btns"><button class="btn ok" data-uystart="1">ابدأ باب النفس</button></div></div></article>`}
+  <p class="meta">يبقى كل شيء في هاتفك، ولا تُحفظ أسماء الناس.</p></details></div></article>`}
 function uyDoors(){const U=uy(),n=Date.now(),wk=U.mr.filter(e=>n-e.t<=7*UY_DAY&&e.f),cnt={};wk.forEach(e=>cnt[e.f]=(cnt[e.f]||0)+1);
   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0],wait=U.cr.filter(e=>e.f&&e.v==null&&n-e.t<UY_DAY).length;
   return `<div class="sh"><h2>سجّل الآن</h2></div><div class="uy-doors"><button class="box uy-door" data-uycr="1"><b>انتُقدتُ</b><small>ما قاله الناس فيك</small></button><button class="box uy-door" data-uymr="1"><b>رأيتُ عيبًا في غيري</b><small>هل فيك منه شيء؟</small></button></div>

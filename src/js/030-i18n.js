@@ -11,7 +11,12 @@ const hasAr=s=>/[؀-ۿ]/.test(s);
 /* the translations live in i18n.json (built from I18N_D): Arabic readers never download them */
 /* each language has its own small file (i18n/en.json …, about a third of the whole); the content editor loads the whole i18n.json */
 let I18N_OK=false,I18N_L=null,I18N_ALL=false;
-function i18nLoad(){if(LANG==='ar'||I18N_ALL||I18N_L===LANG){I18N_OK=true;return Promise.resolve()}I18N_OK=false;const lg=LANG,i=LIDX[lg];
+/* the long texts of the other languages (l10n/<lang>.json, made by the build): put into their objects, then drawn again */
+let L10N_L=null,L10N_W=null;
+function l10nLoad(){const lg=LANG;if(lg==='ar'||L10N_L===lg)return Promise.resolve();if(L10N_W&&L10N_W.lg===lg)return L10N_W.p;
+  const pr=fetch('l10n/'+lg+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{for(const [n,o] of Object.entries(j)){try{(0,eval)(n)[lg]=o}catch(e){}}L10N_L=lg;L10N_W=null;if(LANG===lg&&typeof render==='function'&&typeof screen!=='undefined')try{render()}catch(e){}}).catch(()=>{L10N_W=null});
+  L10N_W={lg,p:pr};return pr}
+function i18nLoad(){l10nLoad();try{swLang()}catch(e){}if(LANG==='ar'||I18N_ALL||I18N_L===LANG){I18N_OK=true;return Promise.resolve()}I18N_OK=false;const lg=LANG,i=LIDX[lg];
   return fetch('i18n/'+lg+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{if(I18N_ALL)return;const D={};for(const k in j){const a=[];a[i]=j[k];D[k]=a}I18N_D=D;I18N_L=lg;I18N_OK=lg===LANG}).catch(()=>i18nLoadAll())}
 function i18nLoadAll(){if(I18N_ALL)return Promise.resolve();return fetch('i18n.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{I18N_D=j;I18N_ALL=true;I18N_OK=true}).catch(e=>console.warn('i18n',e))}
 function Tx(s){if(LANG==='ar')return s;const i=LIDX[LANG];let k=deDigits(s.trim());if(!I18N_D[k]&&k.normalize){const n=k.normalize('NFC');if(I18N_D[n])k=n}

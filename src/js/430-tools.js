@@ -42,7 +42,6 @@ function ramCard(full){const h=hijriMonth(),pt=ptDay(),L=dayLog();if(h.m!==9&&!f
 function viewTools(){const row=(go,ic,t,sub)=>`<button class="h2-row" data-go="${go}"><span class="h2-ri"><svg viewBox="0 0 48 48" aria-hidden="true">${ic}</svg></span><span class="tx">${t}<small>${sub}</small></span><svg class="h2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`;
   const h=hz(),n2=Object.values(h.m).filter(v=>v===2).length;
   return `<section><div class="box h2-more">${row('qibla','<circle cx="24" cy="24" r="16"/><path d="M24 12l5 12-5 12-5-12z"/>','اتجاه القبلة',`<span class="notr" dir="ltr">${qiblaDeg().toFixed(0)}°</span> · <span>بوصلة</span>`)}
-   ${row('subha','<circle cx="24" cy="10" r="4"/><circle cx="14" cy="18" r="4"/><circle cx="34" cy="18" r="4"/><circle cx="24" cy="26" r="4"/><path d="M24 30v12"/>','السبحة',`<span>تسبيحات اليوم:</span> ${sbTotal()}`)}
     ${row('duas','<path d="M14 22c0-6 4-12 10-12s10 6 10 12v8l4 6H10l4-6z"/><path d="M20 40h8"/>','سنن الرسول ﷺ',`<span>أدعية النبي ﷺ وأذكاره في أحوال اليوم</span>`)}
    ${row('fatur','<path d="M24 40s-13-8-13-18a7 7 0 0 1 13-4 7 7 0 0 1 13 4c0 10-13 18-13 18z"/>','عند الفتور وضيق الصدر','<span>كيف تستعيد همّتك برفق</span>')}</div>
    ${ramCard(true)}</section>`}

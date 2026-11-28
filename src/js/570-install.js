@@ -5,6 +5,9 @@ window.addEventListener('appinstalled',()=>{installEvt=null;render()});
 function isStandalone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
 function inPreview(){try{return window.self!==window.top}catch(e){return true}}
 if('serviceWorker' in navigator&&!inPreview()&&window.isSecureContext){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+/* keep the reader's language on the phone for offline use (the other languages are fetched only if chosen) */
+function swLang(){if(LANG==='ar'||!('serviceWorker' in navigator))return;navigator.serviceWorker.ready.then(r=>{if(r.active)r.active.postMessage({t:'lang',l:LANG})}).catch(()=>{})}
+setTimeout(swLang,4000);
 function installParts(bare){
   const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua),standalone=isStandalone(),preview=inPreview();
   let top;

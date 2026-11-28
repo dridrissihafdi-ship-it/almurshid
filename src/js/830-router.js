@@ -6,6 +6,7 @@ function ptKind(){const n=new Date(),h=n.getHours()+n.getMinutes()/60,pt=prayerT
 function skyKind(){const n=new Date(),h=n.getHours()+n.getMinutes()/60,pt=prayerTimes(n);
   return h>=pt.fajr&&h<pt.sunrise+.5?'fajr':h>=pt.sunrise+.5&&h<pt.maghrib-.6?'day':h>=pt.maghrib-.6&&h<pt.isha?'maghrib':'night'}
 const themeNow=()=>S.theme==='light'||(S.theme==='auto'&&skyKind()==='day')?'light':'dark';
+let navFrom=null;
 function render(){
   document.documentElement.dataset.theme=themeNow();
   if(screen!=='mushaf'||!S.mshFocus)document.body.classList.remove('msh-focus','msh-show');
@@ -19,7 +20,9 @@ function render(){
   fzApply();
   const navKey=tabOf(screen);document.documentElement.dataset.sky=skyKind();document.documentElement.dataset.pt=ptKind();document.documentElement.dataset.scr=screen;document.documentElement.dataset.ph=['home','roadmap','me'].includes(screen)?'1':'';
   document.querySelectorAll('[data-nav]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.nav===navKey)||b.dataset.nav===navKey&&b.setAttribute('aria-current','page'));
-  document.querySelectorAll('[data-nav]').forEach(b=>{const k=SIMPLE()?tabS(screen):['home','aamal','tazkiya','quran'].includes(navKey)?navKey:'more';if(b.dataset.nav===k)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  /* the lit tab is the one you came from: the Quran opened from «الطريق» keeps «الطريق» lit */
+  if(['home','roadmap','me'].includes(screen))navFrom=screen==='roadmap'?'tariq':screen;
+  document.querySelectorAll('[data-nav]').forEach(b=>{const k=SIMPLE()?(navFrom||tabS(screen)):['home','aamal','tazkiya','quran'].includes(navKey)?navKey:'more';if(b.dataset.nav===k)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   const rtl=RTL(),nav=document.querySelector('nav.tabs');
   [app,nav].forEach(el=>{el.dir=rtl?'rtl':'ltr';el.lang=LANG});document.documentElement.lang=LANG;document.documentElement.dir=rtl?'rtl':'ltr';
   document.title=['المرشد','Al-Murshid','Al-Murshid','Al-Murshid','Аль-Муршид'][rtl?0:LIDX[LANG]+1];

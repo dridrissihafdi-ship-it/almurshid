@@ -41,6 +41,29 @@ for (const p of parts) {
   for (const [l, o] of Object.entries(LTR)) LTR_OUT[l] = JSON.stringify(o);
   p.t = p.t.slice(0, b + 13) + '\n' + p.t.slice(e);
 }
+/* the long per-language texts (salat and wudu khushu, the khushu screen, the umrah guide) leave index.html the same way:
+   their Arabic stays in the app, every other language goes to l10n/<lang>.json, loaded with that language's interface. */
+const L10N_NAMES = ['SLH', 'WDH', 'KHD', 'UMRAH_X'], L10N_OUT = {};
+function literalEnd(t, i) { // i at '{'; returns the index after the matching '}' (strings and escapes respected)
+  let d = 0, q = null;
+  for (let j = i; j < t.length; j++) {
+    const c = t[j];
+    if (q) { if (c === '\\') { j++; continue } if (c === q) q = null; continue }
+    if (c === '"' || c === "'" || c === '`') { q = c; continue }
+    if (c === '{') d++; else if (c === '}') { d--; if (!d) return j + 1 }
+  }
+  return -1;
+}
+for (const name of L10N_NAMES) {
+  const p = parts.find((x) => x.t.includes('const ' + name + '={'));
+  if (!p) fail('l10n: const ' + name + ' not found');
+  const b = p.t.indexOf('const ' + name + '={') + name.length + 7, e = literalEnd(p.t, b);
+  if (e < 0) fail('l10n: the object ' + name + ' in src/js/' + p.f + ' is not closed');
+  let o; try { o = vm.runInNewContext('(' + p.t.slice(b, e) + ')', {}); } catch (er) { fail(`src/js/${p.f}: ${name} could not be read: ${er.message}`); }
+  const keep = {}; if (o.ar) keep.ar = o.ar;
+  for (const [l, v] of Object.entries(o)) if (l !== 'ar') (L10N_OUT[l] = L10N_OUT[l] || {})[name] = v;
+  p.t = p.t.slice(0, b) + JSON.stringify(keep) + p.t.slice(e);
+}
 const js = parts.map((p) => p.t).join('');
 const firebase = read('firebase.js');
 
@@ -100,6 +123,10 @@ for (const dir of [path.join(OUT, 'i18n'), path.join(ROOT, 'i18n')]) {
 for (const dir of [path.join(OUT, 'ltr'), path.join(ROOT, 'ltr')]) {
   fs.mkdirSync(dir, { recursive: true });
   for (const [l, t] of Object.entries(LTR_OUT)) fs.writeFileSync(path.join(dir, l + '.json'), t);
+}
+for (const dir of [path.join(OUT, 'l10n'), path.join(ROOT, 'l10n')]) {
+  fs.mkdirSync(dir, { recursive: true });
+  for (const [l, o] of Object.entries(L10N_OUT)) fs.writeFileSync(path.join(dir, l + '.json'), JSON.stringify(o));
 }
 const kb = (f) => Math.round(fs.statSync(path.join(OUT, f)).size / 1024) + ' KB';
 console.log(`built ${STAMP}: index.html ${kb('index.html')} (${cssFiles.length} css + ${jsFiles.length} js files), sw.js, i18n.json ${kb('i18n.json')} (${Object.keys(i18n).length} entries)`);

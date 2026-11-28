@@ -28,18 +28,18 @@ function viewTasbih(){const n=tsbN(),ph=tsbPh(n),P=TSB_PH[Math.min(ph,2)],k=ph<3
   const dust=Array.from({length:12},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${7+(i*5)%9}s;--s:${-(i*1.7).toFixed(1)}s;--z:${2+(i%3)*2}px"></i>`).join('');
   return `<section class="tsb ph${ph}${done?' done':''}" id="tsb" data-tsbtap="1">
    <div class="tsb-bg"><div class="tsb-kb">${prev}<img class="tsb-img${fresh?' in':''}" id="tsbImg" src="${tsbImg(ph)}" alt="" style="transform:${tsbZoom(ph===3?33:done?0:k)}"></div><div class="tsb-dust">${dust}</div>${done?'<div class="tsb-glow"></div>':''}</div>
-   ${done?'':`<div class="tsb-top"><button class="tsb-x" data-back="h_ibadat" aria-label="رجوع">✕</button><span class="tsb-src">صحيح مسلم 597</span><button class="tsb-x" dir="ltr" data-tsbundo="1" aria-label="تراجع واحدة"${n?'':' disabled'}>−1</button></div>`}
+   ${done?'':`<div class="tsb-top"><button class="tsb-x" data-back="subha" aria-label="رجوع">✕</button><span class="tsb-src">صحيح مسلم 597</span><button class="tsb-x" dir="ltr" data-tsbundo="1" aria-label="تراجع واحدة"${n?'':' disabled'}>−1</button></div>`}
    <div class="tsb-head">${head}${done?'':`<div class="tsb-seg" dir="rtl">${segs}</div>`}</div>
    ${done?'':`<svg class="tsb-sc" viewBox="0 0 360 140" aria-hidden="true"><line class="tsb-th" x1="-20" y1="130" x2="${(-20+TSB_L*Math.cos(TSB_A)).toFixed(0)}" y2="${(130-TSB_L*Math.sin(TSB_A)).toFixed(0)}"/><g id="tsbBeads">${beads}</g></svg>`}
    ${brk}<div class="tsb-sp"></div>
-   ${done?`<div class="tsb-end"><p class="tsb-had notr" lang="ar" dir="rtl">${TSB_HAD}</p><p class="tsb-hm">غفرت خطاياه وإن كانت مثل زبد البحر</p><div class="btns"><button class="btn" data-tsbagain="1">من جديد</button><button class="btn ok" data-back="h_ibadat">تمّ</button></div></div>`
+   ${done?`<div class="tsb-end"><p class="tsb-had notr" lang="ar" dir="rtl">${TSB_HAD}</p><p class="tsb-hm">غفرت خطاياه وإن كانت مثل زبد البحر</p><div class="btns"><button class="btn" data-tsbagain="1">من جديد</button><button class="btn ok" data-back="subha">تمّ</button></div></div>`
      :`<p class="tsb-hint">المس الشاشة في أي مكان لكل تسبيحة</p>`}
   </section>`}
 /* one tap: update in place so the beads glide and the picture steps forward; a full redraw only when a 33 completes */
 function tsbTick(){let n=tsbN();if(n>=100)return;n++;S.tsb={n,at:Date.now()};save();
   const full=n%33===0||n>=99;try{navigator.vibrate&&navigator.vibrate(n%33===0||n===100?[90,50,90]:10)}catch(e){}
   if(full){if(n%33===0||n===100){try{sndPlay('step',()=>bell([784,988],.28,1.4,.35))}catch(e){}}
-    if(n===100){const L=dayLog();L.tsb=(L.tsb||0)+1;save()}render();return}
+    if(n===100){const L=dayLog();L.tsb=(L.tsb||0)+1;if(S.lastPray)S.tsbFor=S.lastPray.at;save()}render();return}
   const ph=tsbPh(n),k=n-ph*33,num=document.getElementById('tsbNum');if(num)num.textContent=k;
   document.querySelectorAll('#tsbBeads .tsb-bd').forEach((b,j)=>{const [x,y]=tsbBeadXY(j,k);b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`});
   const cur=document.querySelector('.tsb-seg i.cur b');if(cur)cur.style.width=(k/33*100)+'%';
@@ -51,5 +51,5 @@ document.addEventListener('click',e=>{if(screen!=='tasbih')return;const t=e.targ
   if(t&&t.dataset.tsbagain!==undefined){e.stopPropagation();S.tsb={n:0,at:Date.now()};save();render();return}
   if(t)return;if(e.target.closest('#tsb'))tsbTick()},true);
 VIEWS.tasbih=viewTasbih;
-document.addEventListener('click',e=>{const t=e.target.closest('[data-tsbgo]');if(!t)return;e.preventDefault();e.stopPropagation();try{sheetClose()}catch(x){}S.tsb={n:0,at:Date.now()};save();go('tasbih')},true);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tsbgo]');if(!t)return;e.preventDefault();e.stopPropagation();if(S.lastPray)S.tsbFor=S.lastPray.at;try{sheetClose()}catch(x){}S.tsb={n:0,at:Date.now()};save();go('tasbih')},true);
 function tsbBtn(){return `<button class="tsb-go" data-tsbgo="1"><span class="tsb-gi" aria-hidden="true">${Array.from({length:5},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</span><span><b>التسبيح بعد الصلاة</b><small>33 + 33 + 33 وتمام المائة</small></span></button>`}

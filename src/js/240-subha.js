@@ -15,7 +15,7 @@ function sbFrac(d,c){return d.n?Math.min(c/d.n,1):((c%99)/99)}
 function sbStage(d,c){const f=sbFrac(d,c);return f>=1?4:1+Math.min(2,Math.floor(f*3))}
 const sbZoomK=(d,c)=>{const f=sbFrac(d,c);return f>=1?0:Math.round(((f*3)%1)*33)};
 function viewSubha(){const B=sb(),i=B.cur,d=B.list[i]||{t:'',n:0},c=sbCount(i),stg=sbStage(d,c),k=c%33===0&&c>0?33:c%33,P=TSB_PH[(stg-1)%3]||TSB_PH[0],done=stg===4;
-  const chips=B.list.map((x,q)=>`<button class="${q===i?'on':''} notr" dir="rtl" data-sbpick="${q}">${esc(x.t)}<small dir="ltr">${sbCount(q)}${x.n?' / '+x.n:''}</small></button>`).join('');
+  const chips=`<button class="sbx-after" data-tsbgo="1">التسبيح بعد الصلاة<small>33 · 33 · 33 · 1</small></button>`+B.list.map((x,q)=>`<button class="${q===i?'on':''} notr" dir="rtl" data-sbpick="${q}">${esc(x.t)}<small dir="ltr">${sbCount(q)}${x.n?' / '+x.n:''}</small></button>`).join('');
   setTimeout(()=>{const on=document.querySelector('.sbx-chips .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'})},0);
   const beads=Array.from({length:33},(_,j)=>{const [x,y]=tsbBeadXY(j,k);return `<g class="tsb-bd" style="transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px)"><circle r="5.6" fill="${done?'#F6E2A8':P.bd}"/></g>`}).join('');
   const dust=Array.from({length:12},(_,q)=>`<i style="--x:${(q*37)%100}%;--d:${7+(q*5)%9}s;--s:${-(q*1.7).toFixed(1)}s;--z:${2+(q%3)*2}px"></i>`).join('');

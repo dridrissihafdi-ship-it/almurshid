@@ -1,5 +1,5 @@
 const CACHE='murshid-__BUILD__',LIB='murshid-lib-v1',MEDIA='murshid-media-v1',QURAN='murshid-quran-v2',IMG='murshid-img-v2';
-const SHELL=['./','index.html','i18n/en.json','i18n/fr.json','i18n/es.json','i18n/ru.json','i18n/ur.json','ltr/en.json','ltr/fr.json','ltr/es.json','ltr/ru.json','ltr/ur.json','manifest.webmanifest','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon.png','maiya.jpg','maiya-wide.jpg','madina.jpg','bg-tazkiya.jpg','bg-aamal.jpg','bg-taammulat.jpg','bg-ruhi.jpg','bg-quran.jpg','bg-method.jpg','bg-about.jpg','heart.webp','rays.webp','roadmap3.webp','roadmap3-s.webp','data/tq.json','data/qa.json','data/rw/warsh.json','fonts/warsh.woff2','manifest.json','madina_fajr.webp','madina_dhuhr.webp','madina_asr.webp','madina_maghrib.webp','madina_isha.webp','munajat.jpg','muraqaba.jpg','umrah.jpg'];
+const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon.png','maiya.jpg','maiya-wide.jpg','madina.jpg','bg-tazkiya.jpg','bg-aamal.jpg','bg-taammulat.jpg','bg-ruhi.jpg','bg-quran.jpg','bg-method.jpg','bg-about.jpg','heart.webp','rays.webp','roadmap3.webp','roadmap3-s.webp','data/tq.json','data/qa.json','data/rw/warsh.json','fonts/warsh.woff2','manifest.json','madina_fajr.webp','madina_dhuhr.webp','madina_asr.webp','madina_maghrib.webp','madina_isha.webp','munajat.jpg','muraqaba.jpg','umrah.jpg'];
 const SDK='https://www.gstatic.com/firebasejs/10.12.2/';
 const LIBS=[SDK+'firebase-app.js',SDK+'firebase-auth.js',SDK+'firebase-firestore.js',SDK+'firebase-messaging.js',
  'https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Amiri&family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap'];
@@ -36,6 +36,9 @@ self.addEventListener('fetch',e=>{
     e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok||res.type==='opaque'){const c=res.clone();caches.open(u.origin===location.origin?CACHE:LIB).then(x=>x.put(r,c))}return res})))}
 });
 
+/* only the reader's language is kept on the phone: the page asks for it (and again when the language changes) */
+self.addEventListener('message',e=>{const d=e.data||{};if(d.t!=='lang'||!/^(en|fr|es|ru|ur)$/.test(d.l||''))return;
+  e.waitUntil(caches.open(CACHE).then(c=>Promise.all(['i18n/','ltr/','l10n/'].map(async p=>{const u=p+d.l+'.json';try{if(await c.match(u,{ignoreSearch:true}))return;const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}catch(x){}}))))});
 self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){}
   const n=d.notification||{},v=d.data||d,tag=v.tag||'murshid',hud=tag==='murshid-hudur';
   const title=v.title||n.title||'المرشد',base={body:v.body||n.body||'',icon:'icon-192.png',tag,lang:'ar',dir:'rtl',data:{url:v.url||(hud?'./#hudur':'./')}};
