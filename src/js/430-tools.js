@@ -41,7 +41,8 @@ function ramCard(full){const h=hijriMonth(),pt=ptDay(),L=dayLog();if(h.m!==9&&!f
   return `<section class="ram"><div class="box pad ram-h">${head}</div>${h.m===9?wirdList(RAM_IT,L):''}${h.m===9&&h.d>=21?'<p class="meta">العشر الأواخر: تحرَّ ليلة القدر، وأكثر من «اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي».</p>':''}</section>`}
 function viewTools(){const row=(go,ic,t,sub)=>`<button class="h2-row" data-go="${go}"><span class="h2-ri"><svg viewBox="0 0 48 48" aria-hidden="true">${ic}</svg></span><span class="tx">${t}<small>${sub}</small></span><svg class="h2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`;
   const h=hz(),n2=Object.values(h.m).filter(v=>v===2).length;
-  return `<section><div class="box h2-more">${row('qibla','<circle cx="24" cy="24" r="16"/><path d="M24 12l5 12-5 12-5-12z"/>','اتجاه القبلة',`<span class="notr" dir="ltr">${qiblaDeg().toFixed(0)}°</span> · <span>بوصلة</span>`)}
+  return `<section><div class="box h2-more">${row('subha','<circle cx="24" cy="10" r="3.2"/><circle cx="35" cy="16" r="3.2"/><circle cx="38" cy="28" r="3.2"/><circle cx="30" cy="37" r="3.2"/><circle cx="13" cy="16" r="3.2"/><circle cx="10" cy="28" r="3.2"/><circle cx="18" cy="37" r="3.2"/><path d="M24 40v5"/>','السبحة','<span>عدّاد الأذكار والتسبيح بعد الصلاة</span>')}
+    ${row('qibla','<circle cx="24" cy="24" r="16"/><path d="M24 12l5 12-5 12-5-12z"/>','اتجاه القبلة',`<span class="notr" dir="ltr">${qiblaDeg().toFixed(0)}°</span> · <span>بوصلة</span>`)}
     ${row('duas','<path d="M14 22c0-6 4-12 10-12s10 6 10 12v8l4 6H10l4-6z"/><path d="M20 40h8"/>','سنن الرسول ﷺ',`<span>أدعية النبي ﷺ وأذكاره في أحوال اليوم</span>`)}
    ${row('fatur','<path d="M24 40s-13-8-13-18a7 7 0 0 1 13-4 7 7 0 0 1 13 4c0 10-13 18-13 18z"/>','عند الفتور وضيق الصدر','<span>كيف تستعيد همّتك برفق</span>')}</div>
    ${ramCard(true)}</section>`}

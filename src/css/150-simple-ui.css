@@ -725,3 +725,15 @@ main.sheet:has(.ashf),main.sheet:has(.tsb){animation:none!important;transform:no
 @keyframes bwOrgGlS{from{filter:brightness(1)}to{filter:brightness(1.8)}}
 .bw-gl{width:7%}.bwo-heart .bw-gl{width:11%}
 .bw-al{position:absolute;left:0;top:0;font-family:"Amiri",serif;font-style:normal;line-height:1;white-space:nowrap;color:rgba(255,240,195,.95);text-shadow:0 0 6px rgba(255,214,130,.9),0 0 14px rgba(255,200,110,.5);pointer-events:none;will-change:transform,opacity}
+/* wudu: what the heart holds in mind, limb by limb */
+.wdi-c{padding:0;overflow:hidden}
+.wdi-im{position:relative;background:#070b1a;aspect-ratio:2/3;max-height:54vh;display:grid;place-items:center;overflow:hidden}
+.wdi-im img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;animation:wdiIn .7s ease both}
+@keyframes wdiIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.wdi-b{padding:14px 16px 16px}.wdi-b h3{margin:4px 0 6px}
+.wdi-d{color:var(--muted);font-size:14.5px;line-height:1.75;margin:0 0 12px}
+.wdi-lv{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wdi-lv li{display:grid;gap:3px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) calc(6% + var(--j)*2%),transparent);border:1px solid color-mix(in srgb,var(--gold) calc(14% + var(--j)*4%),transparent)}
+.wdi-lv li b{font-size:13px;color:var(--gold);letter-spacing:.2px}
+.wdi-lv li p{margin:0;line-height:1.8}
+.wdi-lv.l7 li b::before{content:counter(wl) ". ";counter-increment:wl}.wdi-lv.l7{counter-reset:wl}
