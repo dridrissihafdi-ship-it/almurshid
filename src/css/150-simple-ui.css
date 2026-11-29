@@ -714,3 +714,14 @@ main.sheet:has(.ashf),main.sheet:has(.tsb){animation:none!important;transform:no
 .bws-in .bw-card h2{font-size:20px}
 .bws-in .bw-mid,.bws-end .bw-mid{bottom:calc(env(safe-area-inset-bottom,0px) + 16px)!important}
 .bwf .ash-top .bw-vo{flex:none;display:grid;place-items:center}.bw-vo svg{width:18px;height:18px}.bw-vo:not(.on){opacity:.55}
+/* organs grow out of their own place, settle back there, and glow when the light reaches them */
+.bw-zoom.bw-org{animation:bwOrg 3.3s ease-in-out forwards}
+@keyframes bwOrg{0%{scale:0;opacity:0}14%{scale:1;opacity:1}40%{scale:var(--pk);opacity:1}72%{scale:var(--pk);opacity:1}100%{scale:1;opacity:.9}}
+.bwo-sphere .bw-zoom.bw-org{animation-name:bwZoomS}
+.bw-zoom.scr img{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 70%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 70%)}
+.bwf.lit .bw-org img{animation:bwOrgGl 1.8s ease-in-out infinite alternate}
+@keyframes bwOrgGl{from{filter:brightness(1) drop-shadow(0 0 4px rgba(255,214,130,.7))}to{filter:brightness(1.6) drop-shadow(0 0 12px rgba(255,236,170,1))}}
+.bwf.lit .bw-org.scr img{animation-name:bwOrgGlS}
+@keyframes bwOrgGlS{from{filter:brightness(1)}to{filter:brightness(1.8)}}
+.bw-gl{width:7%}.bwo-heart .bw-gl{width:11%}
+.bw-al{position:absolute;left:0;top:0;font-family:"Amiri",serif;font-style:normal;line-height:1;white-space:nowrap;color:rgba(255,240,195,.95);text-shadow:0 0 6px rgba(255,214,130,.9),0 0 14px rgba(255,200,110,.5);pointer-events:none;will-change:transform,opacity}

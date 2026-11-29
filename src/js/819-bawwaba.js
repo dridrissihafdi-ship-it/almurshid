@@ -8,7 +8,7 @@ const BW_ISTIGHFAR='أَسْتَغْفِرُ اللَّهَ الَّذِي لَ�
 const BW_IBR='اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ';
 const BW_HAWQ='لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ';
 /* where things are on the picture (% of its width and height) */
-const BW_P={name:[50,13.7],head:[50,50.3],eyes:[[47.6,50.1],[52.4,50.1]],ears:[[44.4,51.2],[55.7,51.2]],mouth:[50,52.5],heart:[53.4,63.6],body:[50,69],door:[82,15]};
+const BW_P={name:[50,13.7],head:[50,50.3],eyes:[[47.7,50],[52.3,50]],ears:[[44.4,51.2],[55.7,51.2]],mouth:[50,52.5],heart:[52.7,62.6],body:[50,69],door:[82,15]};
 /* f: in the full session only */
 const BW_ALL=[
  {k:'in'},
@@ -78,6 +78,16 @@ function bwXY(p,up){const s=document.getElementById(up?'ashUp':'ashStage');if(!s
 let bwBeamT=[];
 function bwBeamsDraw(){const box=document.getElementById('bwBeams');if(!box)return;const [x0,y0]=bwXY(BW_P.name,true);
   box.innerHTML=bwBeamT.map(p=>{const up=p[2]==='up',[x1,y1]=bwXY(p,up),L=Math.hypot(x1-x0,y1-y0),a=Math.atan2(y1-y0,x1-x0)*180/Math.PI;return `<i style="left:${x0}px;top:${y0}px;width:${L}px;rotate:${a}deg"></i>`}).join('')}
+/* the light of the Name: a wide stream of small, faint «الله» flowing from the great Name to the exact place of the organ */
+function bwStream(tgt){const box=document.getElementById('bwBeams'),tk=bwTok;if(!box||!tgt.length)return;let n=0;
+  const spawn=()=>{if(tk!==bwTok||screen!=='bawwaba'){clearInterval(id);return}if(bwPause||box.childElementCount>110)return;
+    const [x0,y0]=bwXY(BW_P.name,true),t=tgt[n++%tgt.length],[x1,y1]=bwXY(t),r=Math.random,sp=Math.min(46,innerWidth*.12),
+      a=x0+(r()*2-1)*sp,b=y0+(r()*2-1)*sp*.45,c=x1+(r()*2-1)*4,d=y1+(r()*2-1)*4,mx=(a+c)/2+(r()*2-1)*sp*.5,my=(b+d)/2,
+      e=document.createElement('span');e.className='bw-al';e.textContent='الله';e.style.fontSize=(10+r()*8).toFixed(1)+'px';box.appendChild(e);
+    const T=(x,y,k)=>`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%) scale(${k})`,dur=2200+r()*900;
+    const an=e.animate([{transform:T(a,b,1.2),opacity:0},{opacity:.75,offset:.12},{transform:T(mx,my,.95),opacity:.7,offset:.5},{opacity:.65,offset:.88},{transform:T(c,d,.45),opacity:0}],{duration:dur,easing:'cubic-bezier(.4,0,.6,1)'});
+    an.onfinish=()=>e.remove()};
+  const id=setInterval(spawn,50);bwTimers.push(id);spawn()}
 function bwBeams(pts){bwBeamT=pts;bwBeamsDraw();const b=document.getElementById('bwBeams');if(b){b.classList.remove('on');void b.offsetWidth;if(pts.length)b.classList.add('on')}}
 const bwAt=(ms,f)=>{bwTimers.push(setTimeout(f,ms))};
 /* ---------- voice guidance: the seeker keeps his eyes closed, so every step is spoken.
@@ -160,11 +170,12 @@ function bwEnter(){const L=bwSteps(),st=L[bwI],fx=document.getElementById('bwFx'
   const P=(p,w,src,cls,extra)=>`<img class="bw-fx ${cls}" src="il/${src}.webp" alt="" style="left:${p[0]}%;top:${p[1]}%;width:${w}%;${extra||''}">`;
   let h='';
   if(st.k==='pr'||st.k==='nf'){const pr=L.filter(s=>s.k==='pr'),k=pr.indexOf(st);h=P(BW_P.body,74,'bw_sphere','bw-sph',`opacity:${st.k==='nf'?1:Math.max(.15,k/pr.length)}`)}
-  if(st.k==='nur'){const o=st.o,org={heart:[[BW_P.heart,40,'bw_heart']],lips:[[BW_P.mouth,46,'bw_lips']],ear:[[BW_P.ears[0],26,'bw_ear','transform:scaleX(-1)'],[BW_P.ears[1],26,'bw_ear']],eye:[[BW_P.head,48,'bw_eye']],sphere:[[BW_P.body,78,'bw_sphere']],all:[]}[o];
-    h=org.map(([p,w,src,tf])=>`<span class="bw-zoom${src==='bw_eye'?' scr':''}" style="left:${p[0]}%;top:${p[1]}%;width:${w}%"><img src="il/${src}.webp" alt="" style="${tf||''}"></span>`).join('');
+  if(st.k==='nur'){const o=st.o,org={heart:[[BW_P.heart,8.5,'bw_heart',3.4,1]],lips:[[BW_P.mouth,5.2,'bw_lips',3.6]],ear:[[BW_P.ears[0],3.6,'bw_ear',4.2,1],[BW_P.ears[1],3.6,'bw_ear',4.2]],eye:[[BW_P.eyes[0],4.4,'bw_eye',4.2],[BW_P.eyes[1],4.4,'bw_eye',4.2]],sphere:[[BW_P.body,78,'bw_sphere',1]],all:[]}[o];
+    /* [place, width at rest (% of the picture), picture, how much it grows, mirrored] */
+    h=org.map(([p,w,src,pk,mir])=>`<span class="bw-zoom bw-org${src==='bw_eye'?' scr':''}" style="left:${p[0]}%;top:${p[1]}%;width:${w}%;--pk:${pk}"><img src="il/${src}.webp" alt=""${mir?' style="transform:scaleX(-1)"':''}></span>`).join('');
     const tgt={heart:[BW_P.heart],lips:[BW_P.mouth],ear:BW_P.ears,eye:BW_P.eyes,sphere:[[50,47],[29,69],[71,69],[50,90]],all:[BW_P.head,BW_P.heart,BW_P.body]}[o];
     h+=tgt.map(p=>`<i class="bw-gl" style="left:${p[0]}%;top:${p[1]}%"></i>`).join('')+(o==='sphere'?P(BW_P.body,78,'bw_sphere','bw-sph2'):'')+`<div class="bw-smokes" id="bwSm"></div>`;
-    bwAt(o==='all'?600:3300,()=>{bwBeams(tgt);f.classList.add('lit')})}
+    bwAt(o==='all'?600:3300,()=>bwStream(tgt));bwAt(o==='all'?2000:4800,()=>f.classList.add('lit'))}
   if(st.k==='gate'){bwAt(400,()=>bwBeams([[82,22,'up']]))}
   fx.innerHTML=h;
   const V=bwVoiceOn(),nx=()=>bwGo(bwI+1);
