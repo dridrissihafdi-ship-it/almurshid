@@ -713,3 +713,4 @@ main.sheet:has(.ashf),main.sheet:has(.tsb){animation:none!important;transform:no
 .bws-in .bw-card p{font-size:13.5px;line-height:1.75}
 .bws-in .bw-card h2{font-size:20px}
 .bws-in .bw-mid,.bws-end .bw-mid{bottom:calc(env(safe-area-inset-bottom,0px) + 16px)!important}
+.bwf .ash-top .bw-vo{flex:none;display:grid;place-items:center}.bw-vo svg{width:18px;height:18px}.bw-vo:not(.on){opacity:.55}
