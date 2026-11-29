@@ -740,3 +740,5 @@ main.sheet:has(.ashf),main.sheet:has(.tsb){animation:none!important;transform:no
 /* a stage reached by swiping slides in from the side it came from */
 .stg-in{animation:stgIn .32s cubic-bezier(.2,.7,.3,1) both}
 @keyframes stgIn{from{transform:translateX(var(--sx,48px));opacity:.2}to{transform:none;opacity:1}}
+/* two tabs: each takes exactly half of the bar */
+.sl-tabs.sl-t2{display:grid;grid-template-columns:1fr 1fr;width:100%}.sl-tabs.sl-t2 button{min-width:0;width:100%;white-space:normal;text-align:center;justify-content:center}
