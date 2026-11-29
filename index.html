@@ -2000,6 +2000,9 @@ main.sheet:has(.ashf),main.sheet:has(.tsb){animation:none!important;transform:no
 .wdi-lv li b{font-size:13px;color:var(--gold);letter-spacing:.2px}
 .wdi-lv li p{margin:0;line-height:1.8}
 .wdi-lv.l7 li b::before{content:counter(wl) ". ";counter-increment:wl}.wdi-lv.l7{counter-reset:wl}
+/* a stage reached by swiping slides in from the side it came from */
+.stg-in{animation:stgIn .32s cubic-bezier(.2,.7,.3,1) both}
+@keyframes stgIn{from{transform:translateX(var(--sx,48px));opacity:.2}to{transform:none;opacity:1}}
 /* «معركة اليوم» */
 .mk-lvh{text-align:center;margin:4px 0 10px}.mk-lvh h3{margin:2px 0;font-size:22px}.mk-k{margin:0;color:var(--muted);font-size:13px}
 .mk-v{font-family:var(--f-verse);font-size:19px;line-height:1.9;color:var(--red);margin:6px 0 0}
@@ -5824,7 +5827,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-11-29 13:17';
+const APP_VER='2026-11-29 14:06';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -8151,6 +8154,28 @@ function applyWird(w,on,D){if(on&&(!D||D===TODAY)&&!dayLog().awrad.includes(w))t
   if(w==='quran'||w==='dhikr'){M[w]=M[w].filter(x=>ds(new Date(x))!==nowStr());if(on)M[w].push(Date.now())}
   save();
 }
+/* ---------- swipe between stages: on every screen made of numbered stages (umrah, wudu, salat, what to hold in mind during wudu),
+   a horizontal swipe goes to the next or the previous stage. In Arabic and Urdu the next stage comes from the left, as a page turns.
+   Swipes from the very left edge stay the "back" gesture. */
+let stgSw=null;
+function stgDots(){const d=document.querySelector('#app .um-dots');return d&&d.offsetParent?d:null}
+function stgCard(){return document.querySelector('#app .um-card,#app .wdi-c')}
+document.addEventListener('touchstart',e=>{stgSw=null;if(e.touches.length!==1||!stgDots())return;const t=e.target,x=e.touches[0].clientX;
+  if(x<32||x>innerWidth-8)return;
+  if(t.closest('input,textarea,select,[contenteditable],.rtabs,#bsheet,.dr,iframe,video,canvas'))return;if(typeof swbScrollable==='function'&&swbScrollable(t))return;
+  stgSw={x,y:e.touches[0].clientY,t:Date.now(),h:null}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!stgSw||e.touches.length!==1){stgSw=null;return}const dx=e.touches[0].clientX-stgSw.x,dy=e.touches[0].clientY-stgSw.y;
+  if(stgSw.h===null&&(Math.abs(dx)>10||Math.abs(dy)>10))stgSw.h=Math.abs(dx)>Math.abs(dy)*1.4;
+  if(stgSw.h===false){stgSw=null;return}
+  if(stgSw.h){const c=stgCard();if(c){c.style.transition='none';c.style.transform=`translateX(${(dx*.35).toFixed(1)}px)`;c.style.opacity=String(1-Math.min(Math.abs(dx),200)/600)}}},{passive:true});
+function stgReset(c){if(!c)return;c.style.transition='transform .2s ease,opacity .2s ease';c.style.transform='';c.style.opacity='';setTimeout(()=>{c.style.transition=''},220)}
+document.addEventListener('touchend',e=>{if(!stgSw)return;const s=stgSw;stgSw=null;if(!s.h)return;const t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
+  const old=stgCard();if(Math.abs(dx)<55||Math.abs(dy)>Math.abs(dx)*.7||Date.now()-s.t>1200){stgReset(old);return}
+  const D=stgDots(),b=D?[...D.querySelectorAll('button')]:[],i=b.findIndex(x=>x.classList.contains('on')),rtl=getComputedStyle(D||document.body).direction==='rtl'||LANG==='ar'||LANG==='ur';
+  const nxt=rtl?dx>0:dx<0,j=i+(nxt?1:-1);
+  if(i<0||j<0||j>=b.length){stgReset(old);try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}return}
+  b[j].click();const c=stgCard();if(c&&c!==old){c.style.setProperty('--sx',(dx>0?-48:48)+'px');c.classList.remove('stg-in');void c.offsetWidth;c.classList.add('stg-in')}else stgReset(old)},{passive:true});
+document.addEventListener('touchcancel',()=>{if(stgSw&&stgSw.h)stgReset(stgCard());stgSw=null},{passive:true});
 let photoMsg='',geoMsg='',pushMsg='',pushBusy=false;
 const VAPID='BJUJCmPxkDUS3CbATinyVl07MtSU_E3bBQmv7zAwn2V4KWNmMM-YLGXZfBqsO_U0acQsL7a9ovHH-IMT0M1SMxM';
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);

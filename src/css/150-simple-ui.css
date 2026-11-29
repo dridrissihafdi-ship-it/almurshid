@@ -737,3 +737,6 @@ main.sheet:has(.ashf),main.sheet:has(.tsb){animation:none!important;transform:no
 .wdi-lv li b{font-size:13px;color:var(--gold);letter-spacing:.2px}
 .wdi-lv li p{margin:0;line-height:1.8}
 .wdi-lv.l7 li b::before{content:counter(wl) ". ";counter-increment:wl}.wdi-lv.l7{counter-reset:wl}
+/* a stage reached by swiping slides in from the side it came from */
+.stg-in{animation:stgIn .32s cubic-bezier(.2,.7,.3,1) both}
+@keyframes stgIn{from{transform:translateX(var(--sx,48px));opacity:.2}to{transform:none;opacity:1}}
