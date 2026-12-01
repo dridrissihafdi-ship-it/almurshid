@@ -111,7 +111,8 @@ const BW_VO={
 /* the recorded guidance lines (bwv/), fetched once so the session works offline */
 /* recorded guidance (bwv/<id>.mp3, Arabic); other languages can get their own recordings in bwv/<lang>/ — list their ids in BW_RECL */
 const BW_REC=['in','lv','keys','k1','k2','k3','how','br','pr','nf','st','st1','st2','st3','op','o1','o2','o3','nur','n1','n2','n3','n4','n5','n6','gate','tk','takbir','end'];
-const BW_RECL={en:[],fr:[],es:[],ru:[],ur:[]};
+const BW_L25=['in','lv','keys','m_k1','m_k2','m_k3','how','br','pr','nf','st','st1','st2','st3','op','nur','m_n1','m_n2','m_n3','m_n4','m_n5','m_n6','gate','tk','end'];
+const BW_RECL={en:BW_L25,fr:BW_L25,es:BW_L25,ru:BW_L25,ur:BW_L25};
 const bwSrc=(id,lg)=>!id||bwMiss.has(lg+id)?null:lg==='ar'?(BW_REC.includes(id)?'bwv/'+id+'.mp3':null):((BW_RECL[lg]||[]).includes(id)?'bwv/'+lg+'/'+id+'.mp3':null);
 /* the same lines fully vowelled, for the Arabic voice of the device to read them correctly */
 const BW_VO_AR={
