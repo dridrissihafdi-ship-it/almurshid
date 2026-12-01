@@ -52,8 +52,9 @@ function endLoad(){if(endLoaded||!AUTH.user||!window.FB||!FB.getEndorse)return;e
 function viewRoadmap(){const P=pathData();endLoad();setTimeout(()=>rmAnim(),90);
   return `<section class="rm">
    <div class="rm-img"><button class="rm-imgb" data-rmzoom="1" aria-label="${esc(Tx('تكبير الخريطة'))}"><img src="roadmap3-s.webp" alt="${esc(Tx('خريطة الطريق إلى رضا الله'))}" width="836" height="470" decoding="async"></button>${rmHot()}${rmLayer(P)}
-    <button class="rm-zm" data-rmzoom="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg><span>تكبير الخريطة</span></button></div>
-   ${rmCard(P,'rm-below')}${rihlaCard()}${tqCard()}
+    <button class="rm-zm" data-rmzoom="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg><span>تكبير الخريطة</span></button>
+    <button class="rm-rh" data-rhplay="1" aria-label="${esc(Tx('شاهد رحلة السالك'))}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i><span>شاهد رحلة السالك</span></button></div>
+   ${rmCard(P,'rm-below')}${tqCard()}
    ${pathPlanBox(P)}
    <div class="sh sm-sh"><h2>زاد الطريق</h2></div>${smTiles(['h_quran','h_ibadat','h_ruh','h_ilm'])}
    <details class="pth-all" id="pthAll"${pthOpen?' open':''}><summary><b>خطوات الطريق بالتفصيل</b><span>الشروط، والتزكية، والأهداف</span></summary>${pathSteps()}</details>${SIMPLE()?'<div hidden>':''}

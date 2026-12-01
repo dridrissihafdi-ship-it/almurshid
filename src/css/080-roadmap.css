@@ -41,3 +41,8 @@ html[data-scr=aqida] .hero h1{text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .rm-img .rm-zm{top:auto;bottom:8px}
 .rm-lb.s-b{white-space:normal;width:max-content;max-width:17cqw;line-height:1.25}
 .rm-lb.s-b{max-width:12.6cqw;font-size:1.3cqw;padding:.4cqw .6cqw}
+/* «شاهد رحلة السالك» at the start of the path on the map (bottom right, where the climb begins) */
+.rm-rh{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;white-space:nowrap;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border:1px solid rgba(246,223,160,.55);border-radius:99px;background:rgba(20,15,12,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#F6DFA0;font:inherit;font-size:11px;font-weight:600;cursor:pointer;direction:rtl;max-width:64%}.rm-rh span{overflow:hidden;text-overflow:ellipsis}
+.rm-rh i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#F6DFA0;color:#1a140f;animation:rmRhP 2.4s ease-in-out infinite}.rm-rh svg{width:14px;height:14px;margin-inline-start:2px}
+@keyframes rmRhP{0%,100%{box-shadow:0 0 0 0 rgba(246,223,160,.55)}50%{box-shadow:0 0 0 7px rgba(246,223,160,0)}}
+.rm-img .rm-zm{top:8px;bottom:auto;left:8px;transform:none;padding:6px}.rm-img .rm-zm span{display:none}
