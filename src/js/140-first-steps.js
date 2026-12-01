@@ -4,7 +4,7 @@ function fsSteps(){const anyPr=Object.values(S.log||{}).some(L=>L&&(L.prayers||[
     ['pray',anyPr,'سجّل أول صلاة','في «الأعمال» اضغط على الصلاة بعد أدائها','data-go="aamal"'],
     ['uyub',!!(U.tests&&U.tests.length),'اعرف عيوبك','تشخيص قصير يدلّك من أين تبدأ','data-go="uyub"'],
     ['tazkiya',org,'ابدأ تطهير جارحة','ثلاثون يومًا تحفظ فيها جارحة واحدة','data-go="tazkiya"']];
-  if(AUTH.state==='in'){const [k]=pushState();if(k!=='no')st.push(['push',k==='on','فعّل التذكيرات','تذكير بالأذكار والمحاسبة في وقتها',k==='ios'?'data-iosguide="1"':k==='denied'?'data-khpush="1"':'data-pushon1="1"'])}
+  if(acctKnown()){const [k]=pushState();if(k!=='no')st.push(['push',k==='on','فعّل التذكيرات','تذكير بالأذكار والمحاسبة في وقتها',k==='ios'?'data-iosguide="1"':k==='denied'?'data-khpush="1"':'data-pushon1="1"'])}
   else st.push(['acct',false,'احفظ تقدّمك بحساب','ليبقى معك إن غيّرت هاتفك','data-toauth="up"']);
   return st}
 function fsCard(){if(S.fsHide||S.demo)return '';const st=fsSteps(),n=st.filter(x=>x[1]).length;if(n===st.length)return '';

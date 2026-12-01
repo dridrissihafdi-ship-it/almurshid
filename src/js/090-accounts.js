@@ -122,6 +122,8 @@ async function onAuthUser(u){
   FB.loadContent().then(c=>{if(c){CONTENT=Object.assign({announcement:null,extra:[]},c);try{localStorage.setItem('murshid-content',JSON.stringify({ui:CONTENT.ui||null}))}catch(e){}edTheme();if(AUTH.state==='in')render()}}).catch(()=>{});
   render();
 }
+/* signed in, or signed in on this phone before and the account is still loading (slow or no network): never ask such a seeker to make an account */
+const acctKnown=()=>AUTH.state==='in'||(AUTH.state!=='out'&&!!lsGet(OWNER)&&!lsGet('murshid-guest'));
 function onFbFail(){if(AUTH.state==='loading'){AUTH.state='local';render()}}
 let cloudTimer=null;
 function cloudSaveNow(){if(!window.FB||!AUTH.user||AUTH.state!=='in')return;clearTimeout(cloudTimer);
