@@ -137,11 +137,16 @@ function bwChime(k){if(!bwVoiceOn())return;const a=bwChimes()[k];if(!a)return;tr
 /* called inside the tap on «ابدأ»: iPhone lets sound and speech start only from a touch */
 function bwUnlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   Object.values(bwChimes()).forEach(a=>{a.muted=true;const p=a.play();if(p&&p.then)p.then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})});
-  try{if(TTS_OK){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
-function bwTts(text,lg,cb){const v=TTS_OK&&ttsVoice(lg);if(!v){setTimeout(cb,Math.min(6000,600+text.length*40));return}
-  const u=new SpeechSynthesisUtterance(text.replace(/[«»﴿﴾:]/g,''));u.voice=v;u.lang=v.lang;u.rate=lg==='ar'?.82:.9;let done=false;
-  const fin=()=>{if(done)return;done=true;clearTimeout(g);cb()},g=setTimeout(fin,4000+text.length*150);
-  u.onend=fin;u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return;fin()};speechSynthesis.speak(u)}
+  /* iPhone opens speech only from a touch: a near-silent utterance inside the tap, never cancelled */
+  try{if(TTS_OK){speechSynthesis.getVoices();const u=new SpeechSynthesisUtterance('،');u.volume=0;u.rate=2;u.lang='ar-SA';bwUnl=true;u.onend=u.onerror=()=>{bwUnl=false};setTimeout(()=>{bwUnl=false},1500);speechSynthesis.speak(u)}}catch(e){}}
+let bwUnl=false,bwCxl=0;
+/* Safari drops an utterance spoken right after cancel(): cancel only what is really speaking, and wait a moment after it */
+function bwCancel(){if(!TTS_OK||bwUnl)return;try{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();bwCxl=performance.now()}}catch(e){}}
+function bwTts(text,lg,cb){if(!TTS_OK){setTimeout(cb,Math.min(6000,600+text.length*40));return}
+  const v=ttsVoice(lg),u=new SpeechSynthesisUtterance(text.replace(/[«»﴿﴾:]/g,''));u.lang=v?v.lang:(TTS_LANG[lg]||'ar-SA');if(v)u.voice=v;u.rate=lg==='ar'?.82:.9;let done=false;
+  const fin=()=>{if(done)return;done=true;clearTimeout(g);cb()},g=setTimeout(fin,5000+text.length*150);
+  u.onend=fin;u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return;fin()};
+  const go=()=>{try{speechSynthesis.speak(u)}catch(e){fin()}},w=Math.max(0,240-(performance.now()-bwCxl));if(w)setTimeout(go,w);else go()}
 /* one item: {id,t,lg} a spoken line (recording when there is one), or {au,w} a recording with a waiting time if it cannot play */
 function bwPlay(it,cb){const tk=bwTok,sub=++bwSub,ok=()=>{if(tk===bwTok&&sub===bwSub){bwCur=null;cb()}};bwCur={it,cb,au:false};
   const lg=it.lg||LANG,src=it.au||(it.id&&lg==='ar'&&BW_REC.includes(it.id)&&!bwMiss.has(it.id)?'bwv/'+it.id+'.mp3':null);
@@ -150,8 +155,8 @@ function bwPlay(it,cb){const tk=bwTok,sub=++bwSub,ok=()=>{if(tk===bwTok&&sub===b
   bwCur.au=true;BWA.onended=ok;BWA.onerror=fail;BWA.src=src;try{BWA.currentTime=0}catch(e){}const p=BWA.play();if(p&&p.catch)p.catch(fail)}
 function bwWait(ms,cb){const tk=bwTok;let acc=0,last=performance.now();const f=now=>{if(tk!==bwTok||screen!=='bawwaba')return;if(!bwPause)acc+=now-last;last=now;if(acc>=ms)return cb();requestAnimationFrame(f)};requestAnimationFrame(f)}
 function bwSeq(list,cb){let i=0;const nx=()=>{if(i>=list.length)return cb&&cb();const it=list[i++];if(!it)return nx();if(typeof it==='number')return bwWait(it,nx);if(typeof it==='function'){it();return nx()}bwPlay(it,nx)};nx()}
-function bwVoStop(){bwTok++;bwSub++;bwCur=null;try{BWA.onended=BWA.onerror=BWA.ontimeupdate=null;BWA.pause()}catch(e){}try{if(TTS_OK)speechSynthesis.cancel()}catch(e){}}
-function bwVoPause(on){const c=bwCur;if(!c)return;if(c.au){if(on)BWA.pause();else BWA.play().catch(()=>{})}else if(on){bwSub++;try{speechSynthesis.cancel()}catch(e){}}else bwPlay(c.it,c.cb)}
+function bwVoStop(){bwTok++;bwSub++;bwCur=null;try{BWA.onended=BWA.onerror=BWA.ontimeupdate=null;BWA.pause()}catch(e){}bwCancel()}
+function bwVoPause(on){const c=bwCur;if(!c)return;if(c.au){if(on)BWA.pause();else BWA.play().catch(()=>{})}else if(on){bwSub++;bwCancel()}else bwPlay(c.it,c.cb)}
 const bwL=id=>({id,t:LANG==='ar'?BW_VO_AR[id]:Tx(BW_VO[id])});
 /* what is said on entering a step (the activity follows when it ends) */
 function bwVo(st,L){const first=k=>L.find(s=>s.k===k)===st,brK=['key','br','st','nur','gate'],firstBr=L.find(s=>brK.includes(s.k))===st,o=[];
