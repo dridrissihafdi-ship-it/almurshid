@@ -43,7 +43,7 @@ function viewBawwaba(){const st=bwSteps()[bwI]||bwSteps()[0];if(!viewBawwaba.pf)
    <div class="ash-mid bw-mid" id="ashMid">${bwMid(st)}</div>
   </section>`}
 function bwTop(){const L=bwSteps(),st=L[bwI]||{},mid=st.k!=='in'&&st.k!=='end';
-  return `<button class="ash-x" data-back="home" aria-label="رجوع">✕</button><div class="bw-dots">${mid?L.slice(1,-1).map((s,i)=>`<i class="${i+1<bwI?'on':i+1===bwI?'cur':''}"></i>`).join(''):''}</div>${mid?`<button class="ash-x bw-vo${bwVoiceOn()?' on':''}" data-bwvo="t" aria-label="التوجيه الصوتي">${bwVoiceOn()?BW_IC.on:BW_IC.off}</button><button class="ash-x ash-sm" data-bwskip="1">التالي</button>`:''}`}
+  return `<button class="ash-x" data-back="home" aria-label="رجوع">✕</button><div class="bw-dots">${mid?L.slice(1,-1).map((s,i)=>`<i class="${i+1<bwI?'on':i+1===bwI?'cur':''}"></i>`).join(''):''}</div>${mid?`<button class="ash-x bw-vo${bwVoiceOn()?' on':''}" data-bwvo="t" aria-label="التوجيه الصوتي">${bwVoiceOn()?BW_IC.on:BW_IC.off}</button>${bwI>1?`<button class="ash-x ash-sm" data-bwprev="1">السابق</button>`:''}<button class="ash-x ash-sm" data-bwskip="1">التالي</button>`:''}`}
 const BW_IC={on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></svg>',off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>'};
 const bwAr=(t,cls)=>`<p class="bw-ar notr ${cls||''}" lang="ar" dir="rtl">${t}</p>`;
 const bwMean=m=>LANG==='ar'||!m?'':`<p class="bw-m">${m}</p>`;
@@ -210,10 +210,11 @@ function bwGo(i){bwVoStop();const L=bwSteps();bwI=Math.max(0,Math.min(L.length-1
   document.getElementById('ashf').classList.remove('paused');bwEnter()}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go="bawwaba"]');if(g){bwI=0;bwCnt=0;bwPause=false}
   if(screen!=='bawwaba')return;if(e.target.closest('[data-back]')){keepAwake(false);bwTimers.forEach(clearTimeout);bwVoStop();return}
-  const b=e.target.closest('[data-bwnext],[data-bwskip],[data-bwagain],[data-bwbr],[data-bwmode],[data-bwvo]');
+  const b=e.target.closest('[data-bwprev],[data-bwnext],[data-bwskip],[data-bwagain],[data-bwbr],[data-bwmode],[data-bwvo]');
   if(b){e.stopPropagation();if(b.dataset.bwbr){S.bwBr=+b.dataset.bwbr;save();bwGo(0);return}if(b.dataset.bwmode){S.bwMode=b.dataset.bwmode;save();bwGo(0);return}
     if(b.dataset.bwvo){S.bwVoice=b.dataset.bwvo==='t'?!bwVoiceOn():b.dataset.bwvo==='1';save();if(bwVoiceOn())bwUnlock();bwGo(bwI);return}
     if(bwI===0||b.dataset.bwagain!==undefined)bwUnlock();
+    if(b.dataset.bwprev){bwGo(Math.max(1,bwI-1));return}
     if(b.dataset.bwagain!==undefined){bwGo(1);return}bwGo(bwI+1);return}
   if(e.target.closest('button,a,.bw-scroll'))return;const st=bwSteps()[bwI];if(!st||!e.target.closest('#ashf'))return;e.stopPropagation();
   if(bwVoiceOn()&&st.k!=='in'&&st.k!=='end'&&st.k!=='tk'){if(bwPause){bwT0+=performance.now()-bwPaused;bwPause=false}else{bwPause=true;bwPaused=performance.now()}bwVoPause(bwPause);document.getElementById('ashf').classList.toggle('paused',bwPause);return}
