@@ -41,7 +41,7 @@ function tqScore(a){const o={};TQ_ST.forEach(s=>{const v=TQ_Q.map((q,i)=>q.s===s
 const tqStart=sc=>TQ_ST.find(s=>tqLv(sc[s.id])<3)||null;
 /* first question: has the seeker already begun tazkiya? A beginner is not tested: he is invited to begin. */
 function tqFirst(){return `<section class="uy tqy">${ilBan(IL_IMG.has('m_climb')?'m_climb':'tazkiya','tzc-img')}
-   <article class="box pad tq-in"><h2>قبل أن تبدأ الرحلة</h2><h3>هل بدأت مراحل التزكية من قبل؟</h3>
+   ${rihlaCard('rh-in')}<article class="box pad tq-in"><h2>قبل أن تبدأ الرحلة</h2><h3>هل بدأت مراحل التزكية من قبل؟</h3>
     <p class="meta">على يد شيخ، أو في هذا الطريق: التوبة ومحاسبة النفس، وتطهير الجوارح، وتزكية العقل والقلب.</p>
     <div class="uy-as v"><button class="btn" data-tqyes="1">نعم، بدأتها</button><button class="btn" data-tqno="1">لا، هذه بدايتي</button></div></article></section>`}
 function tqNew(){return `<section class="uy tqy">${ilBan(IL_IMG.has('m_climb')?'m_climb':'tazkiya','tzc-img')}

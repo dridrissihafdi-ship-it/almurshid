@@ -2019,6 +2019,17 @@ main.sheet:has(.ashf),main.sheet:has(.tsb){animation:none!important;transform:no
 .tq-inv b{grid-column:1}.tq-inv small{grid-column:1;color:var(--muted)}.tq-inv .h2-chev{grid-row:1/3;grid-column:2;width:20px;height:20px}
 .tq-in h3{margin:6px 0 4px}.tq-in .uy-as{margin-top:12px}
 .tq-alt{margin:14px 0 0}.tq-alt .lnk{background:none;border:0;padding:0;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* «رحلة السالك» film */
+.rh-card{display:flex;align-items:center;gap:14px;width:100%;padding:10px;margin:12px 0 0;text-align:start}
+.rh-card.rh-in{margin:0 0 12px}
+.rh-th{position:relative;flex:none;width:64px;height:92px;border-radius:12px;overflow:hidden;background:#1b1408}
+.rh-th img{width:100%;height:100%;object-fit:cover;display:block}
+.rh-th i{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.25);color:#fff}.rh-th svg{width:26px;height:26px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.rh-tx{display:grid;gap:3px}.rh-tx small{color:var(--muted)}
+.rh-ov{position:fixed;inset:0;z-index:9999;background:#000;display:grid;place-items:center}
+.rh-ov video{width:100%;height:100%;max-height:100dvh;object-fit:contain;background:#000}
+.rh-ov video::cue{font-family:inherit;font-size:1.05em;line-height:1.5;background:rgba(0,0,0,.45);color:#fff}
+.rh-x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);inset-inline-end:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:18px}
 /* «معركة اليوم» */
 .mk-lvh{text-align:center;margin:4px 0 10px}.mk-lvh h3{margin:2px 0;font-size:22px}.mk-k{margin:0;color:var(--muted);font-size:13px}
 .mk-v{font-family:var(--f-verse);font-size:19px;line-height:1.9;color:var(--red);margin:6px 0 0}
@@ -5845,7 +5856,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-01 21:35';
+const APP_VER='2026-12-01 23:10';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -6038,7 +6049,7 @@ function viewRoadmap(){const P=pathData();endLoad();setTimeout(()=>rmAnim(),90);
   return `<section class="rm">
    <div class="rm-img"><button class="rm-imgb" data-rmzoom="1" aria-label="${esc(Tx('تكبير الخريطة'))}"><img src="roadmap3-s.webp" alt="${esc(Tx('خريطة الطريق إلى رضا الله'))}" width="836" height="470" decoding="async"></button>${rmHot()}${rmLayer(P)}
     <button class="rm-zm" data-rmzoom="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg><span>تكبير الخريطة</span></button></div>
-   ${rmCard(P,'rm-below')}${tqCard()}
+   ${rmCard(P,'rm-below')}${rihlaCard()}${tqCard()}
    ${pathPlanBox(P)}
    <div class="sh sm-sh"><h2>زاد الطريق</h2></div>${smTiles(['h_quran','h_ibadat','h_ruh','h_ilm'])}
    <details class="pth-all" id="pthAll"${pthOpen?' open':''}><summary><b>خطوات الطريق بالتفصيل</b><span>الشروط، والتزكية، والأهداف</span></summary>${pathSteps()}</details>${SIMPLE()?'<div hidden>':''}
@@ -6079,6 +6090,19 @@ function vdBind(){const el=document.getElementById('vdV');if(!el||el.dataset.b)r
   el.addEventListener('timeupdate',()=>{if(Date.now()-last>5000){last=Date.now();v.pos[p]=el.currentTime;save()}});
   el.addEventListener('pause',()=>{v.pos[p]=el.currentTime;save()});
   el.addEventListener('ended',()=>{v.done[p]=1;delete v.pos[p];save()})}
+/* ---------- «رحلة السالك»: a two-minute film of the path (mountain of the four conditions → bridge of tazkiya → the four goals).
+   Arabic narration; subtitles in the reader's language (media/rihla_<lang>.vtt). */
+function rihlaCard(cls){return `<button class="box rh-card ${cls||''}" data-rihla="1"><span class="rh-th"><img src="il/rihla_poster.webp" alt="" loading="lazy"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i></span><span class="rh-tx"><b>شاهد رحلة السالك</b><small>دقيقتان: من جبل الشروط إلى مرضاة الله</small></span></button>`}
+function rihlaOpen(){rihlaClose();const lg=['ar','en','fr','es','ru','ur'].includes(LANG)?LANG:'ar';
+  const o=document.createElement('div');o.className='rh-ov';o.id='rhOv';
+  o.innerHTML=`<button class="rh-x" data-rhx="1" aria-label="إغلاق">✕</button><video id="rhV" src="media/rihla.mp4" poster="il/rihla_poster.webp" controls playsinline autoplay preload="auto"><track kind="subtitles" src="media/rihla_${lg}.vtt" srclang="${lg}" label="${lg}" default></video>`;
+  document.body.appendChild(o);const v=o.querySelector('video');
+  try{v.textTracks[0].mode='showing'}catch(e){}
+  v.addEventListener('ended',()=>setTimeout(rihlaClose,600));try{keepAwake(true)}catch(e){}
+  try{const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function rihlaClose(){const o=document.getElementById('rhOv');if(!o)return;const v=o.querySelector('video');try{v.pause()}catch(e){}o.remove();try{keepAwake(false)}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-rihla]')){e.preventDefault();e.stopPropagation();rihlaOpen();return}
+  if(e.target.closest('[data-rhx]')||e.target.id==='rhOv'){e.stopPropagation();rihlaClose()}},true);
 /* ---------- adhkar reader ---------- */
 let adhSize=20;try{adhSize=+localStorage.getItem('murshid-adh-size')||20}catch(e){}
 function adhList(kind){return[ADHKAR.open,...ADHKAR.quran,...ADHKAR[kind]]}
@@ -6600,7 +6624,7 @@ const scrBan=s=>{const b=SCR_BAN[s];return b?ilBan(typeof b==='function'?b():b,'
 function ilFail(el,k,cls){IL_BAD.add(k);el.outerHTML=ilSvg(k,cls);if(!ilFail.r)ilFail.r={};if(ilFail.r[k])return;ilFail.r[k]=1;fetch('il/'+k+'.webp',{cache:'reload'}).then(r=>{if(r.ok&&(r.headers.get('Content-Type')||'').startsWith('image/')){IL_BAD.delete(k);setTimeout(()=>{try{render()}catch(e){}},300)}}).catch(()=>{})}
 const IL_IMG=new Set(['wi1','wi2','wi3','wi4','wi5','wi6','wi7','wi8','slp1','slp2','slp3','slp4','slp5','slp6','slp7','slh1','slh2','slh3','slh4','slh5','slh6','slh7','slh8','slh9','sla1','sla2','sla3','sla4','nifaq','mk_d1','mk_d2','mk_s1','mk_s2','mk_s3','mk_s4','mk_l1','mk_l2','mk_l3','mk_l4','mk_l5','mk_l6','mk_l7','mk_l8','mk_l9','mk_l10','aamal','amrad','ask','dunya','ghadab','ghafla','hasad','hiqd','khushu','kibr','m_book','m_climb','m_door','m_drop','m_heart','m_lamp','m_mosque','m_path','m_tree','majalis','method','qa','quran','riya','s1','s2','s3','s4','s5','s6','s8','s9','salat','sira','taammulat','tazkiya','tools','tree0','tree1','tree2','tree3','tree4','o_ayn','o_batn','o_farj','o_lisan','o_qadam','o_udhun','o_yad','aql','fudul','ghiba','kadhib','khalwa','ob1','ob2','ob3','q_ikh','q_shk','q_taw','q_tob','qiyama','zann','tree_wilt','tree_dry','tree_dead','ujb','um_halq','um_ihram','um_kaaba','um_maqam','um_masjid','um_miqat','um_sai','um_tawaf','umrah','w1','w2','w3','w4','w5','w6','w7','w8','w9','wudu']);
 /* every picture in il/ (the list is filled in by the build): all are saved for offline use, the Umrah ones above all */
-const IL_ALL=new Set([...IL_IMG,...["aamal","adh_brick","adh_masa","adh_sabah","adh_shay","amrad","aql","ask","bw_bg","bw_door","bw_ear","bw_eye","bw_heart","bw_lips","bw_smoke","bw_sphere","dunya","fudul","ghadab","ghafla","ghiba","hasad","hiqd","kadhib","khalwa","khushu","kibr","m_book","m_climb","m_door","m_drop","m_heart","m_lamp","m_mosque","m_path","m_tree","majalis","method","mk_d1","mk_d2","mk_l1","mk_l10","mk_l2","mk_l3","mk_l4","mk_l5","mk_l6","mk_l7","mk_l8","mk_l9","mk_s1","mk_s2","mk_s3","mk_s4","nifaq","o_ayn","o_batn","o_farj","o_lisan","o_qadam","o_udhun","o_yad","ob1","ob2","ob3","q_ikh","q_shk","q_taw","q_tob","qa","qiyama","quran","riya","s1","s2","s3","s4","s5","s6","s8","s9","salat","sira","sla1","sla2","sla3","sla4","slh1","slh2","slh3","slh4","slh5","slh6","slh7","slh8","slh9","slp1","slp2","slp3","slp4","slp5","slp6","slp7","taammulat","tazkiya","tools","tr_f1","tr_f2","tr_f3","tree0","tree1","tree2","tree3","tree4","tree_dead","tree_dry","tree_wilt","tsb1","tsb2","tsb3","tsb4","uh2_akh","uh2_core","uh2_ham1","uh2_ham2","uh2_haw1","uh2_haw2","uh2_hisn","uh2_ist1","uh2_ist2","uh2_ist3","uh2_kab1","uh2_kab2","uh2_keys","uh2_khaw","uh2_khu","uh2_nur","uh2_sal","uh2_sl1a","uh2_sl1b","uh2_sl1c","uh2_sl1d","uh2_sl2","uh2_sl3","uh2_sl4","uh2_sl5","uh2_tah1","uh2_tah2","uh2_tas1","uh2_tas2","uh2_taw","uh_sal0","ujb","um_halq","um_ihram","um_kaaba","um_maqam","um_masjid","um_miqat","um_sai","um_tawaf","umrah","uph_after","uph_baqi","uph_daily","uph_hira","uph_madinah","uph_makkah","uph_pre","upn_after","upn_baqi","upn_daily","upn_hira","upn_madinah","upn_makkah","upn_pre","upn_sujood","ush_halq1","ush_halq2","ush_ihram1","ush_ihram2","ush_sai1","ush_sai2","ush_tawaf1","ush_tawaf2","ush_tw1","ush_tw2","ush_tw3","ush_tw4","ush_tw5","ush_tw6","ush_tw7","w1","w2","w3","w4","w5","w6","w7","w8","w9","wi1","wi2","wi3","wi4","wi5","wi6","wi7","wi8","wudu","zann"]]);
+const IL_ALL=new Set([...IL_IMG,...["aamal","adh_brick","adh_masa","adh_sabah","adh_shay","amrad","aql","ask","bw_bg","bw_door","bw_ear","bw_eye","bw_heart","bw_lips","bw_smoke","bw_sphere","dunya","fudul","ghadab","ghafla","ghiba","hasad","hiqd","kadhib","khalwa","khushu","kibr","m_book","m_climb","m_door","m_drop","m_heart","m_lamp","m_mosque","m_path","m_tree","majalis","method","mk_d1","mk_d2","mk_l1","mk_l10","mk_l2","mk_l3","mk_l4","mk_l5","mk_l6","mk_l7","mk_l8","mk_l9","mk_s1","mk_s2","mk_s3","mk_s4","nifaq","o_ayn","o_batn","o_farj","o_lisan","o_qadam","o_udhun","o_yad","ob1","ob2","ob3","q_ikh","q_shk","q_taw","q_tob","qa","qiyama","quran","rihla_poster","riya","s1","s2","s3","s4","s5","s6","s8","s9","salat","sira","sla1","sla2","sla3","sla4","slh1","slh2","slh3","slh4","slh5","slh6","slh7","slh8","slh9","slp1","slp2","slp3","slp4","slp5","slp6","slp7","taammulat","tazkiya","tools","tr_f1","tr_f2","tr_f3","tree0","tree1","tree2","tree3","tree4","tree_dead","tree_dry","tree_wilt","tsb1","tsb2","tsb3","tsb4","uh2_akh","uh2_core","uh2_ham1","uh2_ham2","uh2_haw1","uh2_haw2","uh2_hisn","uh2_ist1","uh2_ist2","uh2_ist3","uh2_kab1","uh2_kab2","uh2_keys","uh2_khaw","uh2_khu","uh2_nur","uh2_sal","uh2_sl1a","uh2_sl1b","uh2_sl1c","uh2_sl1d","uh2_sl2","uh2_sl3","uh2_sl4","uh2_sl5","uh2_tah1","uh2_tah2","uh2_tas1","uh2_tas2","uh2_taw","uh_sal0","ujb","um_halq","um_ihram","um_kaaba","um_maqam","um_masjid","um_miqat","um_sai","um_tawaf","umrah","uph_after","uph_baqi","uph_daily","uph_hira","uph_madinah","uph_makkah","uph_pre","upn_after","upn_baqi","upn_daily","upn_hira","upn_madinah","upn_makkah","upn_pre","upn_sujood","ush_halq1","ush_halq2","ush_ihram1","ush_ihram2","ush_sai1","ush_sai2","ush_tawaf1","ush_tawaf2","ush_tw1","ush_tw2","ush_tw3","ush_tw4","ush_tw5","ush_tw6","ush_tw7","w1","w2","w3","w4","w5","w6","w7","w8","w9","wi1","wi2","wi3","wi4","wi5","wi6","wi7","wi8","wudu","zann"]]);
 function ilSvg(k,cls){if(k==='s7')k='s5';if(!IL_IMG.has(k)&&typeof IL_ALIAS!=='undefined'&&IL_ALIAS[k]){const a=[].concat(IL_ALIAS[k]);k=a.find(x=>IL_IMG.has(x))||a[a.length-1]}if(IL_IMG.has(k)&&!IL_BAD.has(k))return `<img class="il ${cls||''}" src="il/${k}.webp" alt="" loading="lazy" decoding="async" width="960" height="600" onerror="ilFail(this,'${k}','${cls||''}')">`;const f=IL[k]||IL.m_path;return `<svg class="il ${cls||''}" viewBox="0 0 320 200" role="img" aria-hidden="true"><defs>${ilClip('c_'+k)}</defs><g clip-path="url(#c_${k}c)">${f()}</g></svg>`}
 
 /* ================= simplified, picture-first interface ================= */
@@ -7446,7 +7470,7 @@ function tqScore(a){const o={};TQ_ST.forEach(s=>{const v=TQ_Q.map((q,i)=>q.s===s
 const tqStart=sc=>TQ_ST.find(s=>tqLv(sc[s.id])<3)||null;
 /* first question: has the seeker already begun tazkiya? A beginner is not tested: he is invited to begin. */
 function tqFirst(){return `<section class="uy tqy">${ilBan(IL_IMG.has('m_climb')?'m_climb':'tazkiya','tzc-img')}
-   <article class="box pad tq-in"><h2>قبل أن تبدأ الرحلة</h2><h3>هل بدأت مراحل التزكية من قبل؟</h3>
+   ${rihlaCard('rh-in')}<article class="box pad tq-in"><h2>قبل أن تبدأ الرحلة</h2><h3>هل بدأت مراحل التزكية من قبل؟</h3>
     <p class="meta">على يد شيخ، أو في هذا الطريق: التوبة ومحاسبة النفس، وتطهير الجوارح، وتزكية العقل والقلب.</p>
     <div class="uy-as v"><button class="btn" data-tqyes="1">نعم، بدأتها</button><button class="btn" data-tqno="1">لا، هذه بدايتي</button></div></article></section>`}
 function tqNew(){return `<section class="uy tqy">${ilBan(IL_IMG.has('m_climb')?'m_climb':'tazkiya','tzc-img')}
