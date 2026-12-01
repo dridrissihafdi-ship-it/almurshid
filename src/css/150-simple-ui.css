@@ -744,3 +744,15 @@ main.sheet:has(.ashf),main.sheet:has(.tsb){animation:none!important;transform:no
 .sl-tabs.sl-t2{display:grid;grid-template-columns:1fr 1fr;width:100%}.sl-tabs.sl-t2 button{min-width:0;width:100%;white-space:normal;text-align:center;justify-content:center}
 .sl-tabs.sl-t3{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%}.sl-tabs.sl-t3 button{min-width:0;width:100%;white-space:normal;text-align:center;justify-content:center}
 .gd-noim .um-b{padding-top:16px}
+/* spiritual level assessment */
+.tq-in h2{margin:0 0 8px}.tq-in p{line-height:1.8}
+.tq-g{display:grid;gap:12px}
+.tq-r{display:grid;gap:6px}.tq-r.cur{padding:8px 10px;margin:-8px -10px;border-radius:12px;background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.tq-rt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tq-l{font-size:12.5px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--muted) 16%,transparent)}
+.tq-l.l1{background:color-mix(in srgb,#d9a54e 22%,transparent)}.tq-l.l2{background:color-mix(in srgb,#8fb4ff 24%,transparent)}.tq-l.l3{background:color-mix(in srgb,#45b27a 26%,transparent)}
+.tq-go{margin:10px 0 0}.tq-ap{margin-top:14px}.tq-ap h3{margin:0 0 6px}
+.tq-inv{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;width:100%;text-align:start;padding:14px 16px;margin:12px 0 0}
+.tq-inv b{grid-column:1}.tq-inv small{grid-column:1;color:var(--muted)}.tq-inv .h2-chev{grid-row:1/3;grid-column:2;width:20px;height:20px}
+.tq-in h3{margin:6px 0 4px}.tq-in .uy-as{margin-top:12px}
+.tq-alt{margin:14px 0 0}.tq-alt .lnk{background:none;border:0;padding:0;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}

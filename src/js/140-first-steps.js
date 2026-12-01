@@ -1,6 +1,6 @@
 /* ---------- «خطواتك الأولى»: a short path for the new seeker, each step ticks itself when done ---------- */
 function fsSteps(){const anyPr=Object.values(S.log||{}).some(L=>L&&(L.prayers||[]).length),U=S.uy||{},org=Object.values(S.organs||{}).some(o=>o&&o.phase&&o.phase!=='idle');
-  const st=[['city',!!S.loc,'اختر مدينتك','لمواقيت صلاة صحيحة','data-go="profile" data-cityfocus="1"'],
+  const st=[['taqyim',!!S.tq,'قيّم مستواك الروحي','أسئلة قصيرة تحدد موقعك في الطريق','data-go="taqyim"'],['city',!!S.loc,'اختر مدينتك','لمواقيت صلاة صحيحة','data-go="profile" data-cityfocus="1"'],
     ['pray',anyPr,'سجّل أول صلاة','في «الأعمال» اضغط على الصلاة بعد أدائها','data-go="aamal"'],
     ['uyub',!!(U.tests&&U.tests.length),'اعرف عيوبك','تشخيص قصير يدلّك من أين تبدأ','data-go="uyub"'],
     ['tazkiya',org,'ابدأ تطهير جارحة','ثلاثون يومًا تحفظ فيها جارحة واحدة','data-go="tazkiya"']];

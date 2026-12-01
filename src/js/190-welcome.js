@@ -36,6 +36,6 @@ function obClick(k){
   if(k==='skip'){obStep=2;return render()}
   S.onboarded=true;S.langPicked=1;
   if(k==='start'){const P=prepState();if(P.status==='idle'){P.status='active';P.start=TODAY;P.log={}}prepOpen=true;save();obStep=0;return go('tazkiya')}
-  save();obStep=0;go('home');
+  save();obStep=0;go(S.tq||S.demo?'home':'taqyim');
 }
 
