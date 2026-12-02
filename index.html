@@ -2083,6 +2083,24 @@ main.sheet:has(.ashf),main.sheet:has(.tsb){animation:none!important;transform:no
 .rtabs button{font-size:13.5px;line-height:1.3;padding:9px 4px;min-width:0;white-space:normal;text-align:center}
 /* a tab bar inside a tab: lighter, so the page keeps one main bar */
 .sl-kh .kh-tabs{background:transparent;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);margin-top:4px}
+/* the subha chooser and «سبحة الوقت» */
+.sbc{display:grid;gap:10px;padding:4px 2px 10px}.sbc-o{display:grid;gap:3px;text-align:start;padding:16px;border-radius:16px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--card);color:var(--ink);font:inherit}.sbc-o b{font-size:17px}.sbc-o small{color:var(--muted)}
+.sbt .sbt-set,.sbt .sbt-run{position:relative;z-index:2;display:grid;gap:10px;padding:8px 18px calc(env(safe-area-inset-bottom,0px) + 24px);align-content:start}
+.sbt .sbt-set{margin-top:auto}
+.sbt-l{margin:6px 0 0;color:#f2e6c9;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.sbt-ch{display:flex;flex-wrap:wrap;gap:8px}.sbt-ch button{border:1px solid rgba(246,223,160,.45);background:rgba(15,11,6,.55);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sbt-ch button.on{background:#F6DFA0;color:#1a140f;border-color:#F6DFA0}.sbt-m button{min-width:84px}
+.sbt-go{margin-top:8px;width:100%}.sbt-n{color:#f2e6c9;font-size:14px;line-height:1.7;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.sbt.run .sbt-run{flex:1;align-content:center;justify-items:center;text-align:center}
+.sbt-ring{position:relative;width:min(78vw,300px);aspect-ratio:1;display:grid;place-items:center}
+.sbt-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.sbt-tr{fill:rgba(10,7,3,.45);stroke:rgba(246,223,160,.2);stroke-width:6}.sbt-ar{fill:none;stroke:#F6DFA0;stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.sbt-t{position:relative;margin:0 28px;font-size:30px;line-height:1.6;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7);animation:sbtBr 6s ease-in-out infinite}
+.sbt.paused .sbt-t{animation-play-state:paused;opacity:.75}
+@keyframes sbtBr{0%,100%{transform:scale(1);text-shadow:0 2px 14px rgba(0,0,0,.7)}50%{transform:scale(1.05);text-shadow:0 0 24px rgba(246,223,160,.75)}}
+.sbt-tm{margin:4px 0 0;font-size:40px;font-weight:700;color:#F6DFA0;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.sbt-done{color:#fff;font-size:18px;font-weight:600}
+html[data-scr=subhat] nav.tabs{display:none}
 /* «معركة اليوم» */
 .mk-lvh{text-align:center;margin:4px 0 10px}.mk-lvh h3{margin:2px 0;font-size:22px}.mk-k{margin:0;color:var(--muted);font-size:13px}
 .mk-v{font-family:var(--f-verse);font-size:19px;line-height:1.9;color:var(--red);margin:6px 0 0}
@@ -3149,7 +3167,7 @@ const MENU=[
 ,
  {id:'about',art:'<g transform="translate(13 3) scale(.22)"><path d="M50,3 C53,11 60,16 68,24 C79,35 86,47 86,61 C86,77 72,87 69,99 C68,105 72,109 76,113 C83,119 86,127 86,137 C86,151 70,157 50,157 C30,157 14,151 14,137 C14,127 17,119 24,113 C28,109 32,105 31,99 C28,87 14,77 14,61 C14,47 21,35 32,24 C40,16 47,11 50,3 Z" stroke-width="7.5"/></g>',t:'عن التطبيق',ic:'<circle cx="24" cy="24" r="16"/><path d="M24 22v10"/><circle cx="24" cy="16.5" r="1.2"/>'}
 ];
-const TITLES={taqyim:'تقييم المستوى الروحي',bawwaba:'بوابة الحضور',tasbih:'التسبيح بعد الصلاة',maraka:'معركة اليوم',week:'التقرير الأسبوعي',search:'البحث',h_quran:'القرآن',h_ibadat:'عبادات',h_ruh:'التزكية',h_ilm:'العلم والصحبة',h_shurut:'جبل الشروط الأربعة',tasmi:'التسميع',me:'أنا',amrad:'أمراض القلب',wudu:'الوضوء',salat:'الصلاة',khushu:'الخشوع',khr:'الخشوع',ikhub:'الإخلاص',ikhlas:'ورقة الإخلاص',sirr:'أعمال السر',ikhl:'الإخلاص',ahdaf:'جبل الأهداف الأربعة',tawba:'التوبة',mujahada:'المجاهدة',series:'',fatur:'عند الفتور وضيق الصدر',tools:'أدوات السالك',duas:'سنن الرسول ﷺ',qibla:'اتجاه القبلة',hifz:'حفظ القرآن وتسميعه',ask:'اسأل الشيخ',majalis:'المجالس والدروس',path:'مساري إلى رضا الله',fiqh:'الفقه المالكي',roadmap:'خريطة الطريق إلى رضا الله',aqida:'العقيدة الأشعرية',audio:'الاستماع',sira:'السيرة النبوية العطرة',qiyama:'يوم القيامة',method:'المنهج المحمدي',tazkiya:'التزكية',uyub:'اعرف عيوبك وعالجها',muraqabat:'حالتك الروحية اليومية',sura:'حالة قلبك',aamal:'الأعمال',dhikr_run:'الذكر الشخصي',adh_sabah:'أذكار الصباح',adh_masa:'أذكار المساء',install:'تثبيت التطبيق',notif:'الإشعارات',profile:'الإعدادات',admin:'لوحة الإدارة',taammulat:'تأملات',mraqib:'مراقبات',munajat:'مناجاة',muhasaba:'محاسبة الليلة',ruhi:'بياناتك الروحية',about:'عن التطبيق',tahlil:'تحليل الزلّات',qa:'سؤال وجواب',mushaf:'المصحف',subha:'السبحة',qalb:'أمراض القلب',quran:'القرآن',umrah:'العمرة',khalwa:'الخلوة والاعتكاف'};
+const TITLES={subhat:'سبحة الوقت',taqyim:'تقييم المستوى الروحي',bawwaba:'بوابة الحضور',tasbih:'التسبيح بعد الصلاة',maraka:'معركة اليوم',week:'التقرير الأسبوعي',search:'البحث',h_quran:'القرآن',h_ibadat:'عبادات',h_ruh:'التزكية',h_ilm:'العلم والصحبة',h_shurut:'جبل الشروط الأربعة',tasmi:'التسميع',me:'أنا',amrad:'أمراض القلب',wudu:'الوضوء',salat:'الصلاة',khushu:'الخشوع',khr:'الخشوع',ikhub:'الإخلاص',ikhlas:'ورقة الإخلاص',sirr:'أعمال السر',ikhl:'الإخلاص',ahdaf:'جبل الأهداف الأربعة',tawba:'التوبة',mujahada:'المجاهدة',series:'',fatur:'عند الفتور وضيق الصدر',tools:'أدوات السالك',duas:'سنن الرسول ﷺ',qibla:'اتجاه القبلة',hifz:'حفظ القرآن وتسميعه',ask:'اسأل الشيخ',majalis:'المجالس والدروس',path:'مساري إلى رضا الله',fiqh:'الفقه المالكي',roadmap:'خريطة الطريق إلى رضا الله',aqida:'العقيدة الأشعرية',audio:'الاستماع',sira:'السيرة النبوية العطرة',qiyama:'يوم القيامة',method:'المنهج المحمدي',tazkiya:'التزكية',uyub:'اعرف عيوبك وعالجها',muraqabat:'حالتك الروحية اليومية',sura:'حالة قلبك',aamal:'الأعمال',dhikr_run:'الذكر الشخصي',adh_sabah:'أذكار الصباح',adh_masa:'أذكار المساء',install:'تثبيت التطبيق',notif:'الإشعارات',profile:'الإعدادات',admin:'لوحة الإدارة',taammulat:'تأملات',mraqib:'مراقبات',munajat:'مناجاة',muhasaba:'محاسبة الليلة',ruhi:'بياناتك الروحية',about:'عن التطبيق',tahlil:'تحليل الزلّات',qa:'سؤال وجواب',mushaf:'المصحف',subha:'السبحة',qalb:'أمراض القلب',quran:'القرآن',umrah:'العمرة',khalwa:'الخلوة والاعتكاف'};
 const VERSES={taqyim:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',bawwaba:'﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ﴾',week:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',maraka:'﴿إِنَّ الشَّيْطَانَ لَكُمْ عَدُوٌّ فَاتَّخِذُوهُ عَدُوًّا﴾',search:'﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾',h_quran:'﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾',h_ibadat:'﴿وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ﴾',h_ruh:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',h_ilm:'﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾',h_shurut:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',tasmi:'﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾',me:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',amrad:'﴿إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ﴾',wudu:'﴿إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ﴾',salat:'﴿وَأَقِمِ الصَّلَاةَ لِذِكْرِي﴾',khushu:'﴿الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ﴾',khr:'﴿الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ﴾',ikhub:'﴿أَلَا لِلَّهِ الدِّينُ الْخَالِصُ﴾',ikhlas:'﴿وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ﴾',sirr:'«صدقة السر تطفئ غضب الرب»',ikhl:'﴿أَلَا لِلَّهِ الدِّينُ الْخَالِصُ﴾',ahdaf:'﴿وَأَنَّ إِلَىٰ رَبِّكَ الْمُنتَهَىٰ﴾',tawba:'﴿إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ﴾',mujahada:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',series:'',fatur:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',tools:'﴿وَمَا جَعَلَ عَلَيْكُمْ فِي الدِّينِ مِنْ حَرَجٍ﴾',duas:'﴿ادْعُونِي أَسْتَجِبْ لَكُمْ﴾',qibla:'﴿فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ﴾',hifz:'﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾',ask:'﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾',majalis:'«ما جلس قوم يذكرون الله إلا حفّتهم الملائكة»',path:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',fiqh:'﴿فَلَوْلَا نَفَرَ مِن كُلِّ فِرْقَةٍ مِّنْهُمْ طَائِفَةٌ لِّيَتَفَقَّهُوا فِي الدِّينِ﴾',aqida:'﴿فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ﴾',roadmap:'﴿وَأَنَّ هَٰذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ﴾',qiyama:'﴿يَوْمَ يَقُومُ النَّاسُ لِرَبِّ الْعَالَمِينَ﴾',sira:'﴿لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ﴾',audio:'﴿فَبَشِّرْ عِبَادِ ۝ الَّذِينَ يَسْتَمِعُونَ الْقَوْلَ فَيَتَّبِعُونَ أَحْسَنَهُ﴾',qalb:'﴿إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ﴾',quran:'﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾',umrah:'﴿وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ﴾',khalwa:'﴿وَاذْكُرِ اسْمَ رَبِّكَ وَتَبَتَّلْ إِلَيْهِ تَبْتِيلًا﴾',subha:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',mushaf:'﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾',qa:'﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾',dhikr_run:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',adh_sabah:'﴿'+ADHKAR.verse.slice(ADHKAR.verse.indexOf('وَسَ'))+'﴾',adh_masa:'﴿'+ADHKAR.verse.slice(ADHKAR.verse.indexOf('وَسَ'))+'﴾',install:'﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾',method:'«أن تعبد الله كأنك تراه»',tazkiya:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',uyub:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',muraqabat:'﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ﴾',sura:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',aamal:'«أحبّ الأعمال إلى الله أدومها وإن قلّ»',notif:'﴿وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ﴾',profile:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',admin:'﴿إِنْ أُرِيدُ إِلَّا الْإِصْلَاحَ مَا اسْتَطَعْتُ﴾',taammulat:'﴿الَّذِينَ يَذْكُرُونَ اللَّهَ قِيَامًا وَقُعُودًا وَعَلَىٰ جُنُوبِهِمْ وَيَتَفَكَّرُونَ﴾',mraqib:'﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ﴾',munajat:'﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ﴾',muhasaba:'﴿وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ﴾',ruhi:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',about:'﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾',tahlil:'﴿إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ﴾'};
 
 const AVATAR='<svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#eceae6"/><circle cx="26" cy="20" r="9" fill="#c9c4bc"/><path d="M8 52c2-11 9-16 18-16s16 5 18 16z" fill="#c9c4bc"/></svg>';
@@ -5067,7 +5085,7 @@ const RAM_IT=[{id:'r_sawm',t:'صيام اليوم',s:'«من صام رمضان �
 function ramCard(full){return '';const h=hijriMonth(),pt=ptDay(),L=dayLog();if(h.m!==9&&!full)return '';
   const head=h.m===9?`<b><span>رمضان</span> · <span>اليوم</span> <span dir="ltr">${h.d}</span></b><span class="meta"><span>السحور حتى</span> ${hm(pt.fajr)} · <span>الإفطار</span> ${hm(pt.maghrib)}</span>`:`<b>وضع رمضان</b><span class="meta">يظهر هذا القسم في الصفحة الرئيسية تلقائيًا عند دخول شهر رمضان، مع وقت السحور والإفطار وأعمال اليوم.</span>`;
   return `<section class="ram"><div class="box pad ram-h">${head}</div>${h.m===9?wirdList(RAM_IT,L):''}${h.m===9&&h.d>=21?'<p class="meta">العشر الأواخر: تحرَّ ليلة القدر، وأكثر من «اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي».</p>':''}</section>`}
-function viewTools(){const row=(go,ic,t,sub)=>`<button class="h2-row" data-go="${go}"><span class="h2-ri"><svg viewBox="0 0 48 48" aria-hidden="true">${ic}</svg></span><span class="tx">${t}<small>${sub}</small></span><svg class="h2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`;
+function viewTools(){const row=(go,ic,t,sub)=>`<button class="h2-row" ${go==='subha'?'data-sbchoose="1"':`data-go="${go}"`}><span class="h2-ri"><svg viewBox="0 0 48 48" aria-hidden="true">${ic}</svg></span><span class="tx">${t}<small>${sub}</small></span><svg class="h2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`;
   const h=hz(),n2=Object.values(h.m).filter(v=>v===2).length;
   return `<section><div class="box h2-more">${row('subha','<circle cx="24" cy="10" r="3.2"/><circle cx="35" cy="16" r="3.2"/><circle cx="38" cy="28" r="3.2"/><circle cx="30" cy="37" r="3.2"/><circle cx="13" cy="16" r="3.2"/><circle cx="10" cy="28" r="3.2"/><circle cx="18" cy="37" r="3.2"/><path d="M24 40v5"/>','السبحة','<span>عدّاد الأذكار والتسبيح بعد الصلاة</span>')}
     ${row('qibla','<circle cx="24" cy="24" r="16"/><path d="M24 12l5 12-5 12-5-12z"/>','اتجاه القبلة',`<span class="notr" dir="ltr">${qiblaDeg().toFixed(0)}°</span> · <span>بوصلة</span>`)}
@@ -5912,7 +5930,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-02 10:14';
+const APP_VER='2026-12-02 11:21';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -7706,6 +7724,49 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(d.umstep!==undefined){S.umStep=+d.umstep;save()}},true);
 VIEWS.mutawwif=viewMutawwif;
 TITLES.mutawwif='المطوّف';VERSES.mutawwif='﴿وَلْيَطَّوَّفُوا بِالْبَيْتِ الْعَتِيقِ﴾';
+/* ---------- «سبحة الوقت»: one dhikr, repeated freely for a time the seeker chooses (the same adhkar as the counting subha).
+   Tapping «السبحة» in the tools asks which one: the counting subha or the timed one. */
+const SBT_MIN=[3,5,10,15,20,30];
+let sbtT=null;
+function sbtS(){if(!S.sbt)S.sbt={i:0,min:5,run:null};const B=sb();if(S.sbt.i>=B.list.length)S.sbt.i=0;return S.sbt}
+function sbtLeft(){const T=sbtS(),r=T.run;if(!r)return T.min*60;const used=(r.acc||0)+(r.paused?0:(Date.now()-r.at)/1000);return Math.max(0,r.min*60-used)}
+const sbtFmt=s=>{s=Math.ceil(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function viewSubhaT(){const T=sbtS(),B=sb(),d=B.list[T.i]||{t:''},r=T.run,left=sbtLeft(),done=r&&left<=0;
+  const C=2*Math.PI*112,frac=r?1-left/(r.min*60):0;
+  const head=`<div class="tsb-top"><button class="tsb-x" data-sbtback="1" aria-label="رجوع">✕</button><span class="tsb-src">سبحة الوقت</span><span class="tsb-x" style="visibility:hidden"></span></div>`;
+  const bg=`<div class="tsb-bg"><div class="tsb-kb"><img class="tsb-img" src="${done?tsbImg(4):'il/rh10.webp'}" alt="" style="transform:scale(1.06)"></div>${done?'<div class="tsb-glow"></div>':''}</div>`;
+  if(!r)return `<section class="tsb sbx sbt" id="sbt">${bg}${head}
+    <div class="sbt-set"><p class="sbt-l">اختر الذكر</p><div class="sbt-ch">${B.list.map((x,q)=>`<button class="${q===T.i?'on':''} notr" dir="rtl" lang="ar" data-sbti="${q}">${esc(x.t)}</button>`).join('')}</div>
+     <p class="sbt-l">المدة</p><div class="sbt-ch sbt-m">${SBT_MIN.map(m=>`<button class="${m===T.min?'on':''}" data-sbtm="${m}"><b dir="ltr">${m}</b> <span>دقائق</span></button>`).join('')}</div>
+     <button class="btn ok big sbt-go" data-sbtgo="1">ابدأ</button>
+     <p class="sbt-n">اذكر «<span class="notr" lang="ar">${esc(d.t)}</span>» بلسانك وقلبك دون عدّ، حتى ينتهي الوقت.</p></div></section>`;
+  return `<section class="tsb sbx sbt run${r.paused?' paused':''}${done?' done':''}" id="sbt" data-sbttap="1">${bg}${head}
+   <div class="sbt-run"><div class="sbt-ring"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="112" class="sbt-tr"/><circle id="sbtArc" cx="120" cy="120" r="112" class="sbt-ar" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C*(1-frac)).toFixed(1)}"/></svg>
+     <h2 class="sbt-t notr" lang="ar" dir="rtl">${esc(d.t)}</h2></div>
+    <p class="sbt-tm" dir="ltr" id="sbtTm">${done?'0:00':sbtFmt(left)}</p>
+    ${done?`<p class="sbt-done"><span>تمّ</span> · <span dir="ltr">${r.min}</span> <span>دقائق من الذكر</span></p><div class="btns"><button class="btn ok" data-sbtagain="1">مرة أخرى</button><button class="btn" data-sbtend="1">تمّ</button></div>`
+      :`<p class="tsb-hint">${r.paused?'متوقفة. المس الشاشة للمتابعة':'المس الشاشة للإيقاف المؤقت'}</p><div class="btns"><button class="btn" data-sbtend="1">إنهاء</button></div>`}</div></section>`}
+function sbtTick(){const T=sbtS(),r=T.run;if(!r||screen!=='subhat'){clearInterval(sbtT);sbtT=null;return}
+  const left=sbtLeft(),el=document.getElementById('sbtTm'),arc=document.getElementById('sbtArc');
+  if(el)el.textContent=sbtFmt(left);if(arc){const C=2*Math.PI*112;arc.style.strokeDashoffset=(C*(left/(r.min*60))).toFixed(1)}
+  if(left<=0&&!r.fin){r.fin=1;clearInterval(sbtT);sbtT=null;const L=dayLog();L.sbt=(L.sbt||0)+r.min;save();
+    try{sndPlay('step',()=>bell([784,988],.28,1.4,.35))}catch(e){}try{navigator.vibrate&&navigator.vibrate([90,50,90])}catch(e){}try{keepAwake(false)}catch(e){}render()}}
+function sbtStart(){const T=sbtS();T.run={min:T.min,at:Date.now(),acc:0,paused:false};save();try{keepAwake(true)}catch(e){}clearInterval(sbtT);sbtT=setInterval(sbtTick,250);render()}
+function sbtStop(){const T=sbtS();T.run=null;save();clearInterval(sbtT);sbtT=null;try{keepAwake(false)}catch(e){}}
+function sbChoose(){sheetOpen(`<div class="bs-top"><h2>السبحة</h2></div><div class="sbc">
+  <button class="sbc-o" data-go="subha" data-bsx="1"><b>سبحة بالعدّاد</b><small>تعدّ كل ذكر بلمسة حتى تبلغ عدده</small></button>
+  <button class="sbc-o" data-sbtopen="1" data-bsx="1"><b>سبحة الوقت</b><small>تذكر ذكرًا واحدًا مدة تختارها، دون عدّ</small></button></div>`)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sbchoose],[data-sbtopen],[data-sbti],[data-sbtm],[data-sbtgo],[data-sbtend],[data-sbtagain],[data-sbtback],[data-sbttap]');if(!b)return;const d=b.dataset;
+  if(d.sbchoose){e.preventDefault();e.stopPropagation();sbChoose();return}
+  if(d.sbtopen){e.preventDefault();go('subhat');return}
+  e.stopPropagation();const T=sbtS();
+  if(d.sbti!==undefined){T.i=+d.sbti;save();render();return}
+  if(d.sbtm){T.min=+d.sbtm;save();render();return}
+  if(d.sbtgo||d.sbtagain){sbtStart();return}
+  if(d.sbtend){sbtStop();render();return}
+  if(d.sbtback){sbtStop();go('tools');return}
+  if(d.sbttap&&T.run&&!T.run.fin&&!e.target.closest('button')){const r=T.run;if(r.paused){r.at=Date.now();r.paused=false;sbtT=sbtT||setInterval(sbtTick,250)}else{r.acc=(r.acc||0)+(Date.now()-r.at)/1000;r.paused=true}save();render()}},true);
+VIEWS.subhat=()=>{const T=sbtS();if(T.run&&!T.run.fin&&!sbtT&&!T.run.paused)sbtT=setInterval(sbtTick,250);return viewSubhaT()};
 /* ---------- «التسبيح بعد الصلاة»: 33 subhan Allah, 33 al-hamdu lillah, 33 Allahu akbar, and the hundredth (Muslim 597)
    One full screen you tap anywhere, over a living picture: a man climbing a hill, dragging three iron weights
    (sins, heedlessness, worry). The camera creeps closer with every tap; each completed 33 breaks one chain and the next picture fades in;
@@ -8164,7 +8225,7 @@ window.addEventListener('popstate',()=>{if(gated())return;const o=document.getEl
   let prev=null;while(NAVH.length){const x=NAVH.pop();if(x&&x!==screen){prev=x;break}}if(!prev&&screen==='home')return;navBack=true;try{go(prev||'home')}finally{navBack=false}});
 function goRaw(s){try{sheetClose()}catch(e){}if(s!=='tasmi'&&typeof tsStop==='function'){tsStop();tsRes=null}if((s==='adh_sabah'||s==='adh_masa'||s==='mushaf')&&s!==screen)try{niyaStart(s)}catch(e){}if(s!==screen&&!navBack){NAVH.push(screen);if(NAVH.length>40)NAVH.shift()}if(s!==screen&&tts.on)ttsStop();if(s!=='mushaf')mshAuto=false;if(s!=='qalb'){qbShowRes=false;qbRetest=null}if(s==='aamal'&&screen!=='aamal')aDate=null;if(s==='tazkiya'&&!['tazkiya','organ'].includes(screen))tzDate=null;if(s!==screen||!isMedia(s)){const v=document.getElementById('mqVideo');if(v&&!v.paused){v.pause();keepAwake(false)}}if(s!=='dhikr_run'&&run&&!run.done&&screen==='dhikr_run'){/* keep running in background */}const moved=s!==screen;screen=s;lightConfirm=null;confirmFor=null;confirmReset=false;redoFor=null;render();SCR().scrollTo(0,0);adhAwake();if(moved)navUrl(s)}
 /* keep the screen on while reading the morning / evening adhkar */
-function adhAwake(){const adh=screen==='adh_sabah'||screen==='adh_masa'||screen==='mushaf'||screen==='subha'||screen==='mutawwif',v=document.getElementById('mqVideo');
+function adhAwake(){const adh=screen==='adh_sabah'||screen==='adh_masa'||screen==='mushaf'||screen==='subha'||screen==='subhat'||screen==='mutawwif',v=document.getElementById('mqVideo');
   if(adh)keepAwake(true);else if(!(v&&!v.paused)&&!(run&&!run.done&&!run.paused))keepAwake(false)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')adhAwake()});
 function logOrgan(id,ok,reason,D){D=D||TODAY;
