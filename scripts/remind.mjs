@@ -189,6 +189,28 @@ for (const doc of snap.docs) {
       } catch (e) { console.warn(doc.id, 'khushu', e.errorInfo && e.errorInfo.code || e.code || ''); }
     }
   }
+  // Ramadan (its days come from the app, after the seeker's own start-of-month setting): suhoor, the du'a before iftar, the odd nights, zakat al-fitr
+  if (on.ramadan !== false && u.token && u.rmd && u.rmd.s && L.date >= u.rmd.s && L.date <= u.rmd.e) {
+    const n = Math.round((Date.parse(L.date) - Date.parse(u.rmd.s)) / 864e5) + 1;
+    const RT = {
+      ar: {s: ['السحور', 'اقترب الفجر. تسحّروا فإن في السحور بركة، وجدّد نية صومك.'], i: ['الدعاء قبل الإفطار', 'دقائق على المغرب. للصائم عند فطره دعوة ما تُردّ، فادعُ الله.'], o: k => ['ليلة ' + k + ' من ليالي الوتر', 'الليلة تُتحرّى فيها ليلة القدر. أحيِها بالصلاة والقرآن والذكر، وقل: اللهم إنك عفو تحب العفو فاعف عني.'], z: ['زكاة الفطر', 'اقترب العيد. أخرج زكاة الفطر عنك وعمن تنفق عليهم قبل صلاة العيد.']},
+      en: {s: ['Suhoor', 'Fajr is near. Take suhoor, for there is blessing in it, and renew your intention to fast.'], i: ['Du‘a before iftar', 'Maghrib is minutes away. The fasting person has a du‘a that is not rejected at iftar.'], o: k => ['Night ' + k + ', an odd night', 'Seek Laylat al-Qadr tonight with prayer, Quran and dhikr, and say: O Allah, You are Pardoning and love to pardon, so pardon me.'], z: ['Zakat al-Fitr', 'Eid is near. Give zakat al-fitr for yourself and your dependants before the Eid prayer.']},
+      fr: {s: ['Suhour', 'L’aube approche. Prenez le suhour, il contient une bénédiction, et renouvelez l’intention de jeûner.'], i: ['Invocation avant l’iftar', 'Le Maghrib est dans quelques minutes. Le jeûneur a, à la rupture, une invocation qui n’est pas rejetée.'], o: k => ['Nuit ' + k + ', une nuit impaire', 'Recherchez cette nuit Laylat al-Qadr par la prière, le Coran et le dhikr, et dites : Ô Allah, Tu es Celui qui pardonne et Tu aimes le pardon, alors pardonne-moi.'], z: ['Zakat al-Fitr', 'L’Aïd approche. Versez la zakat al-fitr pour vous et ceux à votre charge avant la prière de l’Aïd.']},
+      es: {s: ['Suhur', 'Se acerca el alba. Toma el suhur, que en él hay bendición, y renueva tu intención de ayunar.'], i: ['Súplica antes del iftar', 'Faltan minutos para el Maghrib. El que ayuna tiene al romper el ayuno una súplica que no se rechaza.'], o: k => ['Noche ' + k + ', una noche impar', 'Busca esta noche Laylat al-Qadr con oración, Corán y dhikr, y di: Oh Allah, Tú eres Perdonador y amas el perdón, perdóname.'], z: ['Zakat al-Fitr', 'Se acerca el Eid. Entrega la zakat al-fitr por ti y por quienes mantienes antes de la oración del Eid.']},
+      ru: {s: ['Сухур', 'Приближается рассвет. Примите сухур, в нём благодать, и обновите намерение поста.'], i: ['Дуа перед ифтаром', 'До магриба несколько минут. У постящегося при разговении есть мольба, которая не отвергается.'], o: k => ['Ночь ' + k + ', нечётная ночь', 'Ищите этой ночью Ляйлят аль-Кадр молитвой, Кораном и зикром, говоря: О Аллах, Ты Прощающий и любишь прощать, прости меня.'], z: ['Закят аль-фитр', 'Приближается праздник. Выплатите закят аль-фитр за себя и иждивенцев до праздничной молитвы.']},
+      ur: {s: ['سحری', 'فجر قریب ہے۔ سحری کرو کہ اس میں برکت ہے، اور روزے کی نیت تازہ کرو۔'], i: ['افطار سے پہلے دعا', 'مغرب میں چند منٹ باقی ہیں۔ روزہ دار کی افطار کے وقت کی دعا رد نہیں ہوتی۔'], o: k => ['طاق رات ' + k, 'آج رات لیلۃ القدر تلاش کرو: نماز، قرآن اور ذکر سے، اور کہو: اے اللہ! تو معاف کرنے والا ہے، معافی کو پسند کرتا ہے، مجھے معاف فرما۔'], z: ['صدقۂ فطر', 'عید قریب ہے۔ عید کی نماز سے پہلے اپنا اور اپنے زیرِ کفالت افراد کا صدقۂ فطر ادا کرو۔']}};
+    const T = RT[u.lang] || RT.ar;
+    const ev = [['rm_s', pt.fajr - 50 / 60, pt.fajr - 25 / 60, T.s, '#ramadan'], ['rm_i', pt.maghrib - 12 / 60, pt.maghrib - 1 / 60, T.i, '#ramadan']];
+    if ([20, 22, 24, 26, 28].includes(n)) ev.push(['rm_o', pt.isha + 20 / 60, Math.min(pt.isha + 2.5, 24), T.o(n + 1), '#ramadan']);
+    if (n >= 28 && last.rm_z !== u.rmd.s) ev.push(['rm_z', pt.asr, pt.maghrib - 20 / 60, T.z, '#ramadan', u.rmd.s]);
+    for (const [k, a, b, [title, body], hash, val] of ev) {
+      if ((val ? last[k] === val : last[k] === L.date) || !(L.h >= a && L.h < b)) continue;
+      try {
+        await fcm.send({token: u.token, data: {title, body, tag: 'murshid-' + k, url: URL_APP + hash}, webpush: {headers: {TTL: '1800', Urgency: 'high'}}});
+        upd['lastSent.' + k] = val || L.date; sent++;
+      } catch (e) { console.warn(doc.id, k, e.errorInfo && e.errorInfo.code || e.code || ''); }
+    }
+  }
   // hourly reminder of God's presence: on the hour, between the user's chosen hours (only if turned on)
   if (on.hudur === true) {
     const hh = v => { const [x, y] = String(v || '').split(':').map(Number); return isFinite(x) ? x + (y || 0) / 60 : NaN; };

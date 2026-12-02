@@ -3,7 +3,7 @@
    (and once ever for the milestones). Nothing identifies the phone or the person: no account, no id,
    no text, no times — only "one more phone opened «الأعمال» today". The seeker can turn it off in the settings.
    The list of counters must match ST_KEYS in firestore.rules. */
-const ST_SCR=['home','ramadan','maraka','search','h_ibadat','h_ruh','h_ilm','h_shurut','tasmi','me','wudu','salat','khushu','ikhub','ikhlas','sirr','ikhl','ahdaf','tawba','mujahada','series','fatur','tools','duas','qibla','hifz','ask','majalis','path','roadmap','fiqh','aqida','audio','sira','qiyama','method','tazkiya','uyub','muraqabat','sura','aamal','dhikr_run','adh_sabah','adh_masa','notif','profile','muhasaba','organ','quran','umrah','khalwa','subha','mushaf','qa','week','about','tahlil','ruhi','mraqib','munajat'];
+const ST_SCR=['home','maraka','search','h_ibadat','h_ruh','h_ilm','h_shurut','tasmi','me','wudu','salat','khushu','ikhub','ikhlas','sirr','ikhl','ahdaf','tawba','mujahada','series','fatur','tools','duas','qibla','hifz','ask','majalis','path','roadmap','fiqh','aqida','audio','sira','qiyama','method','tazkiya','uyub','muraqabat','sura','aamal','dhikr_run','adh_sabah','adh_masa','notif','profile','muhasaba','organ','quran','umrah','khalwa','subha','mushaf','qa','week','about','tahlil','ruhi','mraqib','munajat'];
 /* daily: one per phone per day */
 const ST_DAY=['dev','acct','guest','inst','l_ar','l_en','l_fr','l_es','l_ru','l_ur','ui_s','ui_c','f_pray','f_mh','f_kh','f_adh','f_q','f_mkw','f_mkl'];
 /* milestones: one per phone, ever — they show how far seekers go */
