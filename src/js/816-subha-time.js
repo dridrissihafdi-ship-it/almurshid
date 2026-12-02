@@ -46,7 +46,7 @@ function sbtEdit(i){const T=sbtS(),add=i==null,d=add?{t:'',m:5}:T.list[i];
 lpOn('.sbt [data-sbti]',c=>{sbtHalt();render();sbtEdit(+c.dataset.sbti)});
 /* «⋯»: the same small menu as the counting subha */
 function sbtMore(){const r=(a,t)=>`<button class="h2-row" ${a}><span class="tx">${t}</span></button>`;
-  sheetOpen(`<div class="bs-top"><h2>سبحة الوقت</h2><button class="qa-ed" data-bsx="1">إغلاق</button></div><div class="box h2-more">${r('data-sbtm="add"','أضف ذكرًا')}${r('data-sbtm="ed"','تعديل هذا الذكر')}${r('data-sbtm="rz"','إعادة هذا الذكر من البداية')}${r('data-sbtm="zero"','ابدأ كل الأذكار من البداية')}</div><p class="meta" style="margin:10px 4px 0">المس الشاشة للبدء أو الإيقاف المؤقت. اضغط مطولًا على أي ذكر لتعديل نصه أو مدته أو حذفه. عند انتهاء الوقت يصدر تنبيه وتنتقل إلى الذكر التالي.</p>`)}
+  sheetOpen(`<div class="bs-top"><h2>سبحة الوقت</h2><button class="qa-ed" data-bsx="1">إغلاق</button></div><div class="box h2-more">${r('data-sbtm="add"','أضف ذكرًا')}${r('data-sbtm="ed"','تعديل هذا الذكر')}${r('data-sbtm="rz"','إعادة هذا الذكر من البداية')}${r('data-sbtm="zero"','ابدأ كل الأذكار من البداية')}${sbtS().bak?r('data-sbtm="bak"','استرجع أذكاري السابقة'):''}</div><p class="meta" style="margin:10px 4px 0">المس الشاشة للبدء أو الإيقاف المؤقت. اضغط مطولًا على أي ذكر لتعديل نصه أو مدته أو حذفه. عند انتهاء الوقت يصدر تنبيه وتنتقل إلى الذكر التالي.</p>`)}
 function sbChoose(){sheetOpen(`<div class="bs-top"><h2>السبحة</h2></div><div class="sbc">
   <button class="sbc-o" data-go="subha" data-bsx="1"><b>سبحة بالعدّاد</b><small>تعدّ كل ذكر بلمسة حتى تبلغ عدده</small></button>
   <button class="sbc-o" data-sbtopen="1" data-bsx="1"><b>سبحة الوقت</b><small>تذكر كل ذكر مدة تختارها، دون عدّ</small></button></div>`)}
@@ -58,7 +58,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sbchoose],
   if(d.sbtadd){sbtHalt();render();sbtEdit(null);return}
   if(d.sbtmore){sbtPause();render();sbtMore();return}
   if(d.sbtm){const a=d.sbtm;sheetClose();sbtHalt();
-    if(a==='add')setTimeout(()=>sbtEdit(null),260);else if(a==='ed')setTimeout(()=>sbtEdit(T.cur),260);else if(a==='rz')T.day[TODAY][T.cur]=0;else if(a==='zero'){T.day[TODAY]={};T.cur=0}save();render();return}
+    if(a==='add')setTimeout(()=>sbtEdit(null),260);else if(a==='ed')setTimeout(()=>sbtEdit(T.cur),260);else if(a==='rz')T.day[TODAY][T.cur]=0;else if(a==='zero'){T.day[TODAY]={};T.cur=0}else if(a==='bak'&&T.bak){T.list=T.bak;delete T.bak;T.cur=0;T.day[TODAY]={}}save();render();return}
   if(d.sbtreset){sbtHalt();T.day[TODAY][T.cur]=0;save();render();return}
   if(d.sbtback){sbtHalt();go('tools');return}
   if(d.sbtmm){const m=document.getElementById('sbtM');if(m)m.textContent=Math.max(1,Math.min(120,(+m.textContent||5)+(+d.sbtmm)));return}
