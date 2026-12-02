@@ -1,4 +1,4 @@
-const CACHE='murshid-1796165677',LIB='murshid-lib-v1',MEDIA='murshid-media-v1',QURAN='murshid-quran-v2',IMG='murshid-img-v2';
+const CACHE='murshid-1796202876',LIB='murshid-lib-v1',MEDIA='murshid-media-v1',QURAN='murshid-quran-v2',IMG='murshid-img-v2',AUD='murshid-audio-v1';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon.png','maiya.jpg','maiya-wide.jpg','madina.jpg','bg-tazkiya.jpg','bg-aamal.jpg','bg-taammulat.jpg','bg-ruhi.jpg','bg-quran.jpg','bg-method.jpg','bg-about.jpg','heart.webp','rays.webp','roadmap3.webp','roadmap3-s.webp','data/tq.json','data/qa.json','data/rw/warsh.json','fonts/warsh.woff2','manifest.json','madina_fajr.webp','madina_dhuhr.webp','madina_asr.webp','madina_maghrib.webp','madina_isha.webp','munajat.jpg','muraqaba.jpg','umrah.jpg'];
 const SDK='https://www.gstatic.com/firebasejs/10.12.2/';
 const LIBS=[SDK+'firebase-app.js',SDK+'firebase-auth.js',SDK+'firebase-firestore.js',SDK+'firebase-messaging.js',
@@ -10,7 +10,11 @@ const CORE=n=>n<2;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{const req=SHELL.map(u=>new Request(u,{cache:'reload'}));
   await c.addAll(req.filter((_,i)=>CORE(i)));
   await Promise.all(req.filter((_,i)=>!CORE(i)).map(r=>fetch(r).then(res=>{if(res.ok)return c.put(r,res)}).catch(()=>{})))}).then(cacheLibs).then(cacheMedia).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>![CACHE,LIB,MEDIA,QURAN,IMG].includes(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(cacheLibs))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>![CACHE,LIB,MEDIA,QURAN,IMG,AUD].includes(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(cacheLibs))});
+/* a saved sound or film answered by parts, as players ask for them */
+async function rangeOf(r,res){const range=r.headers.get('range');if(!range||res.status!==200)return res;
+  const buf=await res.blob(),m=/bytes=(\d*)-(\d*)/.exec(range)||[],st=+m[1]||0,en=m[2]?Math.min(+m[2],buf.size-1):buf.size-1;
+  return new Response(buf.slice(st,en+1),{status:206,headers:{'Content-Range':`bytes ${st}-${en}/${buf.size}`,'Content-Length':String(en-st+1),'Content-Type':res.headers.get('Content-Type')||'audio/mpeg','Accept-Ranges':'bytes'}})}
 const pageFromCache=async()=>(await caches.match('index.html',{ignoreSearch:true}))||(await caches.match('./',{ignoreSearch:true}));
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
@@ -26,12 +30,11 @@ self.addEventListener('fetch',e=>{
     const fresh=fetch(r,{cache:'no-cache'}).then(async res=>{if(res.ok&&(res.headers.get('Content-Type')||'').startsWith('image/')){const c=await caches.open(IMG);await c.put(u.pathname,res.clone())}return res});
     e.waitUntil(fresh.catch(()=>{}));
     e.respondWith((async()=>{const c=await caches.open(IMG),hit=await c.match(u.pathname);return hit||fresh})());return}
-  if(u.origin===location.origin&&(u.pathname.includes('/audio/')||u.pathname.includes('/video/')))return; // long lessons stream straight from the network
+  if(u.origin===location.origin&&(u.pathname.includes('/audio/')||u.pathname.includes('/video/'))){ // long lessons: the downloaded copy if there is one, otherwise straight from the network
+    e.respondWith((async()=>{const c=await caches.open(AUD),hit=await c.match(u.pathname);if(!hit)return fetch(r);return rangeOf(r,hit)})());return}
   if(u.origin===location.origin&&/\.(mp4|mp3)$/.test(u.pathname)){e.respondWith((async()=>{const c=await caches.open(MEDIA);let res=await c.match(u.href);
     if(!res){try{res=await fetch(u.href);if(res.status===200)await c.put(u.href,res.clone())}catch(x){return new Response('',{status:504})}}
-    const range=r.headers.get('range');if(!range||res.status!==200)return res;
-    const buf=await res.blob(),m=/bytes=(\d*)-(\d*)/.exec(range)||[],st=+m[1]||0,en=m[2]?Math.min(+m[2],buf.size-1):buf.size-1;
-    return new Response(buf.slice(st,en+1),{status:206,headers:{'Content-Range':`bytes ${st}-${en}/${buf.size}`,'Content-Length':String(en-st+1),'Content-Type':res.headers.get('Content-Type')||'video/mp4','Accept-Ranges':'bytes'}})})());return}
+    return rangeOf(r,res)})());return}
   if(u.origin===location.origin||/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)||(u.hostname==='www.gstatic.com'&&u.pathname.startsWith('/firebasejs/'))){
     e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok||res.type==='opaque'){const c=res.clone();caches.open(u.origin===location.origin?CACHE:LIB).then(x=>x.put(r,c))}return res})))}
 });

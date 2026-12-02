@@ -110,15 +110,17 @@ async function checkOffline(){let st={sw:false,app:false,i18n:LANG==='ar',quran:
     if(window.caches){st.app=!!(await caches.match('index.html',{ignoreSearch:true}));
       if(LANG!=='ar')st.i18n=!!(await caches.match('i18n/'+LANG+'.json',{ignoreSearch:true}));
       const ks=await caches.keys();for(const k of ks){if(/quran/.test(k)){const c=await caches.open(k);const r=await c.keys();st.quran=new Set(r.map(x=>(x.url.match(/\/[qm](\d\d)\.bin/)||[])[1]).filter(Boolean)).size}
-        if(/murshid-img/.test(k)){const c=await caches.open(k);st.img=(await c.keys()).length}}}}catch(e){}
+        if(/murshid-img/.test(k)){const c=await caches.open(k);st.img=(await c.keys()).length}}
+      if(typeof dlCount==='function')Object.assign(st,await dlCount())}}catch(e){}
   const ok=st.sw&&st.app&&st.i18n,ch=JSON.stringify(st)!==JSON.stringify(OFFST);OFFST=st;
   if(ok!==OFFREADY||ch){OFFREADY=ok;if(screen==='profile'){const y=SCR().scrollTop;render();SCR().scrollTo(0,y)}}}
 function offlineLine(){const s=OFFST;if(!s)return '';
   const row=(ok,t,v)=>`<li class="${ok?'ok':''}"><i>${ok?'✓':'…'}</i><span>${t}</span>${v?`<small dir="ltr">${v}</small>`:''}</li>`;
   return `<div class="off-st"><p class="${OFFREADY?'logged':'meta'}" style="margin:10px 0 6px">${OFFREADY?'يعمل التطبيق دون إنترنت ✓':s.sw?'يُحفظ التطبيق للعمل دون إنترنت الآن…':'سيُحفظ التطبيق للعمل دون إنترنت بعد أول فتح كامل له وأنت متصل.'}</p>
-   <ul>${row(s.app&&s.sw,'التطبيق والأذكار ومواقيت الصلاة وتقدّمك')}${LANG!=='ar'?row(s.i18n,'الترجمة'):''}${row(s.quran>=60,'المصحف',(mshDl&&mshDl.on?mshDl.n:s.quran)+' / 60')}${row(s.img>=IL_ALL.size,'الصور',Math.min(s.img,IL_ALL.size)+' / '+IL_ALL.size)}</ul>
+   <ul>${row(s.app&&s.sw,'التطبيق والأذكار ومواقيت الصلاة وتقدّمك')}${LANG!=='ar'?row(s.i18n,'الترجمة'):''}${row(s.quran>=60,'المصحف',(mshDl&&mshDl.on?mshDl.n:s.quran)+' / 60')}${row(s.img>=IL_ALL.size,'الصور',Math.min(s.img,IL_ALL.size)+' / '+IL_ALL.size)}${typeof dlMedia==='function'?row((s.media||0)>=dlMedia().length,'الأذكار المسموعة والتوجيه الصوتي والمرئيات',(s.media||0)+' / '+dlMedia().length)+row((s.audio||0)>=AUDIO_ALL.length,'الدروس الصوتية',(s.audio||0)+' / '+AUDIO_ALL.length):''}</ul>
+   ${typeof dlMedia==='function'&&((s.media||0)<dlMedia().length||(s.audio||0)<AUDIO_ALL.length||s.quran<60||s.img<IL_ALL.size)?`<button class="btn ok small" data-dlall="1"${dlRun?' disabled':''} style="margin:6px 0 2px">${dlRun?Tx('جارٍ التنزيل…'):Tx('نزّل كل شيء للعمل دون إنترنت')}</button><p class="meta" style="margin:2px 0 6px">${Tx('يبدأ التنزيل وحده على الواي فاي. الحجم الكلي نحو 150 ميغابايت.')}</p>`:''}
    ${s.img<IL_ALL.size?`<button class="btn small" data-imgdl="1"${imgDl?' disabled':''} style="margin:6px 0 2px">${imgDl?Tx('جارٍ تنزيل الصور…'):Tx('نزّل كل الصور للعمل دون إنترنت')}</button> `:''}   ${s.quran<60?`<button class="btn small" data-mshdl="1"${mshDl&&mshDl.on?' disabled':''} style="margin:6px 0 2px">${mshDl&&mshDl.on?Tx('جارٍ التنزيل…')+' '+mshDl.n+' / 60':Tx('نزّل المصحف ليُقرأ دون إنترنت')}</button>`:''}
-   <p class="meta" style="margin:4px 0 0">الدروس الصوتية والمرئية تحتاج إنترنت.</p></div>`}
+</div>`}
 /* the pictures of the lessons are saved on the phone once per version, quietly, while online.
    IL_ALL is every file in il/ (filled in by the build); the Umrah pictures are needed most where there is no network */
 let imgDl=false;

@@ -17,6 +17,8 @@ function khStats(){const W=khLogs(7),per={},dist={},rk={};let sum=0,cnt=0;
 const khF1=v=>(Math.round(v*10)/10).toString();
 function khTabs(){const T=[['prep','tPrep'],['mine','tMine'],['prog','tProg']];
   return `<div class="rtabs kh-tabs" role="tablist">${T.map(([k,l])=>`<button role="tab" class="${khTab===k?'on':''}" aria-selected="${khTab===k}" data-khtab="${k}">${khS(KU(l))}</button>`).join('')}</div>`}
+function khBody(){const X=KL();const head=LANG!=='ar'&&khTab==='prep'?`<div class="box pad kh-ay"><p class="notr" dir="auto">${X.ayahT}</p><small class="notr" dir="auto">${X.ayahSrc}</small></div>`:'';
+  return `<div class="kh kh-${LANG}">${khTabs()}${head}${khTab==='mine'?khMine():khTab==='prog'?khProg():khPrep()}</div>`}
 function viewKhushu(){const X=KL();
   const head=LANG!=='ar'?`<div class="box pad kh-ay"><p class="notr" dir="auto">${X.ayahT}</p><small class="notr" dir="auto">${X.ayahSrc}</small></div>`:'';
   const body=khTab==='mine'?khMine():khTab==='prog'?khProg():khPrep();
@@ -26,9 +28,6 @@ function khPrep(){const X=KL(),N=khNow(),k=khPr||N.k,pt=prayerTimes(new Date()),
   const ring=`<div class="kh-still">${alhRing('khAlh',khStill?(60-khStill)/60*100:0)}<div class="kh-tm"><b id="khSec" dir="ltr">${khStill?'0:'+String(khStill).padStart(2,'0'):'1:00'}</b><small class="notr" dir="auto">${KU('still')}</small></div></div>`;
   const card=(c,i)=>`<div class="box pad kh-c tts-s"><h3 class="notr" dir="auto">${c.t}</h3><p class="notr" dir="auto">${c.x}</p>${c.q?`<p class="kh-q notr" dir="auto">${c.q}</p><small class="notr" dir="auto">${c.src}</small>`:''}</div>`;
   return `<div class="box pad kh-hd"><small class="notr" dir="auto">${!khPr||khPr===N.k?(N.due?KU('now'):KU('next')):KU('pick')}</small><b class="notr" dir="auto">${KU('prepH')} · ${khPN(k)}</b><span dir="ltr">${hm(pt[k])}</span></div>${chips}
-   <button class="bw-entry" data-go="bawwaba"><b>بوابة الحضور</b><small>دقيقتان قبل التكبير: المفاتيح الثلاثة ودعاء النور مع التنفّس</small></button>
-   <div class="box pad kh-c kh-go"><h3>كيف تتهيّأ للصلاة، وما تستحضره في كل ركن</h3><p>من كتاب «دليل لعيش الصلاة طريقًا للتحول»، في تبويبة الصلاة.</p>
-    <div class="btns"><button class="btn" data-slgo="prep">بوابة الحضور</button><button class="btn" data-slgo="steps">الصلاة</button><button class="btn" data-slgo="after">بعد السلام</button></div></div>
    ${ring}<div class="btns kh-btns">${khStill?'':`<button class="btn" data-khstill="1">${khS(KU('startStill'))}</button>`}<button class="btn primary" data-khready="${k}">${khS(KU('ready'))}</button></div>
    ${(dayLog().khp||[]).includes(k)?`<p class="logged notr" dir="auto">${KU('readyDone')}</p>`:''}`}
 function khArkan(){const X=KL(),i=khRk==null?0:khRk,R=KA.rukn[i],RX=X.rukn[i],n=KA.rukn.length;
@@ -68,13 +67,13 @@ function khRateHtml(){const X=KL(),r=khRate,Q=[[1,0,'😔'],[3,2,'😐'],[5,4,'�
 function khRateOpen(k,d){const L=S.log[d||TODAY]||{},x=(L.khs||{})[k]||{};khRate={k,day:d||TODAY,h:x.h||0,d:(x.d||[]).slice(),r:x.r||null};sheetOpen(khRateHtml(),'tall')}
 function khRateRedraw(){const o=document.querySelector('#bsheet .kh-rt');if(o)o.outerHTML=khRateHtml()}
 function khStillTick(){khStill--;const a=document.getElementById('khAlh'),s=document.getElementById('khSec');
-  if(khStill<=0||!a){clearInterval(khStillT);khStillT=null;khStill=0;if(a&&screen==='khushu'){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}render()}return}
+  if(khStill<=0||!a){clearInterval(khStillT);khStillT=null;khStill=0;if(a&&(screen==='khushu'||screen==='salat')){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}render()}return}
   a.style.setProperty('--p',(60-khStill)/60*100);if(s)s.textContent='0:'+String(khStill).padStart(2,'0')}
 function khClick(d){
   if(d.khtab){khTab=d.khtab;if(khTab!=='prep'){clearInterval(khStillT);khStill=0}render();SCR().scrollTo(0,0);return true}
   if(d.khpush){try{aboutOpen.add('push')}catch(e){}go('profile');return true}
-  if(d.khmine){khTab='mine';go('khushu');return true}
-  if(d.khgo){khPr=d.khgo;khTab='prep';go('khushu');return true}
+  if(d.khmine){khTab='mine';S.gTab=S.gTab||{};S.gTab.salat='kh';go('salat');return true}
+  if(d.khgo){khPr=d.khgo;khTab='prep';S.gTab=S.gTab||{};S.gTab.salat='kh';go('salat');return true}
   if(d.khpr){khPr=d.khpr;render();return true}
   if(d.khrk!==undefined){khRk=+d.khrk;if(khTab!=='arkan'){khTab='arkan'}render();SCR().scrollTo(0,0);return true}
   if(d.khstill){if(TTS_OK&&tts.on)ttsStop();khStill=60;clearInterval(khStillT);khStillT=setInterval(khStillTick,1000);const y=SCR().scrollTop;render();SCR().scrollTo(0,y);return true}
@@ -84,7 +83,7 @@ function khClick(d){
   if(d.khq&&khRate){khRate.h=+d.khq;if(khRate.h>=5){khRate.d=['none'];khRate.r=null;return khClick({khsave:'1'})}khRate.d=khRate.d.filter(x=>x!=='none');khRateRedraw();return true}
   if(d.khd&&khRate){const a=khRate.d,id=d.khd;if(id==='none')khRate.d=a.includes('none')?[]:['none'];else{khRate.d=a.filter(x=>x!=='none');const i=khRate.d.indexOf(id);i>=0?khRate.d.splice(i,1):khRate.d.push(id)}khRateRedraw();return true}
   if(d.khr&&khRate){khRate.r=khRate.r===d.khr?null:d.khr;khRateRedraw();return true}
-  if(d.khsave&&khRate&&khRate.h){const L=S.log[khRate.day]||(S.log[khRate.day]={awrad:[],heart:null,note:''});L.khs=L.khs||{};L.khs[khRate.k]={h:khRate.h,d:khRate.d,r:khRate.r};save();khRate=null;sheetClose();if(screen==='khushu'||screen==='aamal'||screen==='ruhi'){const y=SCR().scrollTop;render();SCR().scrollTo(0,y)}return true}
+  if(d.khsave&&khRate&&khRate.h){const L=S.log[khRate.day]||(S.log[khRate.day]={awrad:[],heart:null,note:''});L.khs=L.khs||{};L.khs[khRate.k]={h:khRate.h,d:khRate.d,r:khRate.r};save();khRate=null;sheetClose();if((screen==='khushu'||screen==='salat')||screen==='aamal'||screen==='ruhi'){const y=SCR().scrollTop;render();SCR().scrollTo(0,y)}return true}
   if(d.khpstart){S.khP={start:TODAY};save();render();return true}
   return false}
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.khask){S.khAsk=t.checked;save()}});

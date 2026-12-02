@@ -796,3 +796,22 @@ main.sheet:has(.ashf),main.sheet:has(.tsb){animation:none!important;transform:no
 .rh-pz{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .3s}.rh-pz.in{opacity:1}.rh-pz svg{width:72px;height:72px;color:#fff;filter:drop-shadow(0 3px 12px rgba(0,0,0,.7))}
 .rh-end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 28px;text-align:center;background:radial-gradient(ellipse at 50% 40%,#3a2c18 0%,#120d08 72%);opacity:0;pointer-events:none;transition:opacity 1.2s}.rh-end.in{opacity:1}
 .rh-v{font-family:var(--f-verse);font-size:26px;line-height:1.9;color:#F6DFA0;margin:0}.rh-end b{font-size:26px}
+/* hubs: every tile the same size; an odd last tile sits centred at normal width */
+.sm-tiles.odd>.sm-tile:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+.sm-tiles.odd>.sm-tile:last-child .il{aspect-ratio:auto}
+.sl-tabs.sl-t4{display:grid;grid-template-columns:repeat(4,1fr);width:100%}.sl-tabs.sl-t4 button{min-width:0;width:100%;white-space:normal;text-align:center;justify-content:center;padding-inline:4px}
+.sl-kh .kh{margin-top:12px}
+/* «أنا»: compact tree card */
+.tr-c.tr-me{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;padding:10px}
+.tr-c.tr-me>:first-child{width:96px;height:96px;border-radius:14px;overflow:hidden;align-self:stretch;max-height:120px}
+.tr-c.tr-me>:first-child img,.tr-c.tr-me>:first-child svg{width:100%;height:100%;object-fit:cover}
+.tr-c.tr-me .tr-t{padding:0;gap:4px}.tr-c.tr-me .tr-t>b{font-size:17px}
+.me-where{display:grid;gap:10px;margin-top:10px}.me-where .rm-below{margin:0}
+.cont-c{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;padding:12px 14px;margin:0 0 12px;text-align:start}
+.cont-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold)}.cont-ic svg{width:18px;height:18px}
+.cont-tx{display:grid;gap:2px}.cont-tx small{color:var(--muted)}.cont-c .h2-chev{width:18px;height:18px}
+/* one tab bar for the whole app: equal parts, same size and type everywhere */
+.rtabs,.rtabs.kh-tabs,.rtabs.sl-tabs,.rtabs.tz-stg,.rtabs.am-tabs,.rtabs.rt2,.sl-tabs.sl-t2,.sl-tabs.sl-t3,.sl-tabs.sl-t4{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%}
+.rtabs button{font-size:13.5px;line-height:1.3;padding:9px 4px;min-width:0;white-space:normal;text-align:center}
+/* a tab bar inside a tab: lighter, so the page keeps one main bar */
+.sl-kh .kh-tabs{background:transparent;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);margin-top:4px}

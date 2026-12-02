@@ -36,7 +36,7 @@ function viewHifz(){const H=hz(),n2=Object.values(H.m).filter(v=>v===2).length,n
 /* ramadan */
 function hijriMonth(){try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{month:'numeric',day:'numeric'}).formatToParts(new Date());return{m:+p.find(x=>x.type==='month').value,d:+p.find(x=>x.type==='day').value}}catch(e){return{m:0,d:0}}}
 const RAM_IT=[{id:'r_sawm',t:'صيام اليوم',s:'«من صام رمضان إيمانًا واحتسابًا غُفر له ما تقدّم من ذنبه»'},{id:'r_tarawih',t:'صلاة التراويح',s:'ولو ركعتين مع الإمام'},{id:'r_juz',t:'جزء من القرآن',s:'لتختم في الشهر'},{id:'r_iftar',t:'تفطير صائم أو صدقة',s:'«من فطّر صائمًا كان له مثل أجره»'},{id:'r_dua',t:'الدعاء قبل الإفطار',s:'«للصائم عند فطره دعوة ما تُردّ»'}];
-function ramCard(full){const h=hijriMonth(),pt=ptDay(),L=dayLog();if(h.m!==9&&!full)return '';
+function ramCard(full){return '';const h=hijriMonth(),pt=ptDay(),L=dayLog();if(h.m!==9&&!full)return '';
   const head=h.m===9?`<b><span>رمضان</span> · <span>اليوم</span> <span dir="ltr">${h.d}</span></b><span class="meta"><span>السحور حتى</span> ${hm(pt.fajr)} · <span>الإفطار</span> ${hm(pt.maghrib)}</span>`:`<b>وضع رمضان</b><span class="meta">يظهر هذا القسم في الصفحة الرئيسية تلقائيًا عند دخول شهر رمضان، مع وقت السحور والإفطار وأعمال اليوم.</span>`;
   return `<section class="ram"><div class="box pad ram-h">${head}</div>${h.m===9?wirdList(RAM_IT,L):''}${h.m===9&&h.d>=21?'<p class="meta">العشر الأواخر: تحرَّ ليلة القدر، وأكثر من «اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي».</p>':''}</section>`}
 function viewTools(){const row=(go,ic,t,sub)=>`<button class="h2-row" data-go="${go}"><span class="h2-ri"><svg viewBox="0 0 48 48" aria-hidden="true">${ic}</svg></span><span class="tx">${t}<small>${sub}</small></span><svg class="h2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`;
@@ -45,7 +45,7 @@ function viewTools(){const row=(go,ic,t,sub)=>`<button class="h2-row" data-go="$
     ${row('qibla','<circle cx="24" cy="24" r="16"/><path d="M24 12l5 12-5 12-5-12z"/>','اتجاه القبلة',`<span class="notr" dir="ltr">${qiblaDeg().toFixed(0)}°</span> · <span>بوصلة</span>`)}
     ${row('duas','<path d="M14 22c0-6 4-12 10-12s10 6 10 12v8l4 6H10l4-6z"/><path d="M20 40h8"/>','سنن الرسول ﷺ',`<span>أدعية النبي ﷺ وأذكاره في أحوال اليوم</span>`)}
    ${row('fatur','<path d="M24 40s-13-8-13-18a7 7 0 0 1 13-4 7 7 0 0 1 13 4c0 10-13 18-13 18z"/>','عند الفتور وضيق الصدر','<span>كيف تستعيد همّتك برفق</span>')}</div>
-   ${ramCard(true)}</section>`}
+</section>`}
 function toolsClick(d){
   if(d.qibon){qibStart();return true}
   if(d.hz!==undefined){const H=hz(),i=+d.hz;H.m[i]=((H.m[i]||0)+1)%3;if(!H.m[i])delete H.m[i];save();const y=SCR().scrollTop;render();SCR().scrollTo(0,y);return true}

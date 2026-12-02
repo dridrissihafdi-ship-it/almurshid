@@ -103,6 +103,14 @@ let html = tpl.replace('/*@css*/', () => css).replace('/*@js*/', () => js).repla
 if (!html.includes("const APP_VER='__BUILD__'")) fail("the code lost const APP_VER='__BUILD__'");
 if (!html.includes('/*@ilall*/[]')) fail('the code lost the marker /*@ilall*/[]');
 html = html.replace('/*@ilall*/[]', () => JSON.stringify(IL_ALL));
+/* every sound and film of the app (dhikr recordings, guidance voices, the Umrah film…) and the long lessons, for the full offline download */
+const walk = (d, re) => { const out = []; const p = path.join(ROOT, d); if (!fs.existsSync(p)) return out;
+  for (const f of fs.readdirSync(p, { withFileTypes: true })) { const r = d + '/' + f.name; if (f.isDirectory()) out.push(...walk(r, re)); else if (re.test(f.name)) out.push(r); } return out.sort(); };
+const MEDIA_ALL = [...walk('adhkar', /\.mp3$/), ...walk('bwv', /\.mp3$/), ...walk('media', /\.mp3$/),
+  ...fs.readdirSync(ROOT).filter((f) => /\.(mp3|mp4)$/.test(f)).sort()];
+const AUDIO_ALL = walk('audio', /\.(mp3|m4a)$/);
+if (html.includes('/*@mediaall*/[]')) html = html.replace('/*@mediaall*/[]', () => JSON.stringify(MEDIA_ALL));
+if (html.includes('/*@audioall*/[]')) html = html.replace('/*@audioall*/[]', () => JSON.stringify(AUDIO_ALL));
 html = html.replace("const APP_VER='__BUILD__'", `const APP_VER='${STAMP}'`);
 let sw = read('sw.js');
 if (!sw.includes("const CACHE='murshid-__BUILD__'")) fail("src/sw.js lost const CACHE='murshid-__BUILD__'");

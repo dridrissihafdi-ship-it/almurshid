@@ -3,11 +3,13 @@
 const meOpen=new Set();
 const meG=(k,t,sub)=>`<details class="me-g" data-meg="${k}"${meOpen.has(k)?' open':''}><summary class="me-gs"><span class="me-gt"><b>${t}</b><small>${sub.map(x=>`<span>${x}</span>`).join(LANG==='ar'||LANG==='ur'?'، ':', ')}</small></span><svg class="me-gc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>`;
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('me-g'))d.open?meOpen.add(d.dataset.meg):meOpen.delete(d.dataset.meg)},true);
+/* «أنا»: where the seeker stands on the path, and the last level assessment */
+function meWhere(){let P;try{P=pathData()}catch(e){return ''}return `<div class="me-where">${rmCard(P,'rm-below me-rm')}${typeof tqCard==='function'?tqCard():''}</div>`}
 function viewMe(){const u=AUTH.user,ex=S.amEx&&AMRAD.ar[S.amEx.id]?S.amEx:null,A=AMRAD[LANG]||AMRAD.ar;
   const row=(go,t,ic,extra)=>`<button class="h2-row me-row" ${go}><span class="h2-ri"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></span><span class="h2-rt"><b>${t}</b></span>${extra||''}<svg class="h2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`;
   const exc=ex?`<section class="box am-my"><div>${ilSvg(ex.id,'am-th')}</div><div><small>تمرينك هذا الأسبوع</small><b class="notr" ${LANG==='ar'||LANG==='ur'?'dir="rtl"':'dir="ltr"'}>${A[ex.id][4]}</b>${(ex.done||{})[TODAY]?'<span class="logged">فعلته اليوم ✓</span>':'<button class="btn ok small" data-amdone="1">فعلته اليوم</button>'}</div></section>`:'';
   return `<section class="me-hd"><button class="avatar big" data-go="profile" aria-label="الإعدادات">${avatarImg()}</button><div><h2>${esc(S.name||'')}</h2><p class="muted notr">${esc(cityName(S.loc))}</p></div></section>
-   ${treeCard()}
+   ${treeMe()}${meWhere()}
    ${meG('ruh','مساحتي الروحية',['بياناتك الروحية','محاسبة الليلة','عيوبك','مداومتك','مستواك في الأعمال'])}<div class="box h2-more me-list">
     ${row('data-go="ruhi"','بياناتك الروحية','<path d="M12 20s-8-4.8-8-10.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15.2 12 20 12 20z"/>')}
     ${row('data-go="muhasaba"','محاسبة الليلة','<path d="M12 3a7 7 0 1 0 7 9 5.5 5.5 0 0 1-7-9z"/>')}

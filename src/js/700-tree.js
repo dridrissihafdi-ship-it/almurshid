@@ -30,6 +30,11 @@ const treeTitle=T=>T.st<3?TREE_ST[T.st]:T.hs===0?(T.t>=1?'شجرة مثمرة ك
 /* the one daily progress shown on «اليوم» and the deeds page: the tree, its fruits today */
 function treeMini(cls){let T;try{T=treeState()}catch(e){return ''}
   return `<button class="tr-mini ${cls||''}" data-go="me"><span class="tr-mic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-6"/><path d="M12 15c-4.4 0-7-2.4-7-5.6C5 6 8 3.5 12 3.5S19 6 19 9.4c0 3.2-2.6 5.6-7 5.6z"/><circle class="f" cx="9.5" cy="9" r="1.1"/><circle class="f" cx="14" cy="7.6" r="1.1"/><circle class="f" cx="13.6" cy="11.4" r="1.1"/></svg></span><span class="tr-mt"><small>ثمار اليوم</small><b>${treeTitle(T)}</b></span><b class="tr-mn" dir="ltr">${T.dn} / ${T.tot}</b><i class="tr-bar tr-bf"><b style="width:${T.t*100}%"></b></i></button>`}
+/* «أنا»: the tree as a short card — picture, name, the two measures; the explanation stays behind the hint */
+function treeMe(){const T=treeState();
+  return `<section class="box tr-c tr-me">${treeArt(T)}<div class="tr-t"><small class="tr-k">شجرة المداومة ${hintBtn('tree')}</small><b>${treeTitle(T)}</b>
+   <div class="tr-m"><small>ثمار اليوم</small><b dir="ltr">${T.dn} / ${T.tot}</b></div><i class="tr-bar tr-bf"><b style="width:${T.t*100}%"></b></i>
+   <div class="tr-m"><small>نضارة الأوراق</small><b dir="ltr">${Math.round(T.h*100)}%</b></div><i class="tr-bar"><b style="width:${T.h*100}%"></b></i></div></section>`}
 function treeCard(){const T=treeState();
   const title=treeTitle(T);
   const need=[2,5,10][T.st],left=T.st<3?need-T.g:0;

@@ -1,12 +1,13 @@
 /* ---------- screens: wudu / salat step by step, like the umrah guide; with khushu tabs (SLH / WDH) ---------- */
 function viewGuide(k){const G=(GUIDES[k][LANG]||GUIDES[k].ar),n=G.steps.length;S.gStep=S.gStep||{};const i=Math.max(0,Math.min(n-1,S.gStep[k]||0)),x=G.steps[i],dir=LANG==='ar'||LANG==='ur'?'rtl':'ltr';
-  const HD=k==='salat'?SLH:k==='wudu'?WDH:null,H=HD?(HD[LANG]||HD.ar):null,px=k==='salat'?'sl':'wd';S.gTab=S.gTab||{};if(S.slTab&&!S.gTab.salat)S.gTab.salat=S.slTab;const W=k==='wudu',TBS=W?['steps','inner']:['prep','steps','after'];let tb=H?(S.gTab[k]||TBS[0]):'steps';if(!TBS.includes(tb))tb=TBS[0];
-  const tabs=H?`<div class="rtabs sl-tabs${W?' sl-t2':' sl-t3'}" role="tablist">${TBS.map((t,j)=>`<button role="tab" class="notr ${tb===t?'on':''}" aria-selected="${tb===t}" data-sltab="${k}:${t}" dir="${dir}">${H.tabs[j]}</button>`).join('')}</div>`:'';
+  const HD=k==='salat'?SLH:k==='wudu'?WDH:null,H=HD?(HD[LANG]||HD.ar):null,px=k==='salat'?'sl':'wd';S.gTab=S.gTab||{};if(S.slTab&&!S.gTab.salat)S.gTab.salat=S.slTab;const W=k==='wudu',TBS=W?['steps','inner']:['prep','steps','after','kh'];let tb=H?(S.gTab[k]||TBS[0]):'steps';if(!TBS.includes(tb))tb=TBS[0];
+  const tabs=H?`<div class="rtabs sl-tabs${W?' sl-t2':' sl-t4'}" role="tablist">${TBS.map((t,j)=>`<button role="tab" class="notr ${tb===t?'on':''}" aria-selected="${tb===t}" data-sltab="${k}:${t}" dir="${dir}">${H.tabs[j]}</button>`).join('')}</div>`:'';
   const img=im=>im&&IL_IMG.has(im)?ilSvg(im,'sl-img'):'';
   const card=(t,b,ex,im)=>`<article class="box sl-c tts-s">${img(im)}<div class="sl-cb"><h3 class="notr" dir="${dir}">${t}</h3><p class="notr" dir="${dir}">${b}</p>${ex||''}</div></article>`;
   const arBox=(t,a,m)=>`<div class="sl-nur"><b class="notr" dir="${dir}">${t}</b><p class="notr ar-q" dir="rtl" lang="ar">${a}</p>${m?`<p class="notr sl-m" dir="${dir}">${m}</p>`:''}</div>`;
   const src=H?`<p class="meta notr sl-src" dir="${dir}">${H.src}</p>`:'';
   if(W&&tb==='inner')return wdInner(H,tabs,src,dir,arBox);
+  if(!W&&tb==='kh')return `<section class="um gd sl sl-kh">${tabs}${khBody()}</section>`;
   /* «بوابة الحضور»: only «الصلاة لقاء» — you have an appointment with your Lord — then the guided gate itself */
   if(H&&tb==='prep')return `<section class="um gd sl">${tabs}${card(H.prep[0][0],H.prep[0][1],'',px+'p1')}
    <button class="bw-entry" data-go="bawwaba"><b>ادخل بوابة الحضور</b><small>دقيقتان قبل التكبير: المفاتيح الثلاثة ودعاء النور مع التنفّس</small></button>
