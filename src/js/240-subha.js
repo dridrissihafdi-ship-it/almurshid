@@ -15,7 +15,7 @@ function sbFrac(d,c){return d.n?Math.min(c/d.n,1):((c%99)/99)}
 function sbStage(d,c){const f=sbFrac(d,c);return f>=1?4:1+Math.min(2,Math.floor(f*3))}
 const sbZoomK=(d,c)=>{const f=sbFrac(d,c);return f>=1?0:Math.round(((f*3)%1)*33)};
 function viewSubha(){const B=sb(),i=B.cur,d=B.list[i]||{t:'',n:0},c=sbCount(i),stg=sbStage(d,c),k=c%33===0&&c>0?33:c%33,P=TSB_PH[(stg-1)%3]||TSB_PH[0],done=stg===4;
-  const chips=`<button class="sbx-after" data-tsbgo="1">التسبيح بعد الصلاة<small>33 · 33 · 33 · 1</small></button>`+B.list.map((x,q)=>`<button class="${q===i?'on':''} notr" dir="rtl" data-sbpick="${q}">${esc(x.t)}<small dir="ltr">${sbCount(q)}${x.n?' / '+x.n:''}</small></button>`).join('');
+  const chips=`<button class="sbt-add" data-sbadd="1" aria-label="${esc(Tx('أضف ذكرًا'))}">+</button><button class="sbx-after" data-tsbgo="1">التسبيح بعد الصلاة<small>33 · 33 · 33 · 1</small></button>`+B.list.map((x,q)=>`<button class="${q===i?'on':''} notr" dir="rtl" data-sbpick="${q}">${esc(x.t)}<small dir="ltr">${sbCount(q)}${x.n?' / '+x.n:''}</small></button>`).join('');
   setTimeout(()=>{const on=document.querySelector('.sbx-chips .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'})},0);
   const beads=Array.from({length:33},(_,j)=>{const [x,y]=tsbBeadXY(j,k);return `<g class="tsb-bd" style="transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px)"><circle r="5.6" fill="${done?'#F6E2A8':P.bd}"/></g>`}).join('');
   const dust=Array.from({length:12},(_,q)=>`<i style="--x:${(q*37)%100}%;--d:${7+(q*5)%9}s;--s:${-(q*1.7).toFixed(1)}s;--z:${2+(q%3)*2}px"></i>`).join('');
@@ -52,3 +52,27 @@ function sbTick(){const B=sb(),i=B.cur,d=B.list[i];if(!d)return;const T=B.day[TO
   const ch=document.querySelector('[data-sbpick="'+i+'"] small');if(ch)ch.textContent=c+(d.n?' / '+d.n:'')}
 document.addEventListener('click',e=>{if(screen!=='subha')return;const f=e.target.closest('#sbx');if(!f)return;
   if(e.target.closest('button,a,input,label,.sbx-panel,.sbx-chips'))return;e.stopPropagation();sndInit();sbTick()},true);
+/* a long press (about half a second, without sliding) on a dhikr chip opens its editing; the click that follows is swallowed */
+let lpT=null,lpDone=false,lpXY=null;
+function lpOn(sel,fn){document.addEventListener('pointerdown',e=>{const c=e.target.closest(sel);if(!c)return;lpDone=false;clearTimeout(lpT);lpXY=[e.clientX,e.clientY];
+  lpT=setTimeout(()=>{lpDone=true;try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}fn(c)},550)},true);
+  document.addEventListener('contextmenu',e=>{if(e.target.closest(sel))e.preventDefault()},true)}
+document.addEventListener('pointermove',e=>{if(lpXY&&Math.abs(e.clientX-lpXY[0])+Math.abs(e.clientY-lpXY[1])>12)clearTimeout(lpT)},true);
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{clearTimeout(lpT);lpXY=null},true));
+document.addEventListener('click',e=>{if(lpDone){lpDone=false;if(e.target.closest('.sbx-chips')){e.stopPropagation();e.preventDefault()}}},true);
+/* editing one dhikr of the counting subha (or adding one): its words, its number with − / +, a reset, a delete */
+function sbEditOne(i){const B=sb(),add=i==null,d=add?{t:'',n:33}:B.list[i];
+  sheetOpen(`<div class="bs-top"><h2>${add?'أضف ذكرًا':'تعديل الذكر'}</h2></div><div class="sbt-ed">
+   <label for="sbeX">الذكر</label><input type="text" id="sbeX" dir="rtl" value="${esc(d.t)}" placeholder="مثال: سبحان الله وبحمده">
+   <label for="sbeN">العدد المطلوب (اتركه 0 بلا حدّ)</label><div class="sbt-mm"><button class="btn" data-sben="-1" aria-label="ناقص واحد">−</button><input type="number" id="sbeN" min="0" inputmode="numeric" dir="ltr" value="${d.n||0}"><button class="btn" data-sben="1" aria-label="زائد واحد">+</button></div>
+   <div class="sbe-q">${[33,99,100,1000].map(n=>`<button class="btn small" data-sbeq="${n}" dir="ltr">${n}</button>`).join('')}</div>
+   <div class="btns"><button class="btn ok" data-sbesave="${add?'n':i}">${add?'أضف':'حفظ'}</button>${add?'':`<button class="btn" data-sberz="${i}"${sbCount(i)?'':' disabled'}>إعادة من 0</button><button class="btn dl-del" data-sbedel="${i}"${B.list.length>1?'':' disabled'}>حذف</button>`}</div></div>`);
+  if(add)setTimeout(()=>{const x=document.getElementById('sbeX');if(x)x.focus()},250)}
+lpOn('#sbx [data-sbpick]',c=>sbEditOne(+c.dataset.sbpick));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sben],[data-sbeq],[data-sbesave],[data-sberz],[data-sbedel]');if(!b)return;e.stopPropagation();const d=b.dataset,B=sb(),N=document.getElementById('sbeN');
+  if(d.sben){if(N)N.value=Math.max(0,(parseInt(N.value,10)||0)+(+d.sben));return}
+  if(d.sbeq){if(N)N.value=d.sbeq;return}
+  if(d.sbesave){const t=((document.getElementById('sbeX')||{}).value||'').trim(),n=Math.max(0,parseInt(N&&N.value,10)||0);if(!t)return;
+    if(d.sbesave==='n'){B.list.push({t,n});B.cur=B.list.length-1}else{const x=B.list[+d.sbesave];x.t=t;x.n=n}save();sheetClose();render();return}
+  if(d.sberz!==undefined){delete B.day[TODAY][+d.sberz];save();sheetClose();render();return}
+  if(d.sbedel!==undefined){const k=+d.sbedel;if(B.list.length<2)return;B.list.splice(k,1);const T=B.day[TODAY],M={};Object.keys(T).forEach(x=>{x=+x;if(x<k)M[x]=T[x];else if(x>k)M[x-1]=T[x]});B.day[TODAY]=M;if(B.cur>k)B.cur--;B.cur=Math.min(B.cur,B.list.length-1);save();sheetClose();render()}},true);

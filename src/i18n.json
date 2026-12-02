@@ -3735,5 +3735,11 @@
 "المدة بالدقائق":["Duration in minutes","Durée en minutes","Duración en minutos","Длительность в минутах","دورانیہ منٹوں میں"],
 "إعادة من البداية":["Start over","Recommencer","Empezar de nuevo","Начать заново","شروع سے دوبارہ"],
 "تذكر كل ذكر مدة تختارها، دون عدّ":["Repeat each dhikr for a time you choose, without counting","Répète chaque dhikr le temps que tu choisis, sans compter","Repite cada dhikr el tiempo que elijas, sin contar","Повторяй каждый зикр выбранное время, не считая","ہر ذکر اپنی پسند کے وقت تک، گنے بغیر"],
-"مثال: سبحان الله وبحمده":["e.g. Subhan Allah wa bihamdih","ex. : Subhân Allâh wa bihamdih","ej.: Subhan Allah wa bihamdih","напр.: Субхан Аллах ва бихамдихи","مثال: سبحان اللہ وبحمدہ"]
+"مثال: سبحان الله وبحمده":["e.g. Subhan Allah wa bihamdih","ex. : Subhân Allâh wa bihamdih","ej.: Subhan Allah wa bihamdih","напр.: Субхан Аллах ва бихамдихи","مثال: سبحان اللہ وبحمدہ"],
+"تعديل هذا الذكر":["Edit this dhikr","Modifier ce dhikr","Editar este dhikr","Изменить этот зикр","اس ذکر میں ترمیم"],
+"ابدأ كل الأذكار من البداية":["Restart all adhkar","Recommencer tous les adhkar","Reiniciar todos los adhkar","Начать все зикры заново","تمام اذکار شروع سے"],
+"ناقص واحد":["Minus one","Moins un","Menos uno","Минус один","ایک کم"],
+"زائد واحد":["Plus one","Plus un","Más uno","Плюс один","ایک زیادہ"],
+"إعادة من 0":["Reset to 0","Remettre à 0","Reiniciar a 0","Сбросить до 0","0 سے دوبارہ"],
+"المس الشاشة للبدء أو الإيقاف المؤقت. اضغط مطولًا على أي ذكر لتعديل نصه أو مدته أو حذفه. عند انتهاء الوقت يصدر تنبيه وتنتقل إلى الذكر التالي.":["Touch the screen to start or pause. Long-press any dhikr to edit its words or duration, or delete it. When the time is up, a chime sounds and you move to the next dhikr.","Touche l’écran pour commencer ou faire une pause. Appui long sur un dhikr pour modifier son texte ou sa durée, ou le supprimer. À la fin du temps, un signal retentit et tu passes au dhikr suivant.","Toca la pantalla para empezar o pausar. Mantén pulsado un dhikr para editar su texto o duración, o borrarlo. Al terminar el tiempo suena un aviso y pasas al siguiente dhikr.","Коснись экрана, чтобы начать или поставить на паузу. Удерживай зикр, чтобы изменить текст или длительность либо удалить его. Когда время истечёт, прозвучит сигнал и начнётся следующий зикр.","شروع یا وقفے کے لیے اسکرین چھوئیں۔ کسی ذکر کا متن یا دورانیہ بدلنے یا اسے حذف کرنے کے لیے دیر تک دبائیں۔ وقت ختم ہونے پر اطلاع آئے گی اور اگلا ذکر شروع ہوگا۔"]
 }

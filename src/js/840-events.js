@@ -145,7 +145,7 @@ document.addEventListener('click',e=>{
   if(d.sbmore){sbMore();return}
   if(d.sbtap){sndInit();sbTick();return}
   if(d.sbpick!==undefined){sb().cur=+d.sbpick;sbReset=false;save();return render()}
-  if(d.sbadd){sbAdd=!sbAdd;render();if(sbAdd)setTimeout(()=>{const t=document.getElementById('sbT');t&&t.focus()},50);return}
+  if(d.sbadd){setTimeout(()=>sbEditOne(null),d.bsx!==undefined?260:0);return}
   if(d.sbcancel){sbAdd=false;return render()}
   if(d.sbsave){const t=(document.getElementById('sbT').value||'').trim(),n=Math.max(0,parseInt(document.getElementById('sbN').value,10)||0);if(!t)return;const B=sb();B.list.push({t,n});B.cur=B.list.length-1;sbAdd=false;save();return render()}
   if(d.sbundo){const B=sb(),T=B.day[TODAY];if(T[B.cur])T[B.cur]--;save();return render()}
