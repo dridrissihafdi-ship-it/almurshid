@@ -140,10 +140,12 @@ function bwChimes(){if(BWC)return BWC;try{BWC={i:new Audio(chimeWav([523.25],0,2
 function bwChime(k){if(!bwVoiceOn())return;const a=bwChimes()[k];if(!a)return;try{a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 /* called inside the tap on «ابدأ»: iPhone lets sound and speech start only from a touch */
 function bwUnlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  /* the voice player itself is opened inside the touch too, with a silent sound, so the first recording is allowed to play */
+  try{if(!BWA.src||BWA.paused){const z=bwSilent();BWA.src=z;const p=BWA.play();if(p&&p.then)p.then(()=>{if(BWA.src===z)BWA.pause()}).catch(()=>{})}}catch(e){}
   Object.values(bwChimes()).forEach(a=>{a.muted=true;const p=a.play();if(p&&p.then)p.then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})});
   /* iPhone opens speech only from a touch: a near-silent utterance inside the tap, never cancelled */
   try{if(TTS_OK){speechSynthesis.getVoices();const u=new SpeechSynthesisUtterance('،');u.volume=0;u.rate=2;u.lang='ar-SA';bwUnl=true;u.onend=u.onerror=()=>{bwUnl=false};setTimeout(()=>{bwUnl=false},1500);speechSynthesis.speak(u)}}catch(e){}}
-let bwUnl=false,bwCxl=0;
+let bwUnl=false,bwCxl=0,bwZ=null;const bwSilent=()=>bwZ||(bwZ=chimeWav([440],0,.15,0,true));
 /* Safari drops an utterance spoken right after cancel(): cancel only what is really speaking, and wait a moment after it */
 function bwCancel(){if(!TTS_OK||bwUnl)return;try{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();bwCxl=performance.now()}}catch(e){}}
 function bwTts(text,lg,cb){if(!TTS_OK){setTimeout(cb,Math.min(6000,600+text.length*40));return}
@@ -155,8 +157,16 @@ function bwTts(text,lg,cb){if(!TTS_OK){setTimeout(cb,Math.min(6000,600+text.leng
 function bwPlay(it,cb){const tk=bwTok,sub=++bwSub,ok=()=>{if(tk===bwTok&&sub===bwSub){bwCur=null;cb()}};bwCur={it,cb,au:false};
   const lg=it.lg||LANG,src=it.au||bwSrc(it.id,lg);
   const say=()=>{if(sub!==bwSub)return;bwCur.au=false;if(it.t)bwTts(it.t,lg,ok);else bwWait(it.w||1000,ok)};
-  if(!src)return say();let bad=false;const fail=()=>{if(bad)return;bad=true;if(it.id&&!it.au)bwMiss.add(lg+it.id);say()};
-  bwCur.au=true;BWA.onended=ok;BWA.onerror=fail;BWA.src=src;try{BWA.currentTime=0}catch(e){}const p=BWA.play();if(p&&p.catch)p.catch(fail)}
+  if(!src)return say();
+  /* a recorded clip is never replaced by the phone's voice: if the phone blocks the sound, it starts at the next touch;
+     if the file fails, it is tried once more, then its time passes in silence */
+  let tries=0,done=false;const quiet=()=>{if(done||sub!==bwSub)return;done=true;bwCur.au=false;bwWait(it.w||Math.max(2500,(it.t||'').length*90),ok)};
+  const fail=e=>{if(done||sub!==bwSub)return;if(e&&e.name==='NotAllowedError'){bwArm();return}if(++tries<2){setTimeout(()=>{if(sub!==bwSub)return;try{BWA.load()}catch(x){}const q=BWA.play();if(q&&q.catch)q.catch(fail)},500);return}quiet()};
+  bwCur.au=true;BWA.onended=()=>{done=true;ok()};BWA.onerror=()=>fail();BWA.src=src;try{BWA.currentTime=0}catch(e){}const p=BWA.play();if(p&&p.catch)p.catch(fail)}
+/* the phone refused to start the sound without a touch: the next touch anywhere starts it */
+let bwArmed=false;function bwArm(){if(bwArmed)return;bwArmed=true;const go=()=>{bwArmed=false;document.removeEventListener('pointerdown',go,true);if(bwCur&&bwCur.au&&BWA.paused&&!bwPause){const q=BWA.play();if(q&&q.catch)q.catch(()=>{});
+  /* this touch only starts the sound: it must not also pause the session */
+  const sw=e=>{e.stopPropagation();e.preventDefault();window.removeEventListener('click',sw,true)};window.addEventListener('click',sw,true);setTimeout(()=>window.removeEventListener('click',sw,true),800)}};document.addEventListener('pointerdown',go,true)}
 function bwWait(ms,cb){const tk=bwTok;let acc=0,last=performance.now();const f=now=>{if(tk!==bwTok||screen!=='bawwaba')return;if(!bwPause)acc+=now-last;last=now;if(acc>=ms)return cb();requestAnimationFrame(f)};requestAnimationFrame(f)}
 function bwSeq(list,cb){let i=0;const nx=()=>{if(i>=list.length)return cb&&cb();const it=list[i++];if(!it)return nx();if(typeof it==='number')return bwWait(it,nx);if(typeof it==='function'){it();return nx()}bwPlay(it,nx)};nx()}
 function bwVoStop(){bwTok++;bwSub++;bwCur=null;try{BWA.onended=BWA.onerror=BWA.ontimeupdate=null;BWA.pause()}catch(e){}bwCancel()}
