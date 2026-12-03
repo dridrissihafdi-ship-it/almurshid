@@ -2147,6 +2147,37 @@ html[data-scr=subhat] nav.tabs{display:none}
 .rm-rec{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:4px 0;width:100%;max-width:400px;direction:ltr}.rm-rec button{aspect-ratio:1;border-radius:50%;border:1px solid var(--acc,#c9a227);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:0}.rm-rec button.on{background:var(--acc,#c9a227);color:#fff}
 .rm-tq{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:6px}.rm-tq li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;background:var(--chip,rgba(127,127,127,.12))}.rm-tq b{font-size:17px}.rm-tq span{color:var(--muted);font-size:13px;flex:none}
 .rm-h .rm-t{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline;justify-content:center}.rm-h .rm-t b{display:inline;font-size:15px}
+/* ramadan v3 */
+.rm-hero{position:relative;border-radius:20px;overflow:hidden;margin:0 0 12px;min-height:230px;isolation:isolate}.rm-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.rm-hero-in{display:grid;justify-items:center;gap:4px;padding:18px 16px 14px;text-align:center;color:#fff;background:linear-gradient(180deg,rgba(12,9,24,.15),rgba(12,9,24,.82) 70%)}
+.rm-hero .rm-h{display:grid;justify-items:center;gap:4px;background:none;border:0;padding:0;color:#fff}.rm-hero .meta,.rm-hero .rm-t{color:rgba(255,255,255,.82)}.rm-hero .rm-t b,.rm-hero .rm-cdn{color:#F6DFA0}
+.rm-hero .rm-adj{border-top-color:rgba(255,255,255,.2)}.rm-hero .rm-adjb button{color:#fff;border-color:rgba(255,255,255,.35)}.rm-hero .rm-adjb button.on{background:#c9a227;border-color:#c9a227}
+.rm-moon{width:56px;height:56px;filter:drop-shadow(0 0 14px rgba(246,223,160,.65))}.rm-mn-d{fill:rgba(255,255,255,.13)}.rm-mn-l{fill:#F6DFA0}
+.rm-ring{position:relative;flex:none;width:38px;height:38px;display:grid;place-items:center}.rm-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}.rm-rg-t{fill:none;stroke:rgba(127,127,127,.25);stroke-width:4}.rm-rg-a{fill:none;stroke:var(--acc,#c9a227);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .5s}.rm-ring b{font-size:13px}
+.rm-now{display:grid;gap:4px;padding:12px 14px;margin:0 0 10px;border-radius:14px;background:linear-gradient(135deg,rgba(201,162,39,.16),rgba(201,162,39,.04));border:1px solid rgba(201,162,39,.4)}.rm-now-k{font-size:12px;color:var(--acc,#c9a227);font-weight:700;letter-spacing:.02em}.rm-now>b{font-size:18px}.rm-now p{margin:0;line-height:1.8}.rm-now .btn{justify-self:start}
+.rm-grp{margin:0 0 8px;border:1px solid var(--line,rgba(127,127,127,.22));border-radius:14px;background:var(--card);overflow:hidden}.rm-grp>summary{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;list-style:none}.rm-grp>summary::-webkit-details-marker{display:none}
+.rm-grp>summary b{flex:1}.rm-grp>summary em{font-style:normal;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--acc,#c9a227);color:#fff}.rm-gc{font-size:13px;color:var(--muted)}.rm-gc.ok{color:var(--acc,#c9a227);font-weight:700}.rm-grp>.box{border:0;border-radius:0;margin:0;border-top:1px solid var(--line,rgba(127,127,127,.18))}
+.rm-more{margin-top:6px}.rm-more>summary{cursor:pointer;color:var(--acc,#c9a227);font-weight:600;font-size:14px}.rm-more[open]>summary{margin-bottom:6px}
+.rm-aud-tag{font-size:12px;color:var(--acc,#c9a227);align-self:center}
+.rm-up .hq-bar b{animation:rmBar 1.3s cubic-bezier(.2,.8,.2,1)}@keyframes rmBar{from{width:var(--from)}}
+.rm-up .hq-glow{animation:rmGlow 1.6s ease-out}@keyframes rmGlow{0%{filter:brightness(2.4) saturate(1.4)}100%{filter:none}}
+.rm-up .hq-gl i,.rm-up .hq-n.done i,.rm-up .hq-n.tanwir i{animation:rmSpark 1.4s ease-out}@keyframes rmSpark{0%{filter:brightness(3) drop-shadow(0 0 10px #ffd76a)}100%{filter:none}}
+.rm-tw{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(8,6,16,.72);backdrop-filter:blur(3px);animation:rmFade .4s ease}.rm-tw-in{width:min(420px,100%);border-radius:22px;overflow:hidden;background:var(--card,#1d1626);text-align:center;padding-bottom:16px;display:grid;gap:8px}.rm-tw-in img{width:100%;aspect-ratio:16/10;object-fit:cover}.rm-tw-in h2{margin:6px 16px 0}.rm-tw-in p{margin:0 18px;line-height:1.8}.rm-tw-in small{color:var(--muted)}.rm-tw-in .btns{justify-content:center}
+@keyframes rmFade{from{opacity:0}}
+.rm-fs{position:fixed;inset:0;z-index:80;display:grid;grid-template-rows:auto 1fr auto;color:#fff;animation:rmFade .35s ease;touch-action:pan-y}.rm-fs-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:rmKb 40s ease-in-out infinite alternate}.rm-fs-sh{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,6,16,.55),rgba(8,6,16,.35) 35%,rgba(8,6,16,.85))}
+@keyframes rmKb{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+.rm-fs-top{display:flex;align-items:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 16px 10px}.rm-fs-top b{flex:1;text-align:center;font-size:17px}.rm-fs-top button,.rm-fs-sp{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);color:#fff;font-size:17px;cursor:pointer}.rm-fs-sp{border:0;background:none}
+.rm-fs-c{display:grid;align-content:center;justify-items:center;gap:14px;padding:0 26px;text-align:center}.rm-fs-c p{margin:0;font-size:22px;line-height:1.9;text-shadow:0 2px 14px rgba(0,0,0,.7);animation:rmFade .5s ease}.rm-fs-n{font-size:13px;color:#F6DFA0}
+.rm-fs-b{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px max(20px,env(safe-area-inset-bottom))}.rm-fs-b>button{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.3);color:#fff;font-size:26px;cursor:pointer}.rm-fs-b>button:disabled{opacity:.3}
+.rm-fs-d{display:flex;gap:6px}.rm-fs-d i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}.rm-fs-d i.on{background:#F6DFA0;width:22px;border-radius:99px}
+.rm-lvc{width:100%;max-width:360px;display:block;margin:4px 0 8px}.rm-lvc line{stroke:rgba(127,127,127,.18)}.rm-lvc rect{fill:color-mix(in srgb,var(--acc,#c9a227) 65%,transparent)}.rm-lvc rect.hi{fill:var(--acc,#c9a227)}.rm-lvc rect.nil{fill:rgba(127,127,127,.25)}.rm-lvc text{font-size:10px;fill:var(--muted,#888)}
+.rm-rep{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:8px}.rm-rep li{display:grid;grid-template-columns:1fr 80px 44px;gap:8px;align-items:center;font-size:14px}.rm-rep b{text-align:end;font-size:13px}.rm-rb{display:block;height:8px;border-radius:99px;background:var(--chip,rgba(127,127,127,.2));overflow:hidden}.rm-rb i{display:block;height:100%;background:var(--acc,#c9a227);border-radius:99px}
+.rm-eid{display:grid;gap:6px;text-align:center;border-color:var(--acc,#c9a227)}.rm-eid b{font-size:22px}
+.rm-adm{display:grid;gap:8px;margin:8px 0}.rm-adm label{display:grid;gap:4px}
+/* Ramadan's colours over «أعمال اليوم» while the mode is on */
+html[data-rm="1"][data-scr=aamal] body::before{content:"";position:fixed;inset:0 0 auto 0;height:220px;z-index:0;pointer-events:none;opacity:.9;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120'%3E%3Cg fill='none' stroke='%23d9b44a' stroke-opacity='.55' stroke-width='1.4'%3E%3Cpath d='M40 0v24M360 0v34M200 0v14'/%3E%3Cpath d='M30 24h20l4 8-4 30H30l-4-30z'/%3E%3Cpath d='M34 62l6 8 6-8'/%3E%3Cpath d='M350 34h20l4 8-4 30h-20l-4-30z'/%3E%3Cpath d='M354 72l6 8 6-8'/%3E%3Cpath d='M214 22a14 14 0 1 1-10-14 11 11 0 1 0 10 14z'/%3E%3C/g%3E%3Cg fill='%23f3d27a' fill-opacity='.35'%3E%3Ccircle cx='40' cy='44' r='5'/%3E%3Ccircle cx='360' cy='54' r='5'/%3E%3C/g%3E%3C/svg%3E") top center/min(520px,100%) auto no-repeat,radial-gradient(120% 100% at 50% 0,rgba(201,162,39,.2),transparent 70%)}
+html[data-rm="1"][data-scr=aamal] #app{position:relative;z-index:1}
 /* «معركة اليوم» */
 .mk-lvh{text-align:center;margin:4px 0 10px}.mk-lvh h3{margin:2px 0;font-size:22px}.mk-k{margin:0;color:var(--muted);font-size:13px}
 .mk-v{font-family:var(--f-verse);font-size:19px;line-height:1.9;color:var(--red);margin:6px 0 0}
@@ -2959,7 +2990,7 @@ function viewAdmin(){
    <p class="ab-g">التواصل مع السالكين</p>
    <div class="acc-card">${acc('ad-push','bell','إشعار على هواتف المستعملين',pushB)}${acc('ad-ann','megaphone','رسالة في الصفحة الرئيسية',annB,A.on?'منشورة':'غير منشورة')}</div>
    <p class="ab-g">المحتوى</p>
-   <div class="acc-card">${acc('ad-edit','font','محرّر المحتوى والتصميم',edAdminBlock(),ED?'مفعّل':'')}${acc('ad-ser','list','السلاسل الصوتية والمرئية',adSerBlock(),String((CONTENT.series||[]).length))}${acc('ad-extra','list','أعمال مقترحة من الإدارة',extraB,String(X.length))}${acc('ad-upd','code','تحديث التطبيق نفسه',updB)}</div>`;
+   <div class="acc-card">${acc('ad-rm','list','بداية رمضان',rmAdminBlock(),CONTENT.rm&&CONTENT.rm.s?CONTENT.rm.s:'')}${acc('ad-edit','font','محرّر المحتوى والتصميم',edAdminBlock(),ED?'مفعّل':'')}${acc('ad-ser','list','السلاسل الصوتية والمرئية',adSerBlock(),String((CONTENT.series||[]).length))}${acc('ad-extra','list','أعمال مقترحة من الإدارة',extraB,String(X.length))}${acc('ad-upd','code','تحديث التطبيق نفسه',updB)}</div>`;
 }
 
 /* short action words become icons (label kept for screen readers and as a tooltip) */
@@ -6000,7 +6031,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-03 21:28';
+const APP_VER='2026-12-03 22:23';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -7889,14 +7920,17 @@ const rmDet=(t,b)=>`<details class="rm-det"><summary>${t}</summary><div>${b}</di
 function rmHj(dt){const x=new Date(dt.getTime()-(rmS().adj||0)*864e5);try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(x).map(q=>[q.type,q.value]));return{y:parseInt(p.year,10),m:+p.month,d:+p.day}}catch(e){return{y:0,m:0,d:0}}}
 const rmD=t=>new Date(t+'T12:00:00'),rmDiff=(a,b)=>Math.round((rmD(b)-rmD(a))/864e5);
 /* the Ramadan that contains this date, or the next one: {s:first day, e:last day} */
-function rmRange(from){const h=rmHj(rmD(from));let st=null;
+function rmRangeU(from){const h=rmHj(rmD(from));let st=null;
   if(h.m===9)st=addDays(from,1-h.d);else for(let i=1;i<400;i++){const t=addDays(from,i),q=rmHj(rmD(t));if(q.m===9){st=addDays(t,1-q.d);break}}
   if(!st)return null;let e=addDays(st,29);if(rmHj(rmD(addDays(st,29))).m!==9)e=addDays(st,28);return{s:st,e}}
 /* the last Ramadan that has begun (the current one, or the one before) */
 function rmPrev(){for(let i=0;i<400;i++){const t=addDays(TODAY,-i);if(rmHj(rmD(t)).m===9)return rmRange(t)}return null}
 const rmDays=n=>n===1?'يوم':n===2?'يومان':n<=10?'أيام':'يومًا';
 const rmFmt=t=>{try{return rmD(t).toLocaleDateString(LOC[LANG]||'ar',{weekday:'long',day:'numeric',month:'long'})}catch(e){return t}};
-function rmAdj(){const a=rmS().adj||0;return `<div class="rm-adj"><span class="meta">بداية الشهر في بلدك</span><div class="rm-adjb">${[[-1,'قبل أم القرى بيوم'],[0,'حسب أم القرى'],[1,'بعد أم القرى بيوم']].map(([v,t])=>`<button class="${a===v?'on':''}" data-rmadj="${v}">${t}</button>`).join('')}</div></div>`}
+/* the admin may fix the start (and the end) of Ramadan for everyone (content/main → rm); otherwise Umm al-Qura with the seeker's own shift */
+function rmAdm(){const A=(typeof CONTENT!=='undefined'&&CONTENT&&CONTENT.rm)||null;if(!A||!/^\d{4}-\d\d-\d\d$/.test(A.s||''))return null;const e=/^\d{4}-\d\d-\d\d$/.test(A.e||'')&&rmDiff(A.s,A.e)>=27&&rmDiff(A.s,A.e)<=29?A.e:(()=>{const U=rmRangeU(addDays(A.s,-2));return U&&Math.abs(rmDiff(A.s,U.s))<=3?addDays(A.s,rmDiff(U.s,U.e)):addDays(A.s,29)})();return{s:A.s,e}}
+function rmRange(from){const A=rmAdm();if(A&&from>=A.s&&from<=A.e)return{s:A.s,e:A.e,off:1};const R=rmRangeU(from);if(R&&A&&Math.abs(rmDiff(A.s,R.s))<=3&&from<=A.e)return{s:A.s,e:A.e,off:1};return R}
+function rmAdj(){if(rmAdm())return `<p class="meta rm-adj">بداية الشهر محددة من إدارة التطبيق.</p>`;const a=rmS().adj||0;return `<div class="rm-adj"><span class="meta">بداية الشهر في بلدك</span><div class="rm-adjb">${[[-1,'قبل أم القرى بيوم'],[0,'حسب أم القرى'],[1,'بعد أم القرى بيوم']].map(([v,t])=>`<button class="${a===v?'on':''}" data-rmadj="${v}">${t}</button>`).join('')}</div></div>`}
 /* the Ramadan days are sent with the reminders, so the server knows when to remind of suhoor, the iftar du'a and the odd nights */
 function rmPush(){try{const R=rmRange(TODAY);return R?{s:R.s,e:R.e}:null}catch(e){return null}}
 /* where the month stands today: {R:range, inR, n:day of Ramadan, toR:days left before it} */
@@ -7949,8 +7983,9 @@ function rmHeart(lv){const P=[.05,.12,.24,.38,.5,.62,.74,.87,1][lv+1],shut=g=>lv
     if(!c)st+=`<i style="left:${ix}%;top:${iy}%;opacity:${lv<0?.9:.75}"></i>`;else gl+=`<i style="left:${ix}%;top:${iy}%;opacity:${Math.min(1,.4+lv*.09).toFixed(2)}"></i>`;
     nd+=`<span class="hq-n ${c?(lv>=3?'done':'tanwir'):''}" style="left:${lx}%;top:${ly}%"><i></i><b>${g.name}</b><small>${c?'صائمة':'مفتوحة'}</small></span>`});
   return `<div class="hq rm-hq${lv>=4?' shield':''}" style="--p:${P}" role="img" aria-label="${esc(Tx('حالة القلب'))}"><div class="hq-glow"></div><img class="hq-rays" src="rays.webp" alt="" aria-hidden="true"><div class="hq-h"><img src="heart.webp" alt="" aria-hidden="true"><div class="hq-dark"></div><div class="hq-st">${st}</div><div class="hq-gl">${gl}</div></div>${nd}</div>`}
-function rmRuh(){const {R,inR,n}=rmNow(),lv=rmLvl(),td=(rmS().lvh||{})[TODAY],sg=inR?rmStage(n):-1;
-  const heart=`<div class="box pad heart-box rm-heart"><div class="rm-lvt">${lv<0?'<b>لم تحدد مستواك بعد</b>':`<span>المستوى</span> <b dir="ltr">${lv+1}</b> · <b>${RM_LV[lv][0]}</b>`}</div>${rmHeart(lv)}
+let rmPrevLv=null;
+function rmRuh(){const {R,inR,n}=rmNow(),lv=rmLvl(),td=(rmS().lvh||{})[TODAY],sg=inR?rmStage(n):-1,up=rmPrevLv!=null&&lv>rmPrevLv,from=rmPrevLv==null||rmPrevLv<0?3:Math.round((rmPrevLv+1)/8*100);rmPrevLv=lv;
+  const heart=`<div class="box pad heart-box rm-heart${up?' rm-up':''}" style="--from:${from}%"><div class="rm-lvt">${lv<0?'<b>لم تحدد مستواك بعد</b>':`<span>المستوى</span> <b dir="ltr">${lv+1}</b> · <b>${RM_LV[lv][0]}</b>`}</div>${rmHeart(lv)}
     <div class="hq-bar"><span>التقوى</span><i><b style="width:${lv<0?3:Math.round((lv+1)/8*100)}%"></b></i><em dir="ltr">${lv<0?0:lv+1}/8</em></div>
     <p class="heart-msg">${lv<0?'اختر المستوى الذي تعيشه، ليظهر أثره على قلبك.':RM_LV[lv][2]}</p>
     <p class="meta">${inR?'سجّل المستوى الذي عشته اليوم:':'اختر المستوى الذي تعيشه الآن:'}</p><div class="rm-rec">${RM_LV.map((x,i)=>`<button class="${(inR?td:lv)===i?'on':''}" data-rmrec="${i}" aria-label="${esc(Tx(x[0]))}" title="${esc(Tx(x[0]))}" dir="ltr">${i+1}</button>`).join('')}</div></div>`;
@@ -7961,8 +7996,8 @@ function rmRuh(){const {R,inR,n}=rmNow(),lv=rmLvl(),td=(rmS().lvh||{})[TODAY],sg
    <ol class="rm-lv">${RM_LV.map(([t,w,e],i)=>`<li class="${i===sg?'on':''}${inR&&i<sg?' done':''}"><div class="rm-lvb"><i dir="ltr">${i+1}</i><span><b>${t}</b><small class="rm-days"><span>الأيام</span> <span dir="ltr">${RM_PLAN[i][0]}–${RM_PLAN[i][1]}</span></small><small>${w}</small><small class="rm-le">${e}</small></span>${i===sg?'<em>اليوم</em>':''}</div></li>`).join('')}</ol>`;
   return heart+today+road+rmBox('صفات الصوم الروحي',`<p>يعلّمنا سيدنا عبد العزيز الدباغ هذه المستويات لنبلغ أقصى استفادة من صومنا.</p>${rmList(RM_SIFAT)}`,RM_IM.ruh)}
 /* ===== 3. after Ramadan ===== */
-function rmAfter(){
-  return `<div class="box pad rm-hd"><p>المقبول من رمضان من ثبت بعده. ابدأ بالتوجه إلى الله بقلب مفتوح، واستغفره من كل عيب أو نقص شاب صيامك.</p></div>`
+function rmAfter(){const {R,inR}=rmNow();
+  return rmReport(inR?R:rmPrev())+`<div class="box pad rm-hd"><p>المقبول من رمضان من ثبت بعده. ابدأ بالتوجه إلى الله بقلب مفتوح، واستغفره من كل عيب أو نقص شاب صيامك.</p></div>`
    +rmBox('يوم العيد: ركعتا التوبة','<p>صلِّ ركعتي توبة يوم العيد.</p>',RM_IM.after)
    +rmBox('صلاة الشكر','<p>أربع ركعات شكرًا لله على رحماته في الشهر المبارك.</p>','')
    +rmBox('السنن المكتسبة','<p>أحصِ السنن النبوية التي اكتسبتها، ورتّبها بعمل اليوم والليلة، وراقب قيامك بها يوميًا.</p><button class="btn small" data-go="duas">سنن الرسول ﷺ</button>','')
@@ -7973,11 +8008,13 @@ function rmAfter(){
 /* the screen: the month's state on top, then the three tabs */
 function viewRamadan(){S.gTab=S.gTab||{};let tb=S.gTab.ramadan||'fiqh';if(!RM_TABS.includes(tb))tb='fiqh';const {R,inR,n,toR}=rmNow();let pt=null;try{pt=ptDay()}catch(e){}
   const on=rmMode();
-  const head=!R?'':inR?`<div class="box pad rm-h"><b><span>رمضان</span> · <span>اليوم</span> <span dir="ltr">${n}</span></b>${pt?`<span class="rm-t"><span>السحور حتى</span> <b dir="ltr">${hm(pt.fajr)}</b> · <span>الإفطار</span> <b dir="ltr">${hm(pt.maghrib)}</b></span>`:''}${on?'<button class="btn small" data-go="aamal">أعمال رمضان في «أعمال اليوم»</button>':'<button class="btn small ok" data-go="aamal" data-rmmode="1">شغّل وضع رمضان</button>'}${rmAdj()}</div>`
+  const head0=!R?'':inR?`<div class="box pad rm-h"><b><span>رمضان</span> · <span>اليوم</span> <span dir="ltr">${n}</span></b>${pt?`<span class="rm-t"><span>السحور حتى</span> <b dir="ltr">${hm(pt.fajr)}</b> · <span>الإفطار</span> <b dir="ltr">${hm(pt.maghrib)}</b></span>`:''}${on?'<button class="btn small" data-go="aamal">أعمال رمضان في «أعمال اليوم»</button>':'<button class="btn small ok" data-go="aamal" data-rmmode="1">شغّل وضع رمضان</button>'}${rmAdj()}</div>`
     :`<div class="box pad rm-h rm-cd"><span class="meta">بقي على رمضان</span><b class="rm-cdn"><span dir="ltr">${toR}</span> <span>${rmDays(toR)}</span></b><span class="meta"><span>يبدأ تقريبًا</span> <span class="notr">${rmFmt(R.s)}</span></span><button class="btn small" data-rmpv="1">معاينة وضع رمضان</button>${rmAdj()}</div>`;
+  const head=!R?'':`<div class="rm-hero"><img src="il/rm_qadr.webp" alt="" aria-hidden="true"><div class="rm-hero-in">${rmMoon(inR?n/29.5:.035)}${head0.replace(/^<div class="box pad rm-h( rm-cd)?">/,'<div class="rm-h rm-cd">')}</div></div>`;
+  const rep=tb==='after'?'':rmEidReport();
   const tabs=`<div class="rtabs sl-tabs sl-t4" role="tablist">${RM_TABS.map((t,j)=>`<button role="tab" class="${tb===t?'on':''}" aria-selected="${tb===t}" data-rmtab="${t}">${RM_TL[j]}</button>`).join('')}</div>`;
   const src=`<p class="meta sl-src rm-src">المصادر: كتيّب رمضان، ونشرة أعمال رمضان، ونشرة الاعتكاف، ونشرة ليلة القدر، بإشراف الشيخ أحمد الدباغ.</p>`;
-  return `<section class="um gd sl rm">${head}${tabs}${tb==='ruh'?rmRuh():tb==='after'?rmAfter():rmFiqh()}${src}</section>`}
+  return `<section class="um gd sl rm">${head}${rep}${tabs}${tb==='ruh'?rmRuh():tb==='after'?rmAfter():rmFiqh()}${src}</section>`}
 /* ===== «وضع رمضان» in «أعمال اليوم»: offered when the month comes (or the night before), or previewed from the Ramadan screen ===== */
 function rmMode(){const {R,inR,toR}=rmNow(),r=rmS();return !!(r.pv||(R&&r.mode===R.s&&(inR||toR<=1)))}
 const RM_DAY=[{id:'r_tawba',t:'صلاة التوبة وصلاة الشكر',s:'ركعتان لكلٍّ منهما، صباحًا ومساءً: استغفارًا، وشكرًا لله على هذا الشهر'},
@@ -8015,20 +8052,21 @@ function rmAamal(){if(typeof aDate!=='undefined'&&aDate)return '';const {R,inR,n
     return `<div class="box pad rm-offer">${ilSvg(RM_IM.first,'sl-img')}<b>${inR?'رمضان مبارك، دخل شهر رمضان':'رمضان غدًا، والليلة أول لياليه'}</b><p>شغّل وضع رمضان لتظهر هنا أعمال الشهر: ما تفعله في أول ليلة، والأعمال اليومية، والتأملات القلبية، وبرنامج العشر الأواخر.</p><div class="btns"><button class="btn ok" data-rmmode="1">شغّل وضع رمضان</button><button class="btn" data-rmmode="0">ليس الآن</button></div></div>`}
   if(!rmMode())return '';
   const ten=inR&&n>=21,dft=ten?'ten':'day',S2=S.gTab||(S.gTab={});let at=S2.rmA||dft;if(!['day','taam','ten'].includes(at))at=dft;
-  const head=`<div class="rm-amh"><b>وضع رمضان</b><span>${r.pv?'<span>معاينة</span>':inR?`<span>اليوم</span> <b dir="ltr">${n}</b>`:'<span>الليلة أول ليلة من رمضان</span>'}</span><button class="btn small" data-rmmode="0">${r.pv?'إنهاء المعاينة':'إيقاف'}</button></div>`;
+  const L0=dayLog(),dn=RM_DAY.filter(x=>L0.awrad.includes(x.id)).length;
+  const head=`<div class="rm-amh">${rmRing(dn,RM_DAY.length)}<b>وضع رمضان</b><span>${r.pv?'<span>معاينة</span>':inR?`<span>اليوم</span> <b dir="ltr">${n}</b>`:'<span>الليلة أول ليلة من رمضان</span>'}</span><button class="btn small" data-rmmode="0">${r.pv?'إنهاء المعاينة':'إيقاف'}</button></div>`;
   const tabs=`<div class="rtabs sl-tabs sl-t4 rm-at" role="tablist">${[['day','أعمال الشهر'],['taam','التأملات القلبية'],['ten','العشر الأواخر']].map(([k,t])=>`<button role="tab" class="${at===k?'on':''}" data-rmat="${k}">${t}</button>`).join('')}</div>`;
-  return `<section class="rm-am">${head}${tabs}${at==='taam'?rmTaam():at==='ten'?rmTenView():rmMonth()}</section>`}
+  return `<section class="rm-am">${head}${rmNowCard()}${rmTenWelcome()}${tabs}${at==='taam'?rmTaam():at==='ten'?rmTenView():rmMonth()}</section>`}
 function rmMonth(){const {inR,n,toR}=rmNow(),r=rmS(),L=dayLog(),first=r.pv||toR===1||(inR&&n<=1);
   return (first?rmBox('ما تفعله في أول ليلة من رمضان',`${wirdList(RM_FIRST,L)}${rmDet('صلاة التوبة',`<p>ركعتان بعد الطهارة. قال ﷺ: «ما من عبد يذنب ذنبًا فيحسن الطهور، ثم يقوم فيصلي ركعتين، ثم يستغفر الله، إلا غفر الله له»، ثم قرأ:</p>${rmQ('﴿وَالَّذِينَ إِذَا فَعَلُوا فَاحِشَةً أَوْ ظَلَمُوا أَنفُسَهُمْ ذَكَرُوا اللَّهَ فَاسْتَغْفَرُوا لِذُنُوبِهِمْ﴾','آل عمران: 135')}`)}`,RM_IM.first):'')
    +rmQ('قَالَ رَسُولُ اللَّهِ ﷺ: «مَنْ لَمْ يَدَعْ قَوْلَ الزُّورِ وَالْعَمَلَ بِهِ وَالْجَهْلَ، فَلَيْسَ لِلَّهِ حَاجَةٌ فِي أَنْ يَدَعَ طَعَامَهُ وَشَرَابَهُ»','رواه البخاري')
-   +`<div class="sh"><h3>الأعمال اليومية طوال الشهر</h3></div>${wirdList(RM_DAY,L)}`
+   +`<div class="sh"><h3>الأعمال اليومية طوال الشهر</h3></div>${rmDayGroups(L)}`+rmEveBox()
    +rmBox('أذكار التهجد',`<p>بعد ركعات التهجد، اذكر كل ذكر 100 مرة، وتخيّل أنك جالس في حضرة الله تعالى:</p><ul class="rm-tq">${RM_TQ.map(t=>`<li><b class="notr" lang="ar" dir="rtl">${t}</b><span dir="ltr">×100</span></li>`).join('')}</ul><button class="btn small ok" data-rmtq="1">أضفها إلى السبحة</button>`,'')
-   +rmBox('صفة صلاة التسبيح','<p>أربع ركعات، تقرأ في كل ركعة الفاتحة وسورة، ثم تقول: «سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر» 15 مرة وأنت قائم، ثم 10 في الركوع، و10 بعد الرفع منه، و10 في السجود، و10 بين السجدتين، و10 في السجدة الثانية، و10 بعد الرفع منها. فذلك 75 في كل ركعة.</p><small class="meta">رواه أبو داود والترمذي وابن ماجه عن ابن عباس رضي الله عنهما</small>','')
+   +rmFold('صفة صلاة التسبيح','<p>أربع ركعات، فيها 300 تسبيحة.</p>','<p>أربع ركعات، تقرأ في كل ركعة الفاتحة وسورة، ثم تقول: «سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر» 15 مرة وأنت قائم، ثم 10 في الركوع، و10 بعد الرفع منه، و10 في السجود، و10 بين السجدتين، و10 في السجدة الثانية، و10 بعد الرفع منها. فذلك 75 في كل ركعة.</p><small class="meta">رواه أبو داود والترمذي وابن ماجه عن ابن عباس رضي الله عنهما</small>','')
    +rmBox('المفاتيح الثلاثة','<p>اعتقادًا وإحساسًا، فهي مفاتيح عباداتك:</p>'+rmOl(['الله شاهدي (يراني).','الله سامعي (يسمعني).','الله معي، وأنا في حضرته.']),'')
    +rmBox('أعمال القلب والسلوك',rmList(RM_SULUK)+'<div class="btns"><button class="btn small" data-rmgo="ruh">الصوم الروحي</button><button class="btn small" data-rmgo="fiqh">فقه الصيام</button></div>','')
    +rmBox('رمضان مع الأسرة والمجتمع','<p>رمضان شهر حبس النفس عن شهوتي الأكل والشرب والاجتهاد في العبادة، وليس شهر إعداد أصناف المأكولات.</p><h4 class="rm-h4">مع الأسرة</h4>'+rmList(RM_FAM)+'<h4 class="rm-h4">مع الناس</h4>'+rmList(RM_NAS),RM_IM.family)}
 function rmTaam(){return `<div class="box pad rm-hd"><p>تُؤدّى هذه التأملات في أوقات الذكر والمراقبة طوال الشهر، وهي أساس المراقبة في العشر الأواخر.</p></div>`
-  +RM_TAAM.map(([t,im,st,end,q])=>rmBox(t,(q?`<p class="rm-qt">${q}</p>`:'')+rmOl(st)+(end?`<p class="rm-end2">${end}</p>`:''),im)).join('')}
+  +RM_TAAM.map(([t,im,st,end,q],i)=>rmBox(t,(q?`<p class="rm-qt">${q}</p>`:'')+rmOl(st)+(end?`<p class="rm-end2">${end}</p>`:'')+`<div class="btns"><button class="btn ok" data-rmfs="${i}">ابدأ التأمل</button>${rmAud('taam'+(i+1))?'<span class="rm-aud-tag">مع التسجيل الصوتي</span>':''}</div>`,im)).join('')}
 function rmTenView(){const {inR,n}=rmNow(),T=rmTen(),L=dayLog(),nx=inR&&n>=19?(RM_ODD.find(o=>o>n)||0):0;
   const itk=`<div class="rm-ch2"><button class="${T.itk==='y'?'on':''}" data-rmitk="y">سأعتكف العشر الأواخر</button><button class="${T.itk==='n'?'on':''}" data-rmitk="n">لن أستطيع الاعتكاف</button></div>`;
   const itkB=T.itk==='y'?rmItk():T.itk==='n'?rmNoItk():'';
@@ -8042,17 +8080,17 @@ function rmTenView(){const {inR,n}=rmNow(),T=rmTen(),L=dayLog(),nx=inR&&n>=19?(R
    <div class="sh"><h3><span dir="ltr">3</span> · <span>برنامجي في العشر</span></h3></div>${inR&&n>=21||rmS().pv?'':'<p class="meta" style="margin:-4px 2px 8px">يبدأ ليلة 21، وتعلّم أعمالك هنا كل يوم.</p>'}<div class="box pad rm-prog">${prog||'<p class="meta">لم تختر أعمالًا بعد.</p>'}${hasW?'<button class="btn ok" data-rmtw="1">ابدأ ورد العشر في سبحة الوقت</button>':''}<p class="meta">وأثناء ذلك كله استعمل المفاتيح الثلاثة: الله يراك، الله يسمعك، الله معك.</p></div>
    ${rmQadr()}`}
 function rmQadr(){return `<div class="sh"><h3>ليلة القدر</h3></div>`
-  +rmBox('فضل ليلة القدر',`<p>هي مجد رمضان، ومرتبطة بنزول القرآن، وهي خير من ألف شهر (نحو 83 سنة و4 أشهر)، كما في سورة القدر. عاشت الأمم السابقة مئات السنين، وأعطى الله هذه الأمة ليلةً تتجاوز بها عبادة عمر كامل.</p>${rmList(['قال ﷺ: «إن هذا الشهر قد حضركم، وفيه ليلة خير من ألف شهر، من حُرمها فقد حُرم الخير كله، ولا يُحرم خيرها إلا محروم» (رواه ابن ماجه).','وقال ﷺ: «من قام ليلة القدر إيمانًا واحتسابًا غُفر له ما تقدم من ذنبه» (رواه البخاري).'])}<h4 class="rm-h4">متى تكون؟</h4><p>الراجح أنها في إحدى الليالي الوترية من العشر الأواخر: 21، 23، 25، 27، 29، والرأي العام يرجّح ليلة 27، وليس ذلك مؤكدًا. قال ﷺ: «تحرّوا ليلة القدر في العشر الأواخر من رمضان» (رواه البخاري). ولذلك كان النبي ﷺ وأصحابه يعتكفون العشر كلها.</p>`,RM_IM.qadr)
+  +rmFold('فضل ليلة القدر','<p>هي خير من ألف شهر، وتُتحرّى في الليالي الوترية من العشر الأواخر.</p>',`<p>هي مجد رمضان، ومرتبطة بنزول القرآن، وهي خير من ألف شهر (نحو 83 سنة و4 أشهر)، كما في سورة القدر. عاشت الأمم السابقة مئات السنين، وأعطى الله هذه الأمة ليلةً تتجاوز بها عبادة عمر كامل.</p>${rmList(['قال ﷺ: «إن هذا الشهر قد حضركم، وفيه ليلة خير من ألف شهر، من حُرمها فقد حُرم الخير كله، ولا يُحرم خيرها إلا محروم» (رواه ابن ماجه).','وقال ﷺ: «من قام ليلة القدر إيمانًا واحتسابًا غُفر له ما تقدم من ذنبه» (رواه البخاري).'])}<h4 class="rm-h4">متى تكون؟</h4><p>الراجح أنها في إحدى الليالي الوترية من العشر الأواخر: 21، 23، 25، 27، 29، والرأي العام يرجّح ليلة 27، وليس ذلك مؤكدًا. قال ﷺ: «تحرّوا ليلة القدر في العشر الأواخر من رمضان» (رواه البخاري). ولذلك كان النبي ﷺ وأصحابه يعتكفون العشر كلها.</p>`,RM_IM.qadr)
   +rmBox('صلوات ليلة القدر',rmOl(['ركعتان صلاة التوبة: بالتوبة الصادقة والندم والتضرع عن الماضي، والاستغفار من القصور في اتباع أمر الله وسنة نبيه ﷺ.','ركعتان صلاة الشكر: على النعم، وعلى رمضان وبركاته، وليلة القدر، والمرشدين الذين ذكّروك بالله.','ركعتان صلاة الاستخارة: تسأل الله أن يوفقك لما يرضيه، وأن يهديك إلى المرشد الذي يدلّك عليه.','ركعتان صلاة الحاجة: تستجدي فيها القرب والرضا، وأن يخرج من قلبك كل تعلّق بغير الله.'])+'<p><b>ما يُقرأ في كل ركعة:</b> الفاتحة مرة، وآية الكرسي مرة، وسورة القدر 7 مرات، وسورة الإخلاص 7 مرات.</p>','')
   +rmBox('التسبيحات بعد الصلوات',`<ul class="rm-tq">${RM_QT.concat([RM_QT[0]]).map(([t,c])=>`<li><b class="notr" lang="ar" dir="rtl">${t}</b><span dir="ltr">×${c}</span></li>`).join('')}</ul><button class="btn small ok" data-rmqt="1">أضفها إلى السبحة</button>`,'')
-  +rmBox('أذكار ليلة القدر',rmOl(['«الله، الله، الله»، 20 دقيقة: بكل الجسد والقلب والعقل. تخيّل أنك في حضرته، وسل نفسك: كيف سألقاه؟ أبقلب فارغ أم مملوء بمحبته؟ ثم تخيّل نور اسمه يدخل قلبك وروحك ويهيمن على كل أعضائك.','«اللهم إنك عفو تحب العفو فاعفُ عني»، 20 دقيقة: هو الدعاء الذي علّمه النبي ﷺ لأمنا عائشة رضي الله عنها حين سألته ماذا تقول إن علمت ليلة القدر. تخيّل أنك ساجد في حضرة الله، تستجدي عفوه عن كل تقصير ونقص، وانوِ ألّا تنظر إلى الوراء.','المناجاة، 10 دقائق: اعترف بعيوبك في حضرة الله، واستجدِ حلولًا لمشكلاتك وللمعاصي التي تعرض لك، وللعقبات في طريق وصولك إليه.'])+'<button class="btn small ok" data-rmqa="1">ابدأها في سبحة الوقت</button>','')
-  +rmBox('ليلة القدر بداخلنا','<p>ليلة القدر سعيٌ منا لإيجاد قوة التغيير، وهي حاضرة ببركتها عندما تدخل قلبك القوة التي تغيّر حياتك لتتبع السنة النبوية. كثيرون يبحثون عنها في الأماكن ولا يجدونها، لأنهم لم يبحثوا عنها في قلوبهم.</p><p><b>من ألطف النيات لها:</b> «إن شاء الله أنوي التغيير في أسلوب حياتي، وأن أطهّر جسدي وعقلي وقلبي وروحي ما حييت، لأنال رضا ربي عز وجل».</p>','')}
-function rmItk(){return rmBox('الاعتكاف: فضله وأحكامه',`<p>الاعتكاف في العشر الأواخر عادة دائمة لرسول الله ﷺ، وكان يزيد فيها من عبادته أكثر من أي أيام أخرى من السنة، كما روت السيدة عائشة رضي الله عنها.</p><h4 class="rm-h4">من فضائله</h4>${rmList(['من اعتكف العشر الأواخر من رمضان كان له أجر حجتين وعمرتين (البيهقي).','من اعتكف بإيمان واحتساب غُفر له ما تقدم من ذنبه (الديلمي).','المعتكف المنغمس في العبادة ينال ثواب ليلة القدر أيًّا كانت، إن شاء الله.'])}
+  +rmBox('أذكار ليلة القدر',rmOl(['«الله، الله، الله»، 20 دقيقة: بكل الجسد والقلب والعقل. تخيّل أنك في حضرته، وسل نفسك: كيف سألقاه؟ أبقلب فارغ أم مملوء بمحبته؟ ثم تخيّل نور اسمه يدخل قلبك وروحك ويهيمن على كل أعضائك.','«اللهم إنك عفو تحب العفو فاعفُ عني»، 20 دقيقة: هو الدعاء الذي علّمه النبي ﷺ لأمنا عائشة رضي الله عنها حين سألته ماذا تقول إن علمت ليلة القدر. تخيّل أنك ساجد في حضرة الله، تستجدي عفوه عن كل تقصير ونقص، وانوِ ألّا تنظر إلى الوراء.','المناجاة، 10 دقائق: اعترف بعيوبك في حضرة الله، واستجدِ حلولًا لمشكلاتك وللمعاصي التي تعرض لك، وللعقبات في طريق وصولك إليه.'])+'<div class="btns"><button class="btn small ok" data-rmfs="3">تأمل بملء الشاشة</button><button class="btn small" data-rmqa="1">ابدأها في سبحة الوقت</button></div>','')
+  +rmFold('ليلة القدر بداخلنا','','<p>ليلة القدر سعيٌ منا لإيجاد قوة التغيير، وهي حاضرة ببركتها عندما تدخل قلبك القوة التي تغيّر حياتك لتتبع السنة النبوية. كثيرون يبحثون عنها في الأماكن ولا يجدونها، لأنهم لم يبحثوا عنها في قلوبهم.</p><p><b>من ألطف النيات لها:</b> «إن شاء الله أنوي التغيير في أسلوب حياتي، وأن أطهّر جسدي وعقلي وقلبي وروحي ما حييت، لأنال رضا ربي عز وجل».</p>','')}
+function rmItk(){return rmFold('الاعتكاف: فضله وأحكامه','<p>سنة دائمة لرسول الله ﷺ في العشر الأواخر.</p>',`<p>الاعتكاف في العشر الأواخر عادة دائمة لرسول الله ﷺ، وكان يزيد فيها من عبادته أكثر من أي أيام أخرى من السنة، كما روت السيدة عائشة رضي الله عنها.</p><h4 class="rm-h4">من فضائله</h4>${rmList(['من اعتكف العشر الأواخر من رمضان كان له أجر حجتين وعمرتين (البيهقي).','من اعتكف بإيمان واحتساب غُفر له ما تقدم من ذنبه (الديلمي).','المعتكف المنغمس في العبادة ينال ثواب ليلة القدر أيًّا كانت، إن شاء الله.'])}
    <p><b>تعريفه:</b> البقاء في مسجد تُقام فيه صلاة الجماعة بنية الاعتكاف.</p><p><b>شروطه:</b> الإسلام، والعقل، والطهارة من الجنابة، والنية: «نويت سنة الاعتكاف لله عز وجل».</p>
    ${rmDet('أحكام مختلفة',rmOl(['الدخول والخروج: من نوى اعتكاف السنة في العشر الأواخر يدخل المسجد قبل غروب شمس يوم 20 رمضان (ليلة 21)، وينتهي اعتكافه برؤية هلال العيد.','الصمت: لا يلزم الصمت طوال الاعتكاف، بل هو مكروه. تحدّث بالخير، وامتنع عن الجدال والأحاديث غير المجدية.','الأعمال: يُستحب أداء الأعمال والأذكار المذكورة في هذا البرنامج.','ترك المسجد بلا سبب، ولو لفترة وجيزة، عمدًا أو سهوًا، يكسر الاعتكاف ويوجب القضاء، حتى لو خرجت قدم واحدة. والقضاء يوم واحد فقط، في أي وقت من السنة.','الاضطرار للخروج: إذا اضطر المرء للخروج بطل اعتكافه. ومن خرج لسبب مشروع فأوقفه شخص أو مرض فأخّره، بطل اعتكافه كذلك.','الأسباب المبيحة للخروج فقط: قضاء الحاجة، والوضوء عند الحاجة، والغسل الواجب، وإحضار الطعام إذا لم يكن هناك من يقدمه.','صلاة الجمعة: إذا لم تُقم في مسجد الاعتكاف، يجوز الخروج لها إلى مسجد آخر، بوقت يكفي للسنة والخطبة، ولا حرج إن بقي هناك قليلًا بعدها.','الأعمال غير الضرورية: لا يُخرج لها استقلالًا (كغسل الثياب أو التبريد)، لكن يجوز أداؤها أثناء خروج مشروع؛ كمن يخرج للحاجة فينظف أسنانه في الطريق.','غسل التبريد: لا يجوز إلا إن كان واجبًا، ومن اشتدت حاجته (رائحة شديدة أو مرض جلدي) يستشير أحد العلماء. ويمكنه أثناء خروجه للحاجة صبّ الماء على جسمه بسرعة دون صابون.','الوضوء للعبادة: من لم يكن على وضوء وأراد عبادة تتطلب الوضوء (كالنفل وتلاوة القرآن)، فلا حرج أن يخرج ليتوضأ.'])+'<p class="meta rm-note">هذه الأحكام كما وردت في نشرة الاعتكاف. وفي المذهب المالكي تفاصيل تختلف، كاعتكاف من تتخلل اعتكافَه جمعةٌ في الجامع، فاستفتِ عالمًا تثق به.</p>')}`,'')}
-function rmNoItk(){return rmBox('لمن لم يستطع الاعتكاف',`<p>من منعته مشاغل الأسرة أو العمل فلا ييأس؛ فالله واهب الحسنات يمنح عباده سبلًا بديلة. قال سيدنا عبد العزيز الدباغ ما معناه: فليحاول ما يلي:</p>${rmOl(['أن يقضي معظم وقته بالمسجد، أو مسجد بيته، أو بالزاوية.','أن يقوّي عدد الأعمال التي تقرّبه إلى الله حين يتواجد بالمسجد أو الزاوية.','أن يقطع ما يمكن من شؤون العالم الخارجي التي تلهيه، ويكثر من ذكر: الله، الله، الله.','أن يكثر من الذكر أينما حلّ وارتحل، بقلبه وذهنه لا بلسانه فقط.','أن يخصص 15 دقيقة لمناجاة ربه بقلبه، ويضع أموره كلها بين يديه سبحانه.'])}<p>وقد يجعل الله انشغالك بالدنيا في هذه العشر عبادة: تتميّز في عملك، وتقضي حوائج الناس، وتفرّج كربة مؤمن، أو تعلّمه حرفة، أو تُحدث صدقة جارية، أو تُدخل الفرحة على أسرة بكاملها.</p>`,'')}
+function rmNoItk(){return rmFold('لمن لم يستطع الاعتكاف','<p>لا تيأس؛ فالله يمنح عباده سبلًا بديلة: المسجد ما استطعت، والذكر أينما كنت، و15 دقيقة مناجاة.</p>',`<p>من منعته مشاغل الأسرة أو العمل فلا ييأس؛ فالله واهب الحسنات يمنح عباده سبلًا بديلة. قال سيدنا عبد العزيز الدباغ ما معناه: فليحاول ما يلي:</p>${rmOl(['أن يقضي معظم وقته بالمسجد، أو مسجد بيته، أو بالزاوية.','أن يقوّي عدد الأعمال التي تقرّبه إلى الله حين يتواجد بالمسجد أو الزاوية.','أن يقطع ما يمكن من شؤون العالم الخارجي التي تلهيه، ويكثر من ذكر: الله، الله، الله.','أن يكثر من الذكر أينما حلّ وارتحل، بقلبه وذهنه لا بلسانه فقط.','أن يخصص 15 دقيقة لمناجاة ربه بقلبه، ويضع أموره كلها بين يديه سبحانه.'])}<p>وقد يجعل الله انشغالك بالدنيا في هذه العشر عبادة: تتميّز في عملك، وتقضي حوائج الناس، وتفرّج كربة مؤمن، أو تعلّمه حرفة، أو تُحدث صدقة جارية، أو تُدخل الفرحة على أسرة بكاملها.</p>`,'')}
 /* ===== events ===== */
-function rmToSbt(list){const T=sbtS();try{sbtHalt()}catch(x){}if(!T.bak)T.bak=T.list;T.list=list.map(([t,m])=>({t,m}));T.cur=0;T.day[TODAY]={};save();go('subhat')}
+function rmToSbt(list){const T=sbtS();try{sbtHalt()}catch(x){}if(!T.bak)T.bak=T.list;{const {R,inR}=rmNow();if(R&&!rmS().pv)T.bakTil=R.e}T.list=list.map(([t,m])=>({t,m}));T.cur=0;T.day[TODAY]={};save();go('subhat')}
 function rmToSub(list){const B=sb();let f=-1;list.forEach(([t,n])=>{let i=B.list.findIndex(x=>x.t===t);if(i<0){B.list.push({t,n});i=B.list.length-1}if(f<0)f=i});B.cur=f;save();go('subha')}
 document.addEventListener('change',e=>{const s=e.target.closest('[data-rmtslot]');if(!s)return;rmTen().sel[s.dataset.rmtslot]=s.value;save();const y=SCR().scrollTop;render();SCR().scrollTo(0,y)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rmtab],[data-rmrec],[data-rmyallah],[data-rmadj],[data-rmmode],[data-rmpv],[data-rmat],[data-rmitk],[data-rmtsel],[data-rmtw],[data-rmqt],[data-rmqa],[data-rmtq],[data-rmgo]');if(!b)return;const d=b.dataset;e.stopPropagation();e.preventDefault();
@@ -8072,7 +8110,109 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rmtab],[da
   if(d.rmtq){rmToSub(RM_TQ.map(t=>[t,100]));return}
   if(d.rmyallah){rmToSub([['يا الله',300]]);return}},true);
 VIEWS.ramadan=viewRamadan;
-{const v0=VIEWS.aamal;VIEWS.aamal=()=>{const h=v0();let x='';try{x=rmAamal()}catch(e){}return x?x+h:h}}
+{const v0=VIEWS.aamal;VIEWS.aamal=()=>{rmBakCheck();const h=v0();let x='';try{x=rmAamal()}catch(e){}setTimeout(()=>{try{document.documentElement.dataset.rm=rmMode()?'1':''}catch(e){}},0);return x?x+h:h}}
+/* ---------- Ramadan, the finishing touches: the moon of the month, the deeds by time of day, «now in Ramadan»,
+   the progress ring, the last-ten welcome, full-screen meditations (with recordings when they exist), the month's report
+   (saved as a picture), the admin's start of Ramadan, the evening reckoning, and the subha given back after Eid. */
+const rmNowMin=()=>{const d=new Date();return d.getHours()+d.getMinutes()/60};
+const rmPt=()=>{try{return ptDay()}catch(e){return null}};
+/* the moon over the hero: its phase follows the day of the month (a thin crescent before it begins) */
+function rmMoon(p){p=((p%1)+1)%1;const rx=Math.abs(26*Math.cos(2*Math.PI*p)).toFixed(2),wax=p<.5,o=wax?1:0,t=wax?(p<.25?0:1):(p<.75?0:1);
+  return `<svg class="rm-moon" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" class="rm-mn-d"/><path d="M30 4A26 26 0 0 ${o} 30 56A${rx} 26 0 0 ${t} 30 4Z" class="rm-mn-l"/></svg>`}
+const rmRing=(d,t)=>{const C=2*Math.PI*15,f=t?d/t:0;return `<span class="rm-ring" role="img" aria-label="${d}/${t}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="rm-rg-t"/><circle cx="18" cy="18" r="15" class="rm-rg-a" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C*(1-f)).toFixed(1)}"/></svg><b dir="ltr">${d}</b></span>`};
+const rmFold=(t,lead,more,im)=>rmBox(t,lead+`<details class="rm-more"><summary>${lead?'اقرأ المزيد':'اقرأ'}</summary>${more}</details>`,im);
+/* a recording for a meditation, in the app's language, if one was added under media/rm/<language>/ */
+function rmAud(id){const u=`media/rm/${LANG}/${id}.mp3`;return typeof MEDIA_ALL!=='undefined'&&MEDIA_ALL.includes(u)?u:''}
+/* ===== the daily deeds by time of day: the group of this hour is open, the others folded ===== */
+const RM_GRP=[['all','طوال اليوم',['r_bad','r_sadaqa']],['sub','الصباح',['r_tawba','r_adhkar','r_salat300','r_quran']],['dhr','بعد الظهر',['r_tasbih','r_munajat']],['ln','المساء والليل',['r_tarawih','r_usra','r_tahajjud','r_tahd']]];
+const rmGSt={};
+function rmGrpNow(){const pt=rmPt(),h=rmNowMin();if(!pt)return h<12?'sub':h<17?'dhr':'ln';return h>=pt.fajr&&h<pt.dhuhr?'sub':h>=pt.dhuhr&&h<pt.maghrib?'dhr':'ln'}
+function rmDayGroups(L){const g=rmGrpNow();return RM_GRP.map(([k,t,ids])=>{const its=RM_DAY.filter(x=>ids.includes(x.id)),dn=its.filter(x=>L.awrad.includes(x.id)).length,op=rmGSt[k]!=null?rmGSt[k]:k===g;
+  return k==='all'?`<h4 class="rm-h4">${t}</h4>${wirdList(its,L)}`:`<details class="rm-grp" data-g="${k}"${op?' open':''}><summary><b>${t}</b>${k===g?'<em>الآن</em>':''}<span class="rm-gc${dn===its.length?' ok':''}" dir="ltr">${dn}/${its.length}</span></summary>${wirdList(its,L)}</details>`}).join('')}
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('rm-grp'))rmGSt[d.dataset.g]=d.open},true);
+/* ===== «now in Ramadan»: the one thing that matters at this hour ===== */
+function rmNowCard(){const {inR,n}=rmNow();if(!inR&&!rmS().pv)return '';const pt=rmPt();if(!pt)return '';const h=rmNowMin(),odd=n>=20&&RM_ODD.includes(n+1);
+  let t,b,btn='';
+  if(h<pt.fajr){t='وقت السحر';b='قم للتهجد: 8 ركعات على الأقل، ثم أذكار التهجد. وتسحّر قبل الفجر، فإن في السحور بركة.';btn='<button class="btn small ok" data-rmtq="1">أذكار التهجد</button>'}
+  else if(h<pt.sunrise+.4){t='بعد الفجر';b='أذكار الصباح، والصلاة على النبي ﷺ 300 مرة، ثم وردك من القرآن.';btn='<button class="btn small ok" data-adhkar="sabah">أذكار الصباح</button>'}
+  else if(h<pt.dhuhr){t='وقت العمل';b='اذكر الله في بداية كل عمل ونهايته، واستحضر: الله شاهدي، الله سامعي، الله معي.'}
+  else if(h<pt.asr){t='بعد الظهر';b='صلاة التسبيح، ثم 15 دقيقة مناجاة تخلو فيها بربك.'}
+  else if(h<pt.maghrib-.5){t='قبل المغرب';b='اجلس مع أسرتك 20 دقيقة، وأكثر من الاستغفار والصلاة على النبي ﷺ.'}
+  else if(h<pt.maghrib){t='دقائق على الإفطار';b='للصائم عند فطره دعوة لا تُردّ، فادعُ الله الآن لنفسك ولأهلك وللمسلمين.'}
+  else if(h<pt.isha){t='تقبّل الله صيامك';b='أفطر على تمر أو ماء، ثم صلِّ المغرب، واستعد للعشاء والتراويح.'}
+  else if(odd){t=`<span>الليلة ليلة</span> <span dir="ltr">${n+1}</span>`;b='تحرَّ ليلة القدر: صلواتها وتسبيحاتها وأذكارها في برنامج العشر.';btn='<button class="btn small ok" data-rmat="ten">برنامج العشر</button>'}
+  else{t='صلاة التراويح';b='صلِّ التراويح بإخلاص وانشراح، ثم نم مبكرًا لتقوم السحر.'}
+  return `<div class="rm-now"><span class="rm-now-k">الآن في رمضان</span><b>${t}</b><p>${b}</p>${btn}</div>`}
+/* ===== the evening reckoning: today's question, and the level recorded in the same place ===== */
+function rmRecRow(){const {inR}=rmNow(),td=(rmS().lvh||{})[TODAY],lv=inR?td:rmLvl();
+  return `<div class="rm-rec">${RM_LV.map((x,i)=>`<button class="${lv===i?'on':''}" data-rmrec="${i}" title="${esc(Tx(x[0]))}" aria-label="${esc(Tx(x[0]))}" dir="ltr">${i+1}</button>`).join('')}</div>${td!=null?`<p class="meta"><span>اليوم:</span> <b>${RM_LV[td][0]}</b></p>`:''}`}
+function rmEveBox(){const {inR,n}=rmNow();if(!inR&&!rmS().pv)return '';const sg=inR?rmStage(n):0;
+  return rmBox('محاسبة المساء في رمضان',`<p class="rm-mq"><b>${RM_PR[sg][1]}</b></p><p class="meta">سجّل المستوى الذي عشته اليوم من الصوم الروحي، فيتغير قلبك في «الصوم الروحي»:</p>${rmRecRow()}`,'')}
+{const v0=VIEWS.muhasaba;if(v0)VIEWS.muhasaba=()=>{let x='';try{if(rmNow().inR)x=rmEveBox()}catch(e){}return x+v0()}}
+/* ===== the last ten: a welcome shown once, from the evening of the 20th ===== */
+function rmTenWelcome(){const {R,inR,n}=rmNow();if(!inR||!R)return '';const pt=rmPt(),eve=n>=21||(n===20&&pt&&rmNowMin()>=pt.maghrib);if(!eve||rmS().tenSeen===R.s)return '';
+  return `<div class="rm-tw" role="dialog" aria-modal="true"><div class="rm-tw-in"><img src="il/rm_ten.webp" alt=""><h2>دخلت العشر الأواخر</h2><p>«يا عباد الله، انغمسوا في التوبة خلال العشر الأواخر، والشهر يشارف على نهايته»</p><small>سيدنا الغوث عبد العزيز الدباغ، بتصرف</small><div class="btns"><button class="btn ok" data-rmtenok="1">ابدأ برنامجي</button><button class="btn" data-rmtenx="1">لاحقًا</button></div></div></div>`}
+/* ===== full-screen meditation: one step at a time over its picture, by swipe or arrows, with its recording if there is one ===== */
+const RM_QA=['«الله، الله، الله»، 20 دقيقة: بكل الجسد والقلب والعقل. تخيّل أنك في حضرته، وسل نفسك: كيف سألقاه؟ أبقلب فارغ أم مملوء بمحبته؟ ثم تخيّل نور اسمه يدخل قلبك وروحك ويهيمن على كل أعضائك.','«اللهم إنك عفو تحب العفو فاعفُ عني»، 20 دقيقة: هو الدعاء الذي علّمه النبي ﷺ لأمنا عائشة رضي الله عنها حين سألته ماذا تقول إن علمت ليلة القدر. تخيّل أنك ساجد في حضرة الله، تستجدي عفوه عن كل تقصير ونقص، وانوِ ألّا تنظر إلى الوراء.','المناجاة، 10 دقائق: اعترف بعيوبك في حضرة الله، واستجدِ حلولًا لمشكلاتك وللمعاصي التي تعرض لك، وللعقبات في طريق وصولك إليه.'];
+let rmFsI=-1,rmFsK=0,rmFsA=null,rmFsX=null;
+function rmFsData(i){if(i<3){const [t,im,st,end]=RM_TAAM[i];return{t,im,st:end?st.concat([end]):st,aud:'taam'+(i+1)}}return{t:'أذكار ليلة القدر',im:RM_IM.qadr,st:RM_QA,aud:'qadr'}}
+function rmFsOpen(i){rmFsI=i;rmFsK=0;try{keepAwake(true)}catch(e){}rmFsDraw()}
+function rmFsClose(){const el=document.getElementById('rmFs');if(el)el.remove();if(rmFsA){try{rmFsA.pause()}catch(e){}rmFsA=null}rmFsI=-1;try{keepAwake(false)}catch(e){}}
+function rmFsDraw(){const D=rmFsData(rmFsI),n=D.st.length,k=rmFsK,au=rmAud(D.aud),rtl=LANG==='ar'||LANG==='ur';let el=document.getElementById('rmFs');
+  if(!el){el=document.createElement('div');el.id='rmFs';el.className='rm-fs';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
+  el.dir=rtl?'rtl':'ltr';el.lang=LANG;
+  el.innerHTML=`<img class="rm-fs-bg" src="il/${D.im}.webp" alt=""><div class="rm-fs-sh"></div>
+   <div class="rm-fs-top"><button class="rm-fs-x" data-rmfsx="1" aria-label="${esc(Tx('إغلاق'))}">✕</button><b>${esc(Tx(D.t))}</b>${au?`<button class="rm-fs-au" data-rmfsau="1" aria-label="${esc(Tx('استمع'))}">${rmFsA&&!rmFsA.paused?'❚❚':'▶'}</button>`:'<span class="rm-fs-sp"></span>'}</div>
+   <div class="rm-fs-c"><span class="rm-fs-n" dir="ltr">${k+1} / ${n}</span><p>${esc(Tx(D.st[k]))}</p></div>
+   <div class="rm-fs-b"><button data-rmfsg="-1"${k?'':' disabled'} aria-label="${esc(Tx('السابق'))}">${rtl?'›':'‹'}</button><div class="rm-fs-d">${D.st.map((_,j)=>`<i class="${j===k?'on':''}"></i>`).join('')}</div><button data-rmfsg="1" aria-label="${esc(Tx(k===n-1?'إنهاء':'التالي'))}">${k===n-1?'✓':rtl?'‹':'›'}</button></div>`}
+function rmFsGo(d){const n=rmFsData(rmFsI).st.length;if(rmFsK+d>=n){rmFsClose();return}rmFsK=Math.max(0,rmFsK+d);rmFsDraw()}
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#rmFs')&&!e.target.closest('button'))rmFsX=e.clientX},true);
+document.addEventListener('pointerup',e=>{if(rmFsX==null)return;const dx=e.clientX-rmFsX;rmFsX=null;if(Math.abs(dx)<50||rmFsI<0)return;const rtl=LANG==='ar'||LANG==='ur';rmFsGo((dx>0)===rtl?1:-1)},true);
+document.addEventListener('keydown',e=>{if(rmFsI<0)return;if(e.key==='Escape')rmFsClose();else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const rtl=LANG==='ar'||LANG==='ur';rmFsGo((e.key==='ArrowLeft')===rtl?1:-1)}});
+/* ===== the month's report: each deed's days, the heart from day to day, the nights revived; saved as a picture ===== */
+function rmRepData(R){if(!R)return null;const end=TODAY<R.e?TODAY:R.e,D=rmDiff(R.s,end)+1;if(D<1)return null;
+  const day=i=>(S.log[addDays(R.s,i)]||{}).awrad||[];
+  const deeds=RM_DAY.map(x=>{let c=0;for(let i=0;i<D;i++)if(day(i).includes(x.id))c++;return [x.t,c]});
+  const H=rmS().lvh||{},lv=[];for(let i=0;i<D;i++){const v=H[addDays(R.s,i)];lv.push(v==null?null:v)}
+  let nights=0;for(let i=20;i<D;i++)if(day(i).some(a=>/^rt_/.test(a)||a==='r_tahajjud'))nights++;
+  if(!deeds.some(x=>x[1])&&!lv.some(v=>v!=null))return null;
+  return {R,D,deeds,lv,nights,ten:Math.max(0,Math.min(10,D-20)),y:rmHj(rmD(R.s)).y,done:TODAY>R.e}}
+function rmLvChart(lv){const W=300,H=90,bw=Math.max(3,Math.floor(W/Math.max(lv.length,1))-2);
+  return `<svg class="rm-lvc" viewBox="0 0 ${W} ${H+14}" aria-hidden="true">${[2,4,6,8].map(v=>`<line x1="0" x2="${W}" y1="${(H-v/8*H).toFixed(1)}" y2="${(H-v/8*H).toFixed(1)}"/>`).join('')}${lv.map((v,i)=>{const x=i*(bw+2),h=v==null?2:Math.max(4,(v+1)/8*H);return `<rect x="${x}" y="${(H-h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="1.5" class="${v==null?'nil':v>=6?'hi':''}"/>`}).join('')}<text x="0" y="${H+12}">1</text><text x="${W}" y="${H+12}" text-anchor="end">${lv.length}</text></svg>`}
+function rmReport(R){const X=rmRepData(R);if(!X)return '';
+  return rmBox(X.done?'تقرير رمضان':'تقرير رمضان حتى الآن',`<p class="meta"><span>رمضان</span> <span dir="ltr">${X.y}</span> · <span dir="ltr">${X.D}</span> <span>${rmDays(X.D)}</span></p>
+   <ul class="rm-rep">${X.deeds.map(([t,c])=>`<li><span>${t}</span><span class="rm-rb"><i style="width:${(c/X.D*100).toFixed(0)}%"></i></span><b dir="ltr">${c}/${X.D}</b></li>`).join('')}</ul>
+   <h4 class="rm-h4">قلبك يومًا بعد يوم</h4>${rmLvChart(X.lv)}
+   ${X.ten?`<p><span>الليالي التي أحييتها في العشر:</span> <b dir="ltr">${X.nights}/${X.ten}</b></p>`:''}
+   <button class="btn small ok" data-rmshot="1">احفظه صورة</button>`,RM_IM.after)}
+function rmEidReport(){const P=rmPrev();if(!P)return '';const d=rmDiff(P.e,TODAY);if(d<1||d>3)return '';return `<div class="box pad rm-eid"><b>عيد مبارك</b><p>تقبّل الله منا ومنكم.</p></div>`+rmReport(P)}
+async function rmShot(){const {R:R0,inR}=rmNow(),X=rmRepData(inR?R0:rmPrev());if(!X)return;const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),rtl=LANG==='ar'||LANG==='ur',F=getComputedStyle(document.body).fontFamily,X0=rtl?W-70:70,X1=rtl?70:W-70,al=rtl?'right':'left',ar=rtl?'left':'right';
+  g.direction=rtl?'rtl':'ltr';const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#1c1430');gr.addColorStop(1,'#33240f');g.fillStyle=gr;g.fillRect(0,0,W,H);
+  try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='il/rm_qadr.webp'});g.globalAlpha=.6;g.drawImage(im,0,0,W,W*.625);g.globalAlpha=1;const f=g.createLinearGradient(0,220,0,W*.625);f.addColorStop(0,'rgba(28,20,48,0)');f.addColorStop(1,'#1f1631');g.fillStyle=f;g.fillRect(0,220,W,W*.625-220)}catch(e){}
+  g.textAlign=al;g.fillStyle='#F6DFA0';g.font=`700 66px ${F}`;g.fillText(Tx(X.done?'تقرير رمضان':'تقرير رمضان حتى الآن'),X0,130);
+  g.font=`400 34px ${F}`;g.fillStyle='#fff';g.fillText(`${Tx('رمضان')} ${X.y} · ${X.D} ${Tx(rmDays(X.D))}`,X0,185);
+  let y=300;g.font=`600 30px ${F}`;g.fillStyle='#F6DFA0';g.fillText(Tx('قلبك يومًا بعد يوم'),X0,y);y+=24;const cw=W-140,bw=Math.max(6,Math.floor(cw/Math.max(X.lv.length,1))-4);
+  X.lv.forEach((v,i)=>{const h=v==null?4:(v+1)/8*150,x=rtl?W-70-(i+1)*(bw+4):70+i*(bw+4);g.fillStyle=v==null?'rgba(255,255,255,.18)':v>=6?'#F6DFA0':'rgba(232,194,90,.7)';g.fillRect(x,y+150-h,bw,h)});
+  y+=210;if(X.ten){g.font=`600 32px ${F}`;g.fillStyle='#fff';g.textAlign=al;g.fillText(Tx('الليالي التي أحييتها في العشر:'),X0,y);g.textAlign=ar;g.fillStyle='#F6DFA0';g.fillText(`${X.nights}/${X.ten}`,X1,y);y+=60}
+  g.font=`500 28px ${F}`;X.deeds.forEach(([t,c])=>{g.fillStyle='#fff';g.textAlign=al;g.fillText(Tx(t),X0,y);g.textAlign=ar;g.fillStyle='#F6DFA0';g.fillText(`${c}/${X.D}`,X1,y);g.fillStyle='rgba(255,255,255,.14)';g.fillRect(70,y+12,W-140,8);const w=(W-140)*c/X.D;g.fillStyle='#E8C25A';g.fillRect(rtl?W-70-w:70,y+12,w,8);y+=56});
+  g.textAlign='center';g.fillStyle='rgba(255,255,255,.55)';g.font=`400 26px ${F}`;g.fillText('almurshidapp.com',W/2,H-36);
+  cv.toBlob(async b=>{if(!b)return;const f=new File([b],'ramadan-report.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ramadan-report.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)},'image/png')}
+/* ===== the admin fixes the start of Ramadan for everyone ===== */
+function rmAdminBlock(){const A=(CONTENT&&CONTENT.rm)||{};return `<p class="meta">حدّد بداية رمضان في بلدك مرة واحدة، فتصل إلى كل السالكين، وتتبعها أيام الشهر وتذكيراته. ويمكن تحديد آخر يوم عند ثبوت العيد. إن لم تحدّدها، يُعتمد تقويم أم القرى مع اختيار كل سالك.</p>
+  <div class="rm-adm"><label><span>أول يوم من رمضان</span><input type="date" id="rmAdS" value="${esc(A.s||'')}"></label><label><span>آخر يوم من رمضان (اختياري)</span><input type="date" id="rmAdE" value="${esc(A.e||'')}"></label></div>
+  <div class="btns"><button class="btn ok" data-rmadm="1">حفظ</button>${A.s?'<button class="btn" data-rmadmx="1">حذف التحديد</button>':''}</div>`}
+/* ===== the subha's own adhkar come back after Eid ===== */
+function rmBakCheck(){const T=S.sbt;if(T&&T.bak&&T.bakTil&&TODAY>T.bakTil){T.list=T.bak;delete T.bak;delete T.bakTil;T.cur=0;T.run=null;if(T.day)T.day[TODAY]={};save()}}
+{const v0=VIEWS.subhat;if(v0)VIEWS.subhat=()=>{rmBakCheck();return v0()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rmfs],[data-rmfsx],[data-rmfsg],[data-rmfsau],[data-rmtenok],[data-rmtenx],[data-rmshot],[data-rmadm],[data-rmadmx]');if(!b)return;const d=b.dataset;e.stopPropagation();e.preventDefault();const r=rmS();
+  if(d.rmfs!==undefined){rmFsOpen(+d.rmfs);return}
+  if(d.rmfsx){rmFsClose();return}
+  if(d.rmfsg){rmFsGo(+d.rmfsg);return}
+  if(d.rmfsau){const u=rmAud(rmFsData(rmFsI).aud);if(!u)return;if(!rmFsA){rmFsA=new Audio(u);rmFsA.onended=()=>rmFsDraw()}if(rmFsA.paused){const p=rmFsA.play();if(p&&p.catch)p.catch(()=>{})}else rmFsA.pause();setTimeout(rmFsDraw,60);return}
+  if(d.rmtenok||d.rmtenx){const {R}=rmNow();if(R)r.tenSeen=R.s;if(d.rmtenok){S.gTab=S.gTab||{};S.gTab.rmA='ten'}save();render();try{SCR().scrollTo(0,0)}catch(x){}return}
+  if(d.rmshot){rmShot();return}
+  if(d.rmadm){const s_=(document.getElementById('rmAdS')||{}).value||'',e_=(document.getElementById('rmAdE')||{}).value||'';if(!/^\d{4}-\d\d-\d\d$/.test(s_))return;adminSave({rm:{s:s_,e:e_||null}},'حُفظت بداية رمضان، وستصل إلى كل السالكين.').then(()=>{try{pushSync()}catch(x){}render()});return}
+  if(d.rmadmx){adminSave({rm:null},'حُذف تحديد بداية رمضان.').then(()=>render());return}},true);
 /* ---------- «التسبيح بعد الصلاة»: 33 subhan Allah, 33 al-hamdu lillah, 33 Allahu akbar, and the hundredth (Muslim 597)
    One full screen you tap anywhere, over a living picture: a man climbing a hill, dragging three iron weights
    (sins, heedlessness, worry). The camera creeps closer with every tap; each completed 33 breaks one chain and the next picture fades in;
