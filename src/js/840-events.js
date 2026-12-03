@@ -1,4 +1,4 @@
-function adhAwake(){const adh=screen==='adh_sabah'||screen==='adh_masa'||screen==='mushaf'||screen==='subha'||screen==='subhat'||screen==='mutawwif',v=document.getElementById('mqVideo');
+function adhAwake(){const adh=screen==='adh_sabah'||screen==='adh_masa'||screen==='mushaf'||screen==='subha'||screen==='subhat'||screen==='mutawwif'||screen==='bawwaba',v=document.getElementById('mqVideo');
   if(adh)keepAwake(true);else if(!(v&&!v.paused)&&!(run&&!run.done&&!run.paused))keepAwake(false)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')adhAwake()});
 function logOrgan(id,ok,reason,D){D=D||TODAY;
