@@ -2174,10 +2174,9 @@ html[data-scr=subhat] nav.tabs{display:none}
 .rm-rep{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:8px}.rm-rep li{display:grid;grid-template-columns:1fr 80px 44px;gap:8px;align-items:center;font-size:14px}.rm-rep b{text-align:end;font-size:13px}.rm-rb{display:block;height:8px;border-radius:99px;background:var(--chip,rgba(127,127,127,.2));overflow:hidden}.rm-rb i{display:block;height:100%;background:var(--acc,#c9a227);border-radius:99px}
 .rm-eid{display:grid;gap:6px;text-align:center;border-color:var(--acc,#c9a227)}.rm-eid b{font-size:22px}
 .rm-adm{display:grid;gap:8px;margin:8px 0}.rm-adm label{display:grid;gap:4px}
-/* Ramadan's colours over «أعمال اليوم» while the mode is on */
-html[data-rm="1"][data-scr=aamal] body::before{content:"";position:fixed;inset:0 0 auto 0;height:220px;z-index:0;pointer-events:none;opacity:.9;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120'%3E%3Cg fill='none' stroke='%23d9b44a' stroke-opacity='.55' stroke-width='1.4'%3E%3Cpath d='M40 0v24M360 0v34M200 0v14'/%3E%3Cpath d='M30 24h20l4 8-4 30H30l-4-30z'/%3E%3Cpath d='M34 62l6 8 6-8'/%3E%3Cpath d='M350 34h20l4 8-4 30h-20l-4-30z'/%3E%3Cpath d='M354 72l6 8 6-8'/%3E%3Cpath d='M214 22a14 14 0 1 1-10-14 11 11 0 1 0 10 14z'/%3E%3C/g%3E%3Cg fill='%23f3d27a' fill-opacity='.35'%3E%3Ccircle cx='40' cy='44' r='5'/%3E%3Ccircle cx='360' cy='54' r='5'/%3E%3C/g%3E%3C/svg%3E") top center/min(520px,100%) auto no-repeat,radial-gradient(120% 100% at 50% 0,rgba(201,162,39,.2),transparent 70%)}
-html[data-rm="1"][data-scr=aamal] #app{position:relative;z-index:1}
+/* Ramadan's colours over the mode's section in «أعمال اليوم» */
+.rm-am{position:relative;isolation:isolate;padding-top:78px}.rm-am::before{content:"";position:absolute;inset:-10px -8px auto -8px;height:200px;z-index:-1;pointer-events:none;border-radius:18px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120'%3E%3Cg fill='none' stroke='%23d9b44a' stroke-opacity='.55' stroke-width='1.4'%3E%3Cpath d='M40 0v24M360 0v34M200 0v14'/%3E%3Cpath d='M30 24h20l4 8-4 30H30l-4-30z'/%3E%3Cpath d='M34 62l6 8 6-8'/%3E%3Cpath d='M350 34h20l4 8-4 30h-20l-4-30z'/%3E%3Cpath d='M354 72l6 8 6-8'/%3E%3Cpath d='M214 22a14 14 0 1 1-10-14 11 11 0 1 0 10 14z'/%3E%3C/g%3E%3Cg fill='%23f3d27a' fill-opacity='.35'%3E%3Ccircle cx='40' cy='44' r='5'/%3E%3Ccircle cx='360' cy='54' r='5'/%3E%3C/g%3E%3C/svg%3E") top center/min(340px,96%) auto no-repeat,radial-gradient(120% 100% at 50% 0,rgba(201,162,39,.22),transparent 72%)}
 /* «معركة اليوم» */
 .mk-lvh{text-align:center;margin:4px 0 10px}.mk-lvh h3{margin:2px 0;font-size:22px}.mk-k{margin:0;color:var(--muted);font-size:13px}
 .mk-v{font-family:var(--f-verse);font-size:19px;line-height:1.9;color:var(--red);margin:6px 0 0}
@@ -6031,7 +6030,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-03 22:23';
+const APP_VER='2026-12-03 22:55';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -8066,7 +8065,7 @@ function rmMonth(){const {inR,n,toR}=rmNow(),r=rmS(),L=dayLog(),first=r.pv||toR=
    +rmBox('أعمال القلب والسلوك',rmList(RM_SULUK)+'<div class="btns"><button class="btn small" data-rmgo="ruh">الصوم الروحي</button><button class="btn small" data-rmgo="fiqh">فقه الصيام</button></div>','')
    +rmBox('رمضان مع الأسرة والمجتمع','<p>رمضان شهر حبس النفس عن شهوتي الأكل والشرب والاجتهاد في العبادة، وليس شهر إعداد أصناف المأكولات.</p><h4 class="rm-h4">مع الأسرة</h4>'+rmList(RM_FAM)+'<h4 class="rm-h4">مع الناس</h4>'+rmList(RM_NAS),RM_IM.family)}
 function rmTaam(){return `<div class="box pad rm-hd"><p>تُؤدّى هذه التأملات في أوقات الذكر والمراقبة طوال الشهر، وهي أساس المراقبة في العشر الأواخر.</p></div>`
-  +RM_TAAM.map(([t,im,st,end,q],i)=>rmBox(t,(q?`<p class="rm-qt">${q}</p>`:'')+rmOl(st)+(end?`<p class="rm-end2">${end}</p>`:'')+`<div class="btns"><button class="btn ok" data-rmfs="${i}">ابدأ التأمل</button>${rmAud('taam'+(i+1))?'<span class="rm-aud-tag">مع التسجيل الصوتي</span>':''}</div>`,im)).join('')}
+  +RM_TAAM.map(([t,im,st,end,q],i)=>rmBox(t,(q?`<p class="rm-qt">${q}</p>`:'')+rmOl(st)+(end?`<p class="rm-end2">${end}</p>`:'')+`<div class="btns"><button class="btn ok" data-rmfs="${i}">ابدأ التأمل</button></div>`,im)).join('')}
 function rmTenView(){const {inR,n}=rmNow(),T=rmTen(),L=dayLog(),nx=inR&&n>=19?(RM_ODD.find(o=>o>n)||0):0;
   const itk=`<div class="rm-ch2"><button class="${T.itk==='y'?'on':''}" data-rmitk="y">سأعتكف العشر الأواخر</button><button class="${T.itk==='n'?'on':''}" data-rmitk="n">لن أستطيع الاعتكاف</button></div>`;
   const itkB=T.itk==='y'?rmItk():T.itk==='n'?rmNoItk():'';
@@ -8110,9 +8109,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rmtab],[da
   if(d.rmtq){rmToSub(RM_TQ.map(t=>[t,100]));return}
   if(d.rmyallah){rmToSub([['يا الله',300]]);return}},true);
 VIEWS.ramadan=viewRamadan;
-{const v0=VIEWS.aamal;VIEWS.aamal=()=>{rmBakCheck();const h=v0();let x='';try{x=rmAamal()}catch(e){}setTimeout(()=>{try{document.documentElement.dataset.rm=rmMode()?'1':''}catch(e){}},0);return x?x+h:h}}
+{const v0=VIEWS.aamal;VIEWS.aamal=()=>{rmBakCheck();const h=v0();let x='';try{x=rmAamal()}catch(e){}return x?x+h:h}}
 /* ---------- Ramadan, the finishing touches: the moon of the month, the deeds by time of day, «now in Ramadan»,
-   the progress ring, the last-ten welcome, full-screen meditations (with recordings when they exist), the month's report
+   the progress ring, the last-ten welcome, full-screen meditations, the month's report
    (saved as a picture), the admin's start of Ramadan, the evening reckoning, and the subha given back after Eid. */
 const rmNowMin=()=>{const d=new Date();return d.getHours()+d.getMinutes()/60};
 const rmPt=()=>{try{return ptDay()}catch(e){return null}};
@@ -8121,8 +8120,7 @@ function rmMoon(p){p=((p%1)+1)%1;const rx=Math.abs(26*Math.cos(2*Math.PI*p)).toF
   return `<svg class="rm-moon" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" class="rm-mn-d"/><path d="M30 4A26 26 0 0 ${o} 30 56A${rx} 26 0 0 ${t} 30 4Z" class="rm-mn-l"/></svg>`}
 const rmRing=(d,t)=>{const C=2*Math.PI*15,f=t?d/t:0;return `<span class="rm-ring" role="img" aria-label="${d}/${t}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="rm-rg-t"/><circle cx="18" cy="18" r="15" class="rm-rg-a" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C*(1-f)).toFixed(1)}"/></svg><b dir="ltr">${d}</b></span>`};
 const rmFold=(t,lead,more,im)=>rmBox(t,lead+`<details class="rm-more"><summary>${lead?'اقرأ المزيد':'اقرأ'}</summary>${more}</details>`,im);
-/* a recording for a meditation, in the app's language, if one was added under media/rm/<language>/ */
-function rmAud(id){const u=`media/rm/${LANG}/${id}.mp3`;return typeof MEDIA_ALL!=='undefined'&&MEDIA_ALL.includes(u)?u:''}
+
 /* ===== the daily deeds by time of day: the group of this hour is open, the others folded ===== */
 const RM_GRP=[['all','طوال اليوم',['r_bad','r_sadaqa']],['sub','الصباح',['r_tawba','r_adhkar','r_salat300','r_quran']],['dhr','بعد الظهر',['r_tasbih','r_munajat']],['ln','المساء والليل',['r_tarawih','r_usra','r_tahajjud','r_tahd']]];
 const rmGSt={};
@@ -8152,17 +8150,17 @@ function rmEveBox(){const {inR,n}=rmNow();if(!inR&&!rmS().pv)return '';const sg=
 /* ===== the last ten: a welcome shown once, from the evening of the 20th ===== */
 function rmTenWelcome(){const {R,inR,n}=rmNow();if(!inR||!R)return '';const pt=rmPt(),eve=n>=21||(n===20&&pt&&rmNowMin()>=pt.maghrib);if(!eve||rmS().tenSeen===R.s)return '';
   return `<div class="rm-tw" role="dialog" aria-modal="true"><div class="rm-tw-in"><img src="il/rm_ten.webp" alt=""><h2>دخلت العشر الأواخر</h2><p>«يا عباد الله، انغمسوا في التوبة خلال العشر الأواخر، والشهر يشارف على نهايته»</p><small>سيدنا الغوث عبد العزيز الدباغ، بتصرف</small><div class="btns"><button class="btn ok" data-rmtenok="1">ابدأ برنامجي</button><button class="btn" data-rmtenx="1">لاحقًا</button></div></div></div>`}
-/* ===== full-screen meditation: one step at a time over its picture, by swipe or arrows, with its recording if there is one ===== */
+/* ===== full-screen meditation: one step at a time over its picture, by swipe or arrows ===== */
 const RM_QA=['«الله، الله، الله»، 20 دقيقة: بكل الجسد والقلب والعقل. تخيّل أنك في حضرته، وسل نفسك: كيف سألقاه؟ أبقلب فارغ أم مملوء بمحبته؟ ثم تخيّل نور اسمه يدخل قلبك وروحك ويهيمن على كل أعضائك.','«اللهم إنك عفو تحب العفو فاعفُ عني»، 20 دقيقة: هو الدعاء الذي علّمه النبي ﷺ لأمنا عائشة رضي الله عنها حين سألته ماذا تقول إن علمت ليلة القدر. تخيّل أنك ساجد في حضرة الله، تستجدي عفوه عن كل تقصير ونقص، وانوِ ألّا تنظر إلى الوراء.','المناجاة، 10 دقائق: اعترف بعيوبك في حضرة الله، واستجدِ حلولًا لمشكلاتك وللمعاصي التي تعرض لك، وللعقبات في طريق وصولك إليه.'];
 let rmFsI=-1,rmFsK=0,rmFsA=null,rmFsX=null;
 function rmFsData(i){if(i<3){const [t,im,st,end]=RM_TAAM[i];return{t,im,st:end?st.concat([end]):st,aud:'taam'+(i+1)}}return{t:'أذكار ليلة القدر',im:RM_IM.qadr,st:RM_QA,aud:'qadr'}}
 function rmFsOpen(i){rmFsI=i;rmFsK=0;try{keepAwake(true)}catch(e){}rmFsDraw()}
 function rmFsClose(){const el=document.getElementById('rmFs');if(el)el.remove();if(rmFsA){try{rmFsA.pause()}catch(e){}rmFsA=null}rmFsI=-1;try{keepAwake(false)}catch(e){}}
-function rmFsDraw(){const D=rmFsData(rmFsI),n=D.st.length,k=rmFsK,au=rmAud(D.aud),rtl=LANG==='ar'||LANG==='ur';let el=document.getElementById('rmFs');
+function rmFsDraw(){const D=rmFsData(rmFsI),n=D.st.length,k=rmFsK,rtl=LANG==='ar'||LANG==='ur';let el=document.getElementById('rmFs');
   if(!el){el=document.createElement('div');el.id='rmFs';el.className='rm-fs';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
   el.dir=rtl?'rtl':'ltr';el.lang=LANG;
   el.innerHTML=`<img class="rm-fs-bg" src="il/${D.im}.webp" alt=""><div class="rm-fs-sh"></div>
-   <div class="rm-fs-top"><button class="rm-fs-x" data-rmfsx="1" aria-label="${esc(Tx('إغلاق'))}">✕</button><b>${esc(Tx(D.t))}</b>${au?`<button class="rm-fs-au" data-rmfsau="1" aria-label="${esc(Tx('استمع'))}">${rmFsA&&!rmFsA.paused?'❚❚':'▶'}</button>`:'<span class="rm-fs-sp"></span>'}</div>
+   <div class="rm-fs-top"><button class="rm-fs-x" data-rmfsx="1" aria-label="${esc(Tx('إغلاق'))}">✕</button><b>${esc(Tx(D.t))}</b><span class="rm-fs-sp"></span></div>
    <div class="rm-fs-c"><span class="rm-fs-n" dir="ltr">${k+1} / ${n}</span><p>${esc(Tx(D.st[k]))}</p></div>
    <div class="rm-fs-b"><button data-rmfsg="-1"${k?'':' disabled'} aria-label="${esc(Tx('السابق'))}">${rtl?'›':'‹'}</button><div class="rm-fs-d">${D.st.map((_,j)=>`<i class="${j===k?'on':''}"></i>`).join('')}</div><button data-rmfsg="1" aria-label="${esc(Tx(k===n-1?'إنهاء':'التالي'))}">${k===n-1?'✓':rtl?'‹':'›'}</button></div>`}
 function rmFsGo(d){const n=rmFsData(rmFsI).st.length;if(rmFsK+d>=n){rmFsClose();return}rmFsK=Math.max(0,rmFsK+d);rmFsDraw()}
@@ -8204,11 +8202,10 @@ function rmAdminBlock(){const A=(CONTENT&&CONTENT.rm)||{};return `<p class="meta
 /* ===== the subha's own adhkar come back after Eid ===== */
 function rmBakCheck(){const T=S.sbt;if(T&&T.bak&&T.bakTil&&TODAY>T.bakTil){T.list=T.bak;delete T.bak;delete T.bakTil;T.cur=0;T.run=null;if(T.day)T.day[TODAY]={};save()}}
 {const v0=VIEWS.subhat;if(v0)VIEWS.subhat=()=>{rmBakCheck();return v0()}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-rmfs],[data-rmfsx],[data-rmfsg],[data-rmfsau],[data-rmtenok],[data-rmtenx],[data-rmshot],[data-rmadm],[data-rmadmx]');if(!b)return;const d=b.dataset;e.stopPropagation();e.preventDefault();const r=rmS();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rmfs],[data-rmfsx],[data-rmfsg],[data-rmtenok],[data-rmtenx],[data-rmshot],[data-rmadm],[data-rmadmx]');if(!b)return;const d=b.dataset;e.stopPropagation();e.preventDefault();const r=rmS();
   if(d.rmfs!==undefined){rmFsOpen(+d.rmfs);return}
   if(d.rmfsx){rmFsClose();return}
   if(d.rmfsg){rmFsGo(+d.rmfsg);return}
-  if(d.rmfsau){const u=rmAud(rmFsData(rmFsI).aud);if(!u)return;if(!rmFsA){rmFsA=new Audio(u);rmFsA.onended=()=>rmFsDraw()}if(rmFsA.paused){const p=rmFsA.play();if(p&&p.catch)p.catch(()=>{})}else rmFsA.pause();setTimeout(rmFsDraw,60);return}
   if(d.rmtenok||d.rmtenx){const {R}=rmNow();if(R)r.tenSeen=R.s;if(d.rmtenok){S.gTab=S.gTab||{};S.gTab.rmA='ten'}save();render();try{SCR().scrollTo(0,0)}catch(x){}return}
   if(d.rmshot){rmShot();return}
   if(d.rmadm){const s_=(document.getElementById('rmAdS')||{}).value||'',e_=(document.getElementById('rmAdE')||{}).value||'';if(!/^\d{4}-\d\d-\d\d$/.test(s_))return;adminSave({rm:{s:s_,e:e_||null}},'حُفظت بداية رمضان، وستصل إلى كل السالكين.').then(()=>{try{pushSync()}catch(x){}render()});return}

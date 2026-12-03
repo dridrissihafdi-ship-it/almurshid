@@ -161,7 +161,7 @@ function rmMonth(){const {inR,n,toR}=rmNow(),r=rmS(),L=dayLog(),first=r.pv||toR=
    +rmBox('أعمال القلب والسلوك',rmList(RM_SULUK)+'<div class="btns"><button class="btn small" data-rmgo="ruh">الصوم الروحي</button><button class="btn small" data-rmgo="fiqh">فقه الصيام</button></div>','')
    +rmBox('رمضان مع الأسرة والمجتمع','<p>رمضان شهر حبس النفس عن شهوتي الأكل والشرب والاجتهاد في العبادة، وليس شهر إعداد أصناف المأكولات.</p><h4 class="rm-h4">مع الأسرة</h4>'+rmList(RM_FAM)+'<h4 class="rm-h4">مع الناس</h4>'+rmList(RM_NAS),RM_IM.family)}
 function rmTaam(){return `<div class="box pad rm-hd"><p>تُؤدّى هذه التأملات في أوقات الذكر والمراقبة طوال الشهر، وهي أساس المراقبة في العشر الأواخر.</p></div>`
-  +RM_TAAM.map(([t,im,st,end,q],i)=>rmBox(t,(q?`<p class="rm-qt">${q}</p>`:'')+rmOl(st)+(end?`<p class="rm-end2">${end}</p>`:'')+`<div class="btns"><button class="btn ok" data-rmfs="${i}">ابدأ التأمل</button>${rmAud('taam'+(i+1))?'<span class="rm-aud-tag">مع التسجيل الصوتي</span>':''}</div>`,im)).join('')}
+  +RM_TAAM.map(([t,im,st,end,q],i)=>rmBox(t,(q?`<p class="rm-qt">${q}</p>`:'')+rmOl(st)+(end?`<p class="rm-end2">${end}</p>`:'')+`<div class="btns"><button class="btn ok" data-rmfs="${i}">ابدأ التأمل</button></div>`,im)).join('')}
 function rmTenView(){const {inR,n}=rmNow(),T=rmTen(),L=dayLog(),nx=inR&&n>=19?(RM_ODD.find(o=>o>n)||0):0;
   const itk=`<div class="rm-ch2"><button class="${T.itk==='y'?'on':''}" data-rmitk="y">سأعتكف العشر الأواخر</button><button class="${T.itk==='n'?'on':''}" data-rmitk="n">لن أستطيع الاعتكاف</button></div>`;
   const itkB=T.itk==='y'?rmItk():T.itk==='n'?rmNoItk():'';
@@ -205,4 +205,4 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rmtab],[da
   if(d.rmtq){rmToSub(RM_TQ.map(t=>[t,100]));return}
   if(d.rmyallah){rmToSub([['يا الله',300]]);return}},true);
 VIEWS.ramadan=viewRamadan;
-{const v0=VIEWS.aamal;VIEWS.aamal=()=>{rmBakCheck();const h=v0();let x='';try{x=rmAamal()}catch(e){}setTimeout(()=>{try{document.documentElement.dataset.rm=rmMode()?'1':''}catch(e){}},0);return x?x+h:h}}
+{const v0=VIEWS.aamal;VIEWS.aamal=()=>{rmBakCheck();const h=v0();let x='';try{x=rmAamal()}catch(e){}return x?x+h:h}}
