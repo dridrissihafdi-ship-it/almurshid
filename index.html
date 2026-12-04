@@ -2214,6 +2214,11 @@ html[data-scr=subhat] nav.tabs{display:none}
 [dir=rtl] .amx-it[data-amid^="rn_"]{box-shadow:inset -4px 0 0 #c9a227;background:linear-gradient(270deg,rgba(201,162,39,.07),transparent 60%)}[dir=rtl] .amx-it[data-amid^="rt_"]{box-shadow:inset -4px 0 0 #7b6be0;background:linear-gradient(270deg,rgba(123,107,224,.09),transparent 60%)}
 .pk-h.rm-pk-n{color:#b8901d}.pk-h.rm-pk-t{color:#7b6be0}.pk2-g.rm-pk-n{border-inline-start:4px solid #c9a227}.pk2-g.rm-pk-t{border-inline-start:4px solid #7b6be0}
 .rm-tenpick{display:grid;gap:8px}.rm-tenpick p{margin:0}
+.am-modes button{display:flex;align-items:center;justify-content:center;gap:5px}.am-modes button.off{opacity:.55}.am-modes button.off span{text-decoration:none}
+.am-modes i{font-style:normal;font-size:11px;line-height:1}.am-dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.am-mnote{margin:-6px 0 12px;text-align:center;font-size:12px;color:var(--muted)}
+.am-ask2{display:grid;gap:8px;padding:6px 2px 4px;text-align:center}.am-ask2 h2{margin:4px 0;font-size:19px;line-height:1.5}.am-ask2 p{margin:0}.am-ask2 .btns{justify-content:center;margin-top:8px}
+.am-ask2.m-ram h2{color:#b8901d}.am-ask2.m-khl h2{color:#7b6be0}
 /* «معركة اليوم» */
 .mk-lvh{text-align:center;margin:4px 0 10px}.mk-lvh h3{margin:2px 0;font-size:22px}.mk-k{margin:0;color:var(--muted);font-size:13px}
 .mk-v{font-family:var(--f-verse);font-size:19px;line-height:1.9;color:var(--red);margin:6px 0 0}
@@ -6068,7 +6073,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-04 15:21';
+const APP_VER='2026-12-04 15:33';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -8321,14 +8326,19 @@ function rmPickSec(P,row){if(!rmMode())return '';const on=id=>(P.rm||[]).include
    <p class="pk-h rm-pk-t">نوافل العشر الأواخر</p><p class="meta pk2-lead">تظهر في جدول يومك من ليلة 21.</p><div class="box pk2-g rm-pk-t">${RMT.map(x=>row('rm',x.id,x.t,x.s,on(x.id))).join('')}<button class="h2-row pk2-add" data-rmpreset="1"><span class="tx">اعتمد برنامج العشر المقترح</span></button></div>`}
 const AM_MODES=[['day','أعمال اليوم'],['ram','أعمال رمضان'],['khl','الخلوة والاعتكاف']];
 function amModeBar(){if(typeof aDate!=='undefined'&&aDate)return '';const m=S.amMode||'day';
-  return `<div class="am-modes" role="tablist">${AM_MODES.map(([k,t])=>`<button role="tab" class="${m===k?'on':''} m-${k}" aria-selected="${m===k}" data-ammode="${k}">${t}</button>`).join('')}</div>${m==='khl'?`<div class="box pad am-khl"><b>الخلوة والاعتكاف</b><p class="meta">فرائضك ونوافلك كما في أيامك، ولهذه الوضعية اختيارها الخاص: أضف ما تلتزم به في خلوتك أو اعتكافك من أعمال وأذكار.</p><div class="btns"><button class="btn small ok" data-ampickopen="1">اختر النوافل</button><button class="btn small" data-mineadd="1">+ <span>أضف عملًا</span></button></div></div>`:''}`}
+  return `<div class="am-modes" role="tablist">${AM_MODES.map(([k,t])=>`<button role="tab" class="${m===k?'on':'off'} m-${k}" aria-selected="${m===k}" data-amask="${k}">${m===k?'<i class="am-dot"></i>':'<i class="am-lock">⏻</i>'}<span>${t}</span></button>`).join('')}</div><p class="am-mnote"><span>الوضعية المفعّلة:</span> <b>${AM_MODES.find(x=>x[0]===m)[1]}</b> · <span>الوضعيتان الأخريان معطّلتان</span></p>${m==='khl'?`<div class="box pad am-khl"><b>الخلوة والاعتكاف</b><p class="meta">فرائضك ونوافلك كما في أيامك، ولهذه الوضعية اختيارها الخاص: أضف ما تلتزم به في خلوتك أو اعتكافك من أعمال وأذكار.</p><div class="btns"><button class="btn small ok" data-ampickopen="1">اختر النوافل</button><button class="btn small" data-mineadd="1">+ <span>أضف عملًا</span></button></div></div>`:''}`}
 function amModeSet(m){const cur=S.amMode||'day';if(m===cur)return;const cl=o=>JSON.parse(JSON.stringify(o||null)),def={aw:AW_PICK.slice(),nf:['raghiba','witr']};S.amProf=S.amProf||{};
   S.amProf[cur]={pick:cl(S.amPick||def),mine:cl(S.mine||[])};let N=S.amProf[m],first=false;
   if(!N){const b=S.amProf.day||S.amProf[cur];N={pick:cl(b.pick),mine:cl(b.mine)};first=m!=='day'}
   if(m==='ram'&&!N.pick.rm)N.pick.rm=[];S.amPick=cl(N.pick);S.mine=cl(N.mine)||[];S.amMode=m;
   const L=S.log&&S.log[TODAY];if(L){L.pick=cl(S.amPick)}save();if(screen!=='aamal')go('aamal');else{render();try{SCR().scrollTo(0,0)}catch(e){}}if(first)setTimeout(()=>{try{amPickSheet()}catch(e){}},350)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ammode],[data-rmpreset]');if(!b)return;e.stopPropagation();e.preventDefault();
-  if(b.dataset.ammode){amModeSet(b.dataset.ammode);return}
+/* switching asks first: only one mode is active, the two others are off */
+const AM_MDESC={day:'جدول أيامك العادية: فرائضك ونوافلك المختارة.',ram:'تبقى فرائضك ونوافلك، وتختار ما تضيفه من نوافل رمضان ونوافل العشر الأواخر.',khl:'فرائضك ونوافلك كما في أيامك، مع ما تضيفه من أعمال خلوتك أو اعتكافك.'};
+function amModeAsk(k){const m=S.amMode||'day';if(k===m)return;const t=AM_MODES.find(x=>x[0]===k)[1];
+  sheetOpen(`<div class="am-ask2 m-${k}"><h2><span>هل تريد تفعيل وضعية</span> «<span>${t}</span>»؟</h2><p>${AM_MDESC[k]}</p><p class="meta">عند تفعيلها تتعطّل الوضعيتان الأخريان، ويبقى اختيار كل وضعية محفوظًا حتى تعود إليها.</p><div class="btns"><button class="btn ok" data-ammode="${k}">نعم، فعّلها</button><button class="btn" data-bsx="1">إلغاء</button></div></div>`)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ammode],[data-rmpreset],[data-amask]');if(!b)return;e.stopPropagation();e.preventDefault();
+  if(b.dataset.amask){amModeAsk(b.dataset.amask);return}
+  if(b.dataset.ammode){if(b.closest('#bsheet'))try{sheetClose()}catch(x){}setTimeout(()=>amModeSet(b.dataset.ammode),b.closest('#bsheet')?260:0);return}
   if(b.dataset.rmpreset){const L=aLog(),P=amPick(L),cur=S.amPick;[cur,P].forEach(o=>{o.rm=o.rm||[];RM_TEN_PRESET.forEach(id=>{if(!o.rm.includes(id))o.rm.push(id)})});if(!aDate)L.pick=P;save();try{amPickSheet()}catch(x){}render()}},true);
 /* ---------- «التسبيح بعد الصلاة»: 33 subhan Allah, 33 al-hamdu lillah, 33 Allahu akbar, and the hundredth (Muslim 597)
    One full screen you tap anywhere, over a living picture: a man climbing a hill, dragging three iron weights

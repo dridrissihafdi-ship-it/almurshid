@@ -946,3 +946,8 @@ html[data-scr=subhat] nav.tabs{display:none}
 [dir=rtl] .amx-it[data-amid^="rn_"]{box-shadow:inset -4px 0 0 #c9a227;background:linear-gradient(270deg,rgba(201,162,39,.07),transparent 60%)}[dir=rtl] .amx-it[data-amid^="rt_"]{box-shadow:inset -4px 0 0 #7b6be0;background:linear-gradient(270deg,rgba(123,107,224,.09),transparent 60%)}
 .pk-h.rm-pk-n{color:#b8901d}.pk-h.rm-pk-t{color:#7b6be0}.pk2-g.rm-pk-n{border-inline-start:4px solid #c9a227}.pk2-g.rm-pk-t{border-inline-start:4px solid #7b6be0}
 .rm-tenpick{display:grid;gap:8px}.rm-tenpick p{margin:0}
+.am-modes button{display:flex;align-items:center;justify-content:center;gap:5px}.am-modes button.off{opacity:.55}.am-modes button.off span{text-decoration:none}
+.am-modes i{font-style:normal;font-size:11px;line-height:1}.am-dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.am-mnote{margin:-6px 0 12px;text-align:center;font-size:12px;color:var(--muted)}
+.am-ask2{display:grid;gap:8px;padding:6px 2px 4px;text-align:center}.am-ask2 h2{margin:4px 0;font-size:19px;line-height:1.5}.am-ask2 p{margin:0}.am-ask2 .btns{justify-content:center;margin-top:8px}
+.am-ask2.m-ram h2{color:#b8901d}.am-ask2.m-khl h2{color:#7b6be0}
