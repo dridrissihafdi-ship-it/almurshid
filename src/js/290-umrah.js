@@ -45,21 +45,21 @@ function viewTaammulat(){if(!auCat||!auBusy)setTimeout(()=>{const had=JSON.strin
   return `<section>${feat}${sira}${serCards()}
    <button class="tm-qa" data-go="qa"><small>سُؤَالُ الْيَوْمِ</small><b class="notr" dir="auto">${esc(q)}</b><span>اضْغَطْ لِتَرَى الْجَوَابَ</span></button>
    <div class="tm-grid">
-    ${T('mraqib','<circle cx="24" cy="18" r="8"/><path d="M12 42c2-6 7-9 12-9s10 3 12 9"/>','مُرَاقَبَاتٌ','مَقْطَعٌ وَتَدْوِينُ الْوَارِدَاتِ')}
+    ${T('mraqib','<circle cx="24" cy="18" r="8"/><path d="M12 42c2-6 7-9 12-9s10 3 12 9"/>','مُرَاقَبَاتٌ','تَوْجِيهٌ صَوْتِيٌّ وَتَدْوِينُ الْوَارِدَاتِ')}
     ${T('munajat','<path d="M17 30c-3-2-5-6-5-10 0-1 1-2 2-1l7 6"/><path d="M31 30c3-2 5-6 5-10 0-1-1-2-2-1l-7 6"/><path d="M18 31c2 6 10 6 12 0"/><path d="M24 6l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/>','مُنَاجَاةٌ','مُنَاجَاةٌ صَوْتِيَّةٌ 21 دَقِيقَةً')}
     ${T('umrah','<path d="M14 16l10-5 10 5v20l-10 5-10-5z"/><path d="M14 16l10 5 10-5M24 21v20"/>','الْعُمْرَةُ','خُطُوَاتُهَا بِالصُّوَرِ')}
     ${T('qa','<rect x="9" y="11" width="22" height="28" rx="4"/><path d="M17 9h18a4 4 0 0 1 4 4v24"/><path d="M16 21a4 4 0 1 1 5 4c-1 .5-1 1.5-1 2.5M20 32v.5"/>','سُؤَالٌ وَجَوَابٌ','200 سُؤَالٍ فِي بِطَاقَاتٍ')}
    </div></section>`}
-const MEDIA={mraqib:{src:'muraqaba.mp4',poster:'muraqaba.jpg',dur:'2:02'},munajat:{src:'munajat.mp3',poster:'munajat.jpg',dur:'20:52',audio:1}};
+const MEDIA={mraqib:{src:'muraqaba.mp3',poster:'muraqaba.jpg',dur:'7:19',audio:1},munajat:{src:'munajat.mp3',poster:'munajat.jpg',dur:'20:52',audio:1}};
 const isMedia=k=>!!MEDIA[k];
 function viewMraqib(){
   const M=MEDIA[screen],W=(S.wared||[]).filter(w=>(w.k||'mraqib')===screen).reverse(),draft=(S.waredDrafts||{})[screen]||(screen==='mraqib'?S.waredDraft||'':'');
-  return `<section><div class="mq" id="mqWrap">
+  return `${M?`<section><div class="mq" id="mqWrap">
     ${M.audio?`<img class="mq-poster" src="${M.poster}" alt=""><audio id="mqVideo" src="${M.src}" preload="metadata" aria-label="مقطع المناجاة"></audio>`:`<video id="mqVideo" src="${M.src}" poster="${M.poster}" playsinline webkit-playsinline preload="metadata" aria-label="مقطع المراقبة"></video>`}
     <button class="mq-btn" id="mqBtn" data-mq="1" aria-label="تشغيل أو إيقاف"><span class="mq-ic"></span></button>
     <div class="mq-bar"><i id="mqProg"></i></div><div class="mq-time"><span id="mqT">0:00</span><span id="mqD">${M.dur}</span></div>
    </div>
-   <p class="muted" style="text-align:center">اضْغَطْ عَلَى الصُّورَةِ لِلْبَدْءِ، وَاضْغَطْ مَرَّةً أُخْرَى لِلْإِيقَافِ.</p></section>
+   <p class="muted" style="text-align:center">اضْغَطْ عَلَى الصُّورَةِ لِلْبَدْءِ، وَاضْغَطْ مَرَّةً أُخْرَى لِلْإِيقَافِ.</p></section>`:''}${screen==='mraqib'?mrqSteps():''}
   <section><div class="sh"><h2>الْوَارِدَاتُ</h2><span>${W.length}</span></div>
    <label for="waredIn" class="muted">${screen==='munajat'?'دَوِّنْ مَا وَرَدَ عَلَى قَلْبِكَ أَثْنَاءَ الْمُنَاجَاةِ':'دَوِّنْ مَا وَرَدَ عَلَى قَلْبِكَ أَثْنَاءَ الْمُرَاقَبَةِ'}</label>
    <textarea id="waredIn" dir="auto" placeholder="خاطر، معنى، حال، أو شعور…">${esc(draft)}</textarea>
@@ -67,6 +67,14 @@ function viewMraqib(){
    ${waredMsg?`<p class="logged">${esc(waredMsg)}</p>`:''}
    ${W.length?`<div class="box">${W.map(w=>`<div class="notif"><div class="t"><small>${fmtD(ds(new Date(w.ts)))} · ${hm(new Date(w.ts).getHours()+new Date(w.ts).getMinutes()/60)}</small><span class="notr wared" dir="auto">${esc(w.text)}</span></div><button class="btn small dl-del" data-wdel="${w.ts}" aria-label="حَذْفٌ">حَذْفٌ</button></div>`).join('')}</div>`:'<p class="muted">لَمْ تُدَوِّنْ أَيَّ وَارِدٍ بَعْدُ.</p>'}
   </section>`}
+/* the muraqaba, step by step (from the starter card): presence, the openings, the light, the seven things, then trust */
+const MRQ=[['قبل أن تبدأ','ثبّت حضور الله في عقلك وقلبك، وقل بقلبك:',['الله معي','الله يراني','الله يسمعني']],
+ ['افتتح بالتلاوة','',['أستغفر الله، 3 مرات','بسم الله الرحمن الرحيم','لا حول ولا قوة إلا بالله، 3 مرات','الصلاة الإبراهيمية، 3 مرات']],
+ ['النور','أغمض عينيك، وتخيّل اسم «الله» مشرقًا في السماء. ينتشر ضوؤه في كل مكان، ويلامس رأسك. يدخل النور من رأسك إلى جسدك، فإذا وصل إلى قلبك بدأ قلبك يذكر: «الله، الله». وتخيّل أن كل شيء في الأكوان يذكر الله معك.',[]],
+ ['قدّم سبعة أشياء في حضرة الله','وأنت في المراقبة، فكّر فيها واحدًا واحدًا، واعرضه على الله:',['وجود الله','سبعة ذنوب كبيرة','سبع نعم','سبع حاجات','سبع صعوبات','السعي إلى الهداية','التوكل على الله']],
+ ['التوكل على الله','اترك ذلك كله لله، وأزِله من عقلك وقلبك. ردّد الصلاة الإبراهيمية، ثم افتح عينيك برفق.',[]]];
+function mrqSteps(){return `<section class="mrq"><p class="meta">استمع إلى التوجيه وعيناك مغمضتان، أو اقرأ الخطوات مرة ثم امضِ فيها بهدوء. لا عجلة.</p>
+  <ol class="mrq-l">${MRQ.map(([t,p,l],i)=>`<li class="box pad"><span class="mrq-n" dir="ltr">${i+1}</span><div><b>${t}</b>${p?`<p>${p}</p>`:''}${l.length?`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div></li>`).join('')}</ol></section>`}
 const fmtS=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 function mqBind(){const v=document.getElementById('mqVideo'),w=document.getElementById('mqWrap');if(!v||!w)return;
   const sync=()=>{w.classList.toggle('playing',!v.paused);const pr=document.getElementById('mqProg');if(pr&&v.duration)pr.style.width=(v.currentTime/v.duration*100)+'%';
@@ -78,4 +86,4 @@ function mqToggle(){const v=document.getElementById('mqVideo');if(!v)return;if(v
 /* offline: the Umrah film and the two audio guides are saved the first time the Umrah tab is opened online (they are needed in Makkah, often without network) */
 let umMediaDone=false;
 function umMediaSave(){if(umMediaDone||!navigator.onLine||!('serviceWorker' in navigator)||!navigator.serviceWorker.controller)return;umMediaDone=true;
-  setTimeout(()=>{['umrah.mp4','munajat.mp3','muraqaba.mp4'].forEach(f=>fetch(f).then(r=>r.ok&&r.blob()).catch(()=>{}))},4000)}
+  setTimeout(()=>{['umrah.mp4','munajat.mp3','muraqaba.mp3'].forEach(f=>fetch(f).then(r=>r.ok&&r.blob()).catch(()=>{}))},4000)}

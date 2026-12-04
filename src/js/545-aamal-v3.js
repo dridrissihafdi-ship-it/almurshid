@@ -26,11 +26,10 @@ function amName(id,pt){const a=AWRAD.find(x=>x.id===id);if(a)return a.t;const n=
 function amWeek(){const days=Array.from({length:7},(_,i)=>addDays(TODAY,i-6)),cur=aDate||TODAY;
   return `<div class="amx-week" role="tablist">${days.map(d=>{const p=amPct(d),w=WDAYS[new Date(d+'T12:00:00').getDay()];return `<button role="tab" class="${d===cur?'on':''}" data-amday="${d}" aria-selected="${d===cur}"><small>${d===TODAY?'<span>اليوم</span>':w}</small><i style="--p:${p}"></i></button>`}).join('')}</div>`}
 function amHead(D,past){const [dn,tot]=trDay(D),p=tot?dn/tot:0,C=2*Math.PI*40;
-  let tr='',mk='';try{const T=treeState();tr=T.st<3?TREE_ST[T.st]:T.hs===0?(T.t>=1?'مثمرة كاملة':'نضرة'):TREE_HS[T.hs]}catch(e){}
-  try{const f=mkDone(TODAY),D2=mkDay();mk=D2.r==='w'?'انتصرت':D2.r==='l'?'خسرت':f.filter(Boolean).length+' / '+f.length}catch(e){}
+  let tr='';try{const T=treeState();tr=T.st<3?TREE_ST[T.st]:T.hs===0?(T.t>=1?'مثمرة كاملة':'نضرة'):TREE_HS[T.hs]}catch(e){}
   const st=amStreak();
   return `<div class="box amx-prog"><svg viewBox="0 0 100 100" class="amx-ring" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="9"/><circle cx="50" cy="50" r="40" fill="none" stroke="var(--gold)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" class="r1" dir="ltr">${Math.round(p*100)}%</text><text x="50" y="68" text-anchor="middle" class="r2" dir="ltr">${dn} / ${tot}</text></svg>
-   <div class="amx-st">${past?`<div><span>يوم مضى</span><b>${WDAYS[new Date(D+'T12:00:00').getDay()]} ${fmtD(D)}</b></div>`:`<div><span>أيام المداومة</span><b dir="auto">${st} <span>${st===1?'يوم':st===2?'يومان':st<11?'أيام':'يومًا'}</span></b></div><div><span>شجرتك</span><b>${tr}</b></div><div><span>معركة اليوم</span><b dir="auto">${mk}</b></div>`}</div>
+   <div class="amx-st">${past?`<div><span>يوم مضى</span><b>${WDAYS[new Date(D+'T12:00:00').getDay()]} ${fmtD(D)}</b></div>`:`<div><span>أيام المداومة</span><b dir="auto">${st} <span>${st===1?'يوم':st===2?'يومان':st<11?'أيام':'يومًا'}</span></b></div><div><span>شجرتك</span><b>${tr}</b></div>`}</div>
    <button class="amx-more" data-ammore="1" aria-label="${esc(Tx('المزيد'))}">⋯</button></div>`}
 /* «الآن»: the one thing to do now, with its button, and the time left before the next prayer */
 function amNow(o,stK,items,isDone){const {L,pt,pr}=o,h=dH(),PN=Object.fromEntries(FIVE);
@@ -81,7 +80,7 @@ function amSimple(o){const {L,past,D,P,awL,nfOn,lateAw,IT,pt,pr,late}=o,PN=Objec
   const list=`<div class="sh am-h"><h2>يومك على أوقات الصلاة ${hintBtn('day')}</h2></div><div class="amx-tl">${tl}</div>
     ${past?'':`<div class="am-add"><button class="am-addb" data-mineadd="1">+ <span>أضف عملًا</span></button>${myDeeds().length?`<button class="am-addb s" data-ammine="1">${amMineOpen?'إخفاء':'أعمالي الخاصة'}</button>`:''}</div>`}
     ${amDlOpen&&!past?dhikrEditor():''}${(mineForm||amMineOpen)&&!past?mineBlock(L,D,past):''}`;
-  return `${past?aDateBar():''}${amWeek()}${past?amHead(D,past):`<div class="am-trw am-slim"><button class="am-pickb" data-ampickopen="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h12"/><circle cx="18" cy="6" r="2"/></svg><span>اختر أعمالك ونوافلك</span></button><button class="amx-more" data-ammore="1" aria-label="${esc(Tx('المزيد'))}">⋯</button></div>`}${nowC}${past?'':amTips()}${past?'':pushInvite()}${five}${list}${past?'':`<button class="am-mkl" data-go="maraka"><b>معركة اليوم</b><span>تحدٍّ اختياري مع النفس والشيطان</span></button>`}
+  return `${past?aDateBar():''}${amWeek()}${past?amHead(D,past):`<div class="am-trw am-slim"><button class="am-pickb" data-ampickopen="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h12"/><circle cx="18" cy="6" r="2"/></svg><span>اختر أعمالك ونوافلك</span></button><button class="amx-more" data-ammore="1" aria-label="${esc(Tx('المزيد'))}">⋯</button></div>`}${nowC}${past?'':amTips()}${past?'':pushInvite()}${five}${list}
    <p class="meta amx-hint">اسحب أي عمل جانبًا لإتمامه، واضغط عليه مطوّلًا لترى تفاصيله.</p>`}
 /* insights: the deed missed most this week, two weeks of constancy, and ready levels */
 const AM_LV=[['مبتدئ',{aw:['sabah','masa'],nf:['witr']}],['متوسط',{aw:['sabah','masa','quran','dhikr','sadaqa'],nf:['raghiba','witr']}],
