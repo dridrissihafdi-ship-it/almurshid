@@ -45,7 +45,7 @@ function khCard(r){const st=khState(r),ev=khEvents(r),n=Date.now(),nx=ev.find(e=
    <div class="btns">${st!=='past'?`<button class="btn small" data-khedit="${r.id}">تعديل</button>`:''}${khDel===r.id?`<button class="btn small slip" data-khdelyes="${r.id}">تأكيد الحذف</button><button class="btn small" data-khdelno="1">تراجع</button>`:`<button class="btn small" data-khdel="${r.id}">حذف</button>`}</div></div>`}
 function viewKhalwa(){if(khEdit)return khForm();const L=khList().slice().sort((a,b)=>khMs(a.s)-khMs(b.s));
   const now=L.filter(r=>khState(r)==='now'),soon=L.filter(r=>khState(r)==='soon'),past=L.filter(r=>khState(r)==='past').reverse();
-  return `<div class="kashf-w">✦ <span>الغاية رضا الله، لا الأنوار ولا الرؤى. إن رأيت شيئًا في خلوتك فاعرضه على شيخك، ولا تجعله مقصدك.</span></div>${now.length?`<section><div class="sh"><h2>الآن</h2></div>${now.map(khCard).join('')}</section>`:''}
+  return `<div class="kashf-w">✦ <span>الغاية رضا الله، لا الأنوار ولا الرؤى. إن رأيت شيئًا في خلوتك فاعرضه على مرشدك، ولا تجعله مقصدك.</span></div>${now.length?`<section><div class="sh"><h2>الآن</h2></div>${now.map(khCard).join('')}</section>`:''}
    <section><div class="btns kh-new"><button class="btn ok" data-khnew="khalwa">+ برمجة خلوة</button><button class="btn ok" data-khnew="itikaf">+ برمجة اعتكاف</button></div>
    ${khMsg?`<p class="logged">${esc(khMsg)}</p>`:''}</section>
    ${soon.length?`<section><div class="sh"><h2>المبرمجة</h2><span>${soon.length}</span></div>${soon.map(khCard).join('')}</section>`:''}

@@ -88,14 +88,14 @@ async function tqAskSend(){const U=tqU(),el=document.getElementById('tqAsk'),t=(
 
 /* the bell: only what is new for the seeker (the day's remaining deeds live on the deeds page) */
 function notifItems(){const it=[],pt=ptDay();
-  try{if(askUnseen())it.push({t:'وصلك جواب من الشيخ',s:'على سؤال أرسلته',go:'ask'})}catch(e){}
+  try{if(askUnseen())it.push({t:'وصلك جواب من المرشد',s:'على سؤال أرسلته',go:'ask'})}catch(e){}
   if(new Date().getDay()===5)it.push({t:'تقريرك الأسبوعي جاهز',s:'صلواتك وأورادك وجوارحك في أسبوع',go:'ijtihad'});
   try{if(dH()>=pt.maghrib&&!qmDone())it.push({t:'حاسب نفسك قبل النوم',s:'عشرون ثانية لجوارحك',go:'home'})}catch(e){}
   return it}
 function notifCount(){let n=notifItems().length;try{n+=INBOX.filter(m=>!m.read).length;if(majUpcoming().some(m=>m.at-Date.now()<864e5))n++}catch(e){}return n}
 function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard();an=announcementBanner();ib=inboxCard()}catch(e){}
   const body=ib+an+(it.length?`<div class="box">${it.map(i=>`<button class="notif nt-b" data-go="${i.go}"><i class="dot on"></i><div class="t">${i.t}<small>${i.s}</small></div><svg class="h2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`).join('')}</div>`:'')+mj;
-  return `<section>${body||`<div class="box pad nt-none"><b>لا جديد الآن</b><p class="meta">تصلك هنا أجوبة الشيخ، والمجالس القادمة، والإعلانات، وتذكير المحاسبة في المساء.</p></div>`}
+  return `<section>${body||`<div class="box pad nt-none"><b>لا جديد الآن</b><p class="meta">تصلك هنا أجوبة المرشد، والمجالس القادمة، والإعلانات، وتذكير المحاسبة في المساء.</p></div>`}
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }

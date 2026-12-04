@@ -62,7 +62,7 @@ function viewLesson(k){const X=lessonGet(k);
   return `<section class="ls">${LANG!=='ar'&&!lsL(k)?'<p class="ls-ar">هذا الدرس متوفر بالعربية فقط.</p>':''}<button class="st-btn" data-story="${k}">${ilSvg(ST_MOTIF[k]||'m_path')}<span><b>اعرضه كقصص مصوّرة</b><small>صورة وفكرة في كل صفحة</small></span></button>${ttsBtn('استمع إلى الدرس كاملًا')}<div class="box pad ls-lead tts-s notr" ${lsDir(k)}>${X.lead}</div>
    ${lsAcc(X,0)}
    <div class="btns">${X.go.map(([g,t],i)=>`<button class="btn${i?' small':' ok'}" data-go="${g}">${t}</button>`).join('')}</div>
-   <p class="meta">ملخّص منقّح لمادة الدرس. يُستحسن مراجعته مع الشيخ.</p></section>`}
+   <p class="meta">ملخّص منقّح لمادة الدرس. يُستحسن مراجعته مع المرشد.</p></section>`}
 const AHDAF=[
  {id:'g1',tab:'أمر الله',t:'التَّعْظِيمُ لِأَمْرِ اللَّهِ',h:'إِعْطَاءُ الْأَوْلَوِيَّةِ لِلَّهِ وَطَاعَتِهِ',
   def:'أَنْ تَكُونَ فِي طَاعَةٍ كَامِلَةٍ لِأَوَامِرِ اللَّهِ، بِعِبَادَتِهِ وَحْدَهُ دُونَ غَيْرِهِ، وَأَلَّا تَتَّخِذَ مَعَهُ آلِهَةً أُخْرَى، وَأَنْ تُعْطِيَ الْأَوْلَوِيَّةَ لِجَمِيعِ أَوَامِرِهِ عَلَى أَيِّ أَوَامِرَ أُخْرَى. فَتَكُونَ الْأَوْلَوِيَّةُ فِي حَيَاتِكَ لِلَّهِ وَلِأَوَامِرِهِ.',
@@ -94,7 +94,7 @@ function viewAhdaf(){const G0=AHDAF.find(g=>g.id===ahTab)||AHDAF[0],GA=lsL('AHDA
     <div class="btns"><button class="btn${m?' ok':''}" data-pathman="${G.id}">${m?'✓ أجد هذا في نفسي':'أجد هذا في نفسي'}</button></div></div>
    <div class="sh" style="margin:18px 2px 8px"><h2>ما يعينك عليه في التطبيق</h2></div>
    <div class="box h2-more tz-more">${G.go.map(([g,t])=>tzRow(`data-go="${g}"`,TZI.book,t,'')).join('')}</div>
-   <p class="meta">الدليل والعلامة من إضافة التطبيق، يُستحسن مراجعتهما مع الشيخ.</p></section>`}
+   <p class="meta">الدليل والعلامة من إضافة التطبيق، يُستحسن مراجعتهما مع المرشد.</p></section>`}
 function viewFatur(){const blk=(t,x)=>`<div class="box pad fat tts-s"><h3 class="fat-h">${t}</h3><p>${x}</p></div>`;
   return `<section>${ttsBtn()}<p class="muted tts-s">الْفُتُورُ يَعْرِضُ لِكُلِّ سَالِكٍ، وَلَيْسَ عَلَامَةً عَلَى الْفَشَلِ. قَالَ النَّبِيُّ ﷺ: «إِنَّ لِكُلِّ عَمَلٍ شِرَّةً، وَلِكُلِّ شِرَّةٍ فَتْرَةً، فَمَنْ كَانَتْ فَتْرَتُهُ إِلَى سُنَّتِي فَقَدِ اهْتَدَى».</p>
    ${blk('حَافِظْ عَلَى الْحَدِّ الْأَدْنَى','لَا تَتْرُكِ الْفَرَائِضَ مَهْمَا ضَعُفَتْ هِمَّتُكَ، وَاكْتَفِ مُؤَقَّتًا بِالْقَلِيلِ مِنَ النَّوَافِلِ وَالْأَذْكَارِ. الْمُهِمُّ أَلَّا يَنْقَطِعَ الْحَبْلُ.')}

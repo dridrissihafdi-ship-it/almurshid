@@ -42,7 +42,7 @@ const tqStart=sc=>TQ_ST.find(s=>tqLv(sc[s.id])<3)||null;
 /* first question: has the seeker already begun tazkiya? A beginner is not tested: he is invited to begin. */
 function tqFirst(){return `<section class="uy tqy">${ilBan(IL_IMG.has('m_climb')?'m_climb':'tazkiya','tzc-img')}
    ${rihlaCard('rh-in')}<article class="box pad tq-in"><h2>قبل أن تبدأ الرحلة</h2><h3>هل بدأت مراحل التزكية من قبل؟</h3>
-    <p class="meta">على يد شيخ، أو في هذا الطريق: التوبة ومحاسبة النفس، وتطهير الجوارح، وتزكية العقل والقلب.</p>
+    <p class="meta">على يد مرشد، أو في هذا الطريق: التوبة ومحاسبة النفس، وتطهير الجوارح، وتزكية العقل والقلب.</p>
     <div class="uy-as v"><button class="btn" data-tqyes="1">نعم، بدأتها</button><button class="btn" data-tqno="1">لا، هذه بدايتي</button></div></article></section>`}
 function tqNew(){return `<section class="uy tqy">${ilBan(IL_IMG.has('m_climb')?'m_climb':'tazkiya','tzc-img')}
    <article class="box pad tq-in"><h2>ابدأ رحلتك إلى مرضاة الله</h2>
@@ -53,7 +53,7 @@ function tqIntro(){const T=S.tq&&S.tq.a?S.tq:null;
   return `<section class="uy tqy">${ilBan(IL_IMG.has('m_climb')?'m_climb':'tazkiya','tzc-img')}
    <article class="box pad tq-in"><h2>لنعرف مستواك</h2><p class="meta">حتى لا تضطر إلى البدء من أول الطريق.</p>
     <p><span dir="ltr">${TQ_Q.length}</span> <span>سؤالًا قصيرًا تحدد موقعك في الطريق.</span> <span>أولًا في جبل الشروط الأربعة: العقيدة والفقه والتوبة والمجاهدة.</span> <span>ثم في جسر التزكية: الجوارح والعقل والقلب والروح.</span></p>
-    <p class="meta">أجب بما أنت عليه الآن، لا بما تتمنّاه. التقييم صادق بقدر صدقك مع نفسك، ولا يغني عن نظر شيخك.</p>
+    <p class="meta">أجب بما أنت عليه الآن، لا بما تتمنّاه. التقييم صادق بقدر صدقك مع نفسك، ولا يغني عن نظر مرشدك.</p>
     <div class="btns"><button class="btn ok" data-tqgo="1">${T?'أعد التقييم':'ابدأ التقييم'}</button>${T?`<button class="btn" data-tqres="1">نتيجتي السابقة</button>`:''}</div></article></section>`}
 function tqAsk(){const r=tqRun,q=TQ_Q[r.i],st=TQ_ST.find(s=>s.id===q.s),k=st.q.findIndex(x=>x[0]===q.t)+1;
   return `<section class="uy tqy"><div class="uy-pg"><i style="width:${r.i/TQ_Q.length*100}%"></i></div><p class="meta uy-n"><span dir="ltr">${r.i+1} / ${TQ_Q.length}</span></p>
@@ -66,8 +66,8 @@ function tqRes(){const T=S.tq,sc=tqScore(T.a),st=tqStart(sc),man=pathMan(),same=
   const grp=g=>`<div class="sh" style="margin:16px 2px 8px"><h2>${TQ_G[g]}</h2></div><div class="box pad tq-g">${TQ_ST.filter(s=>s.g===g).map(row).join('')}</div>`;
   const pass=TQ_ST.filter(s=>s.g==='c'&&tqLv(sc[s.id])===3),applied=pass.length&&pass.every(s=>man[s.id]),info=st&&RM_INFO[st.id];
   return `<section class="uy tqy"><p class="meta uy-note">هذه مرآة لحالك اليوم، وليست حكمًا عليك. الله أعلم بما في القلوب.</p>
-   ${high?`<p class="box pad uy-warn"><b class="verse">﴿فَلَا تُزَكُّوا أَنفُسَكُمْ﴾</b> <span>أجوبتك تكاد تبلغ الكمال في كل شيء. راجعها بصدق، واعرضها على شيخك.</span></p>`:''}
-   <div class="uy-hero"><b>${st?`<span>ابدأ من:</span> <span>${st.t}</span>`:'أنت ثابت في كل مراحل الطريق'}</b><span>${st?`<span>${TQ_G[st.g]}</span>${info?` · <span>${info[0]}</span>`:''}`:'فاثبت، واعرض حالك على شيخك.'}</span></div>
+   ${high?`<p class="box pad uy-warn"><b class="verse">﴿فَلَا تُزَكُّوا أَنفُسَكُمْ﴾</b> <span>أجوبتك تكاد تبلغ الكمال في كل شيء. راجعها بصدق، واعرضها على مرشدك.</span></p>`:''}
+   <div class="uy-hero"><b>${st?`<span>ابدأ من:</span> <span>${st.t}</span>`:'أنت ثابت في كل مراحل الطريق'}</b><span>${st?`<span>${TQ_G[st.g]}</span>${info?` · <span>${info[0]}</span>`:''}`:'فاثبت، واعرض حالك على مرشدك.'}</span></div>
    ${st?`<div class="btns tq-go"><button class="btn ok" data-go="${st.g==='c'?st.id:st.id==='nafs'?'qalbruh':st.id==='jawarih'?'tazkiya':st.id}"><span>افتح</span> «<span>${st.t}</span>»</button></div>`:''}
    ${grp('c')}${grp('b')}
    ${pass.length?`<article class="box pad tq-ap"><h3>${applied?'✓ ثبّتّ موقعك على الخريطة':'ثبّت موقعك على الخريطة'}</h3><p><span>تُحتسب لك على الخريطة المراحل التي أنت ثابت فيها من جبل الشروط:</span> ${pass.map(s=>`<b>${s.t}</b>`).join('<span>، </span>')}. <span>أما مراحل التزكية فلا تُقطع إلا بالعمل.</span></p>

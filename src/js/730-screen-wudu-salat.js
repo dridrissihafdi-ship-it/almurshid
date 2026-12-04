@@ -24,7 +24,7 @@ function viewGuide(k){const G=(GUIDES[k][LANG]||GUIDES[k].ar),n=G.steps.length;S
    <div class="msh-nav"><button class="btn" data-gstep="${k}:${i-1}"${i?'':' disabled'}>السابق</button>${ttsBtn('استمع')}${i<n-1?`<button class="btn ok" data-gstep="${k}:${i+1}">التالي</button>`:H?`${W?`<button class="btn ok" data-sltab="${k}:inner">التالي</button>`:`<button class="btn ok notr" data-sltab="${k}:after" dir="${dir}">${H.tabs[2]}</button>`}`:`<button class="btn ok" data-gstep="${k}:0">من البداية</button>`}</div>
    ${H&&!W?`<details class="box pad sl-w"><summary class="notr" dir="${dir}">${H.wanderT}</summary><ul>${H.wander.map(w=>`<li class="notr" dir="${dir}">${w}</li>`).join('')}</ul></details>`:''}
    <details class="box pad gd-sum"><summary>${G.sum[0]}</summary><p class="notr" dir="${dir}">${G.sum[1]}</p></details>
-   <p class="meta">على مذهب الإمام مالك. راجع التفاصيل مع شيخك.</p>${W?'':src}</section>`}
+   <p class="meta">على مذهب الإمام مالك. راجع التفاصيل مع مرشدك.</p>${W?'':src}</section>`}
 /* «ما يجب استحضاره أثناء الوضوء»: each limb passes through the seven levels, from presence to effacement (book, chapter 10) */
 function wdInner(H,tabs,src,dir,arBox){const n=H.st.length;S.gStep=S.gStep||{};const i=Math.max(0,Math.min(n-1,S.gStep.wdi||0)),x=H.st[i],last=i===n-1;
   return `<section class="um gd sl wdi">${tabs}<p class="sl-lead notr" dir="${dir}">${H.lead}</p>
