@@ -98,3 +98,37 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rmfs],[dat
   if(d.rmshot){rmShot();return}
   if(d.rmadm){const s_=(document.getElementById('rmAdS')||{}).value||'',e_=(document.getElementById('rmAdE')||{}).value||'';if(!/^\d{4}-\d\d-\d\d$/.test(s_))return;adminSave({rm:{s:s_,e:e_||null}},'حُفظت بداية رمضان، وستصل إلى كل السالكين.').then(()=>{try{pushSync()}catch(x){}render()});return}
   if(d.rmadmx){adminSave({rm:null},'حُذف تحديد بداية رمضان.').then(()=>render());return}},true);
+/* ===== the spiritual body, from the heart to the head: the levels lived in the heart shine in the heart (1–4 and 7),
+   those of the mind in the brain (5 and 6), and the eighth joins both with one column of light ===== */
+const RM_ZONE=['h','h','h','h','b','b','h','hb'];
+function rmBody(lv){const on=k=>lv+1>=k,cur=k=>lv+1===k,c=(k,x)=>`${x}${on(k)?' on':''}${cur(k)?' cur':''}`,HX=515,HY=800,BX=505,BY=190;
+  /* the darkness of the heart fades with levels 1–3 (pure from level 3), its light grows from level 4 and turns gold at 7 */
+  const dark=[.9,.7,.42,0][Math.min(lv+1,3)],gold=lv>=6?.95:lv>=3?.28+(lv-3)*.17:0;
+  /* the seven channels of the senses around the heart: open (darkness flows in) or sealed (blue plug); tongue, eyes and feet close at level 2, all at level 3 */
+  const G=[['lisan',-125],['ayn',-62],['udhun',-5],['yad',45],['qadam',100],['batn',150],['farj',205]];
+  const gates=G.map(([id,deg])=>{const a=deg*Math.PI/180,shut=lv>=2||(lv>=1&&['lisan','ayn','qadam'].includes(id)),x=HX+150*Math.cos(a),y=HY+175*Math.sin(a),x2=HX+235*Math.cos(a),y2=HY+265*Math.sin(a),org=ORGANS.find(o=>o.id===id);
+    return `<g class="rb-gate${shut?' shut':''}"><title>${esc(org?org.name:'')}</title>${shut?'':`<line x1="${x2.toFixed(0)}" y1="${y2.toFixed(0)}" x2="${(x+(x2-x)*.18).toFixed(0)}" y2="${(y+(y2-y)*.18).toFixed(0)}" marker-end="url(#rbAr)"/>`}<rect x="-20" y="-9" width="40" height="18" rx="4" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${deg+90})"/></g>`}).join('');
+  /* whispers: before level 5 they reach the mind; from level 5 a shield turns them back */
+  const wh=lv>=4?[[220,60,312,105],[790,90,700,120],[805,300,705,270]].map(([a,b,x,y])=>`<line class="rb-wl" x1="${a}" y1="${b}" x2="${x}" y2="${y}"/><circle class="rb-wh" cx="${a}" cy="${b}" r="11"/>`).join('')
+    :`<line class="rb-wl" x1="250" y1="70" x2="455" y2="165" marker-end="url(#rbAr)"/><circle class="rb-wh" cx="250" cy="70" r="11"/><circle class="rb-wh" cx="470" cy="175" r="10"/>`;
+  const badge=(k,x,y)=>`<g class="${c(k,'rb-n')}"><circle cx="${x}" cy="${y}" r="24"/><text x="${x}" y="${y+9}">${k}</text></g>`;
+  return `<div class="rm-body rm-body2"><svg viewBox="0 0 1000 1000" role="img" aria-label="${esc(Tx('مستويات الصوم الروحي في القلب والدماغ'))}">
+   <defs><radialGradient id="rbDark" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#14040a"/><stop offset=".7" stop-color="#2a0710" stop-opacity=".9"/><stop offset="1" stop-color="#2a0710" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rbGold" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#f3cf6b" stop-opacity=".85"/><stop offset="1" stop-color="#f3cf6b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rbAura" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+    <filter id="rbGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="rbSoft"><feGaussianBlur stdDeviation="14"/></filter>
+    <marker id="rbAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2a0710"/></marker></defs>
+   ${on(8)?'<ellipse class="rb-aura" cx="500" cy="470" rx="500" ry="520"/>':''}
+   <image href="il/rm_body.webp" x="0" y="0" width="1000" height="1000"/>
+   ${dark?`<ellipse cx="${HX}" cy="${HY+10}" rx="125" ry="150" fill="url(#rbDark)" opacity="${dark}" class="rb-dk"/>`:''}
+   ${gold?`<ellipse cx="${HX}" cy="${HY}" rx="150" ry="170" fill="url(#rbGold)" opacity="${gold.toFixed(2)}" class="rb-gd"/>`:''}
+   ${on(7)?`<image class="rb-rays" href="rays.webp" x="${HX-260}" y="${HY-265}" width="520" height="520"/>`:''}
+   ${gates}
+   ${on(8)?`<path class="${c(8,'rb-ch')}" d="M${HX} ${HY-140}C${HX-6} 560 ${BX+12} 420 ${BX+8} 335"/>`:''}
+   ${on(6)?`<ellipse cx="${BX}" cy="${BY}" rx="190" ry="140" fill="url(#rbGold)" opacity="${on(7)?.75:.55}" class="rb-gd"/>`:''}
+   <ellipse class="${c(5,'rb-shield')}" cx="${BX}" cy="${BY+5}" rx="215" ry="170"/>
+   ${wh}
+   ${on(6)?`<text class="rb-name notr" lang="ar" x="${BX}" y="${on(7)?BY-8:BY+30}">الله</text>`:''}${on(7)?`<text class="rb-name rb-name2 notr" lang="ar" x="${BX}" y="${BY+72}">محمد ﷺ</text>`:''}
+   ${badge(1,712,640)}${badge(2,760,712)}${badge(3,782,796)}${badge(4,760,880)}${badge(7,HX,HY+190)}${badge(5,BX+232,BY-95)}${badge(6,BX-238,BY-95)}${badge(8,BX+80,520)}
+  </svg><div class="rb-leg"><span><i class="h"></i><b>في القلب:</b> <span dir="ltr">1 · 2 · 3 · 4 · 7</span></span><span><i class="b"></i><b>في الدماغ:</b> <span dir="ltr">5 · 6</span></span><span><i class="a"></i><b>القلب والدماغ معًا:</b> <span dir="ltr">8</span></span></div></div>`}

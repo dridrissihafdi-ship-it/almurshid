@@ -909,3 +909,30 @@ html[data-scr=subhat] nav.tabs{display:none}
 /* Ramadan's colours over the mode's section in «أعمال اليوم» */
 .rm-am{position:relative;isolation:isolate;padding-top:78px}.rm-am::before{content:"";position:absolute;inset:-10px -8px auto -8px;height:200px;z-index:-1;pointer-events:none;border-radius:18px;
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120'%3E%3Cg fill='none' stroke='%23d9b44a' stroke-opacity='.55' stroke-width='1.4'%3E%3Cpath d='M40 0v24M360 0v34M200 0v14'/%3E%3Cpath d='M30 24h20l4 8-4 30H30l-4-30z'/%3E%3Cpath d='M34 62l6 8 6-8'/%3E%3Cpath d='M350 34h20l4 8-4 30h-20l-4-30z'/%3E%3Cpath d='M354 72l6 8 6-8'/%3E%3Cpath d='M214 22a14 14 0 1 1-10-14 11 11 0 1 0 10 14z'/%3E%3C/g%3E%3Cg fill='%23f3d27a' fill-opacity='.35'%3E%3Ccircle cx='40' cy='44' r='5'/%3E%3Ccircle cx='360' cy='54' r='5'/%3E%3C/g%3E%3C/svg%3E") top center/min(340px,96%) auto no-repeat,radial-gradient(120% 100% at 50% 0,rgba(201,162,39,.22),transparent 72%)}
+/* the spiritual body (heart to head) */
+.rm-body{width:100%;max-width:340px;margin:0 auto;border-radius:18px;overflow:hidden;background:#0f0b1c}.rm-body svg{display:block;width:100%;height:auto}
+.rb-sil{fill:url(#rbSil);stroke:rgba(246,223,160,.35);stroke-width:1.2}.rb-aura{fill:url(#rbAura);animation:rbBreath 5s ease-in-out infinite}
+.rb-ring{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1.6;stroke-dasharray:3 4}.rb-ring.on{stroke:#f6dfa0;stroke-dasharray:none;stroke-width:2;filter:url(#rbGlow);opacity:.85}
+.rb-heart{fill:#5a3a48;stroke:rgba(246,223,160,.55);stroke-width:1.2}.rb-heart.love{fill:url(#rbHeart);filter:url(#rbGlow)}.rb-st{fill:rgba(12,6,14,.8)}
+.rb-brain path{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.28);stroke-width:1.4}.rb-brain .rb-gy{fill:none}.rb-brain.lit path{stroke:#f6dfa0;fill:rgba(246,223,160,.14)}.rb-brain.tafakkur path:first-child{fill:rgba(246,223,160,.3);filter:url(#rbGlow)}
+.rb-arc{fill:none;stroke:rgba(255,255,255,.14);stroke-width:3;stroke-linecap:round;stroke-dasharray:4 5}.rb-arc.on{stroke:#f6dfa0;stroke-dasharray:none;filter:url(#rbGlow)}
+.rb-ch{fill:none;stroke:rgba(255,255,255,.08);stroke-width:4;stroke-linecap:round}.rb-ch.on{stroke:#fff1c4;stroke-width:7;filter:url(#rbGlow);opacity:.9}
+.rb-ray{stroke:rgba(246,223,160,.55);stroke-width:1.4;stroke-linecap:round}.rb-hray{stroke:rgba(255,236,170,.6)}
+.rb-n circle{fill:#2a2140;stroke:rgba(255,255,255,.32);stroke-width:1.2}.rb-n text{fill:rgba(255,255,255,.62);font-size:11px;font-weight:700;text-anchor:middle;font-family:system-ui,sans-serif}.rb-n.on circle{fill:#c9a227;stroke:#f6dfa0}.rb-n.on text{fill:#fff}
+.rb-n.cur circle{animation:rbPulse 2.2s ease-in-out infinite}.rb-ring.cur,.rb-arc.cur,.rb-ch.cur{animation:rbBreath 2.4s ease-in-out infinite}
+@keyframes rbPulse{50%{stroke-width:5;stroke:#fff3c9}}@keyframes rbBreath{50%{opacity:.5}}
+.rm-up .rm-body svg{animation:rmGlow 1.6s ease-out}
+.rb-leg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;padding:10px 12px 12px;color:rgba(255,255,255,.85);font-size:13px}.rb-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px;vertical-align:middle}.rb-leg i.h{background:#e9b04f}.rb-leg i.b{background:#a99cf0}.rb-leg i.a{background:linear-gradient(90deg,#e9b04f,#a99cf0)}
+.rm-zone{display:inline-block;justify-self:start;font-size:11.5px!important;padding:1px 8px;border-radius:99px;margin-top:2px}.rm-zone.z-h{background:rgba(233,176,79,.18);color:#c98a1e!important}.rm-zone.z-b{background:rgba(169,156,240,.2);color:#7a6bd6!important}.rm-zone.z-hb{background:linear-gradient(90deg,rgba(233,176,79,.2),rgba(169,156,240,.2));color:var(--ink)!important}
+.rm-lvb small span{display:inline!important}
+/* the spiritual body over the engraving */
+.rm-body2{background:radial-gradient(90% 80% at 50% 45%,#2a2340,#120e1d)}
+.rm-body2 .rb-dk{mix-blend-mode:multiply}.rm-body2 .rb-gd{mix-blend-mode:screen;animation:rbBreath 5s ease-in-out infinite}
+.rm-body2 .rb-rays{opacity:.9;animation:rbSpin 60s linear infinite;transform-origin:515px 800px}@keyframes rbSpin{to{transform:rotate(360deg)}}
+.rb-gate rect{fill:#f4f1e8;stroke:#7a7466;stroke-width:2}.rb-gate.shut rect{fill:#3d6fd6;stroke:#1f3f8a}.rb-gate line{stroke:#2a0710;stroke-width:6;stroke-linecap:round}
+.rb-shield{fill:none;stroke:rgba(255,255,255,.18);stroke-width:5;stroke-dasharray:14 12}.rb-shield.on{stroke:#2bb3a8;stroke-dasharray:22 10;filter:url(#rbGlow)}
+.rb-wh{fill:#d23b3b;stroke:#fff;stroke-width:2}.rb-wl{stroke:rgba(210,59,59,.75);stroke-width:4;stroke-dasharray:8 6}
+.rm-body2 .rb-ch.on{stroke:#ffcf4a;stroke-width:42;opacity:.9;filter:url(#rbGlow)}
+.rb-name{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:96px;font-weight:700;fill:#9a6a10;text-anchor:middle;paint-order:stroke;stroke:#fff6d6;stroke-width:6;filter:url(#rbGlow)}.rb-name2{font-size:74px}
+.rm-body2 .rb-n circle{fill:#2a2140;stroke:rgba(255,255,255,.4);stroke-width:3}.rm-body2 .rb-n text{font-size:26px}.rm-body2 .rb-n.on circle{fill:#c9a227;stroke:#f6dfa0}
+.rm-body2 .rb-n.cur circle{animation:rbPulse2 2.2s ease-in-out infinite}@keyframes rbPulse2{50%{stroke-width:12;stroke:#fff3c9}}

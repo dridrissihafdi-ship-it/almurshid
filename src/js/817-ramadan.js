@@ -80,7 +80,7 @@ function rmHeart(lv){const P=[.05,.12,.24,.38,.5,.62,.74,.87,1][lv+1],shut=g=>lv
   return `<div class="hq rm-hq${lv>=4?' shield':''}" style="--p:${P}" role="img" aria-label="${esc(Tx('حالة القلب'))}"><div class="hq-glow"></div><img class="hq-rays" src="rays.webp" alt="" aria-hidden="true"><div class="hq-h"><img src="heart.webp" alt="" aria-hidden="true"><div class="hq-dark"></div><div class="hq-st">${st}</div><div class="hq-gl">${gl}</div></div>${nd}</div>`}
 let rmPrevLv=null;
 function rmRuh(){const {R,inR,n}=rmNow(),lv=rmLvl(),td=(rmS().lvh||{})[TODAY],sg=inR?rmStage(n):-1,up=rmPrevLv!=null&&lv>rmPrevLv,from=rmPrevLv==null||rmPrevLv<0?3:Math.round((rmPrevLv+1)/8*100);rmPrevLv=lv;
-  const heart=`<div class="box pad heart-box rm-heart${up?' rm-up':''}" style="--from:${from}%"><div class="rm-lvt">${lv<0?'<b>لم تحدد مستواك بعد</b>':`<span>المستوى</span> <b dir="ltr">${lv+1}</b> · <b>${RM_LV[lv][0]}</b>`}</div>${rmHeart(lv)}
+  const heart=`<div class="box pad heart-box rm-heart${up?' rm-up':''}" style="--from:${from}%"><div class="rm-lvt">${lv<0?'<b>لم تحدد مستواك بعد</b>':`<span>المستوى</span> <b dir="ltr">${lv+1}</b> · <b>${RM_LV[lv][0]}</b>`}</div>${rmBody(lv)}
     <div class="hq-bar"><span>التقوى</span><i><b style="width:${lv<0?3:Math.round((lv+1)/8*100)}%"></b></i><em dir="ltr">${lv<0?0:lv+1}/8</em></div>
     <p class="heart-msg">${lv<0?'اختر المستوى الذي تعيشه، ليظهر أثره على قلبك.':RM_LV[lv][2]}</p>
     <p class="meta">${inR?'سجّل المستوى الذي عشته اليوم:':'اختر المستوى الذي تعيشه الآن:'}</p><div class="rm-rec">${RM_LV.map((x,i)=>`<button class="${(inR?td:lv)===i?'on':''}" data-rmrec="${i}" aria-label="${esc(Tx(x[0]))}" title="${esc(Tx(x[0]))}" dir="ltr">${i+1}</button>`).join('')}</div></div>`;
@@ -88,7 +88,7 @@ function rmRuh(){const {R,inR,n}=rmNow(),lv=rmLvl(),td=(rmS().lvh||{})[TODAY],sg
     return `<div class="box pad rm-plan-d"><div class="rm-pdh"><span><span>خطة اليوم</span> <b dir="ltr">${n}</b></span><span class="rm-tg"><span>هدفك:</span> <span>المستوى</span> <b dir="ltr">${sg+1}</b></span></div><h3>${RM_LV[sg][0]}</h3><p>${RM_LV[sg][1]}</p>
       ${wirdList(pr.map((t,k)=>({id:'rp'+k,t,s:''})),dayLog())}<p class="rm-mq"><b>محاسبة المساء:</b> <span>${q}</span></p></div>`})():'';
   const road=`<div class="sh"><h3>طريقك في الشهر</h3></div><p class="meta" style="margin:-4px 2px 8px">كل مستوى يشمل ما قبله. تتدرج فيها أيام الشهر، حتى تعيش المستويين 7 و8 في العشر الأواخر.</p>
-   <ol class="rm-lv">${RM_LV.map(([t,w,e],i)=>`<li class="${i===sg?'on':''}${inR&&i<sg?' done':''}"><div class="rm-lvb"><i dir="ltr">${i+1}</i><span><b>${t}</b><small class="rm-days"><span>الأيام</span> <span dir="ltr">${RM_PLAN[i][0]}–${RM_PLAN[i][1]}</span></small><small>${w}</small><small class="rm-le">${e}</small></span>${i===sg?'<em>اليوم</em>':''}</div></li>`).join('')}</ol>`;
+   <ol class="rm-lv">${RM_LV.map(([t,w,e],i)=>`<li class="${i===sg?'on':''}${inR&&i<sg?' done':''}"><div class="rm-lvb"><i dir="ltr">${i+1}</i><span><b>${t}</b><small class="rm-days"><span>الأيام</span> <span dir="ltr">${RM_PLAN[i][0]}–${RM_PLAN[i][1]}</span></small><small>${w}</small><small class="rm-le">${e}</small><small class="rm-zone z-${RM_ZONE[i]}">${RM_ZONE[i]==='h'?'في القلب':RM_ZONE[i]==='b'?'في الدماغ':'في القلب والدماغ'}</small></span>${i===sg?'<em>اليوم</em>':''}</div></li>`).join('')}</ol>`;
   return heart+today+road+rmBox('صفات الصوم الروحي',`<p>يعلّمنا سيدنا عبد العزيز الدباغ هذه المستويات لنبلغ أقصى استفادة من صومنا.</p>${rmList(RM_SIFAT)}`,RM_IM.ruh)}
 /* ===== 3. after Ramadan ===== */
 function rmAfter(){const {R,inR}=rmNow();
