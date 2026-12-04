@@ -17,7 +17,7 @@ function rmDayGroups(L){const g=rmGrpNow();return RM_GRP.map(([k,t,ids])=>{const
   return k==='all'?`<h4 class="rm-h4">${t}</h4>${wirdList(its,L)}`:`<details class="rm-grp" data-g="${k}"${op?' open':''}><summary><b>${t}</b>${k===g?'<em>الآن</em>':''}<span class="rm-gc${dn===its.length?' ok':''}" dir="ltr">${dn}/${its.length}</span></summary>${wirdList(its,L)}</details>`}).join('')}
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('rm-grp'))rmGSt[d.dataset.g]=d.open},true);
 /* ===== «now in Ramadan»: the one thing that matters at this hour ===== */
-function rmNowCard(){const {inR,n}=rmNow();if(!inR&&!rmS().pv)return '';const pt=rmPt();if(!pt)return '';const h=rmNowMin(),odd=n>=20&&RM_ODD.includes(n+1);
+function rmNowCard(){const {inR,n}=rmNow();if(!inR&&!rmMode())return '';const pt=rmPt();if(!pt)return '';const h=rmNowMin(),odd=n>=20&&RM_ODD.includes(n+1);
   let t,b,btn='';
   if(h<pt.fajr){t='وقت السحر';b='قم للتهجد: 8 ركعات على الأقل، ثم أذكار التهجد. وتسحّر قبل الفجر، فإن في السحور بركة.';btn='<button class="btn small ok" data-rmtq="1">أذكار التهجد</button>'}
   else if(h<pt.sunrise+.4){t='بعد الفجر';b='أذكار الصباح، والصلاة على النبي ﷺ 300 مرة، ثم وردك من القرآن.';btn='<button class="btn small ok" data-adhkar="sabah">أذكار الصباح</button>'}
@@ -32,7 +32,7 @@ function rmNowCard(){const {inR,n}=rmNow();if(!inR&&!rmS().pv)return '';const pt
 /* ===== the evening reckoning: today's question, and the level recorded in the same place ===== */
 function rmRecRow(){const {inR}=rmNow(),td=(rmS().lvh||{})[TODAY],lv=inR?td:rmLvl();
   return `<div class="rm-rec">${RM_LV.map((x,i)=>`<button class="${lv===i?'on':''}" data-rmrec="${i}" title="${esc(Tx(x[0]))}" aria-label="${esc(Tx(x[0]))}" dir="ltr">${i+1}</button>`).join('')}</div>${td!=null?`<p class="meta"><span>اليوم:</span> <b>${RM_LV[td][0]}</b></p>`:''}`}
-function rmEveBox(){const {inR,n}=rmNow();if(!inR&&!rmS().pv)return '';const sg=inR?rmStage(n):0;
+function rmEveBox(){const {inR,n}=rmNow();if(!inR&&!rmMode())return '';const sg=inR?rmStage(n):0;
   return rmBox('محاسبة المساء في رمضان',`<p class="rm-mq"><b>${RM_PR[sg][1]}</b></p><p class="meta">سجّل المستوى الذي عشته اليوم من الصوم الروحي، فيتغير قلبك في «الصوم الروحي»:</p>${rmRecRow()}`,'')}
 {const v0=VIEWS.muhasaba;if(v0)VIEWS.muhasaba=()=>{let x='';try{if(rmNow().inR)x=rmEveBox()}catch(e){}return x+v0()}}
 /* ===== the last ten: a welcome shown once, from the evening of the 20th ===== */
@@ -58,7 +58,7 @@ document.addEventListener('keydown',e=>{if(rmFsI<0)return;if(e.key==='Escape')rm
 /* ===== the month's report: each deed's days, the heart from day to day, the nights revived; saved as a picture ===== */
 function rmRepData(R){if(!R)return null;const end=TODAY<R.e?TODAY:R.e,D=rmDiff(R.s,end)+1;if(D<1)return null;
   const day=i=>(S.log[addDays(R.s,i)]||{}).awrad||[];
-  const deeds=RM_DAY.map(x=>{let c=0;for(let i=0;i<D;i++)if(day(i).includes(x.id))c++;return [x.t,c]});
+  const deeds=RMN.map(x=>{let c=0;for(let i=0;i<D;i++)if(day(i).includes(x.id))c++;return [x.t,c]}).filter(x=>x[1]||(amPick(dayLog()).rm||[]).includes(RMN.find(q=>q.t===x[0]).id));
   const H=rmS().lvh||{},lv=[];for(let i=0;i<D;i++){const v=H[addDays(R.s,i)];lv.push(v==null?null:v)}
   let nights=0;for(let i=20;i<D;i++)if(day(i).some(a=>/^rt_/.test(a)||a==='r_tahajjud'))nights++;
   if(!deeds.some(x=>x[1])&&!lv.some(v=>v!=null))return null;
@@ -94,7 +94,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rmfs],[dat
   if(d.rmfs!==undefined){rmFsOpen(+d.rmfs);return}
   if(d.rmfsx){rmFsClose();return}
   if(d.rmfsg){rmFsGo(+d.rmfsg);return}
-  if(d.rmtenok||d.rmtenx){const {R}=rmNow();if(R)r.tenSeen=R.s;if(d.rmtenok){S.gTab=S.gTab||{};S.gTab.rmA='ten'}save();render();try{SCR().scrollTo(0,0)}catch(x){}return}
+  if(d.rmtenok||d.rmtenx){const {R}=rmNow();if(R)r.tenSeen=R.s;if(d.rmtenok){S.gTab=S.gTab||{};S.gTab.rmA='ten';setTimeout(()=>{try{amPickSheet()}catch(x){}},350)}save();render();try{SCR().scrollTo(0,0)}catch(x){}return}
   if(d.rmshot){rmShot();return}
   if(d.rmadm){const s_=(document.getElementById('rmAdS')||{}).value||'',e_=(document.getElementById('rmAdE')||{}).value||'';if(!/^\d{4}-\d\d-\d\d$/.test(s_))return;adminSave({rm:{s:s_,e:e_||null}},'حُفظت بداية رمضان، وستصل إلى كل السالكين.').then(()=>{try{pushSync()}catch(x){}render()});return}
   if(d.rmadmx){adminSave({rm:null},'حُذف تحديد بداية رمضان.').then(()=>render());return}},true);
@@ -132,3 +132,57 @@ function rmBody(lv){const on=k=>lv+1>=k,cur=k=>lv+1===k,c=(k,x)=>`${x}${on(k)?' 
    ${on(6)?`<text class="rb-name notr" lang="ar" x="${BX}" y="${on(7)?BY-8:BY+30}">الله</text>`:''}${on(7)?`<text class="rb-name rb-name2 notr" lang="ar" x="${BX}" y="${BY+72}">محمد ﷺ</text>`:''}
    ${badge(1,712,640)}${badge(2,760,712)}${badge(3,782,796)}${badge(4,760,880)}${badge(7,HX,HY+190)}${badge(5,BX+232,BY-95)}${badge(6,BX-238,BY-95)}${badge(8,BX+80,520)}
   </svg><div class="rb-leg"><span><i class="h"></i><b>في القلب:</b> <span dir="ltr">1 · 2 · 3 · 4 · 7</span></span><span><i class="b"></i><b>في الدماغ:</b> <span dir="ltr">5 · 6</span></span><span><i class="a"></i><b>القلب والدماغ معًا:</b> <span dir="ltr">8</span></span></div></div>`}
+
+/* ===== «أعمال اليوم» in three modes: the day, Ramadan, khalwa and i'tikaf. Each mode keeps its own choice of nawafil
+   and its own added deeds; the obligatory prayers stay in all three. ===== */
+const RMN=[{id:'rn_tawba',t:'صلاة التوبة وصلاة الشكر',s:'ركعتان لكلٍّ منهما، صباحًا ومساءً',st:'fajr',ic:'rug'},
+ {id:'rn_tasbih',t:'صلاة التسبيح',s:'بعد صلاة الظهر',st:'dhuhr',ic:'rug'},
+ {id:'rn_tarawih',t:'صلاة التراويح',s:'كل ليلة، بإخلاص وانشراح',st:'isha',ic:'mosque'},
+ {id:'rn_quran',t:'قراءة القرآن',s:'30 دقيقة على الأقل وإلى ساعة، مع التأمل',st:'fajr',ic:'book'},
+ {id:'rn_salat300',t:'الصلاة على النبي ﷺ',s:'300 مرة صباحًا و300 مساءً',st:'all',ic:'beads'},
+ {id:'rn_munajat',t:'المناجاة',s:'15 دقيقة تخلو فيها بربك',st:'asr',ic:'heart'},
+ {id:'rn_tahajjud',t:'قيام الليل (التهجد)',s:'8 ركعات على الأقل',st:'layl',ic:'star'},
+ {id:'rn_tahd',t:'أذكار التهجد',s:'سبعة أذكار، 100 مرة لكلٍّ منها',st:'layl',ic:'beads'},
+ {id:'rn_bad',t:'ذكر الله في بداية كل عمل ونهايته',s:'الله شاهدي، الله سامعي، الله معي',st:'all',ic:'check'},
+ {id:'rn_usra',t:'20 دقيقة مع أسرتك',s:'حديث أو أقوال من سير الصالحين',st:'maghrib',ic:'heart'},
+ {id:'rn_sadaqa',t:'صدقة أو عون',s:'لإخوانك وجيرانك ومن لا يملك شيئًا',st:'all',ic:'hand'}];
+const RMT=[{id:'rt_duha',t:'الاستيقاظ ساعة قبل الظهر وصلاة الضحى',s:'',st:'duha',ic:'sun'},
+ {id:'rt_lataif',t:'تطهير اللطائف استعدادًا لمراقبة الصلاة',s:'قبل كل صلاة',st:'all',ic:'drop'},
+ {id:'rt_mdua',t:'مراقبة الدعاء',s:'بعد صلاة التسبيح',st:'dhuhr',ic:'heart'},
+ {id:'rt_hu',t:'الله هو',s:'15 دقيقة مع تمارين التنفس',st:'asr',ic:'beads'},
+ {id:'rt_ya',t:'يا الله، يا رحمن، يا رحيم',s:'15 دقيقة مع تأمل معاني الذات الإلهية',st:'asr',ic:'beads'},
+ {id:'rt_mur',t:'المراقبة',s:'10 دقائق: تستحضر وجود الله، وتتخيل نورًا يخترق قلبك',st:'asr',ic:'heart'},
+ {id:'rt_mun',t:'المناجاة',s:'15 دقيقة بالقلب والروح، تسأل الله المغفرة والهداية',st:'asr',ic:'heart'},
+ {id:'rt_qiyam',t:'قيام الليل: 11 ركعة',s:'بعد صلاة العشاء',st:'isha',ic:'star'},
+ {id:'rt_qs',t:'صلوات ليلة القدر',s:'ثماني ركعات: التوبة، والشكر، والاستخارة، والحاجة',st:'isha',ic:'rug'},
+ {id:'rt_qt',t:'تسبيحات ليلة القدر',s:'بعد الصلوات',st:'isha',ic:'beads'},
+ {id:'rt_allah',t:'الله، الله',s:'45 دقيقة',st:'layl',ic:'beads'},
+ {id:'rt_jam',t:'دعاء الجمع بالنبي ﷺ',s:'30 دقيقة: «اللهم يا رب بجاه سيدنا محمد ابن عبد الله ﷺ…»',st:'layl',ic:'beads'},
+ {id:'rt_qa',t:'أذكار ليلة القدر',s:'«الله» 20 دقيقة، و«اللهم إنك عفو» 20 دقيقة، والمناجاة 10 دقائق',st:'layl',ic:'beads'},
+ {id:'rt_tahajjud',t:'صلاة التهجد: 8 ركعات',s:'في السحر',st:'layl',ic:'star'},
+ {id:'rt_hizb',t:'تلاوة القرآن: حزبان',s:'بعد صلاة الصبح وأذكاره',st:'fajr',ic:'book'},
+ {id:'rt_shuruq',t:'صلاة الشروق: ركعتان',s:'بعد طلوع الشمس',st:'fajr',ic:'sun'}];
+/* the wird of the ten, for the timed subha */
+const RM_TW=[['rt_allah','الله، الله',45],['rt_jam','اللهم يا رب بجاه سيدنا محمد ابن عبد الله ﷺ، اجمع بيني وبين سيدنا محمد ابن عبد الله ﷺ في الدنيا قبل الآخرة',30],['rt_hu','الله هو',15],['rt_ya','يا الله، يا رحمن، يا رحيم',15],['rt_mur','مراقبة',10],['rt_mun','مناجاة',15]];
+/* last year's program of the last ten, chosen in one touch */
+const RM_TEN_PRESET=['rt_duha','rt_lataif','rt_mdua','rt_hu','rt_ya','rt_mur','rt_mun','rt_qiyam','rt_allah','rt_jam','rt_tahajjud','rt_hizb','rt_shuruq'];
+[...RMN,...RMT].forEach(x=>{AM_ST[x.id]=x.st;AM_IC[x.id]=x.ic});
+const rmDef=id=>RMN.find(x=>x.id===id)||RMT.find(x=>x.id===id)||null;
+/* is a Ramadan deed due on day D: the month's ones in Ramadan (or while the seeker prepares in Ramadan mode), the last ten's from the 21st */
+function rmDueOn(id,D){const R=rmRange(D),inR=R&&D>=R.s&&D<=R.e;if(/^rt_/.test(id))return !!(inR&&rmDiff(R.s,D)+1>=21);return inR||(D===TODAY&&rmMode())}
+function rmAmItems(D,P){return ((P&&P.rm)||[]).filter(id=>rmDef(id)&&rmDueOn(id,D)).map(id=>{const x=rmDef(id);return {k:'x',id,a:{id,t:x.t,s:(x.s?'<span>'+x.s+'</span> · ':'')+(/^rt_/.test(id)?'<span>العشر الأواخر</span>':'<span>رمضان</span>')}}})}
+/* the picker: in Ramadan mode, the month's nawafil (gold) and the last ten's (violet), each switchable */
+function rmPickSec(P,row){if(!rmMode())return '';const on=id=>(P.rm||[]).includes(id);
+  return `<p class="pk-h rm-pk-n">نوافل رمضان</p><div class="box pk2-g rm-pk-n">${RMN.map(x=>row('rm',x.id,x.t,x.s,on(x.id))).join('')}</div>
+   <p class="pk-h rm-pk-t">نوافل العشر الأواخر</p><p class="meta pk2-lead">تظهر في جدول يومك من ليلة 21.</p><div class="box pk2-g rm-pk-t">${RMT.map(x=>row('rm',x.id,x.t,x.s,on(x.id))).join('')}<button class="h2-row pk2-add" data-rmpreset="1"><span class="tx">اعتمد برنامج العشر المقترح</span></button></div>`}
+const AM_MODES=[['day','أعمال اليوم'],['ram','أعمال رمضان'],['khl','الخلوة والاعتكاف']];
+function amModeBar(){if(typeof aDate!=='undefined'&&aDate)return '';const m=S.amMode||'day';
+  return `<div class="am-modes" role="tablist">${AM_MODES.map(([k,t])=>`<button role="tab" class="${m===k?'on':''} m-${k}" aria-selected="${m===k}" data-ammode="${k}">${t}</button>`).join('')}</div>${m==='khl'?`<div class="box pad am-khl"><b>الخلوة والاعتكاف</b><p class="meta">فرائضك ونوافلك كما في أيامك، ولهذه الوضعية اختيارها الخاص: أضف ما تلتزم به في خلوتك أو اعتكافك من أعمال وأذكار.</p><div class="btns"><button class="btn small ok" data-ampickopen="1">اختر النوافل</button><button class="btn small" data-mineadd="1">+ <span>أضف عملًا</span></button></div></div>`:''}`}
+function amModeSet(m){const cur=S.amMode||'day';if(m===cur)return;const cl=o=>JSON.parse(JSON.stringify(o||null)),def={aw:AW_PICK.slice(),nf:['raghiba','witr']};S.amProf=S.amProf||{};
+  S.amProf[cur]={pick:cl(S.amPick||def),mine:cl(S.mine||[])};let N=S.amProf[m],first=false;
+  if(!N){const b=S.amProf.day||S.amProf[cur];N={pick:cl(b.pick),mine:cl(b.mine)};first=m!=='day'}
+  if(m==='ram'&&!N.pick.rm)N.pick.rm=[];S.amPick=cl(N.pick);S.mine=cl(N.mine)||[];S.amMode=m;
+  const L=S.log&&S.log[TODAY];if(L){L.pick=cl(S.amPick)}save();if(screen!=='aamal')go('aamal');else{render();try{SCR().scrollTo(0,0)}catch(e){}}if(first)setTimeout(()=>{try{amPickSheet()}catch(e){}},350)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ammode],[data-rmpreset]');if(!b)return;e.stopPropagation();e.preventDefault();
+  if(b.dataset.ammode){amModeSet(b.dataset.ammode);return}
+  if(b.dataset.rmpreset){const L=aLog(),P=amPick(L),cur=S.amPick;[cur,P].forEach(o=>{o.rm=o.rm||[];RM_TEN_PRESET.forEach(id=>{if(!o.rm.includes(id))o.rm.push(id)})});if(!aDate)L.pick=P;save();try{amPickSheet()}catch(x){}render()}},true);

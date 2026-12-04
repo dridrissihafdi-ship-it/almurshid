@@ -39,7 +39,7 @@ const awDayOk=(i,D)=>AW_DAY[i]===undefined||new Date((D||TODAY)+'T12:00:00').get
 const awList=(P,D)=>P.aw.filter(i=>awDayOk(i,D));
 const nfFull=(x,n)=>n>=Math.max(...x.r);
 /* what the seeker committed to: global choice, frozen into each day's log so past days keep their own list */
-function amPick(L){if(!S.amX2){S.amX2=1;const G=S.amPick||(S.amPick={aw:AW_PICK.slice(),nf:['raghiba','witr']});AW_X.forEach(i=>{if(!G.aw.includes(i))G.aw.push(i)});const T=S.log[TODAY];if(T&&T.pick)AW_X.forEach(i=>{if(!T.pick.aw.includes(i))T.pick.aw.push(i)})}const P=S.amPick||{aw:AW_PICK.slice(),nf:['raghiba','witr']};if(L&&L.pick)return L.pick;if(L&&!aDate){L.pick={aw:P.aw.slice(),nf:P.nf.slice()};}return L&&L.pick||P}
+function amPick(L){if(!S.amX2){S.amX2=1;const G=S.amPick||(S.amPick={aw:AW_PICK.slice(),nf:['raghiba','witr']});AW_X.forEach(i=>{if(!G.aw.includes(i))G.aw.push(i)});const T=S.log[TODAY];if(T&&T.pick)AW_X.forEach(i=>{if(!T.pick.aw.includes(i))T.pick.aw.push(i)})}const P=S.amPick||{aw:AW_PICK.slice(),nf:['raghiba','witr']};if(L&&L.pick)return L.pick;if(L&&!aDate){L.pick={aw:P.aw.slice(),nf:P.nf.slice()};if(P.rm)L.pick.rm=P.rm.slice()}return L&&L.pick||P}
 function naflLate(x,L,pt){if((L.nafl||{})[x.id])return false;if(aDate)return true;const h=dH();return h>=(x.e||x.w[1])}
 function awLate(id,L,pt){if(L.awrad.includes(id))return false;if(aDate)return true;const h=dH();return (id==='sabah'||id==='sawm_mon'||id==='sawm_thu')&&h>=pt.maghrib}
 let amPickOpen=false;const amOpen=new Set();
@@ -60,7 +60,7 @@ function amPickSheet(){const L=aLog(),P=amPick(L),pt=prayerTimes(new Date((aDate
    <p class="pk-h">الأذكار والأوراد</p><div class="box pk2-g">${AW_PICK.map(id=>row('aw',id,A[id].t,A[id].s,P.aw.includes(id))).join('')}</div>
    <p class="pk-h">النوافل</p><div class="box pk2-g">${D.map(x=>row('nf',x.id,x.t,x.s,P.nf.includes(x.id))).join('')}</div>
    <p class="pk-h">الصيام والصدقة والإحسان</p><div class="box pk2-g">${AW_X.map(id=>row('aw',id,A[id].t,A[id].s,P.aw.includes(id))).join('')}</div>
-   <p class="pk-h">أعمالك الخاصة</p><div class="box pk2-g">${mine.length?mine.map(m=>`<div class="pk2"><span class="pk2-t"><b class="notr" dir="auto">${esc(m.t)}</b><small>${mineDays(m)}</small></span></div>`).join(''):'<p class="muted" style="margin:10px 14px">لم تضف عملًا خاصًا بعد.</p>'}
+   ${typeof rmPickSec==='function'?rmPickSec(P,row):''}<p class="pk-h">أعمالك الخاصة</p><div class="box pk2-g">${mine.length?mine.map(m=>`<div class="pk2"><span class="pk2-t"><b class="notr" dir="auto">${esc(m.t)}</b><small>${mineDays(m)}</small></span></div>`).join(''):'<p class="muted" style="margin:10px 14px">لم تضف عملًا خاصًا بعد.</p>'}
     <button class="h2-row pk2-add" data-mineadd="1" data-bsx="1"><span class="tx">+ <span>أضف عملًا خاصًا بك</span></span></button></div>
    <button class="btn ok" data-bsx="1" style="margin:14px 0 4px;width:100%">تم</button>`,'tall')}
 const NAFL_SLOT={fajr:['raghiba','duha'],dhuhr:['qdhuhr','bdhuhr'],asr:['qasr'],maghrib:['bmaghrib'],isha:['bisha','witr']};

@@ -22,7 +22,7 @@ function amStreak(){let n=0;const t=amPct(TODAY)>=50;for(let i=t?0:1;i<400;i++){
 /* did the seeker do deed `id` on day d (for constancy, insights and the heat map) */
 function amDid(id,d){const L=(S.log||{})[d];if(!L)return null;if(FIVE.some(f=>f[0]===id))return (L.prayers||[]).includes(id);if(NAFL_IDS.includes(id))return !!(L.nafl||{})[id];return (L.awrad||[]).includes(id)}
 function amChosen(d){const L=(S.log||{})[d],P=(L&&L.pick)||S.amPick||{aw:AW_PICK.slice(),nf:['raghiba','witr']};return [...awList(P,d),...(P.nf||[]).filter(i=>NAFL_IDS.includes(i))]}
-function amName(id,pt){const a=AWRAD.find(x=>x.id===id);if(a)return a.t;const n=naflDefs(pt).find(x=>x.id===id);if(n)return n.t.replace(/<[^>]+>/g,'');const f=FIVE.find(x=>x[0]===id);if(f)return 'صلاة '+f[1];const s=seasonal().find(x=>x.id===id);return s?s.t:id}
+function amName(id,pt){const a=AWRAD.find(x=>x.id===id);if(a)return a.t;const n=naflDefs(pt).find(x=>x.id===id);if(n)return n.t.replace(/<[^>]+>/g,'');const f=FIVE.find(x=>x[0]===id);if(f)return 'صلاة '+f[1];const rd=typeof rmDef==='function'&&rmDef(id);if(rd)return rd.t;const s=seasonal().find(x=>x.id===id);return s?s.t:id}
 function amWeek(){const days=Array.from({length:7},(_,i)=>addDays(TODAY,i-6)),cur=aDate||TODAY;
   return `<div class="amx-week" role="tablist">${days.map(d=>{const p=amPct(d),w=WDAYS[new Date(d+'T12:00:00').getDay()];return `<button role="tab" class="${d===cur?'on':''}" data-amday="${d}" aria-selected="${d===cur}"><small>${d===TODAY?'<span>اليوم</span>':w}</small><i style="--p:${p}"></i></button>`}).join('')}</div>`}
 function amHead(D,past){const [dn,tot]=trDay(D),p=tot?dn/tot:0,C=2*Math.PI*40;
@@ -58,6 +58,7 @@ function amSimple(o){const {L,past,D,P,awL,nfOn,lateAw,IT,pt,pr,late}=o,PN=Objec
   seasonal().filter(x=>x.id!=='khalwa').forEach(x=>it.push({k:'x',id:x.id,a:{id:x.id,t:x.t,s:x.s}}));
   awL.forEach(i=>it.push({k:'a',id:i}));nfOn.forEach(i=>{if(ND[i])it.push({k:'n',id:i})});
   (CONTENT.extra||[]).forEach(x=>it.push({k:'x',id:x.id,a:{id:x.id,t:'<span class="notr" dir="auto">'+esc(x.t)+'</span>',s:x.s?'<span class="notr" dir="auto">'+esc(x.s)+'</span>':''}}));
+  (typeof rmAmItems==='function'?rmAmItems(D,P):[]).forEach(x=>it.push(x));
   myDeeds().filter(m=>mineDue(m,D)).forEach(m=>it.push({k:'x',id:m.id,a:{id:m.id,t:'<span class="notr" dir="auto">'+esc(m.t)+'</span>',s:(m.s?'<span class="notr" dir="auto">'+esc(m.s)+'</span> · ':'')+'<span>من أعمالي الخاصة</span>'}}));
   const isDone=x=>x.k==='p'?pr.includes(x.id):x.k==='n'?(()=>{const n=(L.nafl||{})[x.id];return !!n&&nfFull(ND[x.id],n)})():L.awrad.includes(x.id);
   const strip=s=>s.replace(/^<div class="box">/,'').replace(/<\/div>$/,'');

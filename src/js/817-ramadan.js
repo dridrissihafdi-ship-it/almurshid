@@ -103,15 +103,15 @@ function rmAfter(){const {R,inR}=rmNow();
 /* the screen: the month's state on top, then the three tabs */
 function viewRamadan(){S.gTab=S.gTab||{};let tb=S.gTab.ramadan||'fiqh';if(!RM_TABS.includes(tb))tb='fiqh';const {R,inR,n,toR}=rmNow();let pt=null;try{pt=ptDay()}catch(e){}
   const on=rmMode();
-  const head0=!R?'':inR?`<div class="box pad rm-h"><b><span>رمضان</span> · <span>اليوم</span> <span dir="ltr">${n}</span></b>${pt?`<span class="rm-t"><span>السحور حتى</span> <b dir="ltr">${hm(pt.fajr)}</b> · <span>الإفطار</span> <b dir="ltr">${hm(pt.maghrib)}</b></span>`:''}${on?'<button class="btn small" data-go="aamal">أعمال رمضان في «أعمال اليوم»</button>':'<button class="btn small ok" data-go="aamal" data-rmmode="1">شغّل وضع رمضان</button>'}${rmAdj()}</div>`
-    :`<div class="box pad rm-h rm-cd"><span class="meta">بقي على رمضان</span><b class="rm-cdn"><span dir="ltr">${toR}</span> <span>${rmDays(toR)}</span></b><span class="meta"><span>يبدأ تقريبًا</span> <span class="notr">${rmFmt(R.s)}</span></span><button class="btn small" data-rmpv="1">معاينة وضع رمضان</button>${rmAdj()}</div>`;
+  const head0=!R?'':inR?`<div class="box pad rm-h"><b><span>رمضان</span> · <span>اليوم</span> <span dir="ltr">${n}</span></b>${pt?`<span class="rm-t"><span>السحور حتى</span> <b dir="ltr">${hm(pt.fajr)}</b> · <span>الإفطار</span> <b dir="ltr">${hm(pt.maghrib)}</b></span>`:''}${on?'<button class="btn small" data-go="aamal">أعمال رمضان</button>':'<button class="btn small ok" data-ammode="ram" data-go="aamal">انتقل إلى أعمال رمضان</button>'}${rmAdj()}</div>`
+    :`<div class="box pad rm-h rm-cd"><span class="meta">بقي على رمضان</span><b class="rm-cdn"><span dir="ltr">${toR}</span> <span>${rmDays(toR)}</span></b><span class="meta"><span>يبدأ تقريبًا</span> <span class="notr">${rmFmt(R.s)}</span></span><button class="btn small" data-ammode="ram" data-go="aamal">${on?'أعمال رمضان':'جهّز أعمال رمضان'}</button>${rmAdj()}</div>`;
   const head=!R?'':`<div class="rm-hero"><img src="il/rm_qadr.webp" alt="" aria-hidden="true"><div class="rm-hero-in">${rmMoon(inR?n/29.5:.035)}${head0.replace(/^<div class="box pad rm-h( rm-cd)?">/,'<div class="rm-h rm-cd">')}</div></div>`;
   const rep=tb==='after'?'':rmEidReport();
   const tabs=`<div class="rtabs sl-tabs sl-t4" role="tablist">${RM_TABS.map((t,j)=>`<button role="tab" class="${tb===t?'on':''}" aria-selected="${tb===t}" data-rmtab="${t}">${RM_TL[j]}</button>`).join('')}</div>`;
   const src=`<p class="meta sl-src rm-src">المصادر: كتيّب رمضان، ونشرة أعمال رمضان، ونشرة الاعتكاف، ونشرة ليلة القدر، بإشراف الشيخ أحمد الدباغ.</p>`;
   return `<section class="um gd sl rm">${head}${rep}${tabs}${tb==='ruh'?rmRuh():tb==='after'?rmAfter():rmFiqh()}${src}</section>`}
 /* ===== «وضع رمضان» in «أعمال اليوم»: offered when the month comes (or the night before), or previewed from the Ramadan screen ===== */
-function rmMode(){const {R,inR,toR}=rmNow(),r=rmS();return !!(r.pv||(R&&r.mode===R.s&&(inR||toR<=1)))}
+function rmMode(){return (S.amMode||'day')==='ram'}
 const RM_DAY=[{id:'r_tawba',t:'صلاة التوبة وصلاة الشكر',s:'ركعتان لكلٍّ منهما، صباحًا ومساءً: استغفارًا، وشكرًا لله على هذا الشهر'},
  {id:'r_tasbih',t:'صلاة التسبيح',s:'كل يوم بعد صلاة الظهر'},
  {id:'r_tarawih',t:'صلاة التراويح',s:'كل ليلة، بإخلاص وانشراح، فقد لا تتكرر هذه الفرصة'},
@@ -143,18 +143,18 @@ const RM_QT=[['اللهم صلِّ على سيدنا محمد',10],['أستغف�
 const RM_ODD=[21,23,25,27,29];
 function rmTen(){const r=rmS();r.ten=r.ten||{};if(!r.ten.sel){r.ten.sel={};RM_TEN.forEach(x=>{if(/^w|^q/.test(x[0]))r.ten.sel[x[0]]=x[3]})}return r.ten}
 function rmAamal(){if(typeof aDate!=='undefined'&&aDate)return '';const {R,inR,n,toR}=rmNow(),r=rmS();if(!R)return '';
-  if(!r.pv&&(inR||toR===1)&&r.mode!==R.s){if(r.modeNo===R.s)return '';
-    return `<div class="box pad rm-offer">${ilSvg(RM_IM.first,'sl-img')}<b>${inR?'رمضان مبارك، دخل شهر رمضان':'رمضان غدًا، والليلة أول لياليه'}</b><p>شغّل وضع رمضان لتظهر هنا أعمال الشهر: ما تفعله في أول ليلة، والأعمال اليومية، والتأملات القلبية، وبرنامج العشر الأواخر.</p><div class="btns"><button class="btn ok" data-rmmode="1">شغّل وضع رمضان</button><button class="btn" data-rmmode="0">ليس الآن</button></div></div>`}
-  if(!rmMode())return '';
-  const ten=inR&&n>=21,dft=ten?'ten':'day',S2=S.gTab||(S.gTab={});let at=S2.rmA||dft;if(!['day','taam','ten'].includes(at))at=dft;
-  const L0=dayLog(),dn=RM_DAY.filter(x=>L0.awrad.includes(x.id)).length;
-  const head=`<div class="rm-amh">${rmRing(dn,RM_DAY.length)}<b>وضع رمضان</b><span>${r.pv?'<span>معاينة</span>':inR?`<span>اليوم</span> <b dir="ltr">${n}</b>`:'<span>الليلة أول ليلة من رمضان</span>'}</span><button class="btn small" data-rmmode="0">${r.pv?'إنهاء المعاينة':'إيقاف'}</button></div>`;
-  const tabs=`<div class="rtabs sl-tabs sl-t4 rm-at" role="tablist">${[['day','أعمال الشهر'],['taam','التأملات القلبية'],['ten','العشر الأواخر']].map(([k,t])=>`<button role="tab" class="${at===k?'on':''}" data-rmat="${k}">${t}</button>`).join('')}</div>`;
-  return `<section class="rm-am">${head}${rmNowCard()}${rmTenWelcome()}${tabs}${at==='taam'?rmTaam():at==='ten'?rmTenView():rmMonth()}</section>`}
-function rmMonth(){const {inR,n,toR}=rmNow(),r=rmS(),L=dayLog(),first=r.pv||toR===1||(inR&&n<=1);
-  return (first?rmBox('ما تفعله في أول ليلة من رمضان',`${wirdList(RM_FIRST,L)}${rmDet('صلاة التوبة',`<p>ركعتان بعد الطهارة. قال ﷺ: «ما من عبد يذنب ذنبًا فيحسن الطهور، ثم يقوم فيصلي ركعتين، ثم يستغفر الله، إلا غفر الله له»، ثم قرأ:</p>${rmQ('﴿وَالَّذِينَ إِذَا فَعَلُوا فَاحِشَةً أَوْ ظَلَمُوا أَنفُسَهُمْ ذَكَرُوا اللَّهَ فَاسْتَغْفَرُوا لِذُنُوبِهِمْ﴾','آل عمران: 135')}`)}`,RM_IM.first):'')
-   +rmQ('قَالَ رَسُولُ اللَّهِ ﷺ: «مَنْ لَمْ يَدَعْ قَوْلَ الزُّورِ وَالْعَمَلَ بِهِ وَالْجَهْلَ، فَلَيْسَ لِلَّهِ حَاجَةٌ فِي أَنْ يَدَعَ طَعَامَهُ وَشَرَابَهُ»','رواه البخاري')
-   +`<div class="sh"><h3>الأعمال اليومية طوال الشهر</h3></div>${rmDayGroups(L)}`+rmEveBox()
+  if(!rmMode()){if((S.amMode||'day')==='day'&&(inR||toR===1)&&r.modeNo!==R.s)return `<div class="box pad rm-offer">${ilSvg(RM_IM.first,'sl-img')}<b>${inR?'رمضان مبارك، دخل شهر رمضان':'رمضان غدًا، والليلة أول لياليه'}</b><p>انتقل إلى «أعمال رمضان»: تبقى فرائضك ونوافلك، وتختار ما تضيفه من نوافل رمضان ونوافل العشر الأواخر.</p><div class="btns"><button class="btn ok" data-ammode="ram">انتقل إلى أعمال رمضان</button><button class="btn" data-rmmode="0">ليس الآن</button></div></div>`;return ''}
+  const P=rmS(),Pk=amPick(dayLog()),its=rmAmItems(TODAY,Pk),L0=dayLog(),dn=its.filter(x=>L0.awrad.includes(x.id)).length,PV=rmDiff(R.s,TODAY);
+  const ended=!inR&&(()=>{const Q=rmPrev();const d=Q?rmDiff(Q.e,TODAY):99;return d>=1&&d<=60})();
+  const head=`<div class="rm-amh">${rmRing(dn,its.length)}<b>أعمال رمضان</b><span>${inR?`<span>اليوم</span> <b dir="ltr">${n}</b>`:toR===1?'<span>الليلة أول ليلة من رمضان</span>':`<span>بقي</span> <b dir="ltr">${toR}</b> <span>${rmDays(toR)}</span>`}</span><button class="btn small ok" data-ampickopen="1">اختر النوافل</button></div>`;
+  const end=ended?`<div class="box pad rm-offer"><b>انتهى رمضان، تقبّل الله منك</b><p>عد إلى «أعمال اليوم»، واحمل معك ما اكتسبته من الشهر.</p><button class="btn ok" data-ammode="day">عد إلى أعمال اليوم</button></div>`:'';
+  const first=toR===1||(inR&&n<=1);
+  const at=S.gTab&&S.gTab.rmA,T=[['guide','دليل الشهر'],['taam','التأملات القلبية'],['ten','العشر الأواخر']];
+  return `<section class="rm-am">${head}${end}${rmNowCard()}${rmTenWelcome()}${first?rmFirstBox():''}<div class="rtabs sl-tabs sl-t4 rm-at" role="tablist">${T.map(([k,t])=>`<button role="tab" class="${at===k?'on':''}" data-rmat="${k}" aria-expanded="${at===k}">${t}</button>`).join('')}</div>${at==='taam'?rmTaam():at==='ten'?rmTenView():at==='guide'?rmMonth():''}</section>`}
+function rmFirstBox(){return rmBox('ما تفعله في أول ليلة من رمضان',`${wirdList(RM_FIRST,dayLog())}${rmDet('صلاة التوبة',`<p>ركعتان بعد الطهارة. قال ﷺ: «ما من عبد يذنب ذنبًا فيحسن الطهور، ثم يقوم فيصلي ركعتين، ثم يستغفر الله، إلا غفر الله له»، ثم قرأ:</p>${rmQ('﴿وَالَّذِينَ إِذَا فَعَلُوا فَاحِشَةً أَوْ ظَلَمُوا أَنفُسَهُمْ ذَكَرُوا اللَّهَ فَاسْتَغْفَرُوا لِذُنُوبِهِمْ﴾','آل عمران: 135')}`)}`,RM_IM.first)}
+function rmMonth(){
+  return ''   +rmQ('قَالَ رَسُولُ اللَّهِ ﷺ: «مَنْ لَمْ يَدَعْ قَوْلَ الزُّورِ وَالْعَمَلَ بِهِ وَالْجَهْلَ، فَلَيْسَ لِلَّهِ حَاجَةٌ فِي أَنْ يَدَعَ طَعَامَهُ وَشَرَابَهُ»','رواه البخاري')
+   +rmEveBox()
    +rmBox('أذكار التهجد',`<p>بعد ركعات التهجد، اذكر كل ذكر 100 مرة، وتخيّل أنك جالس في حضرة الله تعالى:</p><ul class="rm-tq">${RM_TQ.map(t=>`<li><b class="notr" lang="ar" dir="rtl">${t}</b><span dir="ltr">×100</span></li>`).join('')}</ul><button class="btn small ok" data-rmtq="1">أضفها إلى السبحة</button>`,'')
    +rmFold('صفة صلاة التسبيح','<p>أربع ركعات، فيها 300 تسبيحة.</p>','<p>أربع ركعات، تقرأ في كل ركعة الفاتحة وسورة، ثم تقول: «سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر» 15 مرة وأنت قائم، ثم 10 في الركوع، و10 بعد الرفع منه، و10 في السجود، و10 بين السجدتين، و10 في السجدة الثانية، و10 بعد الرفع منها. فذلك 75 في كل ركعة.</p><small class="meta">رواه أبو داود والترمذي وابن ماجه عن ابن عباس رضي الله عنهما</small>','')
    +rmBox('المفاتيح الثلاثة','<p>اعتقادًا وإحساسًا، فهي مفاتيح عباداتك:</p>'+rmOl(['الله شاهدي (يراني).','الله سامعي (يسمعني).','الله معي، وأنا في حضرته.']),'')
@@ -162,17 +162,12 @@ function rmMonth(){const {inR,n,toR}=rmNow(),r=rmS(),L=dayLog(),first=r.pv||toR=
    +rmBox('رمضان مع الأسرة والمجتمع','<p>رمضان شهر حبس النفس عن شهوتي الأكل والشرب والاجتهاد في العبادة، وليس شهر إعداد أصناف المأكولات.</p><h4 class="rm-h4">مع الأسرة</h4>'+rmList(RM_FAM)+'<h4 class="rm-h4">مع الناس</h4>'+rmList(RM_NAS),RM_IM.family)}
 function rmTaam(){return `<div class="box pad rm-hd"><p>تُؤدّى هذه التأملات في أوقات الذكر والمراقبة طوال الشهر، وهي أساس المراقبة في العشر الأواخر.</p></div>`
   +RM_TAAM.map(([t,im,st,end,q],i)=>rmBox(t,(q?`<p class="rm-qt">${q}</p>`:'')+rmOl(st)+(end?`<p class="rm-end2">${end}</p>`:'')+`<div class="btns"><button class="btn ok" data-rmfs="${i}">ابدأ التأمل</button></div>`,im)).join('')}
-function rmTenView(){const {inR,n}=rmNow(),T=rmTen(),L=dayLog(),nx=inR&&n>=19?(RM_ODD.find(o=>o>n)||0):0;
+function rmTenView(){const {inR,n}=rmNow(),T=rmTen(),nx=inR&&n>=19?(RM_ODD.find(o=>o>n)||0):0,Pk=amPick(dayLog()),W=RM_TW.filter(([id])=>(Pk.rm||[]).includes(id));
   const itk=`<div class="rm-ch2"><button class="${T.itk==='y'?'on':''}" data-rmitk="y">سأعتكف العشر الأواخر</button><button class="${T.itk==='n'?'on':''}" data-rmitk="n">لن أستطيع الاعتكاف</button></div>`;
-  const itkB=T.itk==='y'?rmItk():T.itk==='n'?rmNoItk():'';
-  const sel=RM_TEN.map(([id,t,s,sl])=>{const on=T.sel[id]!=null;return `<div class="rm-ts${on?' on':''}"><button class="rm-tck" data-rmtsel="${id}" aria-pressed="${on}"><i>${on?'✓':''}</i><span><b>${t}</b><small>${s}</small></span></button>${on?`<select data-rmtslot="${id}" aria-label="${esc(Tx('الوقت'))}">${RM_SLOTS.map(([k,v])=>`<option value="${k}"${T.sel[id]===k?' selected':''}>${v}</option>`).join('')}</select>`:''}</div>`}).join('');
-  const prog=RM_SLOTS.map(([k,v])=>{const its=RM_TEN.filter(x=>T.sel[x[0]]===k);return its.length?`<h4 class="rm-h4">${v}</h4>${wirdList(its.map(x=>({id:'rt_'+x[0],t:x[1],s:x[2]})),L)}`:''}).join('');
-  const hasW=RM_TEN.some(x=>x[4]&&T.sel[x[0]]!=null);
   return `<div class="box pad rm-hd"><p class="rm-qt">«يا عباد الله، انغمسوا في التوبة خلال العشر الأواخر، والشهر يشارف على نهايته»</p><small>سيدنا الغوث عبد العزيز الدباغ، بتصرف</small></div>
    <div class="box pad"><div class="rm-odds">${RM_ODD.map(o=>`<span class="${o===nx?'on':''}${inR&&o<=n?' past':''}" dir="ltr">${o}</span>`).join('')}</div><p class="meta" style="text-align:center;margin:0"><span>ليالي الوتر التي تُتحرّى فيها ليلة القدر</span>${nx?` · <span>القادمة:</span> <b><span>ليلة</span> <span dir="ltr">${nx}</span></b>`:''}</p></div>
-   <div class="sh"><h3><span dir="ltr">1</span> · <span>الاعتكاف</span></h3></div><div class="box pad">${ilSvg(RM_IM.ten,'sl-img')}<p>هل ستعتكف في العشر الأواخر؟</p>${itk}</div>${itkB}
-   <div class="sh"><h3><span dir="ltr">2</span> · <span>اختر أعمالك ووزّعها على يومك</span></h3></div><p class="meta" style="margin:-4px 2px 8px">اختر ما ستلتزم به في العشر، وضع كل عمل في وقته بين الصلوات.</p><div class="box pad rm-tsl">${sel}</div>
-   <div class="sh"><h3><span dir="ltr">3</span> · <span>برنامجي في العشر</span></h3></div>${inR&&n>=21||rmS().pv?'':'<p class="meta" style="margin:-4px 2px 8px">يبدأ ليلة 21، وتعلّم أعمالك هنا كل يوم.</p>'}<div class="box pad rm-prog">${prog||'<p class="meta">لم تختر أعمالًا بعد.</p>'}${hasW?'<button class="btn ok" data-rmtw="1">ابدأ ورد العشر في سبحة الوقت</button>':''}<p class="meta">وأثناء ذلك كله استعمل المفاتيح الثلاثة: الله يراك، الله يسمعك، الله معك.</p></div>
+   <div class="box pad rm-tenpick">${ilSvg(RM_IM.ten,'sl-img')}<p>نوافل العشر الأواخر تختارها مع باقي نوافلك، وتظهر في جدول يومك من ليلة 21، كل عمل في وقته بين الصلوات.</p><div class="btns"><button class="btn ok" data-ampickopen="1">اختر نوافل العشر</button>${W.length?'<button class="btn" data-rmtw="1">ابدأ ورد العشر في سبحة الوقت</button>':''}</div></div>
+   <div class="sh"><h3>الاعتكاف</h3></div><div class="box pad"><p>هل ستعتكف في العشر الأواخر؟</p>${itk}</div>${T.itk==='y'?rmItk():T.itk==='n'?rmNoItk():''}
    ${rmQadr()}`}
 function rmQadr(){return `<div class="sh"><h3>ليلة القدر</h3></div>`
   +rmFold('فضل ليلة القدر','<p>هي خير من ألف شهر، وتُتحرّى في الليالي الوترية من العشر الأواخر.</p>',`<p>هي مجد رمضان، ومرتبطة بنزول القرآن، وهي خير من ألف شهر (نحو 83 سنة و4 أشهر)، كما في سورة القدر. عاشت الأمم السابقة مئات السنين، وأعطى الله هذه الأمة ليلةً تتجاوز بها عبادة عمر كامل.</p>${rmList(['قال ﷺ: «إن هذا الشهر قد حضركم، وفيه ليلة خير من ألف شهر، من حُرمها فقد حُرم الخير كله، ولا يُحرم خيرها إلا محروم» (رواه ابن ماجه).','وقال ﷺ: «من قام ليلة القدر إيمانًا واحتسابًا غُفر له ما تقدم من ذنبه» (رواه البخاري).'])}<h4 class="rm-h4">متى تكون؟</h4><p>الراجح أنها في إحدى الليالي الوترية من العشر الأواخر: 21، 23، 25، 27، 29، والرأي العام يرجّح ليلة 27، وليس ذلك مؤكدًا. قال ﷺ: «تحرّوا ليلة القدر في العشر الأواخر من رمضان» (رواه البخاري). ولذلك كان النبي ﷺ وأصحابه يعتكفون العشر كلها.</p>`,RM_IM.qadr)
@@ -185,7 +180,7 @@ function rmItk(){return rmFold('الاعتكاف: فضله وأحكامه','<p>�
    ${rmDet('أحكام مختلفة',rmOl(['الدخول والخروج: من نوى اعتكاف السنة في العشر الأواخر يدخل المسجد قبل غروب شمس يوم 20 رمضان (ليلة 21)، وينتهي اعتكافه برؤية هلال العيد.','الصمت: لا يلزم الصمت طوال الاعتكاف، بل هو مكروه. تحدّث بالخير، وامتنع عن الجدال والأحاديث غير المجدية.','الأعمال: يُستحب أداء الأعمال والأذكار المذكورة في هذا البرنامج.','ترك المسجد بلا سبب، ولو لفترة وجيزة، عمدًا أو سهوًا، يكسر الاعتكاف ويوجب القضاء، حتى لو خرجت قدم واحدة. والقضاء يوم واحد فقط، في أي وقت من السنة.','الاضطرار للخروج: إذا اضطر المرء للخروج بطل اعتكافه. ومن خرج لسبب مشروع فأوقفه شخص أو مرض فأخّره، بطل اعتكافه كذلك.','الأسباب المبيحة للخروج فقط: قضاء الحاجة، والوضوء عند الحاجة، والغسل الواجب، وإحضار الطعام إذا لم يكن هناك من يقدمه.','صلاة الجمعة: إذا لم تُقم في مسجد الاعتكاف، يجوز الخروج لها إلى مسجد آخر، بوقت يكفي للسنة والخطبة، ولا حرج إن بقي هناك قليلًا بعدها.','الأعمال غير الضرورية: لا يُخرج لها استقلالًا (كغسل الثياب أو التبريد)، لكن يجوز أداؤها أثناء خروج مشروع؛ كمن يخرج للحاجة فينظف أسنانه في الطريق.','غسل التبريد: لا يجوز إلا إن كان واجبًا، ومن اشتدت حاجته (رائحة شديدة أو مرض جلدي) يستشير أحد العلماء. ويمكنه أثناء خروجه للحاجة صبّ الماء على جسمه بسرعة دون صابون.','الوضوء للعبادة: من لم يكن على وضوء وأراد عبادة تتطلب الوضوء (كالنفل وتلاوة القرآن)، فلا حرج أن يخرج ليتوضأ.'])+'<p class="meta rm-note">هذه الأحكام كما وردت في نشرة الاعتكاف. وفي المذهب المالكي تفاصيل تختلف، كاعتكاف من تتخلل اعتكافَه جمعةٌ في الجامع، فاستفتِ عالمًا تثق به.</p>')}`,'')}
 function rmNoItk(){return rmFold('لمن لم يستطع الاعتكاف','<p>لا تيأس؛ فالله يمنح عباده سبلًا بديلة: المسجد ما استطعت، والذكر أينما كنت، و15 دقيقة مناجاة.</p>',`<p>من منعته مشاغل الأسرة أو العمل فلا ييأس؛ فالله واهب الحسنات يمنح عباده سبلًا بديلة. قال سيدنا عبد العزيز الدباغ ما معناه: فليحاول ما يلي:</p>${rmOl(['أن يقضي معظم وقته بالمسجد، أو مسجد بيته، أو بالزاوية.','أن يقوّي عدد الأعمال التي تقرّبه إلى الله حين يتواجد بالمسجد أو الزاوية.','أن يقطع ما يمكن من شؤون العالم الخارجي التي تلهيه، ويكثر من ذكر: الله، الله، الله.','أن يكثر من الذكر أينما حلّ وارتحل، بقلبه وذهنه لا بلسانه فقط.','أن يخصص 15 دقيقة لمناجاة ربه بقلبه، ويضع أموره كلها بين يديه سبحانه.'])}<p>وقد يجعل الله انشغالك بالدنيا في هذه العشر عبادة: تتميّز في عملك، وتقضي حوائج الناس، وتفرّج كربة مؤمن، أو تعلّمه حرفة، أو تُحدث صدقة جارية، أو تُدخل الفرحة على أسرة بكاملها.</p>`,'')}
 /* ===== events ===== */
-function rmToSbt(list){const T=sbtS();try{sbtHalt()}catch(x){}if(!T.bak)T.bak=T.list;{const {R,inR}=rmNow();if(R&&!rmS().pv)T.bakTil=R.e}T.list=list.map(([t,m])=>({t,m}));T.cur=0;T.day[TODAY]={};save();go('subhat')}
+function rmToSbt(list){const T=sbtS();try{sbtHalt()}catch(x){}if(!T.bak)T.bak=T.list;{const {R,inR}=rmNow();if(R)T.bakTil=R.e}T.list=list.map(([t,m])=>({t,m}));T.cur=0;T.day[TODAY]={};save();go('subhat')}
 function rmToSub(list){const B=sb();let f=-1;list.forEach(([t,n])=>{let i=B.list.findIndex(x=>x.t===t);if(i<0){B.list.push({t,n});i=B.list.length-1}if(f<0)f=i});B.cur=f;save();go('subha')}
 document.addEventListener('change',e=>{const s=e.target.closest('[data-rmtslot]');if(!s)return;rmTen().sel[s.dataset.rmtslot]=s.value;save();const y=SCR().scrollTop;render();SCR().scrollTo(0,y)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rmtab],[data-rmrec],[data-rmyallah],[data-rmadj],[data-rmmode],[data-rmpv],[data-rmat],[data-rmitk],[data-rmtsel],[data-rmtw],[data-rmqt],[data-rmqa],[data-rmtq],[data-rmgo]');if(!b)return;const d=b.dataset;e.stopPropagation();e.preventDefault();
@@ -194,15 +189,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rmtab],[da
   if(d.rmgo){S.gTab.ramadan=d.rmgo;save();go('ramadan');return}
   if(d.rmadj!==undefined){r.adj=+d.rmadj;save();try{pushSync()}catch(x){}keep();return}
   if(d.rmrec!==undefined){const k=+d.rmrec,{inR}=rmNow();if(inR){r.lvh=r.lvh||{};if(r.lvh[TODAY]===k)delete r.lvh[TODAY];else r.lvh[TODAY]=k}r.lvl=k;save();keep();return}
-  if(d.rmmode!==undefined){const {R}=rmNow();if(d.rmmode==='1'){if(R)r.mode=R.s;delete r.modeNo}else{if(r.pv)delete r.pv;else if(R){delete r.mode;r.modeNo=R.s}}save();if(d.go&&screen!==d.go)go(d.go);else keep();return}
-  if(d.rmpv){r.pv=true;save();go('aamal');return}
-  if(d.rmat){S.gTab.rmA=d.rmat;save();keep();return}
+  if(d.rmmode!==undefined){const {R}=rmNow();if(R)r.modeNo=R.s;save();keep();return}
+  if(d.rmat){S.gTab=S.gTab||{};S.gTab.rmA=S.gTab.rmA===d.rmat?null:d.rmat;save();keep();return}
   if(d.rmitk){rmTen().itk=rmTen().itk===d.rmitk?null:d.rmitk;save();keep();return}
   if(d.rmtsel){const T=rmTen(),x=RM_TEN.find(q=>q[0]===d.rmtsel);if(T.sel[d.rmtsel]!=null)delete T.sel[d.rmtsel];else T.sel[d.rmtsel]=x[3];save();keep();return}
-  if(d.rmtw){const T=rmTen();rmToSbt(RM_SLOTS.flatMap(([k])=>RM_TEN.filter(x=>x[4]&&T.sel[x[0]]===k)).map(x=>[x[0]==='w2'?'اللهم يا رب بجاه سيدنا محمد ابن عبد الله ﷺ، اجمع بيني وبين سيدنا محمد ابن عبد الله ﷺ في الدنيا قبل الآخرة':x[0]==='w5'?'مراقبة':x[0]==='w6'?'مناجاة':x[1],x[4]]));return}
+  if(d.rmtw){const Pk=amPick(dayLog());rmToSbt(RM_TW.filter(([id])=>(Pk.rm||[]).includes(id)).map(([,t,m])=>[t,m]));return}
   if(d.rmqa){rmToSbt([['الله، الله، الله',20],['اللهم إنك عفو تحب العفو فاعف عني',20],['مناجاة',10]]);return}
   if(d.rmqt){rmToSub(RM_QT);return}
   if(d.rmtq){rmToSub(RM_TQ.map(t=>[t,100]));return}
   if(d.rmyallah){rmToSub([['يا الله',300]]);return}},true);
 VIEWS.ramadan=viewRamadan;
-{const v0=VIEWS.aamal;VIEWS.aamal=()=>{rmBakCheck();const h=v0();let x='';try{x=rmAamal()}catch(e){}return x?x+h:h}}
+{const v0=VIEWS.aamal;VIEWS.aamal=()=>{rmBakCheck();const h=v0();let x='';try{x=rmAamal()}catch(e){}return amModeBar()+x+h}}

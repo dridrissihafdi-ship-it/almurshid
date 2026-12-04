@@ -936,3 +936,13 @@ html[data-scr=subhat] nav.tabs{display:none}
 .rb-name{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:96px;font-weight:700;fill:#9a6a10;text-anchor:middle;paint-order:stroke;stroke:#fff6d6;stroke-width:6;filter:url(#rbGlow)}.rb-name2{font-size:74px}
 .rm-body2 .rb-n circle{fill:#2a2140;stroke:rgba(255,255,255,.4);stroke-width:3}.rm-body2 .rb-n text{font-size:26px}.rm-body2 .rb-n.on circle{fill:#c9a227;stroke:#f6dfa0}
 .rm-body2 .rb-n.cur circle{animation:rbPulse2 2.2s ease-in-out infinite}@keyframes rbPulse2{50%{stroke-width:12;stroke:#fff3c9}}
+/* «أعمال اليوم» modes */
+.am-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin:0 0 12px;border-radius:14px;background:var(--chip,rgba(127,127,127,.14))}
+.am-modes button{font:inherit;font-size:13.5px;padding:9px 4px;border:0;border-radius:11px;background:transparent;color:var(--muted);cursor:pointer;line-height:1.3}
+.am-modes button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 6px rgba(0,0,0,.12)}.am-modes button.m-ram.on{background:linear-gradient(135deg,#c9a227,#a8841a);color:#fff}.am-modes button.m-khl.on{background:linear-gradient(135deg,#6f5fd0,#5242b0);color:#fff}
+.am-khl{display:grid;gap:6px;margin-bottom:12px;border-color:rgba(111,95,208,.45)}.am-khl p{margin:0}
+.amx-it[data-amid^="rn_"]{box-shadow:inset 4px 0 0 #c9a227;border-radius:10px;background:linear-gradient(90deg,rgba(201,162,39,.07),transparent 60%)}
+.amx-it[data-amid^="rt_"]{box-shadow:inset 4px 0 0 #7b6be0;border-radius:10px;background:linear-gradient(90deg,rgba(123,107,224,.09),transparent 60%)}
+[dir=rtl] .amx-it[data-amid^="rn_"]{box-shadow:inset -4px 0 0 #c9a227;background:linear-gradient(270deg,rgba(201,162,39,.07),transparent 60%)}[dir=rtl] .amx-it[data-amid^="rt_"]{box-shadow:inset -4px 0 0 #7b6be0;background:linear-gradient(270deg,rgba(123,107,224,.09),transparent 60%)}
+.pk-h.rm-pk-n{color:#b8901d}.pk-h.rm-pk-t{color:#7b6be0}.pk2-g.rm-pk-n{border-inline-start:4px solid #c9a227}.pk2-g.rm-pk-t{border-inline-start:4px solid #7b6be0}
+.rm-tenpick{display:grid;gap:8px}.rm-tenpick p{margin:0}

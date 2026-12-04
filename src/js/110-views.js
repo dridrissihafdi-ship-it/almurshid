@@ -62,8 +62,8 @@ function homeNow(){const L=dayLog(),pr=L.prayers||[],now=new Date(),h=dH(),pt=pt
   const bk=!due&&pk.aw.includes(P.kind)&&!L.awrad.includes(P.kind)?'adh_'+P.kind:'';
   return `<section class="h2-now">${ilBan(bk,'now-ban')}<small>${k}</small><h2>${t}</h2><p class="h2-v" dir="rtl" lang="ar">${v}</p>${cta}<button class="h2-sec" data-go="aamal">كل أعمال اليوم</button></section>`}
 function amProgress(L){const P=amPick(L),nf=P.nf.filter(i=>NAFL_IDS.includes(i)),aw=awList(P);
-  const D=Object.keys(S.log||{}).find(k=>S.log[k]===L)||TODAY,my=(S.mine||[]).filter(m=>mineDue(m,D));
-  return [(L.prayers||[]).length+aw.filter(i=>L.awrad.includes(i)).length+nf.filter(i=>(L.nafl||{})[i]).length+my.filter(m=>L.awrad.includes(m.id)).length,FIVE.length+aw.length+nf.length+my.length]}
+  const D=Object.keys(S.log||{}).find(k=>S.log[k]===L)||TODAY,my=(S.mine||[]).filter(m=>mineDue(m,D)),rx=typeof rmAmItems==='function'?rmAmItems(D,P):[];
+  return [(L.prayers||[]).length+aw.filter(i=>L.awrad.includes(i)).length+nf.filter(i=>(L.nafl||{})[i]).length+my.filter(m=>L.awrad.includes(m.id)).length+rx.filter(x=>L.awrad.includes(x.id)).length,FIVE.length+aw.length+nf.length+my.length+rx.length]}
 /* a screen that is itself a tab of the bottom bar has nothing to go back to */
 const navRoot=id=>SIMPLE()?['me','roadmap'].includes(id):['aamal','tazkiya','quran'].includes(id);
 function heroSub(id){if(id==='organ'){const g=ORGANS.find(x=>x.id===orgSel)||ORGANS[0];return `<header class="hero compact"><div class="topbar"><button class="iconbtn" data-back="tazkiya" aria-label="رجوع">${BACK}</button><h1>${g.name}</h1><span></span></div><p class="verse" dir="rtl" lang="ar">${ORG_VERSE[g.id]||''}</p></header>`}
