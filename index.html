@@ -1033,7 +1033,6 @@ html[data-scr^=adh_] .adh-wrap{padding-bottom:84px}
 .rm-lnk{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;margin:-4px -10px;border:1px solid color-mix(in srgb,var(--g) 45%,transparent);border-radius:14px;background:color-mix(in srgb,var(--g) 12%,transparent);color:var(--ink);font:inherit;font-size:14.5px;text-align:start;cursor:pointer;box-sizing:content-box}
 .rm-lt{flex:1;display:flex;flex-direction:column;line-height:1.4}.rm-lt small{font-size:12px;color:var(--gold)}
 .rm-hp{flex:none;width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round}
-html[data-scr=aqida] body::after{content:"";position:fixed;top:0;left:0;right:0;height:80vh;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(43,33,27,.18) 0%,rgba(43,33,27,.32) 32%,rgba(43,33,27,.60) 62%,rgba(43,33,27,.82) 100%),url(bg-method.jpg) center 25%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%)}
 html[data-scr=aqida] .hero h1{text-shadow:0 2px 14px rgba(0,0,0,.6)}
 /* station labels over the map (they follow the app language) */
 .rm-img,.rm-fw{container-type:inline-size}
@@ -1064,7 +1063,6 @@ html[data-scr=aqida] .hero h1{text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .vd-pi{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:rgba(20,15,12,.62);color:#fff;display:grid;place-items:center}.vd-pi svg{width:15px;height:15px}
 .vd-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.vd-rt small{font-size:11.5px;color:var(--gold)}.vd-rt b{font-size:14px;font-weight:500;line-height:1.5}
 .vd-st{font-size:11.5px;color:var(--muted)}
-html[data-scr=fiqh] body::after{content:"";position:fixed;top:0;left:0;right:0;height:80vh;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(43,33,27,.18) 0%,rgba(43,33,27,.32) 32%,rgba(43,33,27,.60) 62%,rgba(43,33,27,.82) 100%),url(bg-method.jpg) center 25%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%)}
 html[data-scr=fiqh] .hero h1{text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .rm-hs{position:absolute;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
 .rm-hs i{position:absolute;inset:0;border-radius:inherit;border:2px solid rgba(230,200,145,.9);box-shadow:0 0 0 0 rgba(230,200,145,.55),inset 0 0 12px rgba(230,200,145,.35);animation:rmPulse 2.2s ease-out infinite}
@@ -6050,7 +6048,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-05 23:57';
+const APP_VER='2026-12-06 00:02';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));

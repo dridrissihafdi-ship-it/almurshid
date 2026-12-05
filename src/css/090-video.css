@@ -8,7 +8,6 @@
 .vd-pi{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:rgba(20,15,12,.62);color:#fff;display:grid;place-items:center}.vd-pi svg{width:15px;height:15px}
 .vd-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.vd-rt small{font-size:11.5px;color:var(--gold)}.vd-rt b{font-size:14px;font-weight:500;line-height:1.5}
 .vd-st{font-size:11.5px;color:var(--muted)}
-html[data-scr=fiqh] body::after{content:"";position:fixed;top:0;left:0;right:0;height:80vh;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(43,33,27,.18) 0%,rgba(43,33,27,.32) 32%,rgba(43,33,27,.60) 62%,rgba(43,33,27,.82) 100%),url(bg-method.jpg) center 25%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%)}
 html[data-scr=fiqh] .hero h1{text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .rm-hs{position:absolute;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
 .rm-hs i{position:absolute;inset:0;border-radius:inherit;border:2px solid rgba(230,200,145,.9);box-shadow:0 0 0 0 rgba(230,200,145,.55),inset 0 0 12px rgba(230,200,145,.35);animation:rmPulse 2.2s ease-out infinite}
