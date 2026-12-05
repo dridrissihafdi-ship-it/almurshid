@@ -38,8 +38,8 @@ function pathPlan(P){const w=pathWhere(P),out=[],L7=lastDays(7);
   const miss5=L7.filter(d=>d!==TODAY&&((S.log[d]||{}).prayers||[]).length<5).length;
   if(miss5>=2)out.push({t:'حافظ على الصلوات الخمس كل يوم',s:`<span>فاتك تمامها في</span> ${miss5} <span>من آخر 7 أيام</span>`,go:'aamal'});
   if(w){const x=w.x;
-    if(x.id==='aqida'||x.id==='fiqh'){const items=x.id==='aqida'?(((auCat||[]).find(g=>g.k===AQ_K)||{items:[]}).items.filter(i=>!auSt().done[i.p]).slice(0,2).map(i=>i.t)):vdList(FQ_K).filter(p=>!vdSt().done[p]).slice(0,2).map(vdTitle);
-      out.push({t:x.id==='aqida'?'استمع إلى درسين من العقيدة':'شاهد درسًا من الفقه',s:items.length?'<span class="notr" dir="rtl">'+items.map(esc).join(' · ')+'</span>':'',go:x.go})}
+    if(x.id==='aqida'||x.id==='fiqh'){const items=x.id==='aqida'?(((auCat||[]).find(g=>g.k===AQ_K)||{items:[]}).items.filter(i=>!auSt().done[i.p]).slice(0,2).map(i=>i.t)):fqNextTitles(2);
+      out.push({t:x.id==='aqida'?'استمع إلى درسين من العقيدة':'اقرأ بابين من الفقه',s:items.length?'<span class="notr" dir="rtl">'+items.map(esc).join(' · ')+'</span>':'',go:x.go})}
     else if(x.id==='tawba')out.push({t:'حاسب نفسك قبل النوم أربع ليالٍ هذا الأسبوع',s:'دقيقتان مع النفس، وتوبة من كل زلة',go:'muhasaba'});
     else if(x.id==='mujahada')out.push({t:'لا تؤخّر صلاة عن وقتها',s:'وصلّ ما استطعت منها في المسجد',go:'aamal'});
     else if(x.id==='jawarih')out.push({t:'ركّز هذا الأسبوع على جارحة واحدة',s:'ابدأ تطهيرها أو أكمله في «التزكية»',go:'tazkiya'});

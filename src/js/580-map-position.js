@@ -76,7 +76,7 @@ function vdSt(){if(!S.vd)S.vd={pos:{},done:{}};return S.vd}
 const vdList=k=>(vdCat||[]).filter(p=>p.startsWith('video/'+k+'/')&&/\.mp4$/i.test(p)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
 const vdTitle=p=>auInv(p.split('/').pop()).replace(/\.mp4$/i,'').replace(/^\d+\s*-\s*/,'').replace(/\s+-\s+/,': ');
 const vdPoster=p=>{const j=p.replace(/\.mp4$/i,'.jpg');return (vdCat||[]).includes(j)?auUrl(j):''};
-function viewFiqh(){return viewVideo(FQ_K,FQ_BY)}
+
 function viewVideo(K,BY){
   let c=null;try{c=JSON.parse(localStorage.getItem('murshid-au-cat2')||'null')}catch(e){}
   if(!vdCat||!c||!c.vid||Date.now()-(c.at||0)>20*60e3)setTimeout(()=>auLoad(!c||!c.vid),0);
