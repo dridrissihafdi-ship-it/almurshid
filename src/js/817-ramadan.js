@@ -12,7 +12,7 @@ const rmList=a=>`<ul class="rm-ul">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const rmOl=a=>`<ol class="rm-ul">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 const rmQ=(t,src)=>`<div class="rm-hd"><p class="ar-q" lang="ar" dir="rtl">${t}</p>${src?`<small>${src}</small>`:''}</div>`;
 const rmDet=(t,b)=>`<details class="rm-det"><summary>${t}</summary><div>${b}</div></details>`;
-function rmHj(dt){const x=new Date(dt.getTime()-(rmS().adj||0)*864e5);try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(x).map(q=>[q.type,q.value]));return{y:parseInt(p.year,10),m:+p.month,d:+p.day}}catch(e){return{y:0,m:0,d:0}}}
+function rmHj(dt){const x=dt;try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(x).map(q=>[q.type,q.value]));return{y:parseInt(p.year,10),m:+p.month,d:+p.day}}catch(e){return{y:0,m:0,d:0}}}
 const rmD=t=>new Date(t+'T12:00:00'),rmDiff=(a,b)=>Math.round((rmD(b)-rmD(a))/864e5);
 /* the Ramadan that contains this date, or the next one: {s:first day, e:last day} */
 function rmRangeU(from){const h=rmHj(rmD(from));let st=null;
@@ -24,8 +24,18 @@ const rmDays=n=>n===1?'يوم':n===2?'يومان':n<=10?'أيام':'يومًا';
 const rmFmt=t=>{try{return rmD(t).toLocaleDateString(LOC[LANG]||'ar',{weekday:'long',day:'numeric',month:'long'})}catch(e){return t}};
 /* the admin may fix the start (and the end) of Ramadan for everyone (content/main → rm); otherwise Umm al-Qura with the seeker's own shift */
 function rmAdm(){const A=(typeof CONTENT!=='undefined'&&CONTENT&&CONTENT.rm)||null;if(!A||!/^\d{4}-\d\d-\d\d$/.test(A.s||''))return null;const e=/^\d{4}-\d\d-\d\d$/.test(A.e||'')&&rmDiff(A.s,A.e)>=27&&rmDiff(A.s,A.e)<=29?A.e:(()=>{const U=rmRangeU(addDays(A.s,-2));return U&&Math.abs(rmDiff(A.s,U.s))<=3?addDays(A.s,rmDiff(U.s,U.e)):addDays(A.s,29)})();return{s:A.s,e}}
-function rmRange(from){const A=rmAdm();if(A&&from>=A.s&&from<=A.e)return{s:A.s,e:A.e,off:1};const R=rmRangeU(from);if(R&&A&&Math.abs(rmDiff(A.s,R.s))<=3&&from<=A.e)return{s:A.s,e:A.e,off:1};return R}
-function rmAdj(){if(rmAdm())return `<p class="meta rm-adj">بداية الشهر محددة من إدارة التطبيق.</p>`;const a=rmS().adj||0;return `<div class="rm-adj"><span class="meta">بداية الشهر في بلدك</span><div class="rm-adjb">${[[-1,'قبل أم القرى بيوم'],[0,'حسب أم القرى'],[1,'بعد أم القرى بيوم']].map(([v,t])=>`<button class="${a===v?'on':''}" data-rmadj="${v}">${t}</button>`).join('')}</div></div>`}
+/* the month at the seeker's place (the city chosen for the prayer times): the crescent's visibility there decides the first and last day.
+   The Arabian Peninsula and the Gulf follow Umm al-Qura. Without a city: Umm al-Qura. */
+const rmUQzone=(la,lo)=>la>=16&&la<=32.2&&lo>=34.5&&lo<=55.7&&!(la>26.5&&lo>50.5);
+const rmLocOk=()=>isFinite(LAT)&&isFinite(LNG)&&!rmUQzone(LAT,LNG);
+const RM_LC={};
+function rmLoc(U){if(!U)return U;const L={lat:LAT,lng:LNG},k=U.s+'|'+(+L.lat).toFixed(2)+','+(+L.lng).toFixed(2);if(RM_LC[k])return RM_LC[k];let r=U;
+  try{const s=hlStart(U.s,+L.lat,+L.lng),e=addDays(hlStart(addDays(U.e,1),+L.lat,+L.lng),-1),n=rmDiff(s,e)+1;if(n>=29&&n<=30&&Math.abs(rmDiff(U.s,s))<=2)r={s,e,loc:1}}catch(x){}
+  return RM_LC[k]=r}
+function rmRangeL(from){if(!rmLocOk())return rmRangeU(from);const U0=rmRangeU(addDays(from,-31)),L0=rmLoc(U0);if(L0&&from<=L0.e)return L0;return rmLoc(rmRangeU(addDays((L0||U0).e,1)))}
+function rmRange(from){const A=rmAdm();if(A&&from>=A.s&&from<=A.e)return{s:A.s,e:A.e,off:1};const R=rmRangeL(from);if(R&&A&&Math.abs(rmDiff(A.s,R.s))<=3&&from<=A.e)return{s:A.s,e:A.e,off:1};return R}
+function rmAdj(){if(rmAdm())return `<p class="meta rm-adj">بداية الشهر محددة من إدارة التطبيق.</p>`;const c=`<span class="notr">${esc(cityName(S.loc)||'')}</span>`;
+  return rmLocOk()?`<p class="meta rm-adj"><span>حُسبت بداية الشهر ونهايته برؤية الهلال في موقعك:</span> ${c}</p>`:`<p class="meta rm-adj"><span>بداية الشهر حسب تقويم أم القرى، كما في موقعك:</span> ${c}</p>`}
 /* the Ramadan days are sent with the reminders, so the server knows when to remind of suhoor, the iftar du'a and the odd nights */
 function rmPush(){try{const R=rmRange(TODAY);return R?{s:R.s,e:R.e}:null}catch(e){return null}}
 /* where the month stands today: {R:range, inR, n:day of Ramadan, toR:days left before it} */
@@ -183,11 +193,10 @@ function rmNoItk(){return rmFold('لمن لم يستطع الاعتكاف','<p>�
 function rmToSbt(list){const T=sbtS();try{sbtHalt()}catch(x){}if(!T.bak)T.bak=T.list;{const {R,inR}=rmNow();if(R)T.bakTil=R.e}T.list=list.map(([t,m])=>({t,m}));T.cur=0;T.day[TODAY]={};save();go('subhat')}
 function rmToSub(list){const B=sb();let f=-1;list.forEach(([t,n])=>{let i=B.list.findIndex(x=>x.t===t);if(i<0){B.list.push({t,n});i=B.list.length-1}if(f<0)f=i});B.cur=f;save();go('subha')}
 document.addEventListener('change',e=>{const s=e.target.closest('[data-rmtslot]');if(!s)return;rmTen().sel[s.dataset.rmtslot]=s.value;save();const y=SCR().scrollTop;render();SCR().scrollTo(0,y)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-rmtab],[data-rmrec],[data-rmyallah],[data-rmadj],[data-rmmode],[data-rmpv],[data-rmat],[data-rmitk],[data-rmtsel],[data-rmtw],[data-rmqt],[data-rmqa],[data-rmtq],[data-rmgo]');if(!b)return;const d=b.dataset;e.stopPropagation();e.preventDefault();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rmtab],[data-rmrec],[data-rmyallah],[data-rmmode],[data-rmpv],[data-rmat],[data-rmitk],[data-rmtsel],[data-rmtw],[data-rmqt],[data-rmqa],[data-rmtq],[data-rmgo]');if(!b)return;const d=b.dataset;e.stopPropagation();e.preventDefault();
   const keep=()=>{const y=SCR().scrollTop;render();SCR().scrollTo(0,y)},r=rmS();S.gTab=S.gTab||{};
   if(d.rmtab){S.gTab.ramadan=d.rmtab;save();render();try{SCR().scrollTo(0,0)}catch(x){}return}
   if(d.rmgo){S.gTab.ramadan=d.rmgo;save();go('ramadan');return}
-  if(d.rmadj!==undefined){r.adj=+d.rmadj;save();try{pushSync()}catch(x){}keep();return}
   if(d.rmrec!==undefined){const k=+d.rmrec,{inR}=rmNow();if(inR){r.lvh=r.lvh||{};if(r.lvh[TODAY]===k)delete r.lvh[TODAY];else r.lvh[TODAY]=k}r.lvl=k;save();keep();return}
   if(d.rmmode!==undefined){const {R}=rmNow();if(R)r.modeNo=R.s;save();keep();return}
   if(d.rmat){S.gTab=S.gTab||{};S.gTab.rmA=S.gTab.rmA===d.rmat?null:d.rmat;save();keep();return}

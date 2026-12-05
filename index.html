@@ -6008,7 +6008,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-05 16:48';
+const APP_VER='2026-12-05 21:17';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -7765,6 +7765,44 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-sbchoose],
   if(d.sbtdel!==undefined){const k=+d.sbtdel;if(T.list.length<2)return;T.list.splice(k,1);const D=T.day[TODAY],N={};Object.keys(D).forEach(j=>{j=+j;if(j<k)N[j]=D[j];else if(j>k)N[j-1]=D[j]});T.day[TODAY]=N;if(T.cur>k||T.cur>=T.list.length)T.cur=Math.max(0,Math.min(T.cur-(T.cur>k?1:0),T.list.length-1));save();sheetClose();render();return}
   if(d.sbttap&&!e.target.closest('button,.sbx-chips')){if(sbtLeft()<=0)return;if(T.run&&!T.run.paused)sbtPause();else sbtPlay();render()}},true);
 VIEWS.subhat=()=>{const T=sbtS();if(T.run&&!T.run.paused&&!sbtT)sbtT=setInterval(sbtTick,250);return viewSubhaT()};
+/* ---------- the crescent at the seeker's place: when the new month's hilal can be seen after sunset (Odeh's criterion, naked eye),
+   from low-precision positions of the sun and the moon (Meeus ch. 25 and 47, main terms). ---------- */
+const HL_R=Math.PI/180,hlSin=d=>Math.sin(d*HL_R),hlCos=d=>Math.cos(d*HL_R),hlN=d=>((d%360)+360)%360;
+function hlJD(ms){return ms/864e5+2440587.5}
+function hlSun(jd){const T=(jd-2451545)/36525,L0=hlN(280.46646+36000.76983*T),M=hlN(357.52911+35999.05029*T),
+  C=(1.914602-0.004817*T)*hlSin(M)+(0.019993-0.000101*T)*hlSin(2*M)+0.000289*hlSin(3*M),Om=125.04-1934.136*T,lon=hlN(L0+C-0.00569-0.00478*hlSin(Om));
+  return {lon,lat:0,dist:149598000*(1.000001018*(1-0.016708634*0.016708634)/(1+0.016708634*hlCos(M+C)))}}
+function hlMoon(jd){const T=(jd-2451545)/36525,Lp=hlN(218.3164477+481267.88123421*T),D=hlN(297.8501921+445267.1114034*T),M=hlN(357.5291092+35999.0502909*T),
+  Mp=hlN(134.9633964+477198.8675055*T),F=hlN(93.272095+483202.0175233*T),E=1-0.002516*T;
+  const LR=[[0,0,1,0,6288774,-20905355],[2,0,-1,0,1274027,-3699111],[2,0,0,0,658314,-2955968],[0,0,2,0,213618,-569925],[0,1,0,0,-185116,48888],[0,0,0,2,-114332,-3149],
+   [2,0,-2,0,58793,246158],[2,-1,-1,0,57066,-152138],[2,0,1,0,53322,-170733],[2,-1,0,0,45758,-204586],[0,1,-1,0,-40923,-129620],[1,0,0,0,-34720,108743],
+   [0,1,1,0,-30383,104755],[2,0,0,-2,15327,10321],[0,0,1,2,-12528,0],[0,0,1,-2,10980,79661],[4,0,-1,0,10675,-34782],[0,0,3,0,10034,-23210],
+   [4,0,-2,0,8548,-21636],[2,1,-1,0,-7888,24208],[2,1,0,0,-6766,30824],[1,0,-1,0,-5163,-8379],[1,1,0,0,4987,-16675],[2,-1,1,0,4036,-12831],
+   [2,0,2,0,3994,-10445],[4,0,0,0,3861,-11650],[2,0,-3,0,3665,14403],[0,1,-2,0,-2689,-7003],[2,0,-1,2,-2602,0],[2,-1,-2,0,2390,10056]];
+  const B=[[0,0,0,1,5128122],[0,0,1,1,280602],[0,0,1,-1,277693],[2,0,0,-1,173237],[2,0,-1,1,55413],[2,0,-1,-1,46271],[2,0,0,1,32573],[0,0,2,1,17198],[2,0,1,-1,9266],[0,0,2,-1,8822],[2,-1,0,-1,8216],[2,0,-2,-1,4324],[2,0,1,1,4200]];
+  let sl=0,sr=0,sb=0;for(const [d,m,mp,f,l,r] of LR){const e=Math.abs(m)===1?E:Math.abs(m)===2?E*E:1,a=d*D+m*M+mp*Mp+f*F;sl+=l*e*hlSin(a);sr+=r*e*hlCos(a)}
+  for(const [d,m,mp,f,b] of B){const e=Math.abs(m)===1?E:1;sb+=b*e*hlSin(d*D+m*M+mp*Mp+f*F)}
+  const A1=119.75+131.849*T,A2=53.09+479264.29*T,A3=313.45+481266.484*T;sl+=3958*hlSin(A1)+1962*hlSin(Lp-F)+318*hlSin(A2);sb+=-2235*hlSin(Lp)+382*hlSin(A3)+175*hlSin(A1-F)+175*hlSin(A1+F)+127*hlSin(Lp-Mp)-115*hlSin(Lp+Mp);
+  return {lon:hlN(Lp+sl/1e6),lat:sb/1e6,dist:385000.56+sr/1000}}
+/* ecliptic → local horizon (geocentric altitude/azimuth) */
+function hlHor(o,jd,lat,lng){const T=(jd-2451545)/36525,eps=23.439291-0.0130042*T,ra=Math.atan2(hlSin(o.lon)*hlCos(eps)-Math.tan(o.lat*HL_R)*hlSin(eps),hlCos(o.lon))/HL_R,
+  dec=Math.asin(hlSin(o.lat)*hlCos(eps)+hlCos(o.lat)*hlSin(eps)*hlSin(o.lon))/HL_R,gmst=hlN(280.46061837+360.98564736629*(jd-2451545)),H=gmst+lng-ra,
+  alt=Math.asin(hlSin(lat)*hlSin(dec)+hlCos(lat)*hlCos(dec)*hlCos(H))/HL_R,az=hlN(Math.atan2(hlSin(H),hlCos(H)*hlSin(lat)-Math.tan(dec*HL_R)*hlCos(lat))/HL_R+180);return {alt,az}}
+/* the sunset (UTC ms) of local date D at (lat,lng) */
+function hlSunset(D,lat,lng){let t=Date.parse(D+'T12:00:00Z')-lng/15*36e5+5*36e5;for(let k=0;k<6;k++){const s=hlHor(hlSun(hlJD(t)),hlJD(t),lat,lng).alt,s2=hlHor(hlSun(hlJD(t+6e4)),hlJD(t+6e4),lat,lng).alt;t+=((-0.833-s)/(s2-s))*6e4}return t}
+/* the evening of date D: has the conjunction passed, and can the crescent be seen? (Odeh 2004: V = ARCV − f(W); ≥5.65 naked eye) */
+function hlEve(D,lat,lng){const ts=hlSunset(D,lat,lng),jd=hlJD(ts),S=hlSun(jd),M=hlMoon(jd),el=hlN(M.lon-S.lon);if(el>180)return {after:false};
+  const moonTopo=t=>{const j=hlJD(t),m=hlMoon(j),h=hlHor(m,j,lat,lng),hp=Math.asin(6378.14/m.dist)/HL_R;return {h,alt:h.alt-hp*hlCos(h.alt),m}};
+  let lag=0;for(let t=ts;t<ts+4*36e5;t+=12e4){if(moonTopo(t).alt<-0.833+0.27){lag=(t-ts)/6e4;break}}
+  if(lag<=0)return {after:true,vis:false,lag:0};
+  const tb=ts+lag*4/9*6e4,j=hlJD(tb),mt=moonTopo(tb),sh=hlHor(hlSun(j),j,lat,lng),s=hlSun(j),
+    arcl=Math.acos(hlSin(s.lat)*hlSin(mt.m.lat)+hlCos(s.lat)*hlCos(mt.m.lat)*hlCos(mt.m.lon-s.lon))/HL_R,
+    sd=0.27245*(Math.asin(6378.14/mt.m.dist)/HL_R)*60*(1+hlSin(mt.alt)*hlSin(Math.asin(6378.14/mt.m.dist)/HL_R)),W=sd*(1-hlCos(arcl)),
+    arcv=mt.alt-sh.alt,V=arcv-(-0.1018*W**3+0.7319*W**2-6.3226*W+7.1651);
+  return {after:true,vis:V>=5.65,V,lag,arcv,W,arcl}}
+/* the first day of the month whose Umm al-Qura start is uq, at (lat,lng): the day after the first evening the crescent is seen;
+   if it is not seen on the first evening after the conjunction, the month before is completed to thirty days */
+function hlStart(uq,lat,lng){let d=addDays(uq,-3);for(let i=0;i<6;i++,d=addDays(d,1)){const e=hlEve(d,lat,lng);if(!e.after)continue;return addDays(d,e.vis?1:2)}return uq}
 /* ---------- «رمضان» (in «عبادات»), from «الدليل الجامع لأعمال شهر رمضان» (the Ramadan booklet, the Ramadan deeds leaflet,
    the i'tikaf leaflet and the Laylat al-Qadr leaflet, under Sheikh Ahmad Dabbagh). Three tabs: the fiqh of fasting,
    the spiritual fast (a heart that follows the seeker's level, with a daily plan rising to levels 7 and 8 in the last ten),
@@ -7779,7 +7817,7 @@ const rmList=a=>`<ul class="rm-ul">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const rmOl=a=>`<ol class="rm-ul">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
 const rmQ=(t,src)=>`<div class="rm-hd"><p class="ar-q" lang="ar" dir="rtl">${t}</p>${src?`<small>${src}</small>`:''}</div>`;
 const rmDet=(t,b)=>`<details class="rm-det"><summary>${t}</summary><div>${b}</div></details>`;
-function rmHj(dt){const x=new Date(dt.getTime()-(rmS().adj||0)*864e5);try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(x).map(q=>[q.type,q.value]));return{y:parseInt(p.year,10),m:+p.month,d:+p.day}}catch(e){return{y:0,m:0,d:0}}}
+function rmHj(dt){const x=dt;try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(x).map(q=>[q.type,q.value]));return{y:parseInt(p.year,10),m:+p.month,d:+p.day}}catch(e){return{y:0,m:0,d:0}}}
 const rmD=t=>new Date(t+'T12:00:00'),rmDiff=(a,b)=>Math.round((rmD(b)-rmD(a))/864e5);
 /* the Ramadan that contains this date, or the next one: {s:first day, e:last day} */
 function rmRangeU(from){const h=rmHj(rmD(from));let st=null;
@@ -7791,8 +7829,18 @@ const rmDays=n=>n===1?'يوم':n===2?'يومان':n<=10?'أيام':'يومًا';
 const rmFmt=t=>{try{return rmD(t).toLocaleDateString(LOC[LANG]||'ar',{weekday:'long',day:'numeric',month:'long'})}catch(e){return t}};
 /* the admin may fix the start (and the end) of Ramadan for everyone (content/main → rm); otherwise Umm al-Qura with the seeker's own shift */
 function rmAdm(){const A=(typeof CONTENT!=='undefined'&&CONTENT&&CONTENT.rm)||null;if(!A||!/^\d{4}-\d\d-\d\d$/.test(A.s||''))return null;const e=/^\d{4}-\d\d-\d\d$/.test(A.e||'')&&rmDiff(A.s,A.e)>=27&&rmDiff(A.s,A.e)<=29?A.e:(()=>{const U=rmRangeU(addDays(A.s,-2));return U&&Math.abs(rmDiff(A.s,U.s))<=3?addDays(A.s,rmDiff(U.s,U.e)):addDays(A.s,29)})();return{s:A.s,e}}
-function rmRange(from){const A=rmAdm();if(A&&from>=A.s&&from<=A.e)return{s:A.s,e:A.e,off:1};const R=rmRangeU(from);if(R&&A&&Math.abs(rmDiff(A.s,R.s))<=3&&from<=A.e)return{s:A.s,e:A.e,off:1};return R}
-function rmAdj(){if(rmAdm())return `<p class="meta rm-adj">بداية الشهر محددة من إدارة التطبيق.</p>`;const a=rmS().adj||0;return `<div class="rm-adj"><span class="meta">بداية الشهر في بلدك</span><div class="rm-adjb">${[[-1,'قبل أم القرى بيوم'],[0,'حسب أم القرى'],[1,'بعد أم القرى بيوم']].map(([v,t])=>`<button class="${a===v?'on':''}" data-rmadj="${v}">${t}</button>`).join('')}</div></div>`}
+/* the month at the seeker's place (the city chosen for the prayer times): the crescent's visibility there decides the first and last day.
+   The Arabian Peninsula and the Gulf follow Umm al-Qura. Without a city: Umm al-Qura. */
+const rmUQzone=(la,lo)=>la>=16&&la<=32.2&&lo>=34.5&&lo<=55.7&&!(la>26.5&&lo>50.5);
+const rmLocOk=()=>isFinite(LAT)&&isFinite(LNG)&&!rmUQzone(LAT,LNG);
+const RM_LC={};
+function rmLoc(U){if(!U)return U;const L={lat:LAT,lng:LNG},k=U.s+'|'+(+L.lat).toFixed(2)+','+(+L.lng).toFixed(2);if(RM_LC[k])return RM_LC[k];let r=U;
+  try{const s=hlStart(U.s,+L.lat,+L.lng),e=addDays(hlStart(addDays(U.e,1),+L.lat,+L.lng),-1),n=rmDiff(s,e)+1;if(n>=29&&n<=30&&Math.abs(rmDiff(U.s,s))<=2)r={s,e,loc:1}}catch(x){}
+  return RM_LC[k]=r}
+function rmRangeL(from){if(!rmLocOk())return rmRangeU(from);const U0=rmRangeU(addDays(from,-31)),L0=rmLoc(U0);if(L0&&from<=L0.e)return L0;return rmLoc(rmRangeU(addDays((L0||U0).e,1)))}
+function rmRange(from){const A=rmAdm();if(A&&from>=A.s&&from<=A.e)return{s:A.s,e:A.e,off:1};const R=rmRangeL(from);if(R&&A&&Math.abs(rmDiff(A.s,R.s))<=3&&from<=A.e)return{s:A.s,e:A.e,off:1};return R}
+function rmAdj(){if(rmAdm())return `<p class="meta rm-adj">بداية الشهر محددة من إدارة التطبيق.</p>`;const c=`<span class="notr">${esc(cityName(S.loc)||'')}</span>`;
+  return rmLocOk()?`<p class="meta rm-adj"><span>حُسبت بداية الشهر ونهايته برؤية الهلال في موقعك:</span> ${c}</p>`:`<p class="meta rm-adj"><span>بداية الشهر حسب تقويم أم القرى، كما في موقعك:</span> ${c}</p>`}
 /* the Ramadan days are sent with the reminders, so the server knows when to remind of suhoor, the iftar du'a and the odd nights */
 function rmPush(){try{const R=rmRange(TODAY);return R?{s:R.s,e:R.e}:null}catch(e){return null}}
 /* where the month stands today: {R:range, inR, n:day of Ramadan, toR:days left before it} */
@@ -7950,11 +7998,10 @@ function rmNoItk(){return rmFold('لمن لم يستطع الاعتكاف','<p>�
 function rmToSbt(list){const T=sbtS();try{sbtHalt()}catch(x){}if(!T.bak)T.bak=T.list;{const {R,inR}=rmNow();if(R)T.bakTil=R.e}T.list=list.map(([t,m])=>({t,m}));T.cur=0;T.day[TODAY]={};save();go('subhat')}
 function rmToSub(list){const B=sb();let f=-1;list.forEach(([t,n])=>{let i=B.list.findIndex(x=>x.t===t);if(i<0){B.list.push({t,n});i=B.list.length-1}if(f<0)f=i});B.cur=f;save();go('subha')}
 document.addEventListener('change',e=>{const s=e.target.closest('[data-rmtslot]');if(!s)return;rmTen().sel[s.dataset.rmtslot]=s.value;save();const y=SCR().scrollTop;render();SCR().scrollTo(0,y)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-rmtab],[data-rmrec],[data-rmyallah],[data-rmadj],[data-rmmode],[data-rmpv],[data-rmat],[data-rmitk],[data-rmtsel],[data-rmtw],[data-rmqt],[data-rmqa],[data-rmtq],[data-rmgo]');if(!b)return;const d=b.dataset;e.stopPropagation();e.preventDefault();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rmtab],[data-rmrec],[data-rmyallah],[data-rmmode],[data-rmpv],[data-rmat],[data-rmitk],[data-rmtsel],[data-rmtw],[data-rmqt],[data-rmqa],[data-rmtq],[data-rmgo]');if(!b)return;const d=b.dataset;e.stopPropagation();e.preventDefault();
   const keep=()=>{const y=SCR().scrollTop;render();SCR().scrollTo(0,y)},r=rmS();S.gTab=S.gTab||{};
   if(d.rmtab){S.gTab.ramadan=d.rmtab;save();render();try{SCR().scrollTo(0,0)}catch(x){}return}
   if(d.rmgo){S.gTab.ramadan=d.rmgo;save();go('ramadan');return}
-  if(d.rmadj!==undefined){r.adj=+d.rmadj;save();try{pushSync()}catch(x){}keep();return}
   if(d.rmrec!==undefined){const k=+d.rmrec,{inR}=rmNow();if(inR){r.lvh=r.lvh||{};if(r.lvh[TODAY]===k)delete r.lvh[TODAY];else r.lvh[TODAY]=k}r.lvl=k;save();keep();return}
   if(d.rmmode!==undefined){const {R}=rmNow();if(R)r.modeNo=R.s;save();keep();return}
   if(d.rmat){S.gTab=S.gTab||{};S.gTab.rmA=S.gTab.rmA===d.rmat?null:d.rmat;save();keep();return}
