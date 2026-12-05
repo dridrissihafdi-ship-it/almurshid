@@ -1,13 +1,13 @@
 /* ---------- «الفقه»: the two levels of Hanafi fiqh, as a reader: chapters → sections, with search and «قرأته» marks ---------- */
 const FQ_IC={'مدخل':'book','الطهارة':'drop','الوضوء':'drop','الغسل':'drop','الحيض والنفاس':'heart','التيمم':'hand','الصلاة':'rug','صلوات مخصوصة':'mosque','الصيام':'fast','الزكاة':'hand','صدقة الفطر':'hand','الحج':'walk'};
-const FQ_LV=[['l1','المستوى الأول','دليل مبسط'],['l2','المستوى الثاني','المعرفة الأساسية بالتفصيل']];
+const FQ_LV=[['f','الفقه','']];
 const FQC={};
 function fqData(L){if(FQC[L])return FQC[L];const ch=[];let C=null,X=null;
   (FQ_MD[L]||'').split('\n').forEach(l=>{if(/^# /.test(l)){C={t:l.slice(2).trim(),s:[]};ch.push(C);X=null;return}
     if(/^## /.test(l)){X={t:l.slice(3).trim(),b:[]};C.s.push(X);return}
     if(!l.trim())return;if(!X){X={t:C.t,b:[]};C.s.push(X)}X.b.push(l)});
   return FQC[L]=ch}
-const fqS=()=>{S.fq=S.fq||{L:'l1',c:null,read:{}};S.fq.read=S.fq.read||{};return S.fq};
+const fqS=()=>{S.fq=S.fq||{L:'f',c:null,read:{}};if(S.fq.L!=='f'){S.fq.L='f';S.fq.c=null;S.fq.o=null;S.fq.read={}}S.fq.read=S.fq.read||{};return S.fq};
 const fqKey=(L,c,s)=>L+'.'+c+'.'+s;
 const fqNorm=t=>String(t||'').replace(/[ً-ْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
 /* the light markup → HTML */
@@ -42,13 +42,13 @@ function fqNextTitles(n){const st=fqS(),o=[];for(const [L] of FQ_LV){fqData(L).f
 function viewFiqh(){const st=fqS(),D=fqData(st.L),[,lt,ls]=fqLv(st.L);
   const tabs=`<div class="rtabs fq-tabs" role="tablist">${FQ_LV.map(([k,t,s])=>`<button role="tab" class="${st.L===k?'on':''}" aria-selected="${st.L===k}" data-fql="${k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>`;
   const search=`<div class="fq-sr"><input type="search" class="fq-qi" data-fqq="1" placeholder="${esc(Tx('ابحث في المسائل الفقهية…'))}" aria-label="${esc(Tx('بحث'))}" autocomplete="off"></div><div id="fqRes" hidden></div>`;
-  const head=`<div class="box pad fq-hd"><p class="fq-mz">على المذهب الحنفي</p>${LANG!=='ar'?'<p class="meta">هذا المحتوى متوفر بالعربية حاليًا.</p>':''}${tabs}${search}</div>`;
+  const head=`<div class="box pad fq-hd"><p class="fq-mz">على المذهب الحنفي</p>${LANG!=='ar'?'<p class="meta">هذا المحتوى متوفر بالعربية حاليًا.</p>':''}${search}</div>`;
   let body;
   if(st.c===null||st.c===undefined||!D[st.c]){
     body=`<div class="fq-grid">${D.map((c,ci)=>{const n=c.s.length,r=c.s.filter((s,si)=>st.read[fqKey(st.L,ci,si)]).length;
       return `<button class="fq-card${r===n?' done':''}" data-fqc="${ci}">${amIcN(FQ_IC[c.t]||'book')}<b class="notr" lang="ar">${esc(c.t)}</b><small><span dir="ltr">${r} / ${n}</span></small><i class="fq-bar" aria-hidden="true"><i style="width:${Math.round(r/n*100)}%"></i></i></button>`}).join('')}</div>`}
   else{const c=D[st.c],ci=st.c;
-    body=`<div class="fq-ch"><button class="btn small" data-fqc="-1">كل الأبواب</button><h2 class="notr" lang="ar">${esc(c.t)}</h2><span class="meta">${esc(Tx(lt))}</span></div>
+    body=`<div class="fq-ch"><button class="btn small" data-fqc="-1">كل الأبواب</button><h2 class="notr" lang="ar">${esc(c.t)}</h2></div>
      <div class="fq-secs notr" lang="ar" dir="rtl">${c.s.map((s,si)=>{const k=fqKey(st.L,ci,si),rd=!!st.read[k];
        return `<details class="fq-sec${rd?' rd':''}" id="fq-${k.replace(/\./g,'-')}" data-fqk="${k}"${st.o===k?' open':''}><summary><span class="fq-n" dir="ltr">${si+1}</span><b>${esc(s.t)}</b>${rd?'<i class="fq-ok" aria-label="قرأته">✓</i>':''}</summary>
         <div class="fq-body">${fqBlocks(s.b)}<button class="btn small${rd?'':' ok'} fq-rdb" data-fqread="${k}">${rd?'✓ قرأته':'قرأته'}</button></div></details>`}).join('')}</div>
@@ -60,7 +60,7 @@ function fqSearch(q){const box=document.getElementById('fqRes'),main=document.ge
   const R=[];for(const [L,lt] of FQ_LV)fqData(L).forEach((c,ci)=>c.s.forEach((s,si)=>{const txt=s.b.map(x=>x.replace(/^\s*(#+|>|\*|!|-|@\S+)\s*/,'').replace(/\|/g,' ')).join(' ').replace(/[\u064B-\u0652\u0670]/g,''),N=fqNorm(s.t+' '+txt),p=N.indexOf(q);
     if(p>=0){const k=fqNorm(txt).indexOf(q),j=Math.max(0,k-40);R.push({L,lt,ci,si,c:c.t,t:s.t,sn:k>=0?(j?'…':'')+txt.slice(j,j+130)+'…':''})}}));
   if(main)main.hidden=true;box.hidden=false;
-  box.innerHTML=R.length?`<p class="meta"><span>${esc(Tx('النتائج:'))}</span> <span dir="ltr">${R.length}</span></p>`+R.slice(0,60).map(r=>`<button class="fq-hit" data-fqgo="${r.L}|${r.ci}|${r.si}"><small><span>${esc(Tx(r.lt))}</span> · <span class="notr" lang="ar">${esc(r.c)}</span></small><b class="notr" lang="ar">${esc(r.t)}</b>${r.sn?`<span class="notr" lang="ar">${esc(r.sn)}</span>`:''}</button>`).join(''):`<p class="meta">${esc(Tx('لا توجد نتائج.'))}</p>`}
+  box.innerHTML=R.length?`<p class="meta"><span>${esc(Tx('النتائج:'))}</span> <span dir="ltr">${R.length}</span></p>`+R.slice(0,60).map(r=>`<button class="fq-hit" data-fqgo="${r.L}|${r.ci}|${r.si}"><small class="notr" lang="ar">${esc(r.c)}</small><b class="notr" lang="ar">${esc(r.t)}</b>${r.sn?`<span class="notr" lang="ar">${esc(r.sn)}</span>`:''}</button>`).join(''):`<p class="meta">${esc(Tx('لا توجد نتائج.'))}</p>`}
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.matches&&t.matches('[data-fqq]'))fqSearch(t.value)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fql],[data-fqc],[data-fqread],[data-fqgo]');if(!b||screen!=='fiqh')return;e.preventDefault();const st=fqS(),d=b.dataset;
   if(d.fql){st.L=d.fql;st.c=null;st.o=null;save();render();try{SCR().scrollTo(0,0)}catch(x){}return}
