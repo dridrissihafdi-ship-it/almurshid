@@ -2446,6 +2446,22 @@ html[data-theme=light] .qs-six>b{color:#9a6f10}
 .mrq-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}.mrq-l>li{display:flex;gap:12px;align-items:flex-start}
 .mrq-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#2a1d06;background:linear-gradient(#f4cf55,#d8a92a)}
 .mrq-l b{font-size:16px}.mrq-l p{margin:4px 0 0;line-height:1.9}.mrq-l ul{margin:6px 0 0;padding-inline-start:18px;line-height:1.9}
+/* guided muraqaba */
+.mrq-go{display:grid;gap:8px;justify-items:center;text-align:center;margin-bottom:12px}.mrq-go p{margin:0}.mrq-go .btn{width:100%}
+.mrq-go-ic{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#3a2c10,#0b0906 70%);box-shadow:0 0 0 1px rgba(232,185,49,.35),0 0 34px rgba(232,185,49,.35)}
+.mrq-go-ic span{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:34px;color:#f4cf55;text-shadow:0 0 14px rgba(244,207,85,.8)}
+#mrqFs{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 24px calc(40px + env(safe-area-inset-bottom));background:radial-gradient(90% 60% at 50% 35%,#2a1f0e 0%,#0c0906 60%,#050403 100%);color:#f5f1e8;text-align:center;-webkit-user-select:none;user-select:none}
+.mrq-x{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline-end:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#f5f1e8;font-size:18px}
+.mrq-glow{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(244,207,85,.28),rgba(244,207,85,0) 70%);animation:mrqB 6s ease-in-out infinite}
+.mrq-glow span{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:72px;color:#f4cf55;text-shadow:0 0 24px rgba(244,207,85,.9),0 0 60px rgba(244,207,85,.5)}
+#mrqFs.paused .mrq-glow{animation-play-state:paused;opacity:.5}
+@keyframes mrqB{0%,100%{transform:scale(.92)}50%{transform:scale(1.06)}}
+.mrq-cap{display:grid;gap:6px}.mrq-cap small{color:rgba(245,241,232,.65);font-size:14px}.mrq-cap h2{margin:0;font-size:24px}.mrq-cap p{margin:0}
+.mrq-tap{margin-top:10px!important;padding:10px 18px;border-radius:22px;background:rgba(232,185,49,.16);color:#f4cf55;font-weight:600;animation:mrqT 2.2s ease-in-out infinite}
+@keyframes mrqT{0%,100%{opacity:.55}50%{opacity:1}}
+.mrq-dots{display:flex;gap:8px}.mrq-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2)}.mrq-dots i.on{background:#e8b931}
+.mrq-p{width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#f5f1e8;font-size:18px}
+@media (prefers-reduced-motion:reduce){.mrq-glow,.mrq-tap{animation:none}}
 </style>
 
 </head>
@@ -3923,7 +3939,7 @@ function viewTaammulat(){if(!auCat||!auBusy)setTimeout(()=>{const had=JSON.strin
     ${T('umrah','<path d="M14 16l10-5 10 5v20l-10 5-10-5z"/><path d="M14 16l10 5 10-5M24 21v20"/>','الْعُمْرَةُ','خُطُوَاتُهَا بِالصُّوَرِ')}
     ${T('qa','<rect x="9" y="11" width="22" height="28" rx="4"/><path d="M17 9h18a4 4 0 0 1 4 4v24"/><path d="M16 21a4 4 0 1 1 5 4c-1 .5-1 1.5-1 2.5M20 32v.5"/>','سُؤَالٌ وَجَوَابٌ','200 سُؤَالٍ فِي بِطَاقَاتٍ')}
    </div></section>`}
-const MEDIA={mraqib:{src:'muraqaba.mp3',poster:'muraqaba.jpg',dur:'7:19',audio:1},munajat:{src:'munajat.mp3',poster:'munajat.jpg',dur:'20:52',audio:1}};
+const MEDIA={munajat:{src:'munajat.mp3',poster:'munajat.jpg',dur:'20:52',audio:1}};
 const isMedia=k=>!!MEDIA[k];
 function viewMraqib(){
   const M=MEDIA[screen],W=(S.wared||[]).filter(w=>(w.k||'mraqib')===screen).reverse(),draft=(S.waredDrafts||{})[screen]||(screen==='mraqib'?S.waredDraft||'':'');
@@ -3932,7 +3948,7 @@ function viewMraqib(){
     <button class="mq-btn" id="mqBtn" data-mq="1" aria-label="تشغيل أو إيقاف"><span class="mq-ic"></span></button>
     <div class="mq-bar"><i id="mqProg"></i></div><div class="mq-time"><span id="mqT">0:00</span><span id="mqD">${M.dur}</span></div>
    </div>
-   <p class="muted" style="text-align:center">اضْغَطْ عَلَى الصُّورَةِ لِلْبَدْءِ، وَاضْغَطْ مَرَّةً أُخْرَى لِلْإِيقَافِ.</p></section>`:''}${screen==='mraqib'?mrqSteps():''}
+   <p class="muted" style="text-align:center">اضْغَطْ عَلَى الصُّورَةِ لِلْبَدْءِ، وَاضْغَطْ مَرَّةً أُخْرَى لِلْإِيقَافِ.</p></section>`:''}${screen==='mraqib'?mrqCard()+mrqSteps():''}
   <section><div class="sh"><h2>الْوَارِدَاتُ</h2><span>${W.length}</span></div>
    <label for="waredIn" class="muted">${screen==='munajat'?'دَوِّنْ مَا وَرَدَ عَلَى قَلْبِكَ أَثْنَاءَ الْمُنَاجَاةِ':'دَوِّنْ مَا وَرَدَ عَلَى قَلْبِكَ أَثْنَاءَ الْمُرَاقَبَةِ'}</label>
    <textarea id="waredIn" dir="auto" placeholder="خاطر، معنى، حال، أو شعور…">${esc(draft)}</textarea>
@@ -3942,11 +3958,11 @@ function viewMraqib(){
   </section>`}
 /* the muraqaba, step by step (from the starter card): presence, the openings, the light, the seven things, then trust */
 const MRQ=[['قبل أن تبدأ','ثبّت حضور الله في عقلك وقلبك، وقل بقلبك:',['الله معي','الله يراني','الله يسمعني']],
- ['افتتح بالتلاوة','',['أستغفر الله، 3 مرات','بسم الله الرحمن الرحيم','لا حول ولا قوة إلا بالله، 3 مرات','الصلاة الإبراهيمية، 3 مرات']],
- ['النور','أغمض عينيك، وتخيّل اسم «الله» مشرقًا في السماء. ينتشر ضوؤه في كل مكان، ويلامس رأسك. يدخل النور من رأسك إلى جسدك، فإذا وصل إلى قلبك بدأ قلبك يذكر: «الله، الله». وتخيّل أن كل شيء في الأكوان يذكر الله معك.',[]],
+ ['افتتح بالتلاوة','',['أستغفر الله، 3 مرات','لا حول ولا قوة إلا بالله، 3 مرات','الصلاة الإبراهيمية، 3 مرات']],
+ ['النور','أغمض عينيك، وتخيّل اسم الجلالة «الله» مشرقًا في السماء. ينزل نوره نحوك كشلال، ويلامس رأسك، ثم يدخل جسدك شيئًا فشيئًا، وكلما تغلغل فيه طرد الظلمانية منه. فإذا وصل إلى قلبك بدأ قلبك بالخفقان وهو يذكر: «الله، الله». وتخيّل أن كل شيء في الأكوان من حولك يذكر الله معك.',[]],
  ['قدّم سبعة أشياء في حضرة الله','وأنت في المراقبة، فكّر فيها واحدًا واحدًا، واعرضه على الله:',['وجود الله','سبعة ذنوب كبيرة','سبع نعم','سبع حاجات','سبع صعوبات','السعي إلى الهداية','التوكل على الله']],
  ['التوكل على الله','اترك ذلك كله لله، وأزِله من عقلك وقلبك. ردّد الصلاة الإبراهيمية، ثم افتح عينيك برفق.',[]]];
-function mrqSteps(){return `<section class="mrq"><p class="meta">استمع إلى التوجيه وعيناك مغمضتان، أو اقرأ الخطوات مرة ثم امضِ فيها بهدوء. لا عجلة.</p>
+function mrqSteps(){return `<section class="mrq"><p class="meta">أو اقرأ الخطوات مرة، ثم امضِ فيها بهدوء. لا عجلة.</p>
   <ol class="mrq-l">${MRQ.map(([t,p,l],i)=>`<li class="box pad"><span class="mrq-n" dir="ltr">${i+1}</span><div><b>${t}</b>${p?`<p>${p}</p>`:''}${l.length?`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div></li>`).join('')}</ol></section>`}
 const fmtS=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 function mqBind(){const v=document.getElementById('mqVideo'),w=document.getElementById('mqWrap');if(!v||!w)return;
@@ -3959,7 +3975,7 @@ function mqToggle(){const v=document.getElementById('mqVideo');if(!v)return;if(v
 /* offline: the Umrah film and the two audio guides are saved the first time the Umrah tab is opened online (they are needed in Makkah, often without network) */
 let umMediaDone=false;
 function umMediaSave(){if(umMediaDone||!navigator.onLine||!('serviceWorker' in navigator)||!navigator.serviceWorker.controller)return;umMediaDone=true;
-  setTimeout(()=>{['umrah.mp4','munajat.mp3','muraqaba.mp3'].forEach(f=>fetch(f).then(r=>r.ok&&r.blob()).catch(()=>{}))},4000)}
+  setTimeout(()=>{['umrah.mp4','munajat.mp3'].forEach(f=>fetch(f).then(r=>r.ok&&r.blob()).catch(()=>{}))},4000)}
 /* ---------- the umrah guide in English, French, Spanish and Russian (Urdu: UMRAH_UR; Arabic: UMRAH) ----------
    Same stages, pictures and duas (the duas stay in Arabic); used by viewUmrah() and the stage checks. */
 const UMRAH_X={};
@@ -5992,7 +6008,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-05 16:22';
+const APP_VER='2026-12-05 16:27';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -8617,6 +8633,41 @@ SMT.qissa='قصتنا بأكملها';IL_ALIAS.qissa=['m_path','qiyama'];if(!HUB
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qsage],[data-qsto]');if(!b||screen!=='qissa')return;e.preventDefault();
   if(b.dataset.qsage){S.qsAge=Math.max(7,Math.min(80,(+S.qsAge||30)+(+b.dataset.qsage)));save();const y=SCR().scrollTop;render();SCR().scrollTo(0,y);return}
   if(b.dataset.qsto){const el=document.getElementById('qs-'+b.dataset.qsto);if(el){const s=SCR();s.scrollTo({top:el.getBoundingClientRect().top-s.getBoundingClientRect().top+s.scrollTop-70,behavior:'smooth'})}}});
+/* ---------- the guided muraqaba: the narrator's voice (mrq/a–h), the Sheikh's own salat ibrahimiyya (adhkar/open),
+   and five stations where the voice waits until the seeker touches the screen. Full screen, eyes closed, screen kept awake. ---------- */
+const MRQ_SEQ=[{a:'mrq/a.mp3',l:'الافتتاح'},{a:'adhkar/open.mp3',l:'الصلاة الإبراهيمية',s:'بصوت الشيخ أحمد الدباغ',r:3},
+ {a:'mrq/b.mp3',l:'النور'},{tap:1,l:'سبعة ذنوب كبيرة'},{a:'mrq/c.mp3',l:'سبع نعم'},{tap:1,l:'سبع نعم'},
+ {a:'mrq/d.mp3',l:'سبع حاجات'},{tap:1,l:'سبع حاجات'},{a:'mrq/e.mp3',l:'سبع صعوبات'},{tap:1,l:'سبع صعوبات'},
+ {a:'mrq/f.mp3',l:'الهداية والتوكل'},{tap:1,l:'التوكل على الله'},{a:'mrq/g.mp3',l:'التسليم لله'},
+ {a:'adhkar/open.mp3',l:'الصلاة الإبراهيمية',s:'بصوت الشيخ أحمد الدباغ'},{a:'mrq/h.mp3',l:'الختام'},{end:1,l:'تقبّل الله منك'}];
+const MRQ_AU=[...new Set(MRQ_SEQ.filter(x=>x.a).map(x=>x.a))];
+const MQ={i:0,r:0,on:false,paused:false,au:null};
+function mrqCard(){if(!mrqCard.pf){mrqCard.pf=1;setTimeout(()=>MRQ_AU.forEach(u=>fetch(u).catch(()=>{})),1500)}
+  return `<section class="box pad mrq-go"><div class="mrq-go-ic" aria-hidden="true"><span class="notr" lang="ar">الله</span></div>
+   <b>المراقبة بالتوجيه الصوتي</b><p class="meta">نحو اثنتي عشرة دقيقة. أغمض عينيك واتبع الصوت. يتوقف التوجيه عند كل محطة من المحطات الخمس حتى تلمس الشاشة.</p>
+   <button class="btn ok big" data-mrqgo="1">ابدأ المراقبة</button></section>`}
+function mrqUI(){let o=document.getElementById('mrqFs');const x=MRQ_SEQ[MQ.i]||{};
+  if(!o){o=document.createElement('div');o.id='mrqFs';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o);
+    o.addEventListener('click',e=>{if(e.target.closest('[data-mrqx]')){mrqStop();return}if(e.target.closest('[data-mrqp]')){mrqPause();return}const y=MRQ_SEQ[MQ.i];if(y&&(y.tap||y.end)){y.end?mrqStop():mrqNext()}})}
+  const done=MRQ_SEQ.slice(0,MQ.i).filter(y=>y.tap).length,wait=!!(x.tap||x.end);
+  o.className=wait?'wait':MQ.paused?'paused':'';
+  o.innerHTML=`<button class="mrq-x" data-mrqx="1" aria-label="${esc(Tx('إنهاء'))}">✕</button>
+   <div class="mrq-glow" aria-hidden="true"><span class="notr" lang="ar">الله</span></div>
+   <div class="mrq-cap"><small>${x.tap?'حين تنتهي':x.end?'انتهت المراقبة':x.s?esc(Tx(x.s)):''}</small><h2>${x.l?Tx(x.l):''}</h2>
+    ${x.tap?'<p class="mrq-tap">اضغط على الشاشة للمتابعة</p>':x.end?'<p class="mrq-tap">اضغط على الشاشة للخروج</p>':x.r?`<p class="meta"><span dir="ltr">${MQ.r+1} / ${x.r}</span></p>`:''}</div>
+   <div class="mrq-dots" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</div>
+   ${wait?'':`<button class="mrq-p" data-mrqp="1" aria-label="${esc(Tx(MQ.paused?'متابعة':'إيقاف مؤقت'))}">${MQ.paused?'▶':'❚❚'}</button>`}`;
+  i18nApply&&i18nApply(o)}
+function mrqPlay(){const x=MRQ_SEQ[MQ.i];if(!x||!x.a){mrqUI();return}const A=MQ.au;A.src=x.a;A.currentTime=0;MQ.paused=false;A.play().catch(()=>{});mrqUI()}
+function mrqNext(){const x=MRQ_SEQ[MQ.i];if(x&&x.r&&MQ.r<x.r-1){MQ.r++;mrqPlay();return}MQ.r=0;MQ.i++;if(MQ.i>=MRQ_SEQ.length){mrqStop();return}mrqPlay()}
+function mrqStart(){try{if(typeof SAL!=='undefined'&&SAL.on)salStop()}catch(e){}try{ADA.pause()}catch(e){}
+  if(!MQ.au){MQ.au=new Audio();MQ.au.preload='auto';MQ.au.addEventListener('ended',()=>{if(MQ.on)mrqNext()});MQ.au.addEventListener('error',()=>{if(MQ.on&&MQ.au.src)setTimeout(mrqNext,800)})}
+  Object.assign(MQ,{i:0,r:0,on:true,paused:false});keepAwake(true);mrqPlay()}
+function mrqPause(){const A=MQ.au;if(!A)return;if(A.paused){A.play().catch(()=>{});MQ.paused=false;keepAwake(true)}else{A.pause();MQ.paused=true}mrqUI()}
+function mrqStop(){MQ.on=false;if(MQ.au){MQ.au.pause();MQ.au.removeAttribute('src');MQ.au.load()}document.getElementById('mrqFs')?.remove();keepAwake(false)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-mrqgo]')){e.preventDefault();mrqStart()}});
+/* leaving the screen ends the session */
+{const g0=go;go=function(){if(MQ.on)mrqStop();return g0.apply(this,arguments)}}
 function tabOf(s){if(s.startsWith('adh_')||['dhikr_run','khalwa','aamal'].includes(s))return 'aamal';
   if(['tazkiya','organ','method','tawba','mujahada','ikhlas','ikhl','ikhub','sirr'].includes(s))return 'tazkiya';if(['quran','mushaf'].includes(s))return 'quran';
   if(isMedia(s)||['qa','qalb','umrah','mutawwif','sira','qiyama','qissa','series','h_ruh','h_ilm','mraqib','munajat'].includes(s))return 'more';return 'home'}
