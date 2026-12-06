@@ -16,6 +16,7 @@ function logOrgan(id,ok,reason,D){D=D||TODAY;
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;if(d.tzx)try{sheetClose()}catch(er){}
+  if(d.pmenu){pmOpen();return}
   if(ikhClick(d))return;
   if(khClick(d))return;
   if(rmClick(d,t))return;

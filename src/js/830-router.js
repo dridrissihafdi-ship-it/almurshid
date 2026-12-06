@@ -38,6 +38,7 @@ function render(){
   auUi();try{sndUi()}catch(e){}
   if(typeof deedPulse==='function')deedPulse();
   const bd=document.getElementById('badge');if(bd)bd.hidden=!notifCount();
+  try{pmRefresh()}catch(e){}
 }
 /* «تابع من حيث توقفت»: remember the last content screen the seeker opened */
 const CONT_OK=['method','wudu','salat','tazkiya','aql','qalbruh','jawarih','aqida','fiqh','tawba','mujahada','majalis','sira','qiyama','umrah','hifz','quran','uyub','ikhlas','munajat','mraqib','khalwa','ahdaf','g1','g2','g3','g4','qa','bawwaba','lesson'];

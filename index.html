@@ -2516,6 +2516,26 @@ html[data-theme=light] .bk-lg button{background:rgba(0,0,0,.05)}html[data-theme=
 .fq-secs[dir=ltr] .fq-body{line-height:1.75}
 .fq-card [dir=ltr]{text-align:left}
 .fq-secs[dir=ltr] .fq-q.fq-ar{font-family:'Amiri','Noto Naskh Arabic',serif;font-style:normal;font-size:19px;line-height:2.1;text-align:right}
+/* the three dots menu */
+.pm-btn svg{width:22px;height:22px}
+.topbar .pm-btn{justify-self:end}
+.topbar.tb2{grid-template-columns:88px 1fr 88px}
+.tb-r{display:flex;align-items:center;justify-content:flex-end;gap:2px}
+.tb-r .pm-btn{width:40px}
+[dir=ltr] .iconbtn.pm-btn svg{transform:none}
+#bsheet.pm-sh .bs-h{margin:16px 0 8px}
+#bsheet.pm-sh .bs-top{margin-bottom:0}
+.pm-x{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:inherit;font-size:15px;cursor:pointer}
+html[data-theme=light] .pm-x{background:rgba(0,0,0,.06)}
+.pm-th .th-o{padding:8px 4px}
+.pm-langs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pm-langs .lang{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;border-radius:12px;padding:10px 4px;font:inherit;font-size:14px;cursor:pointer}
+html[data-theme=light] .pm-langs .lang{border-color:rgba(0,0,0,.12);background:rgba(0,0,0,.03)}
+.pm-langs .lang.on{outline:2px solid var(--gold);outline-offset:1px;font-weight:700}
+.pm-all{display:flex;align-items:center;justify-content:space-between;width:100%;margin:18px 0 4px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+html[data-theme=light] .pm-all{border-color:rgba(0,0,0,.12);background:rgba(0,0,0,.03)}
+.pm-all svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir=ltr] .pm-all svg{transform:scaleX(-1)}
 </style>
 
 </head>
@@ -3292,7 +3312,7 @@ function heroHome(){
   const ki=F.findIndex(p=>p[0]===nx.k);
   return `<header class="hero home2">
    <div class="h2-top"><div class="h2-brand"><h1>المرشد</h1><button class="h2-city notr" data-go="profile" data-cityfocus="1">${esc(cityName(S.loc))} · ${dateL} · ${hijriLabel}</button></div>
-    <div class="h2-btns"><button class="h2-ib" data-go="search" aria-label="${esc(Tx('بحث'))}"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></button><button class="h2-ib" data-go="notif" aria-label="${esc(Tx('الإشعارات'))}"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><i class="badge" id="badge" hidden></i></button><button class="avatar h2-av" data-go="profile" aria-label="الإعدادات">${avatarImg()}</button></div></div>
+    <div class="h2-btns"><button class="h2-ib" data-go="search" aria-label="${esc(Tx('بحث'))}"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></button><button class="h2-ib" data-go="notif" aria-label="${esc(Tx('الإشعارات'))}"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><i class="badge" id="badge" hidden></i></button>${pmBtn('h2-ib')}<button class="avatar h2-av" data-go="profile" aria-label="الإعدادات">${avatarImg()}</button></div></div>
    <section class="h2-pr" aria-label="مواقيت الصلاة"><div class="h2-prh"><span>مواقيت الصلاة</span><b><span>صلاة</span> ${nx.n} <span>بعد</span> ${mins>=60?Math.floor(mins/60)+' <span>س</span> ':''}${mins%60} <span>د</span></b></div>
     <svg class="h2-curve" viewBox="0 0 340 50" aria-hidden="true"><path d="M6 14 Q90 46 170 40 T334 12" fill="none" stroke="rgba(243,237,230,.32)" stroke-width="1.2"/>${(RTL()?X:X.slice().reverse()).map((x,i)=>i===ki?`<circle cx="${x}" cy="${Y[i]}" r="8" fill="none" stroke="#E6C891" stroke-width="1.6"/><circle cx="${x}" cy="${Y[i]}" r="3.6" fill="#E6C891"/>`:`<circle cx="${x}" cy="${Y[i]}" r="2.8" fill="#F3EDE6"/>`).join('')}</svg>
     <div class="h2-pl">${F.map(([k,n])=>`<div class="${k===nx.k?'on':''}"><span>${n}</span><small>${hm(pt[k])}</small></div>`).join('')}</div></section>
@@ -3317,9 +3337,9 @@ function amProgress(L){const P=amPick(L),nf=P.nf.filter(i=>NAFL_IDS.includes(i))
   return [(L.prayers||[]).length+aw.filter(i=>L.awrad.includes(i)).length+nf.filter(i=>(L.nafl||{})[i]).length+my.filter(m=>L.awrad.includes(m.id)).length+rx.filter(x=>L.awrad.includes(x.id)).length,FIVE.length+aw.length+nf.length+my.length+rx.length]}
 /* a screen that is itself a tab of the bottom bar has nothing to go back to */
 const navRoot=id=>SIMPLE()?['me','roadmap'].includes(id):['aamal','tazkiya','quran'].includes(id);
-function heroSub(id){if(id==='organ'){const g=ORGANS.find(x=>x.id===orgSel)||ORGANS[0];return `<header class="hero compact"><div class="topbar"><button class="iconbtn" data-back="tazkiya" aria-label="رجوع">${BACK}</button><h1>${g.name}</h1><span></span></div><p class="verse" dir="rtl" lang="ar">${ORG_VERSE[g.id]||''}</p></header>`}
+function heroSub(id){if(id==='organ'){const g=ORGANS.find(x=>x.id===orgSel)||ORGANS[0];return `<header class="hero compact"><div class="topbar"><button class="iconbtn" data-back="tazkiya" aria-label="رجوع">${BACK}</button><h1>${g.name}</h1>${pmBtn()}</div><p class="verse" dir="rtl" lang="ar">${ORG_VERSE[g.id]||''}</p></header>`}
   /* one header for every inner screen: back, the title in the middle, the verse under it (the day picker of «التزكية» on the other side) */
-  return `<header class="hero compact"><div class="topbar">${navRoot(id)?'<span class="tb-sp"></span>':`<button class="iconbtn" data-back="${id==='mushaf'?'quran':id==='method'?'tazkiya':tabOf(id)==='home'?'home':tabOf(id)}" aria-label="رجوع">${BACK}</button>`}<h1>${TITLES[id]}</h1>${id==='tazkiya'&&!tzDate?`<label class="am-ib tt-ib tb-ib" aria-label="اختيار يوم آخر"><input type="date" id="tzDateIn" value="${TODAY}" max="${TODAY}" min="${addDays(TODAY,-365)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></label>`:'<span></span>'}</div><p class="verse" dir="rtl" lang="ar">${VERSES[id]}</p></header>`;
+  return `<header class="hero compact"><div class="topbar${id==='tazkiya'&&!tzDate?' tb2':''}">${navRoot(id)?'<span class="tb-sp"></span>':`<button class="iconbtn" data-back="${id==='mushaf'?'quran':id==='method'?'tazkiya':tabOf(id)==='home'?'home':tabOf(id)}" aria-label="رجوع">${BACK}</button>`}<h1>${TITLES[id]}</h1>${id==='tazkiya'&&!tzDate?`<div class="tb-r"><label class="am-ib tt-ib tb-ib" aria-label="اختيار يوم آخر"><input type="date" id="tzDateIn" value="${TODAY}" max="${TODAY}" min="${addDays(TODAY,-365)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></label>${pmBtn()}</div>`:pmBtn()}</div><p class="verse" dir="rtl" lang="ar">${VERSES[id]}</p></header>`;
 }
 /* set to the new domain (e.g. 'example.com') once it works, to tell users of the old address to move */
 const NEW_HOST='www.almurshidapp.com';
@@ -6062,7 +6082,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-06 14:52';
+const APP_VER='2026-12-06 14:59';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -8909,6 +8929,7 @@ function render(){
   auUi();try{sndUi()}catch(e){}
   if(typeof deedPulse==='function')deedPulse();
   const bd=document.getElementById('badge');if(bd)bd.hidden=!notifCount();
+  try{pmRefresh()}catch(e){}
 }
 /* «تابع من حيث توقفت»: remember the last content screen the seeker opened */
 const CONT_OK=['method','wudu','salat','tazkiya','aql','qalbruh','jawarih','aqida','fiqh','tawba','mujahada','majalis','sira','qiyama','umrah','hifz','quran','uyub','ikhlas','munajat','mraqib','khalwa','ahdaf','g1','g2','g3','g4','qa','bawwaba','lesson'];
@@ -8924,6 +8945,19 @@ window.addEventListener('popstate',()=>{if(gated())return;const o=document.getEl
   let prev=null;while(NAVH.length){const x=NAVH.pop();if(x&&x!==screen){prev=x;break}}if(!prev&&screen==='home')return;navBack=true;try{go(prev||'home')}finally{navBack=false}});
 function goRaw(s){try{sheetClose()}catch(e){}if(s!=='tasmi'&&typeof tsStop==='function'){tsStop();tsRes=null}if((s==='adh_sabah'||s==='adh_masa'||s==='mushaf')&&s!==screen)try{niyaStart(s)}catch(e){}if(s!==screen&&!navBack){NAVH.push(screen);if(NAVH.length>40)NAVH.shift()}if(s!==screen&&tts.on)ttsStop();if(s!=='mushaf')mshAuto=false;if(s!=='qalb'){qbShowRes=false;qbRetest=null}if(s==='aamal'&&screen!=='aamal')aDate=null;if(s==='tazkiya'&&!['tazkiya','organ'].includes(screen))tzDate=null;if(s!==screen||!isMedia(s)){const v=document.getElementById('mqVideo');if(v&&!v.paused){v.pause();keepAwake(false)}}if(s!=='dhikr_run'&&run&&!run.done&&screen==='dhikr_run'){/* keep running in background */}const moved=s!==screen;screen=s;lightConfirm=null;confirmFor=null;confirmReset=false;redoFor=null;render();SCR().scrollTo(0,0);adhAwake();if(moved)navUrl(s)}
 /* keep the screen on while reading the morning / evening adhkar */
+/* the three dots: one settings menu on every page (text size, appearance, language, all settings) */
+const DOTS='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="18.5" r="1.9"/></svg>';
+const pmBtn=c=>`<button class="${c||'iconbtn'} pm-btn" data-pmenu="1" aria-label="${esc(Tx('الإعدادات'))}">${DOTS}</button>`;
+function pmHtml(){const fz=S.fz||1;
+  return `<div class="bs-top"><h2>الإعدادات</h2><button class="ash-x pm-x" data-bsx="1" aria-label="إغلاق">✕</button></div>
+   <h3 class="bs-h">حجم الخط</h3><div class="fz-row">${[[1,'عادي'],[1.12,'كبير'],[1.25,'أكبر']].map(([v,l])=>`<button class="btn${fz===v?' ok':''}" data-fz="${v}" aria-pressed="${fz===v}" style="font-size:${14*v}px">${l}</button>`).join('')}</div>
+   <h3 class="bs-h">المظهر</h3><div class="th-opts pm-th" role="group">${[['','داكن'],['light','فاتح'],['auto','تلقائي']].map(([k,t])=>`<button class="th-o${(S.theme||'')===k?' on':''}" data-theme="${k}" aria-pressed="${(S.theme||'')===k}"><i class="th-sw th-${k||'dark'}"></i><b>${t}</b></button>`).join('')}</div>
+   <h3 class="bs-h">اللغة</h3><div class="pm-langs" role="group">${LANGS.map(([c,,n])=>`<button class="lang notr${c===LANG?' on':''}" data-lang="${c}" aria-pressed="${c===LANG}" lang="${c}">${n}</button>`).join('')}</div>
+   <button class="pm-all" data-go="profile"><span>كل الإعدادات</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`}
+function pmOpen(){sheetOpen(pmHtml(),'pm-sh')}
+/* after a change the menu stays open and shows the new choice */
+function pmRefresh(){const o=document.getElementById('bsheet');if(!o||o.hidden||!o.classList.contains('pm-sh'))return;const b=o.querySelector('.bs');if(!b)return;
+  o.dir=RTL()?'rtl':'ltr';b.innerHTML='<i class="bs-grab" data-bsx="1"></i>'+pmHtml();i18nApply(o)}
 function adhAwake(){const adh=screen==='adh_sabah'||screen==='adh_masa'||screen==='mushaf'||screen==='subha'||screen==='subhat'||screen==='mutawwif'||screen==='bawwaba',v=document.getElementById('mqVideo');
   if(adh)keepAwake(true);else if(!(v&&!v.paused)&&!(run&&!run.done&&!run.paused))keepAwake(false)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')adhAwake()});
@@ -8942,6 +8976,7 @@ function logOrgan(id,ok,reason,D){D=D||TODAY;
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;if(d.tzx)try{sheetClose()}catch(er){}
+  if(d.pmenu){pmOpen();return}
   if(ikhClick(d))return;
   if(khClick(d))return;
   if(rmClick(d,t))return;
