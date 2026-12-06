@@ -58,11 +58,15 @@ function parentOf(s){if(NAV_UP[s])return NAV_UP[s];
 function navBackOk(){const n=Date.now();if(n-navBkAt<450)return false;navBkAt=n;return true}
 /* the place in the app survives a reload the app does by itself (new day, data from the account, update):
    the seeker stays on the page he was reading, with the same way back */
+/* going back returns to the place where the seeker was on that page, not to its top */
+const navY={};
+function navScroll(s,moved){const y=navBack&&moved?(navY[s]||0):0;SCR().scrollTo(0,y);
+  if(y){requestAnimationFrame(()=>{if(screen===s)SCR().scrollTo(0,y)});setTimeout(()=>{if(screen===s&&Math.abs(SCR().scrollTop-y)>4)SCR().scrollTo(0,y)},180)}}
 const NAV_SS='murshid-nav',NOREST=['organ','dhikr_run','admin','install'];
-function navSave(){try{sessionStorage.setItem(NAV_SS,JSON.stringify({s:screen,h:NAVH.slice(-40),at:Date.now()}))}catch(e){}}
+function navSave(){try{navY[screen]=SCR().scrollTop}catch(e){}try{sessionStorage.setItem(NAV_SS,JSON.stringify({s:screen,h:NAVH.slice(-40),y:navY,at:Date.now()}))}catch(e){}}
 window.addEventListener('pagehide',navSave);
 function navHist(){try{const P=location.pathname+location.search;history.replaceState({s:'home'},'',P);NAVH.filter(k=>k!=='home').forEach(k=>history.pushState({s:k},'','#/'+k));if(screen!=='home')history.pushState({s:screen},'','#/'+screen)}catch(e){}}
-function navDoRestore(){const x=navRestore;navRestore=null;if(!x||typeof VIEWS==='undefined')return;
+function navDoRestore(){const x=navRestore;navRestore=null;if(!x||typeof VIEWS==='undefined')return;Object.assign(navY,x.y||{});
   const h=(x.h||[]).filter(k=>k==='home'||(VIEWS[k]&&!NOREST.includes(k)));let s=x.s;while(s&&(!VIEWS[s]||NOREST.includes(s)))s=h.pop();
   if(!s||s==='home')return;setTimeout(()=>{navBack=true;try{goRaw(s)}finally{navBack=false}NAVH.splice(0,NAVH.length,...h);navHist();navSave()},0)}
 function navUrl(s){try{const u=s==='home'?location.pathname+location.search:'#/'+s;if(navBack||!history.state)history.replaceState({s},'',u);else history.pushState({s},'',u)}catch(e){}}
@@ -74,5 +78,5 @@ try{localStorage.removeItem('murshid-last')}catch(e){}
 window.addEventListener('popstate',()=>{if(gated())return;const o=document.getElementById('bsheet');if(o&&!o.hidden){sheetClose();try{history.pushState({s:screen},'',screen==='home'?location.pathname:'#/'+screen)}catch(e){}return}
   if(screen==='home'&&!NAVH.length)return;if(!navBackOk())return;
   let prev=null;while(NAVH.length){const x=NAVH.pop();if(x&&x!==screen){prev=x;break}}if(!prev&&screen==='home')return;navBack=true;try{go(prev||parentOf(screen))}finally{navBack=false}});
-function goRaw(s){try{sheetClose()}catch(e){}if(s!=='tasmi'&&typeof tsStop==='function'){tsStop();tsRes=null}if((s==='adh_sabah'||s==='adh_masa'||s==='mushaf')&&s!==screen)try{niyaStart(s)}catch(e){}if(s!==screen&&!navBack){NAVH.push(screen);if(NAVH.length>40)NAVH.shift()}if(s!==screen&&tts.on)ttsStop();if(s!=='mushaf')mshAuto=false;if(s!=='qalb'){qbShowRes=false;qbRetest=null}if(s==='aamal'&&screen!=='aamal')aDate=null;if(s==='tazkiya'&&!['tazkiya','organ'].includes(screen))tzDate=null;if(s!==screen||!isMedia(s)){const v=document.getElementById('mqVideo');if(v&&!v.paused){v.pause();keepAwake(false)}}if(s!=='dhikr_run'&&run&&!run.done&&screen==='dhikr_run'){/* keep running in background */}const moved=s!==screen;screen=s;lightConfirm=null;confirmFor=null;confirmReset=false;redoFor=null;render();SCR().scrollTo(0,0);adhAwake();if(moved)navUrl(s);navSave()}
+function goRaw(s){try{sheetClose()}catch(e){}if(s!=='tasmi'&&typeof tsStop==='function'){tsStop();tsRes=null}if((s==='adh_sabah'||s==='adh_masa'||s==='mushaf')&&s!==screen)try{niyaStart(s)}catch(e){}if(s!==screen&&!navBack){NAVH.push(screen);if(NAVH.length>40)NAVH.shift()}if(s!==screen&&tts.on)ttsStop();if(s!=='mushaf')mshAuto=false;if(s!=='qalb'){qbShowRes=false;qbRetest=null}if(s==='aamal'&&screen!=='aamal')aDate=null;if(s==='tazkiya'&&!['tazkiya','organ'].includes(screen))tzDate=null;if(s!==screen||!isMedia(s)){const v=document.getElementById('mqVideo');if(v&&!v.paused){v.pause();keepAwake(false)}}if(s!=='dhikr_run'&&run&&!run.done&&screen==='dhikr_run'){/* keep running in background */}if(s!==screen)navY[screen]=SCR().scrollTop;const moved=s!==screen;screen=s;lightConfirm=null;confirmFor=null;confirmReset=false;redoFor=null;render();navScroll(s,moved);adhAwake();if(moved)navUrl(s);navSave()}
 /* keep the screen on while reading the morning / evening adhkar */

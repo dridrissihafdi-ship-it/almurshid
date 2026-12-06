@@ -37,7 +37,7 @@ document.addEventListener('click',e=>{
   if(d.vdplay){vdCur=d.vdplay;render();SCR().scrollTo({top:0,behavior:'smooth'});const el=document.getElementById('vdV');if(el){const pr=el.play();if(pr&&pr.catch)pr.catch(()=>{})}return}
   if(d.vdrefresh){auLoad(true);return}
   if(d.back!==undefined&&screen==='majalis'&&majTab){majTab=null;render();SCR().scrollTo(0,0);return}
-  if(d.back!==undefined){if(!navBackOk())return;let prev=null;while(NAVH.length){const x=NAVH.pop();if(x&&x!==screen){prev=x;break}}navBack=true;try{go(prev||d.back||parentOf(screen))}finally{navBack=false}navSave();SCR().scrollTo(0,0);return}
+  if(d.back!==undefined){if(!navBackOk())return;let prev=null;while(NAVH.length){const x=NAVH.pop();if(x&&x!==screen){prev=x;break}}navBack=true;try{go(prev||d.back||parentOf(screen))}finally{navBack=false}navSave();return}
   if(ttsClick(d))return;
   if(d.amode||d.google||d.signout||d.resend||d.verified||d.delacct||d.delno||d.delyes||d.adminreload||d.adpub||d.adhide||d.adxadd||d.adxdel!==undefined||d.anndismiss!==undefined){authClick(d);return}
   if(d.ob){obClick(d.ob);return}
