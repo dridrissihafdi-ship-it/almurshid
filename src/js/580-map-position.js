@@ -56,7 +56,7 @@ function viewRoadmap(){const P=pathData();endLoad();setTimeout(()=>rmAnim(),90);
     <button class="rm-rh" data-rhplay="1" aria-label="${esc(Tx('شاهد رحلة السالك'))}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i><span>شاهد رحلة السالك</span></button></div>
    ${rmCard(P,'rm-below')}${tqCard()}
    ${pathPlanBox(P)}
-   <div class="sh sm-sh"><h2>زاد الطريق</h2></div>${smTiles(['h_quran','h_ibadat','h_ruh','h_ilm'])}
+   <div class="sh sm-sh"><h2>زاد الطريق</h2></div>${smTiles(['h_ibadat','h_ruh','h_ilm','tools'])}
    <details class="pth-all" id="pthAll"${pthOpen?' open':''}><summary><b>خطوات الطريق بالتفصيل</b><span>الشروط، والتزكية، والأهداف</span></summary>${pathSteps()}</details>${SIMPLE()?'<div hidden>':''}
    <p class="meta rm-how rm-tap"><span class="rm-dot"></span><span>اضغط على أي محطة في الصورة لفتح درسها.</span></p>
    <p class="meta rm-how">يبدأ السالك من جبل الشروط، ثم يعبر جسر التزكية مرحلةً مرحلة، حتى يبلغ جبل الأهداف.</p>
