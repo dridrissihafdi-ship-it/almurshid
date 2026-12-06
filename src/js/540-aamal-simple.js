@@ -9,7 +9,7 @@ function amMore(){const D=aDate||TODAY;
    ${r('data-amview="type"','<path d="M4 6h16M4 12h16M4 18h16"/>','العرض حسب نوع العمل','الأقسام كما كانت من قبل')}</div>
    <p class="meta am-mv">وتجد أيضًا:</p><div class="box h2-more am-mm">
    ${r('data-go="ijtihad"','<path d="M5 19V13M10 19V9M15 19V11M20 19V5"/>','مرآة أعمالك','درجة أسبوعك ونصائح لك · في «أنا»')}
-   ${r('data-go="khalwa"','<path d="M12 3a7 7 0 1 0 7 9 5.5 5.5 0 0 1-7-9z"/>','الخلوة والاعتكاف','في الطريق · الروحانيات')}</div>`)}
+   ${r('data-go="khalwa"','<path d="M12 3a7 7 0 1 0 7 9 5.5 5.5 0 0 1-7-9z"/>','الخلوة والاعتكاف')}</div>`)}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.ammore){amMore();return}
   if(d.htedit){htEdit();return}
