@@ -158,7 +158,7 @@ function adminPush(){const t=(document.getElementById('ad-pt').value||'').trim()
   adminSave({push:{id:'p'+Date.now().toString(36),title:t,text:b,at:Date.now()}},'سُجّل الإشعار، وسيصل إلى الهواتف خلال دقائق.')}
 let adU={open:null,inbox:{},q:''};
 const uName=u=>u.aName||u.name||'';
-const SCR_N={home:'اليوم',aamal:'الأعمال',tazkiya:'التزكية',quran:'القرآن',taammulat:'تأمّلات',profile:'الإعدادات',adh_sabah:'أذكار الصباح',adh_masa:'أذكار المساء',dhikr_run:'الذكر الشخصي',admin:'لوحة الإدارة'};
+const SCR_N={home:'اليوم',aamal:'الأعمال',tazkiya:'التزكية',quran:'القرآن',taammulat:'تأمّلات',profile:'الإعدادات',adh_sabah:'أذكار الصباح',adh_masa:'أذكار المساء',dhikr_run:'الذكر الشخصي',dhikrp:'الذكر الشخصي',admin:'لوحة الإدارة'};
 const scrName=k=>SCR_N[k]||(TITLES[k]&&TITLES[k].replace(/<[^>]+>/g,''))||(MENU.find(m=>m&&m.id===k)||{}).t||k;
 function scrTop(m,n){const E=Object.entries(m||{}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),tot=E.reduce((a,x)=>a+x[1],0)||1;
   return E.length?`<ol class="st-scr">${E.slice(0,n).map(([k,v])=>`<li><span>${esc(scrName(k))}</span><i><b style="width:${Math.max(3,Math.round(v/E[0][1]*100))}%"></b></i><small>${fmtDur(v)} · ${Math.round(v/tot*100)}%</small></li>`).join('')}</ol>`:'<p class="meta">لم تُسجَّل بيانات بعد.</p>'}

@@ -13,6 +13,8 @@ function dhikrEditor(){
    ${dl.length?`<div class="btns"><button class="btn ok" data-dstart="1">ابدأ الذكر الشخصي</button></div>`:''}
    <p class="meta">عند انتهاء مدة كل ذكر يصدر تنبيه وينتقل العدّاد إلى الذكر التالي، وفي النهاية صوت مختلف. المس الشاشة أثناء الذكر لإيقاف العدّاد مؤقتًا.</p></div>`;
 }
+/* its own page in the seeker's tools: the collection is always open there */
+function viewDhikrP(){const o=dlOpen;dlOpen=true;const h=dhikrEditor();dlOpen=o;return `<section>${h}</section>`}
 let dlOpen=false,run=null,runTimer=null,actx=null,wakeLock=null;
 function audio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume()}catch(e){}return actx}
 function bell(freqs,gap,len,vol){const c=audio();if(!c)return;const t0=c.currentTime+.05;
