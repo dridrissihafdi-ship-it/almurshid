@@ -53,3 +53,4 @@ html[data-theme=light] .bk-lg button{background:rgba(0,0,0,.05)}html[data-theme=
 .fq-secs[dir=ltr] .fq-q{font-size:16px;line-height:1.85;font-style:italic}
 .fq-secs[dir=ltr] .fq-body{line-height:1.75}
 .fq-card [dir=ltr]{text-align:left}
+.fq-secs[dir=ltr] .fq-q.fq-ar{font-family:'Amiri','Noto Naskh Arabic',serif;font-style:normal;font-size:19px;line-height:2.1;text-align:right}
