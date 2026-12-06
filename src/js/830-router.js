@@ -10,6 +10,7 @@ let navFrom=null;
 function render(){
   document.documentElement.dataset.theme=themeNow();
   if(screen!=='mushaf'||!S.mshFocus)document.body.classList.remove('msh-focus','msh-show');
+  if(navRestore&&!gated())navDoRestore();
   if(navRoute&&!gated()&&typeof VIEWS!=='undefined'){const r=navRoute;navRoute=null;if(VIEWS[r]&&r!==screen){setTimeout(()=>go(r),0)}}
   navSync();const app=document.getElementById('app'),nav0=document.querySelector('nav.tabs');
   if(gated()){document.documentElement.dataset.scr='home';document.documentElement.dataset.sky=skyKind();document.documentElement.dataset.pt=ptKind();app.innerHTML=AUTH.state==='out'&&!rhSeen()?viewRihlaStart():viewAuth();nav0.hidden=true;const rtl=RTL();app.dir=rtl?'rtl':'ltr';app.lang=LANG;document.documentElement.lang=LANG;document.documentElement.dir=rtl?'rtl':'ltr';i18nApply(app);return}
@@ -44,13 +45,34 @@ function render(){
 const CONT_OK=['method','wudu','salat','tazkiya','aql','qalbruh','jawarih','aqida','fiqh','tawba','mujahada','majalis','sira','qiyama','umrah','hifz','quran','uyub','ikhlas','munajat','mraqib','khalwa','ahdaf','g1','g2','g3','g4','qa','bawwaba','lesson'];
 function contMark(s){if(!CONT_OK.includes(s))return;S.cont={s,at:Date.now()};try{save()}catch(e){}}
 function go(s){if(s==='amrad')s='uyub';if(s==='khushu'){S.gTab=S.gTab||{};S.gTab.salat='kh';s='salat'}setTimeout(()=>contMark(screen),0);if(s==='path'){s='roadmap';pthOpen=true}if(s==='qalb'){s='uyub';uyF=null;uyProg=true}else if(s==='uyub'){uyF=null;uyProg=false}if(s==='ijtihad'){ruhiTab='week';wkOff=0;goRaw('ruhi');return}if(s==='sura'||s==='muraqabat'||s==='tahlil'){ruhiTab=s;s='ruhi'}if(s==='taammulat')s='h_ruh';if(s==='h_quran')s='quran';if(s==='khr'){khTab='mine';s='khushu'}if(s==='aql'){tzTab='aql';s='tazkiya'}if(/^g[1-4]$/.test(s)){ahTab=s;s='ahdaf'}if(s==='majalis'&&screen!=='majalis')majTab=null;if(s==='jawarih'){tzTab='jawarih';s='tazkiya'}if(s==='qalbruh'){tzTab='qalb';s='tazkiya'}goRaw(s)}
-const NAVH=[];let navBack=false,navRoute=null;
+const NAVH=[];let navBack=false,navRoute=null,navRestore=null,navBkAt=0;
+/* the page above each page (used by the back button and the swipe when there is no history,
+   e.g. after the app reloaded itself): a page inside a section goes back to that section, never to «today» */
+const NAV_UP={duas:'tools',fatur:'tools',qibla:'tools',subha:'tools',subhat:'tools',tasbih:'tools',mushaf:'quran',tasmi:'hifz',organ:'tazkiya',
+ ikhub:'tazkiya',ikhlas:'ikhub',ikhl:'ikhub',sirr:'ikhub',adh_sabah:'aamal',adh_masa:'aamal',dhikr_run:'aamal',mutawwif:'umrah',
+ profile:'me',about:'me',admin:'me',notif:'me',install:'me',muhasaba:'me',ruhi:'me',week:'me',taqyim:'me',audio:'me',search:'home',ahdaf:'roadmap'};
+function parentOf(s){if(NAV_UP[s])return NAV_UP[s];
+  for(const k in HUBS)if(HUBS[k].includes(s))return k==='h_quran'?(s==='quran'?'roadmap':'quran'):k;
+  if(/^h_/.test(s))return 'roadmap';const t=tabOf(s);return t==='more'||t===s?'home':t}
+/* one back at a time: the phone's back gesture and the app's own swipe/button must not both go back */
+function navBackOk(){const n=Date.now();if(n-navBkAt<450)return false;navBkAt=n;return true}
+/* the place in the app survives a reload the app does by itself (new day, data from the account, update):
+   the seeker stays on the page he was reading, with the same way back */
+const NAV_SS='murshid-nav',NOREST=['organ','dhikr_run','admin','install'];
+function navSave(){try{sessionStorage.setItem(NAV_SS,JSON.stringify({s:screen,h:NAVH.slice(-40),at:Date.now()}))}catch(e){}}
+window.addEventListener('pagehide',navSave);
+function navHist(){try{const P=location.pathname+location.search;history.replaceState({s:'home'},'',P);NAVH.filter(k=>k!=='home').forEach(k=>history.pushState({s:k},'','#/'+k));if(screen!=='home')history.pushState({s:screen},'','#/'+screen)}catch(e){}}
+function navDoRestore(){const x=navRestore;navRestore=null;if(!x||typeof VIEWS==='undefined')return;
+  const h=(x.h||[]).filter(k=>k==='home'||(VIEWS[k]&&!NOREST.includes(k)));let s=x.s;while(s&&(!VIEWS[s]||NOREST.includes(s)))s=h.pop();
+  if(!s||s==='home')return;setTimeout(()=>{navBack=true;try{goRaw(s)}finally{navBack=false}NAVH.splice(0,NAVH.length,...h);navHist();navSave()},0)}
 function navUrl(s){try{const u=s==='home'?location.pathname+location.search:'#/'+s;if(navBack||!history.state)history.replaceState({s},'',u);else history.pushState({s},'',u)}catch(e){}}
 /* the app always opens on the home page (a link to a screen, such as an icon shortcut #/aamal, still opens that screen) */
 try{localStorage.removeItem('murshid-last')}catch(e){}
 (function(){const m=/^#\/([a-z_0-9]+)$/.exec(location.hash);if(m)navRoute=m[1];
+  try{const x=JSON.parse(sessionStorage.getItem(NAV_SS)||'null');if(x&&x.s&&Date.now()-x.at<12*3600e3){navRestore=x;navRoute=null}}catch(e){}
   try{history.replaceState({s:'home'},'',m||!location.hash?location.pathname+location.search:location.href)}catch(e){}})();
 window.addEventListener('popstate',()=>{if(gated())return;const o=document.getElementById('bsheet');if(o&&!o.hidden){sheetClose();try{history.pushState({s:screen},'',screen==='home'?location.pathname:'#/'+screen)}catch(e){}return}
-  let prev=null;while(NAVH.length){const x=NAVH.pop();if(x&&x!==screen){prev=x;break}}if(!prev&&screen==='home')return;navBack=true;try{go(prev||'home')}finally{navBack=false}});
-function goRaw(s){try{sheetClose()}catch(e){}if(s!=='tasmi'&&typeof tsStop==='function'){tsStop();tsRes=null}if((s==='adh_sabah'||s==='adh_masa'||s==='mushaf')&&s!==screen)try{niyaStart(s)}catch(e){}if(s!==screen&&!navBack){NAVH.push(screen);if(NAVH.length>40)NAVH.shift()}if(s!==screen&&tts.on)ttsStop();if(s!=='mushaf')mshAuto=false;if(s!=='qalb'){qbShowRes=false;qbRetest=null}if(s==='aamal'&&screen!=='aamal')aDate=null;if(s==='tazkiya'&&!['tazkiya','organ'].includes(screen))tzDate=null;if(s!==screen||!isMedia(s)){const v=document.getElementById('mqVideo');if(v&&!v.paused){v.pause();keepAwake(false)}}if(s!=='dhikr_run'&&run&&!run.done&&screen==='dhikr_run'){/* keep running in background */}const moved=s!==screen;screen=s;lightConfirm=null;confirmFor=null;confirmReset=false;redoFor=null;render();SCR().scrollTo(0,0);adhAwake();if(moved)navUrl(s)}
+  if(screen==='home'&&!NAVH.length)return;if(!navBackOk())return;
+  let prev=null;while(NAVH.length){const x=NAVH.pop();if(x&&x!==screen){prev=x;break}}if(!prev&&screen==='home')return;navBack=true;try{go(prev||parentOf(screen))}finally{navBack=false}});
+function goRaw(s){try{sheetClose()}catch(e){}if(s!=='tasmi'&&typeof tsStop==='function'){tsStop();tsRes=null}if((s==='adh_sabah'||s==='adh_masa'||s==='mushaf')&&s!==screen)try{niyaStart(s)}catch(e){}if(s!==screen&&!navBack){NAVH.push(screen);if(NAVH.length>40)NAVH.shift()}if(s!==screen&&tts.on)ttsStop();if(s!=='mushaf')mshAuto=false;if(s!=='qalb'){qbShowRes=false;qbRetest=null}if(s==='aamal'&&screen!=='aamal')aDate=null;if(s==='tazkiya'&&!['tazkiya','organ'].includes(screen))tzDate=null;if(s!==screen||!isMedia(s)){const v=document.getElementById('mqVideo');if(v&&!v.paused){v.pause();keepAwake(false)}}if(s!=='dhikr_run'&&run&&!run.done&&screen==='dhikr_run'){/* keep running in background */}const moved=s!==screen;screen=s;lightConfirm=null;confirmFor=null;confirmReset=false;redoFor=null;render();SCR().scrollTo(0,0);adhAwake();if(moved)navUrl(s);navSave()}
 /* keep the screen on while reading the morning / evening adhkar */
