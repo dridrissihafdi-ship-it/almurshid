@@ -6061,7 +6061,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-06 10:13';
+const APP_VER='2026-12-06 10:51';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -6333,7 +6333,7 @@ function vdBind(){const el=document.getElementById('vdV');if(!el||el.dataset.b)r
 const BK={
   fiqh:{st:'fq',L:'f',langs:['ar'],n:127,mz:'على المذهب الحنفي',ph:'ابحث في المسائل الفقهية…',
     ic:{'مدخل':'book','الطهارة':'drop','الوضوء':'drop','الغسل':'drop','الحيض والنفاس':'heart','التيمم':'hand','الصلاة':'rug','صلوات مخصوصة':'mosque','الصيام':'fast','الزكاة':'hand','صدقة الفطر':'hand','الحج':'walk'}},
-  aqida:{st:'aq',L:'a',langs:['ar','en'],n:76,mz:'على عقيدة أهل السنة والجماعة',ph:'ابحث في مسائل العقيدة…',
+  aqida:{st:'aq',L:'a',langs:['ar','en','fr','es','ru','ur'],n:76,mz:'على عقيدة أهل السنة والجماعة',ph:'ابحث في مسائل العقيدة…',
     ic:['book','star','sun','book','walk','heart','moon','drop','mosque','check','beads','hand']}};
 const BK_LN={ar:'العربية',en:'English',fr:'Français',es:'Español',ru:'Русский',ur:'اردو'},BK_RTL=['ar','ur'];
 const BKT={},BKC={},BKW={};

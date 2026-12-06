@@ -5,7 +5,7 @@
 const BK={
   fiqh:{st:'fq',L:'f',langs:['ar'],n:127,mz:'على المذهب الحنفي',ph:'ابحث في المسائل الفقهية…',
     ic:{'مدخل':'book','الطهارة':'drop','الوضوء':'drop','الغسل':'drop','الحيض والنفاس':'heart','التيمم':'hand','الصلاة':'rug','صلوات مخصوصة':'mosque','الصيام':'fast','الزكاة':'hand','صدقة الفطر':'hand','الحج':'walk'}},
-  aqida:{st:'aq',L:'a',langs:['ar','en'],n:76,mz:'على عقيدة أهل السنة والجماعة',ph:'ابحث في مسائل العقيدة…',
+  aqida:{st:'aq',L:'a',langs:['ar','en','fr','es','ru','ur'],n:76,mz:'على عقيدة أهل السنة والجماعة',ph:'ابحث في مسائل العقيدة…',
     ic:['book','star','sun','book','walk','heart','moon','drop','mosque','check','beads','hand']}};
 const BK_LN={ar:'العربية',en:'English',fr:'Français',es:'Español',ru:'Русский',ur:'اردو'},BK_RTL=['ar','ur'];
 const BKT={},BKC={},BKW={};
