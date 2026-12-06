@@ -29,8 +29,7 @@ function amHead(D,past){const [dn,tot]=trDay(D),p=tot?dn/tot:0,C=2*Math.PI*40;
   let tr='';try{const T=treeState();tr=T.st<3?TREE_ST[T.st]:T.hs===0?(T.t>=1?'مثمرة كاملة':'نضرة'):TREE_HS[T.hs]}catch(e){}
   const st=amStreak();
   return `<div class="box amx-prog"><svg viewBox="0 0 100 100" class="amx-ring" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="9"/><circle cx="50" cy="50" r="40" fill="none" stroke="var(--gold)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" class="r1" dir="ltr">${Math.round(p*100)}%</text><text x="50" y="68" text-anchor="middle" class="r2" dir="ltr">${dn} / ${tot}</text></svg>
-   <div class="amx-st">${past?`<div><span>يوم مضى</span><b>${WDAYS[new Date(D+'T12:00:00').getDay()]} ${fmtD(D)}</b></div>`:`<div><span>أيام المداومة</span><b dir="auto">${st} <span>${st===1?'يوم':st===2?'يومان':st<11?'أيام':'يومًا'}</span></b></div><div><span>شجرتك</span><b>${tr}</b></div>`}</div>
-   <button class="amx-more" data-ammore="1" aria-label="${esc(Tx('المزيد'))}">⋯</button></div>`}
+   <div class="amx-st">${past?`<div><span>يوم مضى</span><b>${WDAYS[new Date(D+'T12:00:00').getDay()]} ${fmtD(D)}</b></div>`:`<div><span>أيام المداومة</span><b dir="auto">${st} <span>${st===1?'يوم':st===2?'يومان':st<11?'أيام':'يومًا'}</span></b></div><div><span>شجرتك</span><b>${tr}</b></div>`}</div></div>`}
 /* «الآن»: the one thing to do now, with its button, and the time left before the next prayer */
 function amNow(o,stK,items,isDone){const {L,pt,pr}=o,h=dH(),PN=Object.fromEntries(FIVE);
   const nxt=FIVE.find(([k])=>h<pt[k]),nT=nxt?pt[nxt[0]]:24+pt.fajr,mins=Math.max(0,Math.round((nT-h)*60)),left=mins>=60?`${Math.floor(mins/60)} <span>س</span> ${mins%60} <span>د</span>`:`${mins} <span>دقيقة</span>`;

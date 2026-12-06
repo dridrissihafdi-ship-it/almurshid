@@ -2536,6 +2536,10 @@ html[data-theme=light] .pm-langs .lang{border-color:rgba(0,0,0,.12);background:r
 html[data-theme=light] .pm-all{border-color:rgba(0,0,0,.12);background:rgba(0,0,0,.03)}
 .pm-all svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [dir=ltr] .pm-all svg{transform:scaleX(-1)}
+.pm-for{margin:2px 0 0}
+.pm-box .msh-jump{margin-top:6px}
+.pm-tts{margin-top:0}
+.pm-tts svg{transform:none!important}
 </style>
 
 </head>
@@ -3717,17 +3721,7 @@ function viewMushaf(){const M=msh(),P=mshCP(),[hz,,,th]=QIDX[P],n=Math.min(M.day
    <button class="btn ok msh-autob" data-mshauto="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6M5 20h14"/></svg>القراءة التلقائية</button>
    <p class="meta" style="text-align:center;margin:4px 0 14px">اسحب الصفحة يمينًا للتالي ويسارًا للسابق، وكبّرها بإصبعين. وفي القراءة التلقائية تنزل الصفحة وحدها وتنتقل إلى التالية.</p>
    ${mshAuto?mshAutoBar():''}
-   <div class="acc-card msh-set">${acc('msh','list','الانتقال والإعدادات',`
-    <label class="muted">انتقل إلى</label>
-    <div class="msh-jump"><select id="mshHz" aria-label="الحزب">${Array.from({length:60},(_,k)=>`<option value="${k+1}"${k+1===hz?' selected':''}>${Tx('الحزب')} ${k+1}</option>`).join('')}</select><select id="mshTh" aria-label="الثمن">${Array.from({length:8},(_,k)=>`<option value="${k+1}"${k+1===th?' selected':''}>${Tx('الثمن')} ${k+1}</option>`).join('')}</select><button class="btn ok" data-mshjump="1">اذهب</button></div>
-    <button class="btn small" data-mshfat="1" style="margin-top:8px">الفاتحة</button>
-    <label class="muted" style="display:block;margin-top:12px">مقدار الورد اليومي</label>
-    <div class="msh-wird">${WIRD_OPTS.map(([v,l])=>`<button class="btn small${M.wird===v?' ok':''}" data-mshwird="${v}">${l}</button>`).join('')}</div>
-    ${QIDXM.length?`<label class="muted" style="display:block;margin-top:12px">جودة الصفحات</label><div class="msh-wird"><button class="btn small${M.orig?'':' ok'}" data-mshq="hq">عالية الدقة</button><button class="btn small${M.orig?' ok':''}" data-mshq="orig">الصورة الأصلية</button></div>`:''}
-    <p class="meta" style="margin:12px 0 4px">${M.khatm?'<span>الختمات:</span> '+M.khatm:''}</p>
-    ${(()=>{const n=OFFST?OFFST.quran:0,mb=Math.round((qHQ()?QIDXM:QIDX).reduce((a,x)=>a+(qHQ()?x[1]:x[2]),0)/1048576);return n>=60&&!(mshDl&&mshDl.on)?'<p class="logged">المصحف منزَّل كاملًا على هاتفك ✓</p>':`<button class="btn" data-mshdl="1"${mshDl&&mshDl.on?' disabled':''}>${mshDl&&mshDl.on?Tx('جارٍ التنزيل…')+' '+mshDl.n+' / 60':n?Tx('استأنف التنزيل')+' · '+n+' / 60':'تنزيل المصحف كاملًا للقراءة دون إنترنت'}</button>${mshDl&&mshDl.on?`<i class="msh-dlbar"><b style="width:${mshDl.n/60*100}%"></b></i>`:`<p class="meta"><span>الحجم نحو</span> <span dir="ltr">${mb} MB</span>${n?` · <span>منزَّل الآن:</span> <span dir="ltr">${n} / 60</span>`:''}. <span>يُستحسن التنزيل على شبكة Wi-Fi، وأبقِ التطبيق مفتوحًا حتى يكتمل.</span></p>`}`})()}
-    ${mshDl&&mshDl.msg?`<p class="meta">${esc(mshDl.msg)}</p>`:''}
-    <p class="meta">مصحف التجويد الملوّن برواية ورش، مجزّأ أثمانًا: كل صفحة ثمن.</p>`)}</div></section>`}
+   </section>`}
 async function mushafDownload(){mshDl={on:true,n:0,msg:''};render();let ok=0,cut=false;
   for(let h=1;h<=60;h++){if(!navigator.onLine){cut=true;break}try{await qBundle(h);ok++}catch(e){if(!navigator.onLine){cut=true;break}}mshDl.n=h;const b=document.querySelector('[data-mshdl]');if(b)b.textContent=Tx('جارٍ التنزيل…')+' '+h+' / 60';const br=document.querySelector('.msh-dlbar b');if(br)br.style.width=(h/60*100)+'%'}
   try{await checkOffline()}catch(e){}
@@ -3774,6 +3768,19 @@ function khatmBox(){const M=msh(),N=QIDX.length,p=M.p,hz=QIDX[p][0],pct=Math.rou
     else rows.push(`<div class="kh-r"><span class="kh-n">${h}</span><span class="kh-t"><b><span>الحزب</span> ${h}</b><small>${when(Math.floor((s-p)/Math.max(1,M.wird)))}</small></span></div>`)}
   return `<div class="box kh"><div class="kh-top"><span class="kh-ring" style="--p:${pct}"><b dir="ltr">${pct}%</b></span><span class="kh-tt"><b><span>ختمتي</span>${M.khatm?' · <span>الختمة</span> '+(M.khatm+1):''}</b><small><span>وردك:</span> ${Tx(wl)} <span>كل يوم</span></small><small>${end?`<span>تختم بإذن الله يوم</span> ${end} <span>إن داومت على وردك</span>`:''}</small></span></div>
    <div class="kh-list">${rows.join('')}</div></div>`}
+
+/* the mushaf settings, shown in the page menu (the three dots) */
+function mshSetHtml(){const M=msh(),P=mshCP(),[hz,,,th]=QIDX[P];return `<div class="box pad pm-box">
+    <label class="muted">انتقل إلى</label>
+    <div class="msh-jump"><select id="mshHz" aria-label="الحزب">${Array.from({length:60},(_,k)=>`<option value="${k+1}"${k+1===hz?' selected':''}>${Tx('الحزب')} ${k+1}</option>`).join('')}</select><select id="mshTh" aria-label="الثمن">${Array.from({length:8},(_,k)=>`<option value="${k+1}"${k+1===th?' selected':''}>${Tx('الثمن')} ${k+1}</option>`).join('')}</select><button class="btn ok" data-mshjump="1" data-bsx="1">اذهب</button></div>
+    <button class="btn small" data-mshfat="1" data-bsx="1" style="margin-top:8px">الفاتحة</button>
+    <label class="muted" style="display:block;margin-top:12px">مقدار الورد اليومي</label>
+    <div class="msh-wird">${WIRD_OPTS.map(([v,l])=>`<button class="btn small${M.wird===v?' ok':''}" data-mshwird="${v}">${l}</button>`).join('')}</div>
+    ${QIDXM.length?`<label class="muted" style="display:block;margin-top:12px">جودة الصفحات</label><div class="msh-wird"><button class="btn small${M.orig?'':' ok'}" data-mshq="hq">عالية الدقة</button><button class="btn small${M.orig?' ok':''}" data-mshq="orig">الصورة الأصلية</button></div>`:''}
+    <p class="meta" style="margin:12px 0 4px">${M.khatm?'<span>الختمات:</span> '+M.khatm:''}</p>
+    ${(()=>{const n=OFFST?OFFST.quran:0,mb=Math.round((qHQ()?QIDXM:QIDX).reduce((a,x)=>a+(qHQ()?x[1]:x[2]),0)/1048576);return n>=60&&!(mshDl&&mshDl.on)?'<p class="logged">المصحف منزَّل كاملًا على هاتفك ✓</p>':`<button class="btn" data-mshdl="1"${mshDl&&mshDl.on?' disabled':''}>${mshDl&&mshDl.on?Tx('جارٍ التنزيل…')+' '+mshDl.n+' / 60':n?Tx('استأنف التنزيل')+' · '+n+' / 60':'تنزيل المصحف كاملًا للقراءة دون إنترنت'}</button>${mshDl&&mshDl.on?`<i class="msh-dlbar"><b style="width:${mshDl.n/60*100}%"></b></i>`:`<p class="meta"><span>الحجم نحو</span> <span dir="ltr">${mb} MB</span>${n?` · <span>منزَّل الآن:</span> <span dir="ltr">${n} / 60</span>`:''}. <span>يُستحسن التنزيل على شبكة Wi-Fi، وأبقِ التطبيق مفتوحًا حتى يكتمل.</span></p>`}`})()}
+    ${mshDl&&mshDl.msg?`<p class="meta">${esc(mshDl.msg)}</p>`:''}
+    <p class="meta">مصحف التجويد الملوّن برواية ورش، مجزّأ أثمانًا: كل صفحة ثمن.</p></div>`}
 /* ---------- the prayer beads (subha): your own dhikr list, a counter you tap ---------- */
 const SUBHA_DEF=[['سبحان الله',33],['الحمد لله',33],['الله أكبر',34],['أستغفر الله',100],['اللهم صلِّ على سيدنا محمد',100],['لا إله إلا الله',100]];
 let sbAdd=false,sbReset=false,sbEdit=false,sbZero=false;
@@ -5620,8 +5627,7 @@ function viewIkhub(){const K=ikS(),R=ikDays(),wk=new Date(Date.now()-6*864e5).to
    <div class="box h2-more tz-more">${tzRow('data-go="ikhlas"',Q2('star'),'ورقة الإخلاص',K.base?`<span>اليوم</span> ${Math.min(R.n+(ikDone(TODAY)?0:1),90)} <span>من</span> 90${ikDone(TODAY)?' · <span>أجبت الليلة ✓</span>':''}`:'<span>تسعون يومًا من المحاسبة الليلية</span>')}
     ${tzRow('data-madh="1"',Q2('heart'),'مُدِحتُ الآن','<span>الأسماء الأربعة ودعاء أبي بكر رضي الله عنه</span>')}
     ${tzRow('data-go="sirr"',Q2('moon'),'أعمال السر',sd?'<span>عملتَ اليوم عملًا خفيًّا ✓</span>':'<span>بلا أرقام ولا إحصاء</span>')}
-    ${tzRow('data-go="ikhl"',Q2('book'),'درس الإخلاص','<span>ملخص الدرس في ستة أقسام</span>')}</div>
-   <div class="sh qa-sh"><h2>الإعدادات</h2></div><div class="box pad">${ikSettings()}</div></section>`}
+    ${tzRow('data-go="ikhl"',Q2('book'),'درس الإخلاص','<span>ملخص الدرس في ستة أقسام</span>')}</div></section>`}
 const ttsBtn=(t,from)=>TTS_OK?`<button class="tts-all" ${from?`data-ttsfrom="${from}"`:'data-ttsall="1"'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>${t||'استمع إلى النص كاملًا'}</span></button>`:'';
 function viewLesson(k){const X=lessonGet(k);
   return `<section class="ls">${LANG!=='ar'&&!lsL(k)?'<p class="ls-ar">هذا الدرس متوفر بالعربية فقط.</p>':''}<button class="st-btn" data-story="${k}">${ilSvg(ST_MOTIF[k]||'m_path')}<span><b>اعرضه كقصص مصوّرة</b><small>صورة وفكرة في كل صفحة</small></span></button>${ttsBtn('استمع إلى الدرس كاملًا')}<div class="box pad ls-lead tts-s notr" ${lsDir(k)}>${X.lead}</div>
@@ -5811,8 +5817,7 @@ function amHead(D,past){const [dn,tot]=trDay(D),p=tot?dn/tot:0,C=2*Math.PI*40;
   let tr='';try{const T=treeState();tr=T.st<3?TREE_ST[T.st]:T.hs===0?(T.t>=1?'مثمرة كاملة':'نضرة'):TREE_HS[T.hs]}catch(e){}
   const st=amStreak();
   return `<div class="box amx-prog"><svg viewBox="0 0 100 100" class="amx-ring" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="9"/><circle cx="50" cy="50" r="40" fill="none" stroke="var(--gold)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" class="r1" dir="ltr">${Math.round(p*100)}%</text><text x="50" y="68" text-anchor="middle" class="r2" dir="ltr">${dn} / ${tot}</text></svg>
-   <div class="amx-st">${past?`<div><span>يوم مضى</span><b>${WDAYS[new Date(D+'T12:00:00').getDay()]} ${fmtD(D)}</b></div>`:`<div><span>أيام المداومة</span><b dir="auto">${st} <span>${st===1?'يوم':st===2?'يومان':st<11?'أيام':'يومًا'}</span></b></div><div><span>شجرتك</span><b>${tr}</b></div>`}</div>
-   <button class="amx-more" data-ammore="1" aria-label="${esc(Tx('المزيد'))}">⋯</button></div>`}
+   <div class="amx-st">${past?`<div><span>يوم مضى</span><b>${WDAYS[new Date(D+'T12:00:00').getDay()]} ${fmtD(D)}</b></div>`:`<div><span>أيام المداومة</span><b dir="auto">${st} <span>${st===1?'يوم':st===2?'يومان':st<11?'أيام':'يومًا'}</span></b></div><div><span>شجرتك</span><b>${tr}</b></div>`}</div></div>`}
 /* «الآن»: the one thing to do now, with its button, and the time left before the next prayer */
 function amNow(o,stK,items,isDone){const {L,pt,pr}=o,h=dH(),PN=Object.fromEntries(FIVE);
   const nxt=FIVE.find(([k])=>h<pt[k]),nT=nxt?pt[nxt[0]]:24+pt.fajr,mins=Math.max(0,Math.round((nT-h)*60)),left=mins>=60?`${Math.floor(mins/60)} <span>س</span> ${mins%60} <span>د</span>`:`${mins} <span>دقيقة</span>`;
@@ -6082,7 +6087,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-06 14:59';
+const APP_VER='2026-12-06 15:09';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -8945,19 +8950,35 @@ window.addEventListener('popstate',()=>{if(gated())return;const o=document.getEl
   let prev=null;while(NAVH.length){const x=NAVH.pop();if(x&&x!==screen){prev=x;break}}if(!prev&&screen==='home')return;navBack=true;try{go(prev||'home')}finally{navBack=false}});
 function goRaw(s){try{sheetClose()}catch(e){}if(s!=='tasmi'&&typeof tsStop==='function'){tsStop();tsRes=null}if((s==='adh_sabah'||s==='adh_masa'||s==='mushaf')&&s!==screen)try{niyaStart(s)}catch(e){}if(s!==screen&&!navBack){NAVH.push(screen);if(NAVH.length>40)NAVH.shift()}if(s!==screen&&tts.on)ttsStop();if(s!=='mushaf')mshAuto=false;if(s!=='qalb'){qbShowRes=false;qbRetest=null}if(s==='aamal'&&screen!=='aamal')aDate=null;if(s==='tazkiya'&&!['tazkiya','organ'].includes(screen))tzDate=null;if(s!==screen||!isMedia(s)){const v=document.getElementById('mqVideo');if(v&&!v.paused){v.pause();keepAwake(false)}}if(s!=='dhikr_run'&&run&&!run.done&&screen==='dhikr_run'){/* keep running in background */}const moved=s!==screen;screen=s;lightConfirm=null;confirmFor=null;confirmReset=false;redoFor=null;render();SCR().scrollTo(0,0);adhAwake();if(moved)navUrl(s)}
 /* keep the screen on while reading the morning / evening adhkar */
-/* the three dots: one settings menu on every page (text size, appearance, language, all settings) */
+/* the three dots on every page: on the home page the settings of the whole app,
+   on any other page only the settings of that page */
 const DOTS='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="18.5" r="1.9"/></svg>';
-const pmBtn=c=>`<button class="${c||'iconbtn'} pm-btn" data-pmenu="1" aria-label="${esc(Tx('الإعدادات'))}">${DOTS}</button>`;
-function pmHtml(){const fz=S.fz||1;
-  return `<div class="bs-top"><h2>الإعدادات</h2><button class="ash-x pm-x" data-bsx="1" aria-label="إغلاق">✕</button></div>
-   <h3 class="bs-h">حجم الخط</h3><div class="fz-row">${[[1,'عادي'],[1.12,'كبير'],[1.25,'أكبر']].map(([v,l])=>`<button class="btn${fz===v?' ok':''}" data-fz="${v}" aria-pressed="${fz===v}" style="font-size:${14*v}px">${l}</button>`).join('')}</div>
+const pmBtn=c=>`<button class="${c||'iconbtn'} pm-btn" data-pmenu="1" aria-label="${esc(Tx(c==='h2-ib'?'الإعدادات':'إعدادات الصفحة'))}">${DOTS}</button>`;
+/* pages that already have their own menu open it */
+const PM_OWN={aamal:()=>amMore(),subha:()=>sbMore(),subhat:()=>{sbtPause();render();sbtMore()}};
+/* settings that belong to one page */
+const PM_PAGE={
+ mushaf:()=>['الانتقال والورد',mshSetHtml()],
+ ikhub:()=>['الإخلاص',`<div class="box pad">${ikSettings()}</div>`],
+ adh_sabah:()=>['العدّاد','<div class="btns"><button class="btn small" data-adhreset="1" data-bsx="1">تصفير العدّاد</button></div>'],
+ adh_masa:()=>['العدّاد','<div class="btns"><button class="btn small" data-adhreset="1" data-bsx="1">تصفير العدّاد</button></div>']};
+const pmTop=t=>`<div class="bs-top"><h2>${t}</h2><button class="ash-x pm-x" data-bsx="1" aria-label="إغلاق">✕</button></div>`;
+const pmFz=()=>{const fz=S.fz||1;return `<h3 class="bs-h">حجم الخط</h3><div class="fz-row">${[[1,'عادي'],[1.12,'كبير'],[1.25,'أكبر']].map(([v,l])=>`<button class="btn${fz===v?' ok':''}" data-fz="${v}" aria-pressed="${fz===v}" style="font-size:${14*v}px">${l}</button>`).join('')}</div>`};
+/* the whole app (home page only) */
+function pmApp(){return pmTop('إعدادات التطبيق')+pmFz()+`
    <h3 class="bs-h">المظهر</h3><div class="th-opts pm-th" role="group">${[['','داكن'],['light','فاتح'],['auto','تلقائي']].map(([k,t])=>`<button class="th-o${(S.theme||'')===k?' on':''}" data-theme="${k}" aria-pressed="${(S.theme||'')===k}"><i class="th-sw th-${k||'dark'}"></i><b>${t}</b></button>`).join('')}</div>
    <h3 class="bs-h">اللغة</h3><div class="pm-langs" role="group">${LANGS.map(([c,,n])=>`<button class="lang notr${c===LANG?' on':''}" data-lang="${c}" aria-pressed="${c===LANG}" lang="${c}">${n}</button>`).join('')}</div>
    <button class="pm-all" data-go="profile"><span>كل الإعدادات</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`}
-function pmOpen(){sheetOpen(pmHtml(),'pm-sh')}
+/* this page: its own settings, then the reading ones (text size, listening) */
+function pmPage(){const f=PM_PAGE[screen],x=f?f():null,canRead=TTS_OK&&ttsSecs().length&&screen!=='mushaf';
+  return pmTop('إعدادات الصفحة')+`<p class="meta pm-for">${TITLES[screen]||''}</p>`+(x?(x[0]===TITLES[screen]?'':`<h3 class="bs-h">${x[0]}</h3>`)+x[1]:'')
+   +(screen==='mushaf'?'':pmFz())
+   +(canRead?`<h3 class="bs-h">القراءة الصوتية</h3><button class="pm-all pm-tts" data-ttsall="1" data-bsx="1"><span>استمع إلى الصفحة</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7"/></svg></button>`:'')}
+const pmHtml=()=>screen==='home'?pmApp():pmPage();
+function pmOpen(){if(screen!=='home'&&PM_OWN[screen]){PM_OWN[screen]();return}sheetOpen(pmHtml(),'pm-sh')}
 /* after a change the menu stays open and shows the new choice */
-function pmRefresh(){const o=document.getElementById('bsheet');if(!o||o.hidden||!o.classList.contains('pm-sh'))return;const b=o.querySelector('.bs');if(!b)return;
-  o.dir=RTL()?'rtl':'ltr';b.innerHTML='<i class="bs-grab" data-bsx="1"></i>'+pmHtml();i18nApply(o)}
+function pmRefresh(){const o=document.getElementById('bsheet');if(!o||o.hidden||!o.classList.contains('pm-sh')||!o.classList.contains('on'))return;const b=o.querySelector('.bs');if(!b)return;
+  o.dir=RTL()?'rtl':'ltr';const y=b.scrollTop;b.innerHTML='<i class="bs-grab" data-bsx="1"></i>'+pmHtml();i18nApply(o);b.scrollTop=y}
 function adhAwake(){const adh=screen==='adh_sabah'||screen==='adh_masa'||screen==='mushaf'||screen==='subha'||screen==='subhat'||screen==='mutawwif'||screen==='bawwaba',v=document.getElementById('mqVideo');
   if(adh)keepAwake(true);else if(!(v&&!v.paused)&&!(run&&!run.done&&!run.paused))keepAwake(false)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')adhAwake()});

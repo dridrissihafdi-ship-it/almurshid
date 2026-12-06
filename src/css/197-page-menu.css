@@ -18,3 +18,7 @@ html[data-theme=light] .pm-langs .lang{border-color:rgba(0,0,0,.12);background:r
 html[data-theme=light] .pm-all{border-color:rgba(0,0,0,.12);background:rgba(0,0,0,.03)}
 .pm-all svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [dir=ltr] .pm-all svg{transform:scaleX(-1)}
+.pm-for{margin:2px 0 0}
+.pm-box .msh-jump{margin-top:6px}
+.pm-tts{margin-top:0}
+.pm-tts svg{transform:none!important}

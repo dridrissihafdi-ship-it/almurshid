@@ -66,17 +66,7 @@ function viewMushaf(){const M=msh(),P=mshCP(),[hz,,,th]=QIDX[P],n=Math.min(M.day
    <button class="btn ok msh-autob" data-mshauto="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6M5 20h14"/></svg>القراءة التلقائية</button>
    <p class="meta" style="text-align:center;margin:4px 0 14px">اسحب الصفحة يمينًا للتالي ويسارًا للسابق، وكبّرها بإصبعين. وفي القراءة التلقائية تنزل الصفحة وحدها وتنتقل إلى التالية.</p>
    ${mshAuto?mshAutoBar():''}
-   <div class="acc-card msh-set">${acc('msh','list','الانتقال والإعدادات',`
-    <label class="muted">انتقل إلى</label>
-    <div class="msh-jump"><select id="mshHz" aria-label="الحزب">${Array.from({length:60},(_,k)=>`<option value="${k+1}"${k+1===hz?' selected':''}>${Tx('الحزب')} ${k+1}</option>`).join('')}</select><select id="mshTh" aria-label="الثمن">${Array.from({length:8},(_,k)=>`<option value="${k+1}"${k+1===th?' selected':''}>${Tx('الثمن')} ${k+1}</option>`).join('')}</select><button class="btn ok" data-mshjump="1">اذهب</button></div>
-    <button class="btn small" data-mshfat="1" style="margin-top:8px">الفاتحة</button>
-    <label class="muted" style="display:block;margin-top:12px">مقدار الورد اليومي</label>
-    <div class="msh-wird">${WIRD_OPTS.map(([v,l])=>`<button class="btn small${M.wird===v?' ok':''}" data-mshwird="${v}">${l}</button>`).join('')}</div>
-    ${QIDXM.length?`<label class="muted" style="display:block;margin-top:12px">جودة الصفحات</label><div class="msh-wird"><button class="btn small${M.orig?'':' ok'}" data-mshq="hq">عالية الدقة</button><button class="btn small${M.orig?' ok':''}" data-mshq="orig">الصورة الأصلية</button></div>`:''}
-    <p class="meta" style="margin:12px 0 4px">${M.khatm?'<span>الختمات:</span> '+M.khatm:''}</p>
-    ${(()=>{const n=OFFST?OFFST.quran:0,mb=Math.round((qHQ()?QIDXM:QIDX).reduce((a,x)=>a+(qHQ()?x[1]:x[2]),0)/1048576);return n>=60&&!(mshDl&&mshDl.on)?'<p class="logged">المصحف منزَّل كاملًا على هاتفك ✓</p>':`<button class="btn" data-mshdl="1"${mshDl&&mshDl.on?' disabled':''}>${mshDl&&mshDl.on?Tx('جارٍ التنزيل…')+' '+mshDl.n+' / 60':n?Tx('استأنف التنزيل')+' · '+n+' / 60':'تنزيل المصحف كاملًا للقراءة دون إنترنت'}</button>${mshDl&&mshDl.on?`<i class="msh-dlbar"><b style="width:${mshDl.n/60*100}%"></b></i>`:`<p class="meta"><span>الحجم نحو</span> <span dir="ltr">${mb} MB</span>${n?` · <span>منزَّل الآن:</span> <span dir="ltr">${n} / 60</span>`:''}. <span>يُستحسن التنزيل على شبكة Wi-Fi، وأبقِ التطبيق مفتوحًا حتى يكتمل.</span></p>`}`})()}
-    ${mshDl&&mshDl.msg?`<p class="meta">${esc(mshDl.msg)}</p>`:''}
-    <p class="meta">مصحف التجويد الملوّن برواية ورش، مجزّأ أثمانًا: كل صفحة ثمن.</p>`)}</div></section>`}
+   </section>`}
 async function mushafDownload(){mshDl={on:true,n:0,msg:''};render();let ok=0,cut=false;
   for(let h=1;h<=60;h++){if(!navigator.onLine){cut=true;break}try{await qBundle(h);ok++}catch(e){if(!navigator.onLine){cut=true;break}}mshDl.n=h;const b=document.querySelector('[data-mshdl]');if(b)b.textContent=Tx('جارٍ التنزيل…')+' '+h+' / 60';const br=document.querySelector('.msh-dlbar b');if(br)br.style.width=(h/60*100)+'%'}
   try{await checkOffline()}catch(e){}
@@ -123,3 +113,16 @@ function khatmBox(){const M=msh(),N=QIDX.length,p=M.p,hz=QIDX[p][0],pct=Math.rou
     else rows.push(`<div class="kh-r"><span class="kh-n">${h}</span><span class="kh-t"><b><span>الحزب</span> ${h}</b><small>${when(Math.floor((s-p)/Math.max(1,M.wird)))}</small></span></div>`)}
   return `<div class="box kh"><div class="kh-top"><span class="kh-ring" style="--p:${pct}"><b dir="ltr">${pct}%</b></span><span class="kh-tt"><b><span>ختمتي</span>${M.khatm?' · <span>الختمة</span> '+(M.khatm+1):''}</b><small><span>وردك:</span> ${Tx(wl)} <span>كل يوم</span></small><small>${end?`<span>تختم بإذن الله يوم</span> ${end} <span>إن داومت على وردك</span>`:''}</small></span></div>
    <div class="kh-list">${rows.join('')}</div></div>`}
+
+/* the mushaf settings, shown in the page menu (the three dots) */
+function mshSetHtml(){const M=msh(),P=mshCP(),[hz,,,th]=QIDX[P];return `<div class="box pad pm-box">
+    <label class="muted">انتقل إلى</label>
+    <div class="msh-jump"><select id="mshHz" aria-label="الحزب">${Array.from({length:60},(_,k)=>`<option value="${k+1}"${k+1===hz?' selected':''}>${Tx('الحزب')} ${k+1}</option>`).join('')}</select><select id="mshTh" aria-label="الثمن">${Array.from({length:8},(_,k)=>`<option value="${k+1}"${k+1===th?' selected':''}>${Tx('الثمن')} ${k+1}</option>`).join('')}</select><button class="btn ok" data-mshjump="1" data-bsx="1">اذهب</button></div>
+    <button class="btn small" data-mshfat="1" data-bsx="1" style="margin-top:8px">الفاتحة</button>
+    <label class="muted" style="display:block;margin-top:12px">مقدار الورد اليومي</label>
+    <div class="msh-wird">${WIRD_OPTS.map(([v,l])=>`<button class="btn small${M.wird===v?' ok':''}" data-mshwird="${v}">${l}</button>`).join('')}</div>
+    ${QIDXM.length?`<label class="muted" style="display:block;margin-top:12px">جودة الصفحات</label><div class="msh-wird"><button class="btn small${M.orig?'':' ok'}" data-mshq="hq">عالية الدقة</button><button class="btn small${M.orig?' ok':''}" data-mshq="orig">الصورة الأصلية</button></div>`:''}
+    <p class="meta" style="margin:12px 0 4px">${M.khatm?'<span>الختمات:</span> '+M.khatm:''}</p>
+    ${(()=>{const n=OFFST?OFFST.quran:0,mb=Math.round((qHQ()?QIDXM:QIDX).reduce((a,x)=>a+(qHQ()?x[1]:x[2]),0)/1048576);return n>=60&&!(mshDl&&mshDl.on)?'<p class="logged">المصحف منزَّل كاملًا على هاتفك ✓</p>':`<button class="btn" data-mshdl="1"${mshDl&&mshDl.on?' disabled':''}>${mshDl&&mshDl.on?Tx('جارٍ التنزيل…')+' '+mshDl.n+' / 60':n?Tx('استأنف التنزيل')+' · '+n+' / 60':'تنزيل المصحف كاملًا للقراءة دون إنترنت'}</button>${mshDl&&mshDl.on?`<i class="msh-dlbar"><b style="width:${mshDl.n/60*100}%"></b></i>`:`<p class="meta"><span>الحجم نحو</span> <span dir="ltr">${mb} MB</span>${n?` · <span>منزَّل الآن:</span> <span dir="ltr">${n} / 60</span>`:''}. <span>يُستحسن التنزيل على شبكة Wi-Fi، وأبقِ التطبيق مفتوحًا حتى يكتمل.</span></p>`}`})()}
+    ${mshDl&&mshDl.msg?`<p class="meta">${esc(mshDl.msg)}</p>`:''}
+    <p class="meta">مصحف التجويد الملوّن برواية ورش، مجزّأ أثمانًا: كل صفحة ثمن.</p></div>`}

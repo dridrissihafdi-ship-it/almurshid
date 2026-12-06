@@ -55,8 +55,7 @@ function viewIkhub(){const K=ikS(),R=ikDays(),wk=new Date(Date.now()-6*864e5).to
    <div class="box h2-more tz-more">${tzRow('data-go="ikhlas"',Q2('star'),'ورقة الإخلاص',K.base?`<span>اليوم</span> ${Math.min(R.n+(ikDone(TODAY)?0:1),90)} <span>من</span> 90${ikDone(TODAY)?' · <span>أجبت الليلة ✓</span>':''}`:'<span>تسعون يومًا من المحاسبة الليلية</span>')}
     ${tzRow('data-madh="1"',Q2('heart'),'مُدِحتُ الآن','<span>الأسماء الأربعة ودعاء أبي بكر رضي الله عنه</span>')}
     ${tzRow('data-go="sirr"',Q2('moon'),'أعمال السر',sd?'<span>عملتَ اليوم عملًا خفيًّا ✓</span>':'<span>بلا أرقام ولا إحصاء</span>')}
-    ${tzRow('data-go="ikhl"',Q2('book'),'درس الإخلاص','<span>ملخص الدرس في ستة أقسام</span>')}</div>
-   <div class="sh qa-sh"><h2>الإعدادات</h2></div><div class="box pad">${ikSettings()}</div></section>`}
+    ${tzRow('data-go="ikhl"',Q2('book'),'درس الإخلاص','<span>ملخص الدرس في ستة أقسام</span>')}</div></section>`}
 const ttsBtn=(t,from)=>TTS_OK?`<button class="tts-all" ${from?`data-ttsfrom="${from}"`:'data-ttsall="1"'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>${t||'استمع إلى النص كاملًا'}</span></button>`:'';
 function viewLesson(k){const X=lessonGet(k);
   return `<section class="ls">${LANG!=='ar'&&!lsL(k)?'<p class="ls-ar">هذا الدرس متوفر بالعربية فقط.</p>':''}<button class="st-btn" data-story="${k}">${ilSvg(ST_MOTIF[k]||'m_path')}<span><b>اعرضه كقصص مصوّرة</b><small>صورة وفكرة في كل صفحة</small></span></button>${ttsBtn('استمع إلى الدرس كاملًا')}<div class="box pad ls-lead tts-s notr" ${lsDir(k)}>${X.lead}</div>
