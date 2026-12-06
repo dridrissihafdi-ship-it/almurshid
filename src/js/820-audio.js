@@ -1,8 +1,8 @@
 /* ---------- listening: lessons uploaded to the repo's audio/ folder ---------- */
 const AU_REPO='dridrissihafdi-ship-it/almurshid',AU_EXT=/\.(mp3|m4a|aac|ogg|oga|opus|wav)$/i;
-const SIRA_K='السيرة_النبوية_العطرة',QIY_K='يوم_القيامة',AQ_K='العقيدة_الأشعرية',auScr=()=>['audio','sira','qiyama','aqida'].includes(screen)||(screen==='series'&&serCur()&&serCur().kind!=='video'),
- auHome=p=>{p=p&&auInv(p);if(!p)return 'sira';if(p.startsWith('audio/'+QIY_K+'/'))return 'qiyama';if(p.startsWith('audio/'+AQ_K+'/'))return 'aqida';const d=(CONTENT.series||[]).find(x=>x.kind!=='video'&&p.startsWith('audio/'+x.k+'/'));if(d){serSet(d.k);return 'series'}return 'sira'},
- auScrK=k=>k===QIY_K?'qiyama':k===AQ_K?'aqida':(CONTENT.series||[]).some(x=>x.k===k)?'series':'sira';
+const SIRA_K='السيرة_النبوية_العطرة',QIY_K='يوم_القيامة',AQ_K='العقيدة_الأشعرية',auScr=()=>['audio','sira','qiyama'].includes(screen)||(screen==='series'&&serCur()&&serCur().kind!=='video'),
+ auHome=p=>{p=p&&auInv(p);if(!p)return 'sira';if(p.startsWith('audio/'+QIY_K+'/'))return 'qiyama';const d=(CONTENT.series||[]).find(x=>x.kind!=='video'&&p.startsWith('audio/'+x.k+'/'));if(d){serSet(d.k);return 'series'}return 'sira'},
+ auScrK=k=>k===QIY_K?'qiyama':(CONTENT.series||[]).some(x=>x.k===k)?'series':'sira';
 /* title corrections without re-uploading the file: series → episode number → title */
 const AU_T={'السيرة_النبوية_العطرة':{1:'ولادته ونشأته صلى الله عليه وسلم'},'يوم_القيامة':{4:'الجنة والنار: كيف هما في الحقيقة؟'}};
 const AU=new Audio();AU.preload='metadata';AU.addEventListener('play',()=>{if(ADP.on)adStop()});

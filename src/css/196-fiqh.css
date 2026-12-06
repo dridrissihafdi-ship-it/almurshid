@@ -40,3 +40,16 @@ html[data-theme=light] .fq-t th,html[data-theme=light] .fq-t td{border-color:rgb
 html[data-theme=light] .fq-hit{background:#fff}
 .fq-flow li{display:block}
 .fq-a{list-style-type:disc}.fq-a>li::marker{font-weight:400}
+/* the book reader: language of the book, loading, left-to-right books */
+.bk-lg{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.bk-lg button{font:inherit;font-size:13px;color:var(--ink);padding:6px 14px;border-radius:14px;border:0;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16);cursor:pointer}
+.bk-lg button.on{background:linear-gradient(180deg,#f4cf55,#d8a92a);color:#2a1d00;font-weight:600;box-shadow:none}
+html[data-theme=light] .bk-lg button{background:rgba(0,0,0,.05)}html[data-theme=light] .bk-lg button.on{background:linear-gradient(180deg,#f4cf55,#d8a92a)}
+.bk-wait{display:grid;justify-items:center;gap:10px;text-align:center;padding:28px 16px!important}.bk-wait p{margin:0}
+.bk-spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(232,185,49,.25);border-top-color:#e8b931;animation:bkspin 1s linear infinite}
+@keyframes bkspin{to{transform:rotate(360deg)}}
+.fq-secs[dir=ltr] .fq-body,.fq-secs[dir=ltr] .fq-sec>summary{text-align:left}
+.fq-secs[dir=ltr] .fq-q,.fq-hit [dir=ltr]{font-family:inherit}
+.fq-secs[dir=ltr] .fq-q{font-size:16px;line-height:1.85;font-style:italic}
+.fq-secs[dir=ltr] .fq-body{line-height:1.75}
+.fq-card [dir=ltr]{text-align:left}

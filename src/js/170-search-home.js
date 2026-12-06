@@ -9,7 +9,7 @@ function usIndex(){const R=[],tr=t=>LANG==='ar'?t:Tx(t);
   [['sabah','أذكار الصباح'],['masa','أذكار المساء']].forEach(([k,n])=>adhList(k).forEach(a=>a&&a.t&&R.push(['adh',a.t,tr(n),`data-go="adh_${k}"`,1])));
   DUAS.forEach(([sec,L])=>L.forEach(([t,x])=>R.push(['dua',tr(t)+' · '+x,tr(sec),'data-go="duas"',1])));
   (QA.qa||[]).forEach((x,i)=>{const [q,a]=qaT(i);R.push(['qa',q,'',`data-qaopen="${i}"`,1,a])});
-  (auCat||[]).forEach(g=>{const sc=g.k===AQ_K?'aqida':g.k===SIRA_K?'sira':g.k===QIY_K?'qiyama':'audio';(g.items||[]).forEach(it=>R.push(['au',it.t,g.n||'',`data-auplay="${esc(it.p)}" data-ausc="${sc}"`,1]))});
+  (auCat||[]).filter(g=>g.k!==AQ_K).forEach(g=>{const sc=g.k===SIRA_K?'sira':g.k===QIY_K?'qiyama':'audio';(g.items||[]).forEach(it=>R.push(['au',it.t,g.n||'',`data-auplay="${esc(it.p)}" data-ausc="${sc}"`,1]))});
   Object.keys(YS).forEach(k=>{const rid=ysRid(k);ysEps(rid).forEach((x,j)=>R.push(['au',x[1],Tx(YS[k].t),`data-ysgo="${YS[k].scr}" data-ysep="${j}" data-ysrid="${rid}"`,1]))});
   return R}
 const US_G=[['sec','الأقسام'],['path','مراحل الطريق'],['uy','العيوب'],['adh','الأذكار'],['dua','سنن الرسول ﷺ'],['qa','سؤال وجواب'],['au','الدروس والسلاسل']];

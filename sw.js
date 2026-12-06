@@ -1,4 +1,7 @@
-const CACHE='murshid-1796548348',LIB='murshid-lib-v1',MEDIA='murshid-media-v1',QURAN='murshid-quran-v2',IMG='murshid-img-v2',AUD='murshid-audio-v1';
+const CACHE='murshid-1796548402',LIB='murshid-lib-v1',MEDIA='murshid-media-v1',QURAN='murshid-quran-v2',IMG='murshid-img-v2',AUD='murshid-audio-v1',BOOKS='murshid-books-v1';
+/* the books of «جبل الشروط» (books/<id>.<lang>.txt): the Arabic ones are saved at install, the reader's language with the interface */
+const BOOK_IDS=['fiqh','aqida'];
+async function cacheBooks(l){try{const c=await caches.open(BOOKS);await Promise.all(BOOK_IDS.map(async id=>{const u=new URL('books/'+id+'.'+l+'.txt',self.registration.scope).href;try{const r=await fetch(u,{cache:'no-cache'});if(r.ok&&!/html/.test(r.headers.get('Content-Type')||''))await c.put(u,r)}catch(x){}}))}catch(x){}}
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon.png','maiya.jpg','maiya-wide.jpg','madina.jpg','bg-tazkiya.jpg','bg-aamal.jpg','bg-taammulat.jpg','bg-ruhi.jpg','bg-quran.jpg','bg-method.jpg','bg-about.jpg','heart.webp','rays.webp','roadmap3.webp','roadmap3-s.webp','data/tq.json','data/qa.json','data/rw/warsh.json','fonts/warsh.woff2','manifest.json','madina_fajr.webp','madina_dhuhr.webp','madina_asr.webp','madina_maghrib.webp','madina_isha.webp','munajat.jpg','muraqaba.jpg','umrah.jpg'];
 const SDK='https://www.gstatic.com/firebasejs/10.12.2/';
 const LIBS=[SDK+'firebase-app.js',SDK+'firebase-auth.js',SDK+'firebase-firestore.js',SDK+'firebase-messaging.js',
@@ -9,8 +12,8 @@ async function cacheLibs(){try{const c=await caches.open(LIB);await Promise.all(
 const CORE=n=>n<2;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{const req=SHELL.map(u=>new Request(u,{cache:'reload'}));
   await c.addAll(req.filter((_,i)=>CORE(i)));
-  await Promise.all(req.filter((_,i)=>!CORE(i)).map(r=>fetch(r).then(res=>{if(res.ok)return c.put(r,res)}).catch(()=>{})))}).then(cacheLibs).then(cacheMedia).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>![CACHE,LIB,MEDIA,QURAN,IMG,AUD].includes(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(cacheLibs))});
+  await Promise.all(req.filter((_,i)=>!CORE(i)).map(r=>fetch(r).then(res=>{if(res.ok)return c.put(r,res)}).catch(()=>{})))}).then(cacheLibs).then(cacheMedia).then(()=>cacheBooks('ar')).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>![CACHE,LIB,MEDIA,QURAN,IMG,AUD,BOOKS].includes(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(cacheLibs))});
 /* a saved sound or film answered by parts, as players ask for them */
 async function rangeOf(r,res){const range=r.headers.get('range');if(!range||res.status!==200)return res;
   const buf=await res.blob(),m=/bytes=(\d*)-(\d*)/.exec(range)||[],st=+m[1]||0,en=m[2]?Math.min(+m[2],buf.size-1):buf.size-1;
@@ -30,6 +33,10 @@ self.addEventListener('fetch',e=>{
     const fresh=fetch(r,{cache:'no-cache'}).then(async res=>{if(res.ok&&(res.headers.get('Content-Type')||'').startsWith('image/')){const c=await caches.open(IMG);await c.put(u.pathname,res.clone())}return res});
     e.waitUntil(fresh.catch(()=>{}));
     e.respondWith((async()=>{const c=await caches.open(IMG),hit=await c.match(u.pathname);return hit||fresh})());return}
+  if(u.origin===location.origin&&/\/books\/[^/]+\.txt$/.test(u.pathname)){ // books: the saved copy at once, refreshed in the background
+    const fresh=fetch(r,{cache:'no-cache'}).then(async res=>{if(res.ok&&!/html/.test(res.headers.get('Content-Type')||'')){const c=await caches.open(BOOKS);await c.put(u.href,res.clone())}return res});
+    e.waitUntil(fresh.catch(()=>{}));
+    e.respondWith((async()=>{const c=await caches.open(BOOKS),hit=await c.match(u.href);return hit||fresh})());return}
   if(u.origin===location.origin&&(u.pathname.includes('/audio/')||u.pathname.includes('/video/'))){ // long lessons: the downloaded copy if there is one, otherwise straight from the network
     e.respondWith((async()=>{const c=await caches.open(AUD),hit=await c.match(u.pathname);if(!hit)return fetch(r);return rangeOf(r,hit)})());return}
   if(u.origin===location.origin&&/\.(mp4|mp3)$/.test(u.pathname)){e.respondWith((async()=>{const c=await caches.open(MEDIA);let res=await c.match(u.href);
@@ -41,7 +48,7 @@ self.addEventListener('fetch',e=>{
 
 /* only the reader's language is kept on the phone: the page asks for it (and again when the language changes) */
 self.addEventListener('message',e=>{const d=e.data||{};if(d.t!=='lang'||!/^(en|fr|es|ru|ur)$/.test(d.l||''))return;
-  e.waitUntil(caches.open(CACHE).then(c=>Promise.all(['i18n/','ltr/','l10n/'].map(async p=>{const u=p+d.l+'.json';try{if(await c.match(u,{ignoreSearch:true}))return;const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}catch(x){}}))))});
+  e.waitUntil(caches.open(CACHE).then(c=>Promise.all(['i18n/','ltr/','l10n/'].map(async p=>{const u=p+d.l+'.json';try{if(await c.match(u,{ignoreSearch:true}))return;const r=await fetch(u,{cache:'reload'});if(r.ok)await c.put(u,r)}catch(x){}}))).then(()=>cacheBooks(d.l)))});
 self.addEventListener('push',e=>{let d={};try{d=e.data?e.data.json():{}}catch(x){}
   const n=d.notification||{},v=d.data||d,tag=v.tag||'murshid',hud=tag==='murshid-hudur';
   const title=v.title||n.title||'المرشد',base={body:v.body||n.body||'',icon:'icon-192.png',tag,lang:'ar',dir:'rtl',data:{url:v.url||(hud?'./#hudur':'./')}};

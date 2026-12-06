@@ -2,8 +2,8 @@
 function pathMan(){S.path=S.path||{};S.path.man=S.path.man||{};return S.path.man}
 const lastDays=n=>{const o=[];for(let i=0;i<n;i++)o.push(addDays(TODAY,-i));return o};
 function pathData(){const a=auSt(),v=vdSt(),man=pathMan(),M=S.marks||{};
-  const aqI=((auCat||[]).find(g=>g.k===AQ_K)||{items:[]}).items,aqN=aqI.length||32,aqD=aqI.filter(x=>a.done[x.p]).length;
-  const fqL=vdList(FQ_K),fqN=fqL.length||3,fqD=fqL.filter(p=>v.done[p]).length;
+  const aqN=BK.aqida.n,aqD=bkDone('aqida');
+  const fqN=BK.fiqh.n,fqD=bkDone('fiqh');
   const mh=(()=>{const s=new Set(Object.keys(mhState()).filter(d=>mhState()[d]&&mhState()[d].saved));Object.keys(S.qm||{}).forEach(d=>{if(mhOn(d))s.add(d)});return s.size})();
   const full5=d=>((S.log[d]||{}).prayers||[]).length>=5;
   const muj=lastDays(40).filter(full5).length;
@@ -20,8 +20,8 @@ function pathData(){const a=auSt(),v=vdSt(),man=pathMan(),M=S.marks||{};
   const E=S.endorse||{},gst=(id,t,ind,go,hint)=>{const m=!!man[id],sh=!!E[id];return{id,t,n:Math.round(ind*100),goal:100,go,hint,done:sh||(m&&ind>=.5),man:m,auto:false,ind,sh,weak:m&&!sh&&ind<.5}};
   return [
    {k:'c',t:'جبل الشروط الأربعة',sub:'الأساس الذي يقوم عليه السلوك',steps:[
-     st('aqida','العقيدة',aqD,aqN,'aqida','استمع إلى دروس العقيدة الأشعرية كلها.'),
-     st('fiqh','الفقه',fqD,fqN,'fiqh','شاهد دروس الفقه المالكي، وتعلّم ما تصح به عبادتك.'),
+     st('aqida','العقيدة',aqD,aqN,'aqida','اقرأ أبواب العقيدة كلها، واعرف ربك معرفة صحيحة.'),
+     st('fiqh','الفقه',fqD,fqN,'fiqh','اقرأ أبواب الفقه كلها، وتعلّم ما تصح به عبادتك.'),
      st('tawba','التوبة',mh,7,'tawba','حاسب نفسك قبل النوم سبع ليالٍ، وجدّد التوبة من كل زلة.'),
      st('mujahada','المجاهدة',muj,30,'mujahada','حافظ على الصلوات الخمس ثلاثين يومًا (من آخر أربعين يومًا).')]},
    {k:'b',t:'جسر التزكية',sub:'العبور من العادة إلى الحضور',steps:[
@@ -38,8 +38,8 @@ function pathPlan(P){const w=pathWhere(P),out=[],L7=lastDays(7);
   const miss5=L7.filter(d=>d!==TODAY&&((S.log[d]||{}).prayers||[]).length<5).length;
   if(miss5>=2)out.push({t:'حافظ على الصلوات الخمس كل يوم',s:`<span>فاتك تمامها في</span> ${miss5} <span>من آخر 7 أيام</span>`,go:'aamal'});
   if(w){const x=w.x;
-    if(x.id==='aqida'||x.id==='fiqh'){const items=x.id==='aqida'?(((auCat||[]).find(g=>g.k===AQ_K)||{items:[]}).items.filter(i=>!auSt().done[i.p]).slice(0,2).map(i=>i.t)):fqNextTitles(2);
-      out.push({t:x.id==='aqida'?'استمع إلى درسين من العقيدة':'اقرأ بابين من الفقه',s:items.length?'<span class="notr" dir="rtl">'+items.map(esc).join(' · ')+'</span>':'',go:x.go})}
+    if(x.id==='aqida'||x.id==='fiqh'){const items=bkNextTitles(x.id,2),blg=bkLang(x.id);
+      out.push({t:x.id==='aqida'?'اقرأ بابين من العقيدة':'اقرأ بابين من الفقه',s:items.length?'<span class="notr" lang="'+blg+'" dir="'+(BK_RTL.includes(blg)?'rtl':'ltr')+'">'+items.map(esc).join(' · ')+'</span>':'',go:x.go})}
     else if(x.id==='tawba')out.push({t:'حاسب نفسك قبل النوم أربع ليالٍ هذا الأسبوع',s:'دقيقتان مع النفس، وتوبة من كل زلة',go:'muhasaba'});
     else if(x.id==='mujahada')out.push({t:'لا تؤخّر صلاة عن وقتها',s:'وصلّ ما استطعت منها في المسجد',go:'aamal'});
     else if(x.id==='jawarih')out.push({t:'ركّز هذا الأسبوع على جارحة واحدة',s:'ابدأ تطهيرها أو أكمله في «التزكية»',go:'tazkiya'});
