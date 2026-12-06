@@ -50,3 +50,10 @@ html[data-theme=light] .qs-six>b{color:#9a6f10}
 .mrq-dots{display:flex;gap:8px}.mrq-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2)}.mrq-dots i.on{background:#e8b931}
 .mrq-p{width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#f5f1e8;font-size:18px}
 @media (prefers-reduced-motion:reduce){.mrq-glow,.mrq-tap{animation:none}}
+/* the pictures of the story */
+.qs-img{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:rgba(255,255,255,.05);box-shadow:0 6px 22px rgba(0,0,0,.28)}
+.qs-img img{display:block;width:100%;height:100%;object-fit:cover}
+.qs-b>.qs-img:first-child{margin:-4px -4px 2px}
+.qs-hero .qs-img{margin:0 0 8px}
+.qs-end .qs-img{margin:-4px -4px 4px}
+.qs-life .qs-img{margin:6px 0 10px}
