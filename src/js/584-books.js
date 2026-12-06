@@ -3,7 +3,7 @@
    books/<id>.<lang>.txt, fetched when first opened and kept for offline reading by the service worker.
    Every language of a book has the same chapters and sections in the same order, so the «قرأته» marks are shared. ---------- */
 const BK={
-  fiqh:{st:'fq',L:'f',langs:['ar','en','fr','es'],n:124,mz:'على المذهب الحنفي',ph:'ابحث في المسائل الفقهية…',
+  fiqh:{st:'fq',L:'f',langs:['ar','en','fr','es','ru','ur'],n:124,mz:'على المذهب الحنفي',ph:'ابحث في المسائل الفقهية…',
     ic:['book','drop','drop','drop','heart','hand','rug','mosque','fast','hand','hand','walk']},
   aqida:{st:'aq',L:'a',langs:['ar','en','fr','es','ru','ur'],n:76,mz:'على عقيدة أهل السنة والجماعة',ph:'ابحث في مسائل العقيدة…',
     ic:['book','star','sun','book','walk','heart','moon','drop','mosque','check','beads','hand']}};
