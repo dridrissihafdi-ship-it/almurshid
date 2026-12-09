@@ -1,16 +1,49 @@
-            # a safe path only: inside the app, never the whole site (".", "/", "..", "*")
-            if grep -nEv '^[A-Za-z0-9_][A-Za-z0-9_./-]*$' /tmp/deleted.txt | grep -q . || grep -nE '(^|/)\.\.(/|$)|^\.(/|$)|//' /tmp/deleted.txt | grephttps://github.com/dridrissihafdi-ship-it/almurshid/edit/main/.github/workflows/deploy.yml -q .; then
-              echo "::error::_delete.txt has an unsafe line (only paths inside the app, like src/js/old.js):"; grep -nEv '^[A-Za-z0-9_][A-Za-z0-9_./-]*$' /tmp/deleted.txt; grep -nE '(^|/)\.\.(/|$)|^\.(/|$)|//' /tmp/deleted.txt; exit 1
-            fi
-            for keep in index.html sw.js .github scripts src; do if grep -qx "$keep/\?" /tmp/deleted.txt; then echo "::error::_delete.txt may not remove $keep"; exit 1; fi; done
-            rm /tmp/u/_delete.txt
-            echo "removing:"; cat /tmp/deleted.txt
-            while IFS= read -r f; do git rm -r -q --ignore-unmatch -- "$f"; rm -rf -- "$f"; done < /tmp/deleted.txt
-          fi
-          cp -a /tmp/u/. ./
-          git rm -q --cached --ignore-unmatch update.zip; rm -f update.zip
-          echo "applied:"; (cd /tmp/u && find . -type f | sed 's#^\./##' | sort)
+# Builds the app and copies it to the hosting over SFTP after every upload to GitHub.
+# Needs repository secrets: SFTP_HOST, SFTP_USER, SFTP_PASS, SFTP_DIR (and optionally SFTP_PORT).
+#
+# How an update arrives: upload ONE file, update.zip, to the top of the repository.
+#  1. its files are copied into the repository (src/…, data/…, privacy.html …);
+#     the paths listed in its _delete.txt are removed, from the repository and from the hosting;
+#  2. the app is built from src/ (scripts/build.mjs checks the code first: a syntax error stops everything
+#     and names the file and line, and the site keeps the previous version);
+#  3. the result is committed (index.html, sw.js, i18n.json stay in the repository, in step with the site);
+#  4. the site is updated; index.html and sw.js are swapped in last, so no one ever loads a half-uploaded page.
+name: deploy-sftp
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: deploy-sftp
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HOST: ${{ secrets.SFTP_HOST }}
+      USER: ${{ secrets.SFTP_USER }}
+      LFTP_PASSWORD: ${{ secrets.SFTP_PASS }}
+      DIR:  ${{ secrets.SFTP_DIR }}
+      PORT: ${{ secrets.SFTP_PORT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # the latest state, which may include a commit made by an earlier run
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-      - name: Build
+      - name: Apply update.zip
         run: |
-                                       51,50         41
+          : > /tmp/deleted.txt
+          if [ ! -f update.zip ]; then echo "no update.zip"; exit 0; fi
+          rm -rf /tmp/u && mkdir /tmp/u
+          unzip -q -o update.zip -d /tmp/u
+          if find /tmp/u -path '*/.github*' | grep -q .; then
+            echo "::error::update.zip may not contain .github files: upload workflow files by hand"; exit 1
+          fi
+          if [ -f /tmp/u/_delete.txt ]; then
+            tr -d '\r' < /tmp/u/_delete.txt | sed '/^[[:space:]]*$/d' > /tmp/deleted.txt
+            # a safe path only: inside the app, never the whole site (".", "/", "..", "*")
+            if grep -nEv '^[A-Za-z0-9_][A-Za-z0-9_./-]*$' /tmp/deleted.txt | grep -q . || grep -nE '(^|/)\.\.(/|$)|^\.(/|$)|//' /tmp/deleted.txt | grep -q .; then
+              echo "::error::_delete.txt has an unsafe line (only paths inside the app, like src/js/old.js):"
