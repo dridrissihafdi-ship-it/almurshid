@@ -46,4 +46,77 @@ jobs:
             tr -d '\r' < /tmp/u/_delete.txt | sed '/^[[:space:]]*$/d' > /tmp/deleted.txt
             # a safe path only: inside the app, never the whole site (".", "/", "..", "*")
             if grep -nEv '^[A-Za-z0-9_][A-Za-z0-9_./-]*$' /tmp/deleted.txt | grep -q . || grep -nE '(^|/)\.\.(/|$)|^\.(/|$)|//' /tmp/deleted.txt | grep -q .; then
-              echo "::error::_delete.txt has an unsafe line (only paths inside the app, like src/js/old.js):"
+              echo "::error::_delete.txt has an unsafe line (only paths inside the app, like src/js/old.js):"; grep -nEv '^[A-Za-z0-9_][A-Za-z0-9_./-]*$' /tmp/deleted.txt; grep -nE '(^|/)\.\.(/|$)|^\.(/|$)|//' /tmp/deleted.txt; exit 1
+            fi
+            for keep in index.html sw.js .github scripts src; do if grep -qx "$keep/\?" /tmp/deleted.txt; then echo "::error::_delete.txt may not remove $keep"; exit 1; fi; done
+            rm /tmp/u/_delete.txt
+            echo "removing:"; cat /tmp/deleted.txt
+            while IFS= read -r f; do git rm -r -q --ignore-unmatch -- "$f"; rm -rf -- "$f"; done < /tmp/deleted.txt
+          fi
+          cp -a /tmp/u/. ./
+          git rm -q --cached --ignore-unmatch update.zip; rm -f update.zip
+          echo "applied:"; (cd /tmp/u && find . -type f | sed 's#^\./##' | sort)
+
+      - name: Build
+        run: |
+          if [ -d src ]; then
+            node scripts/build.mjs
+            cp dist/index.html dist/sw.js dist/i18n.json ./
+          else
+            echo "no src/ folder: the committed index.html is uploaded as it is"
+          fi
+
+      - name: Save to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A .   # dist/ and node_modules/ are left out by .gitignore
+          if git diff --cached --quiet; then echo "nothing to save"; else git commit -q -m "تحديث المرشد $(date -u +%Y-%m-%d\ %H:%M)" && git push; fi
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Check secrets
+        run: |
+          # tidy values pasted with spaces or line breaks
+          trim(){ printf '%s' "$1" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
+          HOST=$(trim "$HOST"); USER=$(trim "$USER"); DIR=$(trim "$DIR")
+          PORT=$(printf '%s' "$PORT" | sed 'y/٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹/01234567890123456789/' | tr -cd '0-9'); [ -n "$PORT" ] || PORT=22
+          PW=$(printf '%s' "$LFTP_PASSWORD" | tr -d '\r\n'); echo "::add-mask::$PW"
+          { echo "HOST=$HOST"; echo "USER=$USER"; echo "DIR=$DIR"; echo "PORT=$PORT"; echo "LFTP_PASSWORD=$PW"; } >> "$GITHUB_ENV"
+          for v in HOST USER LFTP_PASSWORD DIR; do
+            if [ -z "${!v}" ]; then echo "::error::Missing secret for $v"; exit 1; fi
+          done
+
+      - name: Upload over SFTP
+        run: |
+          {
+            echo 'set sftp:auto-confirm yes'
+            echo "open --env-password -u \"$USER\" -p \"${PORT:-22}\" \"sftp://$HOST\""
+            echo 'set cmd:fail-exit yes'
+            echo 'set net:max-retries 4'
+            echo 'set net:timeout 60'
+            echo 'set net:reconnect-interval-base 5'
+            echo "cd \"$DIR\""
+            # files removed by _delete.txt leave the hosting too
+            if [ -s /tmp/deleted.txt ]; then
+              echo 'set cmd:fail-exit no'
+              while IFS= read -r f; do printf 'rm -rf "%s"\n' "$f"; done < /tmp/deleted.txt
+              echo 'set cmd:fail-exit yes'
+            fi
+            echo 'mirror -R --ignore-time --parallel=3 --verbose=1 --exclude-glob .git/ --exclude-glob .github/ --exclude-glob src/ --exclude-glob dist/ --exclude-glob scripts/ --exclude-glob node_modules/ --exclude-glob *.md --exclude-glob *.zip --exclude-glob .gitignore --exclude-glob *.rules --exclude "^index\.html$" --exclude "^sw\.js$" ./ ./'
+            # index.html and sw.js last, under a temporary name, then renamed
+            echo 'put index.html -o index.html.new'
+            echo 'put sw.js -o sw.js.new'
+            echo 'set cmd:fail-exit no'
+            echo 'rm -f index.html.old sw.js.old'
+            echo 'mv index.html index.html.old'
+            echo 'mv index.html.new index.html'
+            echo 'mv sw.js sw.js.old'
+            echo 'mv sw.js.new sw.js'
+            echo 'rm -f index.html.old sw.js.old'
+            echo 'set cmd:fail-exit yes'
+            echo 'cls -l index.html sw.js'
+            echo 'bye'
+          } > /tmp/up.lftp
+          lftp -f /tmp/up.lftp
