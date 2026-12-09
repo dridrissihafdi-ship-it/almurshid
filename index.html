@@ -3216,7 +3216,9 @@ let navT=null;document.addEventListener('scroll',()=>{clearTimeout(navT);navT=se
 ['resize','orientationchange','pageshow','focus'].forEach(ev=>addEventListener(ev,()=>setTimeout(navFix,120)));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(navFix,150)});
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(navFix,120));
-const save=()=>{S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};cloudSave()};
+/* a full phone memory must not lose the seeker's progress in silence: he is told once, and the account copy still saves it */
+let saveWarned=false;
+const save=()=>{S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!saveWarned){saveWarned=true;try{miniToast(Tx('تعذّر حفظ تقدّمك على هذا الهاتف لأن ذاكرته ممتلئة. أفرغ بعض المساحة، أو احفظ نسخة احتياطية من الإعدادات.'))}catch(x){}}};cloudSave()};
 const YDAY=addDays(TODAY,-1);
 function normOrgans(){let ch=false;ORGANS.forEach(g=>{
   if(!S.organs[g.id])S.organs[g.id]=blankOrgan();
@@ -3895,7 +3897,7 @@ function khForm(){const R=khEdit,nd=Math.max(1,Math.ceil((khMs(R.e)-new Date(R.s
    <label class="muted" for="khType">النوع</label><select id="khType"><option value="khalwa"${R.type==='khalwa'?' selected':''}>خلوة</option><option value="itikaf"${R.type==='itikaf'?' selected':''}>اعتكاف</option></select>
    <div class="kh-dates"><label><span class="muted">البداية</span><input type="datetime-local" id="khS" value="${R.s}"></label><label><span class="muted">النهاية</span><input type="datetime-local" id="khE" value="${R.e}"></label></div>
    <div class="kh-ph"><b>البرنامج</b><button class="btn small" data-khtpl="1">برنامج مقترح</button></div>
-   <div class="kh-prog">${(R.p||[]).map((p,i)=>`<div class="kh-prow"><select aria-label="اليوم">${dayOpts(p.d)}</select><input type="time" value="${p.t}" aria-label="الساعة"><input type="text" value="${esc(p.x||'')}" placeholder="العمل، مثل: تلاوة القرآن" dir="auto"><button class="btn small dl-del" data-khpdel="${i}" aria-label="حذف">✕</button></div>`).join('')||'<p class="meta">لا يوجد عمل بعد. أضف أعمالك أو اختر «برنامج مقترح».</p>'}</div>
+   <div class="kh-prog">${(R.p||[]).map((p,i)=>`<div class="kh-prow"><select aria-label="اليوم">${dayOpts(p.d)}</select><input type="time" value="${esc(p.t||"")}" aria-label="الساعة"><input type="text" value="${esc(p.x||'')}" placeholder="العمل، مثل: تلاوة القرآن" dir="auto"><button class="btn small dl-del" data-khpdel="${i}" aria-label="حذف">✕</button></div>`).join('')||'<p class="meta">لا يوجد عمل بعد. أضف أعمالك أو اختر «برنامج مقترح».</p>'}</div>
    <button class="btn small" data-khpadd="1">+ أضف عملًا</button>
    ${khMsg?`<p class="logged bad">${esc(khMsg)}</p>`:''}
    <div class="btns" style="margin-top:12px"><button class="btn ok" data-khsave="1">حفظ</button><button class="btn" data-khcancel="1">تراجع</button></div>
@@ -4938,7 +4940,7 @@ async function adQLoad(){try{adQ=await adminTry(()=>FB.allQs())}catch(e){adQ=[];
 function adQBlock(){if(adQ===null){adQ=undefined;setTimeout(adQLoad,0)}const L=adQ||[],open=L.filter(q=>!q.answer);
   if(adQ===undefined)return '<p class="muted" style="margin:0">جارٍ التحميل…</p>';
   return `<p class="muted" style="margin:0 0 8px">${open.length} <span>سؤال ينتظر الجواب</span></p>${L.length?`<div class="ad-list">${L.map(q=>`<div class="ad-row ad-msg"><div class="ad-mh"><b class="notr" dir="auto">${esc(q.name||'—')}</b><small>${q.answer?'✓ مُجاب':'جديد'}</small></div><p class="notr" dir="auto">${esc(q.text)}</p>
-    <textarea id="adq-${q.id}" dir="auto" rows="3" placeholder="اكتب الجواب…">${esc(q.answer||'')}</textarea><div class="btns"><button class="btn ok small" data-adqans="${q.id}">${q.answer?'تحديث الجواب':'أرسل الجواب'}</button><button class="btn small dl-del" data-adqdel="${q.id}">حذف</button></div></div>`).join('')}</div>`:'<p class="muted">لا توجد أسئلة.</p>'}
+    <textarea id="adq-${esc(q.id)}" dir="auto" rows="3" placeholder="اكتب الجواب…">${esc(q.answer||'')}</textarea><div class="btns"><button class="btn ok small" data-adqans="${esc(q.id)}">${q.answer?'تحديث الجواب':'أرسل الجواب'}</button><button class="btn small dl-del" data-adqdel="${esc(q.id)}">حذف</button></div></div>`).join('')}</div>`:'<p class="muted">لا توجد أسئلة.</p>'}
    <div class="btns"><button class="btn small" data-adqreload="1">تحديث</button></div>`}
 /* ---------- majalis: gatherings and lessons, managed by the admin (content/main → majalis) ---------- */
 function majNext(m){let t=new Date(m.when).getTime();if(!isFinite(t))return null;if(m.weekly){const now=Date.now()-2*3600e3;while(t<now)t+=7*86400e3}return t}
@@ -6096,7 +6098,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-06 23:28';
+const APP_VER='2026-12-09 22:17';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -6741,7 +6743,7 @@ function ashFly(el,c){const st=document.getElementById('ashStage'),up=document.g
   const t=document.createElement('i');t.className='ash-trail';const L=Math.hypot(dx,dy),an=Math.atan2(dy,dx)*180/Math.PI;
   Object.assign(t.style,{left:c.x+'%',top:(c.y/1.5)+'%',width:L+'px',rotate:an+'deg'});document.getElementById('ashFx').appendChild(t);setTimeout(()=>t.remove(),1000)}
 /* ---------- personal dhikr: list + timed session ---------- */
-function dlList(){const M=S.marks;if(!M.dhikrList){M.dhikrList=M.dhikrText?[{text:M.dhikrText,min:10}]:[]}return M.dhikrList}
+function dlList(){const M=S.marks||(S.marks={});if(!M.dhikrList){M.dhikrList=M.dhikrText?[{text:M.dhikrText,min:10}]:[]}return M.dhikrList}
 const dlTotal=()=>dlList().reduce((a,d)=>a+(+d.min||0),0);
 function dhikrEditor(){
   const dl=dlList();

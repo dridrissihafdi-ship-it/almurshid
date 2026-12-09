@@ -155,7 +155,9 @@ let navT=null;document.addEventListener('scroll',()=>{clearTimeout(navT);navT=se
 ['resize','orientationchange','pageshow','focus'].forEach(ev=>addEventListener(ev,()=>setTimeout(navFix,120)));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(navFix,150)});
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(navFix,120));
-const save=()=>{S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};cloudSave()};
+/* a full phone memory must not lose the seeker's progress in silence: he is told once, and the account copy still saves it */
+let saveWarned=false;
+const save=()=>{S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!saveWarned){saveWarned=true;try{miniToast(Tx('تعذّر حفظ تقدّمك على هذا الهاتف لأن ذاكرته ممتلئة. أفرغ بعض المساحة، أو احفظ نسخة احتياطية من الإعدادات.'))}catch(x){}}};cloudSave()};
 const YDAY=addDays(TODAY,-1);
 function normOrgans(){let ch=false;ORGANS.forEach(g=>{
   if(!S.organs[g.id])S.organs[g.id]=blankOrgan();

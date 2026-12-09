@@ -1,5 +1,5 @@
 /* ---------- personal dhikr: list + timed session ---------- */
-function dlList(){const M=S.marks;if(!M.dhikrList){M.dhikrList=M.dhikrText?[{text:M.dhikrText,min:10}]:[]}return M.dhikrList}
+function dlList(){const M=S.marks||(S.marks={});if(!M.dhikrList){M.dhikrList=M.dhikrText?[{text:M.dhikrText,min:10}]:[]}return M.dhikrList}
 const dlTotal=()=>dlList().reduce((a,d)=>a+(+d.min||0),0);
 function dhikrEditor(){
   const dl=dlList();
