@@ -951,3 +951,13 @@ html[data-scr=subhat] nav.tabs{display:none}
 .am-mnote{margin:-6px 0 12px;text-align:center;font-size:12px;color:var(--muted)}
 .am-ask2{display:grid;gap:8px;padding:6px 2px 4px;text-align:center}.am-ask2 h2{margin:4px 0;font-size:19px;line-height:1.5}.am-ask2 p{margin:0}.am-ask2 .btns{justify-content:center;margin-top:8px}
 .am-ask2.m-ram h2{color:#b8901d}.am-ask2.m-khl h2{color:#7b6be0}
+/* the tazkiya level: two counters, and for each limb its purification and illumination */
+.tq-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.tq-sum>div{background:var(--card);border:1px solid var(--card-line);border-radius:16px;padding:12px;text-align:center;display:grid;gap:2px}.tq-sum b{font-size:24px;color:var(--gold)}.tq-sum span{font-size:13px;color:var(--muted)}
+.tq-b{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:8px}.tq-b small{font-size:12px;color:var(--muted)}
+.tq-g .tq-r+.tq-r{margin-top:12px}
+.tq-qk{margin:0 0 4px;font-size:14px;color:var(--muted)}
+/* the tazkiya level: what tazkiya is, and the seven limbs to tick */
+.tq-stg{border-inline-start:3px solid var(--gold);padding:2px 12px;margin:12px 0}.tq-stg b{display:block;margin-bottom:4px}.tq-stg p{margin:0;font-size:14.5px;line-height:1.8}
+.tq-ol{display:grid;gap:4px}.tq-or{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}.tq-or+.tq-or{border-top:1px solid var(--card-line)}
+.tq-cks{display:flex;gap:8px}.tq-ck{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--card-line);cursor:pointer;font-size:14px;user-select:none}
+.tq-ck input{width:18px;height:18px;margin:0;accent-color:var(--gold)}.tq-ck.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
