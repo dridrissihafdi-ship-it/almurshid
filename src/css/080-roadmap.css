@@ -45,3 +45,5 @@ html[data-scr=aqida] .hero h1{text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .rm-rh i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#F6DFA0;color:#1a140f;animation:rmRhP 2.4s ease-in-out infinite}.rm-rh svg{width:14px;height:14px;margin-inline-start:2px}
 @keyframes rmRhP{0%,100%{box-shadow:0 0 0 0 rgba(246,223,160,.55)}50%{box-shadow:0 0 0 7px rgba(246,223,160,0)}}
 .rm-img .rm-zm{top:8px;bottom:auto;left:8px;transform:none;padding:6px}.rm-img .rm-zm span{display:none}
+/* the small map labels: a wider invisible area for the finger (the zoomed map is the full-size equivalent) */
+.rm-lb::after{content:"";position:absolute;inset:-7px -3px}

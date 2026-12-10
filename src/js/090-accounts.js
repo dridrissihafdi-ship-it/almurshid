@@ -1,6 +1,8 @@
 /* ---------- accounts (Firebase) : classic side ---------- */
 const ADMIN_EMAIL='dr.idrissi.hafdi@gmail.com';
-let AUTH={state:'loading',user:null,mode:'in',err:'',info:'',busy:false};
+/* a seeker this phone already knows (a guest, or signed in here before) opens straight into the app:
+   the account service finishes in the background instead of holding everything on «جارٍ التحميل…» */
+let AUTH={state:(()=>{try{return localStorage.getItem('murshid-guest')||localStorage.getItem('murshid-owner')?'local':'loading'}catch(e){return 'loading'}})(),user:null,mode:'in',err:'',info:'',busy:false};
 let CONTENT={announcement:null,extra:[]};try{const c=JSON.parse(localStorage.getItem('murshid-content')||'null');if(c)CONTENT=Object.assign(CONTENT,c)}catch(e){}
 let adminData={users:null,loading:false,msg:''};
 const isAdmin=()=>!!(AUTH.user&&AUTH.user.email&&AUTH.user.email.toLowerCase()===ADMIN_EMAIL&&AUTH.user.emailVerified);

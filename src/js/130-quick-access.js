@@ -19,8 +19,17 @@ function homeProg(){if(S.ikMode){const L=dayLog(),left=[];const P=amPick(L);if((
 /* bottom sheets */
 function sheetOpen(html,cls){let o=document.getElementById('bsheet');if(!o){o=document.createElement('div');o.id='bsheet';document.body.appendChild(o);
     o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-bsx]')){sheetClose();return}const q=e.target.closest('[data-qat]');if(q){e.stopPropagation();qaToggle(q.dataset.qat);return}if(e.target.closest('[data-qareset]')){e.stopPropagation();S.quick=QA_DEF.slice();save();qaEditOpen(true);if(screen==='home')render()}})}
-  o.className=cls||'';o.dir=RTL()?'rtl':'ltr';o.innerHTML=`<div class="bs"><i class="bs-grab" data-bsx="1"></i>${html}</div>`;i18nApply(o);o.hidden=false;requestAnimationFrame(()=>o.classList.add('on'))}
-function sheetClose(){const o=document.getElementById('bsheet');if(!o||o.hidden)return;o.classList.remove('on');setTimeout(()=>{o.hidden=true},220)}
+  if(o.hidden||!o.classList.contains('on'))sheetBack=document.activeElement;
+  o.className=cls||'';o.dir=RTL()?'rtl':'ltr';o.innerHTML=`<div class="bs" role="dialog" aria-modal="true" tabindex="-1"><i class="bs-grab" data-bsx="1" aria-hidden="true"></i>${html}</div>`;i18nApply(o);o.hidden=false;
+  const bs=o.querySelector('.bs'),h=bs.querySelector('h2,h3');if(h){h.id=h.id||'bs-t';bs.setAttribute('aria-labelledby',h.id)}
+  requestAnimationFrame(()=>{o.classList.add('on');try{bs.focus({preventScroll:true})}catch(e){}})}
+/* the sheet as a dialog: Escape closes it, Tab stays inside it, and focus returns to the button that opened it */
+let sheetBack=null;
+document.addEventListener('keydown',e=>{const o=document.getElementById('bsheet');if(!o||o.hidden||!o.classList.contains('on'))return;
+  if(e.key==='Escape'){e.preventDefault();sheetClose();return}
+  if(e.key==='Tab'){const f=[...o.querySelectorAll('button,a[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;
+    const a=f[0],z=f[f.length-1];if(e.shiftKey&&(document.activeElement===a||document.activeElement===o.querySelector('.bs'))){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+function sheetClose(){const o=document.getElementById('bsheet');if(!o||o.hidden)return;o.classList.remove('on');setTimeout(()=>{o.hidden=true},220);const b=sheetBack;sheetBack=null;if(b&&b.isConnected&&b.focus)try{b.focus({preventScroll:true})}catch(e){}}
 function moreOpen(){const sec=(t,ids)=>`<h3 class="bs-h">${t}</h3><div class="qa-grid">${ids.map(id=>QA_ALL.find(x=>x.id===id)).filter(x=>x&&(!x.adm||isAdmin())).map(qaBtn).join('')}</div>`;
   sheetOpen(`<div class="bs-top"><h2>المزيد</h2><button class="qa-ed" data-qaedit="1">تعديل الرئيسية</button></div>${sec('الأدوات',['tools','qibla','duas','hifz','fatur'])}${sec('الطريق',['roadmap','tazkiya','method'])}${sec('العبادة',['aamal','khushu','quran','khalwa','muhasaba'])}${sec('المجالس والتأمّل',['majalis','salat','h_ruh','ruhi'])}${sec('الحساب',['profile','about','admin'])}`)}
 function qaEditOpen(keep){const sel=qaSel();sheetOpen(`<div class="bs-top"><h2>الوصول السريع</h2><button class="qa-ed" data-bsx="1">تمّ</button></div><p class="meta">اضغط على أيقونة لإضافتها إلى الصفحة الرئيسية أو إزالتها. تظهر بالترتيب الذي تختاره، حتى 12 أيقونة.</p>

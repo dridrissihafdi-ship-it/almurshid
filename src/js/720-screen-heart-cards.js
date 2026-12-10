@@ -6,7 +6,7 @@ function viewAmrad(){const A=AMRAD[LANG]||AMRAD.ar,ids=Object.keys(AMRAD.ar),dir
      <dl><dt>مَا هُوَ؟</dt><dd class="notr" dir="${dir}">${x[1]}</dd><dt>عَلَامَتُهُ</dt><dd class="notr" dir="${dir}">${x[2]}</dd><dt>عِلَاجُهُ</dt><dd class="notr" dir="${dir}">${x[3]}</dd></dl>
      <dl class="am-ex"><dt>تَمْرِينُ الْأُسْبُوعِ</dt><dd class="notr" dir="${dir}">${x[4]}</dd></dl></div>
      <div class="am-btns">${S.amEx&&S.amEx.id===id?'<span class="logged">اخترته لأسبوعك ✓</span>':`<button class="btn ok small" data-amsel="${id}">اختر هذا التمرين لأسبوعك</button>`}<button class="btn small" data-go="qalb">برنامج العلاج: أربعون يومًا</button></div></article>`}).join('')}</div>
-   <div class="am-dots">${ids.map((id,i)=>`<button data-amgo="${i}" aria-label="${i+1}"${i===amI?' class="on"':''}></button>`).join('')}</div>
+   <div class="am-dots">${ids.map((id,i)=>`<button data-amgo="${i}" aria-label="${i+1} / ${ids.length}"${i===amI?' class="on" aria-current="true"':''}></button>`).join('')}</div>
    ${ttsBtn('استمع')}</section>`}
 function amBind(){const r=document.getElementById('amRow');if(!r)return;const cards=[...r.children];
   if(amI)requestAnimationFrame(()=>cards[amI]&&cards[amI].scrollIntoView({inline:'center',block:'nearest'}));

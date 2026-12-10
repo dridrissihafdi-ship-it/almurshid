@@ -40,7 +40,7 @@ html:not([data-theme=light]) nav.tabs{background:rgba(40,32,22,.6)!important;-we
 nav.tabs .in{max-width:none!important;padding:8px 14px 6px;gap:8px}
 nav.tabs button{border-radius:16px;padding-block:8px!important}
 nav.tabs button[aria-current="page"]{color:#f0c64a!important;background:rgba(255,255,255,.14)}
-html[data-theme=light] nav.tabs button[aria-current="page"]{color:#9a6f10!important;background:rgba(0,0,0,.06)}
+html[data-theme=light] nav.tabs button[aria-current="page"]{color:#7a5608!important;background:rgba(0,0,0,.06)}
 /* sheets */
 html:not([data-theme=light]) #bsheet .bs{background:rgba(36,27,19,.86)!important;-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);box-shadow:inset 0 .5px 0 rgba(255,255,255,.2)}
 html:not([data-theme=light]) .bs-grab{background:rgba(255,255,255,.3)}

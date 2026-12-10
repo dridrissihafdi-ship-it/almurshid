@@ -1053,6 +1053,8 @@ html[data-scr=aqida] .hero h1{text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .rm-rh i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#F6DFA0;color:#1a140f;animation:rmRhP 2.4s ease-in-out infinite}.rm-rh svg{width:14px;height:14px;margin-inline-start:2px}
 @keyframes rmRhP{0%,100%{box-shadow:0 0 0 0 rgba(246,223,160,.55)}50%{box-shadow:0 0 0 7px rgba(246,223,160,0)}}
 .rm-img .rm-zm{top:8px;bottom:auto;left:8px;transform:none;padding:6px}.rm-img .rm-zm span{display:none}
+/* the small map labels: a wider invisible area for the finger (the zoomed map is the full-size equivalent) */
+.rm-lb::after{content:"";position:absolute;inset:-7px -3px}
 /* video lessons */
 .vd-now{padding:0;overflow:hidden}.vd-now video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 .vd-nt{padding:12px 16px 14px}.vd-nt small{font-size:12px;color:var(--gold)}.vd-nt h2{margin:2px 0 2px;font-size:17px;line-height:1.5}.vd-nt .meta{margin:0}
@@ -1327,7 +1329,7 @@ nav.tabs .in[data-mode="s"]{grid-template-columns:repeat(3,1fr);max-width:420px}
 .am-b dl{margin:0}.am-b dt{font-size:12.5px;color:var(--muted);margin-top:8px}.am-b dd{margin:2px 0 0;font-size:15.5px;line-height:1.6}
 .am-ex{margin:12px 0 0;padding:10px 12px;border-radius:14px;background:var(--green-soft)}.am-b .am-ex dt{display:block;color:var(--green);font-size:12.5px;margin:0}.am-b .am-ex dd{margin:2px 0 0;font-weight:600;line-height:1.6}
 .am-btns{display:flex;flex-direction:column;gap:8px;padding:12px 16px 16px;margin-top:auto}.am-btns .btn{width:100%}
-.am-dots{display:flex;justify-content:center;gap:7px;margin:6px 0 12px}.am-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--chip);cursor:pointer}.am-dots button.on{background:var(--gold);width:22px;border-radius:6px}
+.am-dots{display:flex;justify-content:center;gap:0;margin:2px 0 8px}.am-dots button{min-width:24px;height:24px;border:0;padding:0 7px;background:none;cursor:pointer;display:grid;place-items:center}.am-dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--chip)}.am-dots button.on::before{background:var(--gold);width:22px;border-radius:6px}
 .am-my{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;padding:10px;margin-top:14px}.am-my .il{border-radius:12px}.am-my small{display:block;color:var(--muted);font-size:12.5px}.am-my b{display:block;margin:2px 0 8px;line-height:1.5}
 .st-btn{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:8px;margin-bottom:12px;border-radius:16px;border:1px solid var(--card-line);background:var(--card);color:var(--ink);font-family:var(--f);text-align:start;cursor:pointer}
 .st-btn .il{border-radius:10px}.st-btn b{display:block;font-size:15.5px}.st-btn small{color:var(--muted)}
@@ -2401,7 +2403,7 @@ html:not([data-theme=light]) nav.tabs{background:rgba(40,32,22,.6)!important;-we
 nav.tabs .in{max-width:none!important;padding:8px 14px 6px;gap:8px}
 nav.tabs button{border-radius:16px;padding-block:8px!important}
 nav.tabs button[aria-current="page"]{color:#f0c64a!important;background:rgba(255,255,255,.14)}
-html[data-theme=light] nav.tabs button[aria-current="page"]{color:#9a6f10!important;background:rgba(0,0,0,.06)}
+html[data-theme=light] nav.tabs button[aria-current="page"]{color:#7a5608!important;background:rgba(0,0,0,.06)}
 /* sheets */
 html:not([data-theme=light]) #bsheet .bs{background:rgba(36,27,19,.86)!important;-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);box-shadow:inset 0 .5px 0 rgba(255,255,255,.2)}
 html:not([data-theme=light]) .bs-grab{background:rgba(255,255,255,.3)}
@@ -2432,9 +2434,9 @@ html[data-theme=light] .qs-map{background:rgba(255,252,245,.85)}
 .qs-bar{display:flex;height:22px;border-radius:11px;overflow:hidden;gap:2px}.qs-bar i.gold{box-shadow:0 0 12px #e8b931}
 .qs-lg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:13px}
 .qs-lg li{display:flex;align-items:center;gap:6px}.qs-lg li i{width:10px;height:10px;border-radius:3px;flex:none}.qs-lg li span{flex:1}.qs-lg li.gold{font-weight:700;color:#f0c64a;grid-column:1/-1}
-html[data-theme=light] .qs-lg li.gold{color:#9a6f10}
+html[data-theme=light] .qs-lg li.gold{color:#7a5608}
 .qs-six{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:rgba(232,185,49,.14)}.qs-six>b{font-size:44px;line-height:1;color:#f0c64a}.qs-six p{margin:0;line-height:1.8}
-html[data-theme=light] .qs-six>b{color:#9a6f10}
+html[data-theme=light] .qs-six>b{color:#7a5608}
 .qs-age{display:grid;gap:8px;padding:12px;border-radius:14px;background:rgba(255,255,255,.05)}.qs-age p{margin:0;line-height:1.9}
 .qs-ag{display:flex;align-items:center;justify-content:center;gap:14px}.qs-ag b{font-size:22px}.qs-ag .btn{min-width:44px;min-height:40px;font-size:18px}
 .qs-lesson{display:grid;gap:8px}.qs-lesson p{margin:0;line-height:1.9}
@@ -2486,11 +2488,11 @@ html[data-theme=light] .fq-sec{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.
 .fq-sec>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;font-size:16px}.fq-sec>summary::-webkit-details-marker{display:none}
 .fq-sec>summary b{flex:1;font-weight:600;line-height:1.5}
 .fq-n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:rgba(232,185,49,.16);color:#f0c64a}
-html[data-theme=light] .fq-n{color:#9a6f10}
+html[data-theme=light] .fq-n{color:#7a5608}
 .fq-ok{font-style:normal;color:#34c759;font-weight:700}
 .fq-sec.rd>summary b{opacity:.8}
 .fq-body{padding:2px 16px 16px;font-size:16px;line-height:2;display:grid;gap:6px}
-.fq-body p{margin:0}.fq-body h4{margin:10px 0 0;font-size:16px;color:#f0c64a}html[data-theme=light] .fq-body h4{color:#9a6f10}
+.fq-body p{margin:0}.fq-body h4{margin:10px 0 0;font-size:16px;color:#f0c64a}html[data-theme=light] .fq-body h4{color:#7a5608}
 .fq-ol,.fq-ul{margin:0;padding-inline-start:24px;display:grid;gap:6px}.fq-ol>li::marker{color:#e8b931;font-weight:700}
 .fq-ol li>p{margin:0}.fq-a{margin-top:4px}
 .fq-q{font-family:'Amiri','Noto Naskh Arabic',serif;font-size:19px;line-height:2.1;padding:10px 14px;border-radius:12px;background:rgba(232,185,49,.09);border-inline-start:3px solid #e8b931;margin:4px 0!important}
@@ -2547,6 +2549,9 @@ html[data-theme=light] .pm-all{border-color:rgba(0,0,0,.12);background:rgba(0,0,
 .pm-box .msh-jump{margin-top:6px}
 .pm-tts{margin-top:0}
 .pm-tts svg{transform:none!important}
+/* keyboard users always see where they are (a light rule: any element with its own focus style keeps it) */
+:where(button,a,summary,[tabindex],[role=button]):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#bsheet .bs:focus{outline:none}
 </style>
 
 </head>
@@ -2818,7 +2823,9 @@ if(S.onboarded===undefined&&(Object.values(S.organs).some(o=>o.phase!=='idle')||
 LANG=S.lang&&LIDX[S.lang]!==undefined?S.lang:'ar';computeHijri();applyLoc();
 /* ---------- accounts (Firebase) : classic side ---------- */
 const ADMIN_EMAIL='dr.idrissi.hafdi@gmail.com';
-let AUTH={state:'loading',user:null,mode:'in',err:'',info:'',busy:false};
+/* a seeker this phone already knows (a guest, or signed in here before) opens straight into the app:
+   the account service finishes in the background instead of holding everything on «جارٍ التحميل…» */
+let AUTH={state:(()=>{try{return localStorage.getItem('murshid-guest')||localStorage.getItem('murshid-owner')?'local':'loading'}catch(e){return 'loading'}})(),user:null,mode:'in',err:'',info:'',busy:false};
 let CONTENT={announcement:null,extra:[]};try{const c=JSON.parse(localStorage.getItem('murshid-content')||'null');if(c)CONTENT=Object.assign(CONTENT,c)}catch(e){}
 let adminData={users:null,loading:false,msg:''};
 const isAdmin=()=>!!(AUTH.user&&AUTH.user.email&&AUTH.user.email.toLowerCase()===ADMIN_EMAIL&&AUTH.user.emailVerified);
@@ -3386,8 +3393,17 @@ function homeProg(){if(S.ikMode){const L=dayLog(),left=[];const P=amPick(L);if((
 /* bottom sheets */
 function sheetOpen(html,cls){let o=document.getElementById('bsheet');if(!o){o=document.createElement('div');o.id='bsheet';document.body.appendChild(o);
     o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-bsx]')){sheetClose();return}const q=e.target.closest('[data-qat]');if(q){e.stopPropagation();qaToggle(q.dataset.qat);return}if(e.target.closest('[data-qareset]')){e.stopPropagation();S.quick=QA_DEF.slice();save();qaEditOpen(true);if(screen==='home')render()}})}
-  o.className=cls||'';o.dir=RTL()?'rtl':'ltr';o.innerHTML=`<div class="bs"><i class="bs-grab" data-bsx="1"></i>${html}</div>`;i18nApply(o);o.hidden=false;requestAnimationFrame(()=>o.classList.add('on'))}
-function sheetClose(){const o=document.getElementById('bsheet');if(!o||o.hidden)return;o.classList.remove('on');setTimeout(()=>{o.hidden=true},220)}
+  if(o.hidden||!o.classList.contains('on'))sheetBack=document.activeElement;
+  o.className=cls||'';o.dir=RTL()?'rtl':'ltr';o.innerHTML=`<div class="bs" role="dialog" aria-modal="true" tabindex="-1"><i class="bs-grab" data-bsx="1" aria-hidden="true"></i>${html}</div>`;i18nApply(o);o.hidden=false;
+  const bs=o.querySelector('.bs'),h=bs.querySelector('h2,h3');if(h){h.id=h.id||'bs-t';bs.setAttribute('aria-labelledby',h.id)}
+  requestAnimationFrame(()=>{o.classList.add('on');try{bs.focus({preventScroll:true})}catch(e){}})}
+/* the sheet as a dialog: Escape closes it, Tab stays inside it, and focus returns to the button that opened it */
+let sheetBack=null;
+document.addEventListener('keydown',e=>{const o=document.getElementById('bsheet');if(!o||o.hidden||!o.classList.contains('on'))return;
+  if(e.key==='Escape'){e.preventDefault();sheetClose();return}
+  if(e.key==='Tab'){const f=[...o.querySelectorAll('button,a[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;
+    const a=f[0],z=f[f.length-1];if(e.shiftKey&&(document.activeElement===a||document.activeElement===o.querySelector('.bs'))){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+function sheetClose(){const o=document.getElementById('bsheet');if(!o||o.hidden)return;o.classList.remove('on');setTimeout(()=>{o.hidden=true},220);const b=sheetBack;sheetBack=null;if(b&&b.isConnected&&b.focus)try{b.focus({preventScroll:true})}catch(e){}}
 function moreOpen(){const sec=(t,ids)=>`<h3 class="bs-h">${t}</h3><div class="qa-grid">${ids.map(id=>QA_ALL.find(x=>x.id===id)).filter(x=>x&&(!x.adm||isAdmin())).map(qaBtn).join('')}</div>`;
   sheetOpen(`<div class="bs-top"><h2>المزيد</h2><button class="qa-ed" data-qaedit="1">تعديل الرئيسية</button></div>${sec('الأدوات',['tools','qibla','duas','hifz','fatur'])}${sec('الطريق',['roadmap','tazkiya','method'])}${sec('العبادة',['aamal','khushu','quran','khalwa','muhasaba'])}${sec('المجالس والتأمّل',['majalis','salat','h_ruh','ruhi'])}${sec('الحساب',['profile','about','admin'])}`)}
 function qaEditOpen(keep){const sel=qaSel();sheetOpen(`<div class="bs-top"><h2>الوصول السريع</h2><button class="qa-ed" data-bsx="1">تمّ</button></div><p class="meta">اضغط على أيقونة لإضافتها إلى الصفحة الرئيسية أو إزالتها. تظهر بالترتيب الذي تختاره، حتى 12 أيقونة.</p>
@@ -6098,7 +6114,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-09 22:35';
+const APP_VER='2026-12-10 23:31';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -6320,7 +6336,7 @@ function endLoad(){if(endLoaded||!AUTH.user||!window.FB||!FB.getEndorse)return;e
 function viewRoadmap(){const P=pathData();endLoad();setTimeout(()=>rmAnim(),90);
   return `<section class="rm">
    <div class="rm-img"><button class="rm-imgb" data-rmzoom="1" aria-label="${esc(Tx('تكبير الخريطة'))}"><img src="roadmap3-s.webp" alt="${esc(Tx('خريطة الطريق إلى رضا الله'))}" width="836" height="470" decoding="async"></button>${rmHot()}${rmLayer(P)}
-    <button class="rm-zm" data-rmzoom="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg><span>تكبير الخريطة</span></button>
+    <button class="rm-zm" data-rmzoom="1" aria-label="${esc(Tx('تكبير الخريطة'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg><span>تكبير الخريطة</span></button>
     <button class="rm-rh" data-rhplay="1" aria-label="${esc(Tx('شاهد رحلة السالك'))}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i><span>شاهد رحلة السالك</span></button></div>
    ${rmCard(P,'rm-below')}${tqCard()}
    ${pathPlanBox(P)}
@@ -6651,7 +6667,7 @@ function ashBrick(c,i,nw){const sc=(.92+((i*37)%17)/100).toFixed(2),br=(.85+((i*
 function ashMid(kind){const list=adhList(kind),st=adhState(kind),L=dayLog(),p=period(),j=adhCurI(kind),a=list[j],c=st[j],full=c>=a.n;
   const done=list.filter((x,i)=>st[i]>=x.n).length,all=done===list.length,confirmed=L.awrad.includes(kind),name=kind==='sabah'?'أذكار الصباح':'أذكار المساء',q=ADHKAR.quran.length;
   const sec=j===0?'الاستهلال':j<=q?'من القرآن الكريم':'من السنة النبوية',au=adhAu(kind,j);
-  return `${all?'':`<div class="ash-txt">${p.kind===kind?'':`<p class="ash-note">${kind==='sabah'?'وقت أذكار الصباح من الفجر إلى المغرب':'وقت أذكار المساء من المغرب إلى الفجر'}</p>`}<p class="ash-sec"><span>${sec}</span>${a.s?` · <span class="notr">${a.s}</span>`:''}</p><div class="ash-scroll"><p class="ash-t notr" dir="rtl" lang="ar" style="font-size:${adhSize}px">${a.t}</p></div>
+  return `${all?'':`<div class="ash-txt">${p.kind===kind?'':`<p class="ash-note">${kind==='sabah'?'وقت أذكار الصباح من الفجر إلى المغرب':'وقت أذكار المساء من المغرب إلى الفجر'}</p>`}<p class="ash-sec"><span>${sec}</span>${a.s?` · <span class="notr">${a.s}</span>`:''}</p><div class="ash-scroll" tabindex="0" role="region" aria-label="${esc(Tx('نص الأذكار'))}"><p class="ash-t notr" dir="rtl" lang="ar" style="font-size:${adhSize}px">${a.t}</p></div>
     ${au?`<button class="ash-pl" data-adpl="${j}">${AU_IC.play}<span>استمع</span></button>`:''}</div>`}
    ${all||confirmed?`<div class="ash-end">${all?`<p class="ash-had notr" lang="ar" dir="rtl">«كَذَلِكَ الْعَبْدُ لَا يُحْرِزُ نَفْسَهُ مِنَ الشَّيْطَانِ إِلَّا بِذِكْرِ اللَّهِ» <small>(الترمذي 2863)</small></p>`:''}
      ${confirmed?`<p class="logged">✓ أكّدت ${name} اليوم</p><div class="btns"><button class="btn small" data-adhconfirm="0">إلغاء التأكيد</button><button class="btn" data-go="aamal">رجوع إلى الأعمال</button></div>`
@@ -7190,7 +7206,7 @@ function viewAmrad(){const A=AMRAD[LANG]||AMRAD.ar,ids=Object.keys(AMRAD.ar),dir
      <dl><dt>مَا هُوَ؟</dt><dd class="notr" dir="${dir}">${x[1]}</dd><dt>عَلَامَتُهُ</dt><dd class="notr" dir="${dir}">${x[2]}</dd><dt>عِلَاجُهُ</dt><dd class="notr" dir="${dir}">${x[3]}</dd></dl>
      <dl class="am-ex"><dt>تَمْرِينُ الْأُسْبُوعِ</dt><dd class="notr" dir="${dir}">${x[4]}</dd></dl></div>
      <div class="am-btns">${S.amEx&&S.amEx.id===id?'<span class="logged">اخترته لأسبوعك ✓</span>':`<button class="btn ok small" data-amsel="${id}">اختر هذا التمرين لأسبوعك</button>`}<button class="btn small" data-go="qalb">برنامج العلاج: أربعون يومًا</button></div></article>`}).join('')}</div>
-   <div class="am-dots">${ids.map((id,i)=>`<button data-amgo="${i}" aria-label="${i+1}"${i===amI?' class="on"':''}></button>`).join('')}</div>
+   <div class="am-dots">${ids.map((id,i)=>`<button data-amgo="${i}" aria-label="${i+1} / ${ids.length}"${i===amI?' class="on" aria-current="true"':''}></button>`).join('')}</div>
    ${ttsBtn('استمع')}</section>`}
 function amBind(){const r=document.getElementById('amRow');if(!r)return;const cards=[...r.children];
   if(amI)requestAnimationFrame(()=>cards[amI]&&cards[amI].scrollIntoView({inline:'center',block:'nearest'}));

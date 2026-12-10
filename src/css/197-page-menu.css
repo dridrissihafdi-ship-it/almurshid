@@ -22,3 +22,6 @@ html[data-theme=light] .pm-all{border-color:rgba(0,0,0,.12);background:rgba(0,0,
 .pm-box .msh-jump{margin-top:6px}
 .pm-tts{margin-top:0}
 .pm-tts svg{transform:none!important}
+/* keyboard users always see where they are (a light rule: any element with its own focus style keeps it) */
+:where(button,a,summary,[tabindex],[role=button]):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#bsheet .bs:focus{outline:none}

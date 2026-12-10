@@ -22,9 +22,9 @@ html[data-theme=light] .qs-map{background:rgba(255,252,245,.85)}
 .qs-bar{display:flex;height:22px;border-radius:11px;overflow:hidden;gap:2px}.qs-bar i.gold{box-shadow:0 0 12px #e8b931}
 .qs-lg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:13px}
 .qs-lg li{display:flex;align-items:center;gap:6px}.qs-lg li i{width:10px;height:10px;border-radius:3px;flex:none}.qs-lg li span{flex:1}.qs-lg li.gold{font-weight:700;color:#f0c64a;grid-column:1/-1}
-html[data-theme=light] .qs-lg li.gold{color:#9a6f10}
+html[data-theme=light] .qs-lg li.gold{color:#7a5608}
 .qs-six{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:rgba(232,185,49,.14)}.qs-six>b{font-size:44px;line-height:1;color:#f0c64a}.qs-six p{margin:0;line-height:1.8}
-html[data-theme=light] .qs-six>b{color:#9a6f10}
+html[data-theme=light] .qs-six>b{color:#7a5608}
 .qs-age{display:grid;gap:8px;padding:12px;border-radius:14px;background:rgba(255,255,255,.05)}.qs-age p{margin:0;line-height:1.9}
 .qs-ag{display:flex;align-items:center;justify-content:center;gap:14px}.qs-ag b{font-size:22px}.qs-ag .btn{min-width:44px;min-height:40px;font-size:18px}
 .qs-lesson{display:grid;gap:8px}.qs-lesson p{margin:0;line-height:1.9}
