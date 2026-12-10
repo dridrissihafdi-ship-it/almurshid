@@ -1,6 +1,6 @@
-const CACHE='murshid-1796944149',LIB='murshid-lib-v1',MEDIA='murshid-media-v1',QURAN='murshid-quran-v2',IMG='murshid-img-v2',AUD='murshid-audio-v1',BOOKS='murshid-books-v1';
+const CACHE='murshid-1796945100',LIB='murshid-lib-v1',MEDIA='murshid-media-v1',QURAN='murshid-quran-v2',IMG='murshid-img-v2',AUD='murshid-audio-v1',BOOKS='murshid-books-v1';
 /* the books of «جبل الشروط» (books/<id>.<lang>.txt): the Arabic ones are saved at install, the reader's language with the interface */
-const BOOK_IDS=['fiqh','aqida'];
+const BOOK_IDS=['fiqh','aqida','tawba','mujahada'];
 async function cacheBooks(l){try{const c=await caches.open(BOOKS);await Promise.all(BOOK_IDS.map(async id=>{const u=new URL('books/'+id+'.'+l+'.txt',self.registration.scope).href;try{const r=await fetch(u,{cache:'no-cache'});if(r.ok&&!/html/.test(r.headers.get('Content-Type')||''))await c.put(u,r)}catch(x){}}))}catch(x){}}
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','maskable-512.png','apple-touch-icon.png','maiya.jpg','maiya-wide.jpg','madina.jpg','bg-tazkiya.jpg','bg-aamal.jpg','bg-taammulat.jpg','bg-ruhi.jpg','bg-quran.jpg','bg-method.jpg','bg-about.jpg','heart.webp','rays.webp','roadmap3.webp','roadmap3-s.webp','data/tq.json','data/qa.json','data/rw/warsh.json','fonts/warsh.woff2','manifest.json','madina_fajr.webp','madina_dhuhr.webp','madina_asr.webp','madina_maghrib.webp','madina_isha.webp','munajat.jpg','muraqaba.jpg','umrah.jpg'];
 const SDK='https://www.gstatic.com/firebasejs/10.12.2/';

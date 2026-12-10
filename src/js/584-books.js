@@ -6,7 +6,11 @@ const BK={
   fiqh:{st:'fq',L:'f',langs:['ar','en','fr','es','ru','ur'],n:124,mz:'على المذهب الحنفي',ph:'ابحث في المسائل الفقهية…',
     ic:['book','drop','drop','drop','heart','hand','rug','mosque','fast','hand','hand','walk']},
   aqida:{st:'aq',L:'a',langs:['ar','en','fr','es','ru','ur'],n:76,mz:'على عقيدة أهل السنة والجماعة',ph:'ابحث في مسائل العقيدة…',
-    ic:['book','star','sun','book','walk','heart','moon','drop','mosque','check','beads','hand']}};
+    ic:['book','star','sun','book','walk','heart','moon','drop','mosque','check','beads','hand']},
+  tawba:{st:'twb',L:'t',langs:['ar','en','fr','es','ru','ur'],n:16,mz:'أول منازل السالك إلى الله',ph:'ابحث في باب التوبة…',ls:1,
+    ic:['book','check','hand','rug','heart']},
+  mujahada:{st:'mjd',L:'m',langs:['ar','en','fr','es','ru','ur'],n:6,mz:'جناحا السالك: المجاهدة والاستقامة',ph:'ابحث في باب المجاهدة…',ls:1,
+    ic:['book','walk']}};
 const BK_LN={ar:'العربية',en:'English',fr:'Français',es:'Español',ru:'Русский',ur:'اردو'},BK_RTL=['ar','ur'];
 const BKT={},BKC={},BKW={};
 const bkS=id=>{const b=BK[id],k=b.st;let s=S[k]=S[k]||{c:null,read:{}};if(s.L!==b.L){S[k]=s={L:b.L,c:null,o:null,read:{}}}s.read=s.read||{};return s};
@@ -66,14 +70,15 @@ function viewBook(id){const b=BK[id],st=bkS(id),lg=bkLang(id),D=bkData(id,lg),L=
   const langs='';
   const note=LANG!==lg&&!b.langs.includes(LANG)?`<p class="meta">${esc(Tx('ترجمة هذا الكتاب إلى لغتك قريبًا إن شاء الله، وهو معروض الآن بلغة أخرى.'))}</p>`:'';
   const search=`<div class="fq-sr"><input type="search" class="fq-qi" data-fqq="${id}" placeholder="${esc(Tx(b.ph))}" aria-label="${esc(Tx('بحث'))}" autocomplete="off"></div><div id="fqRes" hidden></div>`;
-  const head=`<div class="box pad fq-hd"><p class="fq-mz">${b.mz}</p>${langs}${note}${D?search:''}</div>`;
+  const head=`<div class="box pad fq-hd"><p class="fq-mz">${b.mz}</p>${langs}${note}${D?search:''}</div>`;const story=(b.ls&&typeof ST_MOTIF!=='undefined'?`<button class="st-btn" data-story="${id}">${ilSvg(ST_MOTIF[id]||'m_path')}<span><b>اعرضه كقصص مصوّرة</b><small>صورة وفكرة في كل صفحة</small></span></button>`:'');
+  const go=b.ls&&LESSONS[id]&&LESSONS[id].go?`<div class="btns bk-go">${LESSONS[id].go.map(([g,t],i)=>`<button class="btn${i?' small':' ok'}" data-go="${g}">${t}</button>`).join('')}</div>`:'';
   let body;
   if(!D){body=BKT[id+'.'+lg]===null?`<div class="box pad bk-wait"><p>${esc(Tx('تعذّر تحميل الكتاب. تحقّق من الاتصال بالإنترنت ثم أعد المحاولة.'))}</p><button class="btn ok" data-bkretry="${lg}">${esc(Tx('أعد المحاولة'))}</button></div>`
       :`<div class="box pad bk-wait"><span class="bk-spin" aria-hidden="true"></span><p>${esc(Tx('جارٍ تحميل الكتاب…'))}</p></div>`}
   else if(st.c===null||st.c===undefined||!D[st.c]){
-    body=`<div class="fq-grid">${D.map((c,ci)=>{const n=c.s.length,r=c.s.filter((s,si)=>st.read[bkKey(L,ci,si)]).length;
+    body=`${story}<div class="fq-grid">${D.map((c,ci)=>{const n=c.s.length,r=c.s.filter((s,si)=>st.read[bkKey(L,ci,si)]).length;
       const ic=Array.isArray(b.ic)?b.ic[ci]:b.ic[c.t];
-      return `<button class="fq-card${r===n?' done':''}" data-fqc="${ci}">${amIcN(ic||'book')}<b ${la}>${esc(c.t)}</b><small><span dir="ltr">${r} / ${n}</span></small><i class="fq-bar" aria-hidden="true"><i style="width:${Math.round(r/n*100)}%"></i></i></button>`}).join('')}</div>`}
+      return `<button class="fq-card${r===n?' done':''}" data-fqc="${ci}">${amIcN(ic||'book')}<b ${la}>${esc(c.t)}</b><small><span dir="ltr">${r} / ${n}</span></small><i class="fq-bar" aria-hidden="true"><i style="width:${Math.round(r/n*100)}%"></i></i></button>`}).join('')}</div>${go}`}
   else{const c=D[st.c],ci=st.c;
     body=`<div class="fq-ch"><button class="btn small" data-fqc="-1">كل الأبواب</button><h2 ${la}>${esc(c.t)}</h2></div>
      <div class="fq-secs" ${la.replace('class="notr" ','')}>${c.s.map((s,si)=>{const k=bkKey(L,ci,si),rd=!!st.read[k];
@@ -81,7 +86,7 @@ function viewBook(id){const b=BK[id],st=bkS(id),lg=bkLang(id),D=bkData(id,lg),L=
         <div class="fq-body">${fqBlocks(s.b)}<button class="btn small${rd?'':' ok'} fq-rdb" data-fqread="${k}" lang="${LANG}" dir="${BK_RTL.includes(LANG)?'rtl':'ltr'}">${esc(Tx(rd?'✓ قرأته':'قرأته'))}</button></div></details>`}).join('')}</div>
      <div class="fq-nav">${ci>0?`<button class="btn" data-fqc="${ci-1}">‹ <span ${la}>${esc(D[ci-1].t)}</span></button>`:'<span></span>'}${ci<D.length-1?`<button class="btn ok" data-fqc="${ci+1}"><span ${la}>${esc(D[ci+1].t)}</span> ›</button>`:''}</div>`}
   return `<section class="fq bk-${id}${dir==='ltr'?' bk-ltr':''}">${head}<div id="fqMain">${body}</div></section>`}
-const viewFiqh=()=>viewBook('fiqh'),viewAqida=()=>viewBook('aqida');
+const viewFiqh=()=>viewBook('fiqh'),viewAqida=()=>viewBook('aqida'),viewTawba=()=>viewBook('tawba'),viewMujahada=()=>viewBook('mujahada');
 function fqSearch(id,q){const box=document.getElementById('fqRes'),main=document.getElementById('fqMain');if(!box||!BK[id])return;q=fqNorm(q.trim());
   if(q.length<2){box.hidden=true;box.innerHTML='';if(main)main.hidden=false;return}
   const lg=bkLang(id),D=bkData(id,lg)||[],L=BK[id].L,la=`class="notr" lang="${lg}" dir="${BK_RTL.includes(lg)?'rtl':'ltr'}"`,R=[];
