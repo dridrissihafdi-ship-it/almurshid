@@ -22,7 +22,7 @@ function render(){
   const navKey=tabOf(screen);document.documentElement.dataset.sky=skyKind();document.documentElement.dataset.pt=ptKind();document.documentElement.dataset.scr=screen;document.documentElement.dataset.ph=['home','roadmap','me'].includes(screen)?'1':'';
   document.querySelectorAll('[data-nav]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.nav===navKey)||b.dataset.nav===navKey&&b.setAttribute('aria-current','page'));
   /* the lit tab is the one you came from: the Quran opened from «الطريق» keeps «الطريق» lit */
-  if(['home','roadmap','me'].includes(screen))navFrom=screen==='roadmap'?'tariq':screen;
+  if(['home','roadmap','me'].includes(screen))navFrom=screen==='roadmap'?'tariq':screen;else if(screen==='rmap')navFrom='tariq';
   if(/^h_/.test(screen))navFrom='home';
   document.querySelectorAll('[data-nav]').forEach(b=>{const k=SIMPLE()?(navFrom||tabS(screen)):['home','aamal','tazkiya','quran'].includes(navKey)?navKey:'more';if(b.dataset.nav===k)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   const rtl=RTL(),nav=document.querySelector('nav.tabs');
@@ -44,13 +44,13 @@ function render(){
 /* «تابع من حيث توقفت»: remember the last content screen the seeker opened */
 const CONT_OK=['method','wudu','salat','tazkiya','aql','qalbruh','jawarih','aqida','fiqh','tawba','mujahada','majalis','sira','qiyama','umrah','hifz','quran','uyub','ikhlas','munajat','mraqib','khalwa','ahdaf','g1','g2','g3','g4','qa','bawwaba','lesson'];
 function contMark(s){if(!CONT_OK.includes(s))return;S.cont={s,at:Date.now()};try{save()}catch(e){}}
-function go(s){if(s==='amrad')s='uyub';if(s==='khushu'){S.gTab=S.gTab||{};S.gTab.salat='kh';s='salat'}setTimeout(()=>contMark(screen),0);if(s==='path'){s='roadmap';pthOpen=true}if(s==='qalb'){s='uyub';uyF=null;uyProg=true}else if(s==='uyub'){uyF=null;uyProg=false}if(s==='ijtihad'){ruhiTab='week';wkOff=0;goRaw('ruhi');return}if(s==='sura'||s==='muraqabat'||s==='tahlil'){ruhiTab=s;s='ruhi'}if(s==='taammulat')s='h_ruh';if(s==='h_quran')s='quran';if(s==='khr'){khTab='mine';s='khushu'}if(s==='aql'){tzTab='aql';s='tazkiya'}if(/^g[1-4]$/.test(s)){ahTab=s;s='ahdaf'}if(s==='majalis'&&screen!=='majalis')majTab=null;if(s==='jawarih'){tzTab='jawarih';s='tazkiya'}if(s==='qalbruh'){tzTab='qalb';s='tazkiya'}goRaw(s)}
+function go(s){if(s==='amrad')s='uyub';if(s==='khushu'){S.gTab=S.gTab||{};S.gTab.salat='kh';s='salat'}setTimeout(()=>contMark(screen),0);if(s==='path')s='rmap';if(s==='qalb'){s='uyub';uyF=null;uyProg=true}else if(s==='uyub'){uyF=null;uyProg=false}if(s==='ijtihad'){ruhiTab='week';wkOff=0;goRaw('ruhi');return}if(s==='sura'||s==='muraqabat'||s==='tahlil'){ruhiTab=s;s='ruhi'}if(s==='taammulat')s='h_ruh';if(s==='h_quran')s='quran';if(s==='khr'){khTab='mine';s='khushu'}if(s==='aql'){tzTab='aql';s='tazkiya'}if(/^g[1-4]$/.test(s)){ahTab=s;s='ahdaf'}if(s==='majalis'&&screen!=='majalis')majTab=null;if(s==='jawarih'){tzTab='jawarih';s='tazkiya'}if(s==='qalbruh'){tzTab='qalb';s='tazkiya'}goRaw(s)}
 const NAVH=[];let navBack=false,navRoute=null,navRestore=null,navBkAt=0;
 /* the page above each page (used by the back button and the swipe when there is no history,
    e.g. after the app reloaded itself): a page inside a section goes back to that section, never to «today» */
 const NAV_UP={tools:'roadmap',dhikrp:'tools',quran:'tools',duas:'tools',fatur:'tools',qibla:'tools',subha:'tools',subhat:'tools',tasbih:'tools',mushaf:'quran',tasmi:'hifz',organ:'tazkiya',
  ikhub:'tazkiya',ikhlas:'ikhub',ikhl:'ikhub',sirr:'ikhub',adh_sabah:'aamal',adh_masa:'aamal',dhikr_run:'aamal',mutawwif:'umrah',
- profile:'me',about:'me',admin:'me',notif:'me',install:'me',muhasaba:'me',ruhi:'me',week:'me',taqyim:'me',audio:'me',search:'home',ahdaf:'roadmap'};
+ profile:'me',about:'me',admin:'me',notif:'me',install:'me',muhasaba:'me',ruhi:'me',week:'me',taqyim:'me',audio:'me',search:'home',ahdaf:'roadmap',rmap:'roadmap'};
 function parentOf(s){if(NAV_UP[s])return NAV_UP[s];
   for(const k in HUBS)if(HUBS[k].includes(s))return k==='h_quran'?(s==='quran'?'roadmap':'quran'):k;
   if(/^h_/.test(s))return 'roadmap';const t=tabOf(s);return t==='more'||t===s?'home':t}

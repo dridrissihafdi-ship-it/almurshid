@@ -19,7 +19,7 @@ const bkS=id=>{const b=BK[id],k=b.st;let s=S[k]=S[k]||{c:null,read:{}};if(s.L!==
 function bkLang(id){const b=BK[id];if(b.langs.includes(LANG))return LANG;
   if(LANG!=='ar'&&LANG!=='ur'&&b.langs.includes('en'))return 'en';return 'ar'}
 function bkLoad(id,lg){const k=id+'.'+lg;if(BKT[k]!==undefined||BKW[k])return;
-  BKW[k]=fetch('books/'+k+'.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{if(!/^# /.test(t))throw 0;BKT[k]=t;BKW[k]=null;if(screen===id||screen==='path'||screen==='home')try{render()}catch(e){}})
+  BKW[k]=fetch('books/'+k+'.txt').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{if(!/^# /.test(t))throw 0;BKT[k]=t;BKW[k]=null;if(screen===id||screen==='path'||screen==='home'||screen==='rmap')try{render()}catch(e){}})
     .catch(()=>{BKW[k]=null;BKT[k]=null;if(screen===id)try{render()}catch(e){}})}
 function bkData(id,lg){const k=id+'.'+lg;if(BKC[k])return BKC[k];const t=BKT[k];if(!t)return null;const ch=[];let C=null,X=null;
   t.split('\n').forEach(l=>{if(/^# /.test(l)){C={t:l.slice(2).trim(),s:[]};ch.push(C);X=null;return}

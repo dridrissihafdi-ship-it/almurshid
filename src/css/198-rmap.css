@@ -1,0 +1,80 @@
+/* «خريطة الطريق»: the readable road */
+.rmp-hero{position:relative;margin:2px 0 0;border-radius:22px;overflow:hidden;aspect-ratio:16/8;background:var(--card)}
+.rmp-hero img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;display:block}
+.rmp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(18,12,8,.75));pointer-events:none}
+.rmp-hb{position:absolute;inset-inline:12px;bottom:36px;display:flex;gap:8px;flex-wrap:wrap;z-index:1}
+.rmp-hbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid rgba(230,200,145,.45);background:rgba(24,17,12,.72);color:#F3E3C0;font:500 13px var(--f);cursor:pointer;backdrop-filter:blur(4px)}
+.rmp-hbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rmp-me{position:relative;margin:-26px 10px 0;z-index:2;padding:16px;border-radius:22px;display:grid;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.rmp-mr{display:flex;gap:14px;align-items:center}
+.rmp-ring{position:relative;width:76px;height:76px;flex:none}.rmp-ring svg{width:76px;height:76px}
+.rmp-ring circle{fill:none;stroke:var(--chip);stroke-width:8}.rmp-ring circle.on{stroke:var(--gold);stroke-linecap:round}
+.rmp-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.rmp-mt{display:grid;gap:3px;min-width:0}.rmp-mt small{color:var(--muted);font-size:12.5px}.rmp-mt b{font-size:16.5px;line-height:1.4}
+.rmp-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rmp-bars>span{display:grid;gap:5px}.rmp-bars>span>i{display:block;height:6px;border-radius:3px;background:var(--chip);overflow:hidden}
+.rmp-bars>span>i>i{display:block;height:100%;background:var(--gold);border-radius:3px}
+.rmp-bars small{font-size:11.5px;color:var(--muted)}.rmp-bars .on small{color:var(--gold)}
+.rmp-go{width:100%;min-height:48px;font-size:15px}
+.rmp-me .rm-warn{margin:0}
+.rmp-stage{margin:28px 0 0}
+.rmp-sh{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--amber-soft);border:1px solid var(--card-line)}
+.rmp-stage.k-b .rmp-sh{background:var(--green-soft)}.rmp-stage.k-g .rmp-sh{background:var(--card)}
+.rmp-n{width:40px;height:40px;flex:none;border-radius:12px;background:var(--page);display:flex;align-items:center;justify-content:center}
+.rmp-n svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.k-b .rmp-n svg{stroke:var(--green)}
+.rmp-tt{display:grid;gap:2px;flex:1;min-width:0}.rmp-tt b{font-size:16px}.rmp-tt small{font-size:12px;color:var(--muted)}
+.rmp-c{font-size:13px;font-weight:600;color:var(--gold)}.k-b .rmp-c{color:var(--green)}
+.rmp-org{margin:10px 0 0;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--card-line);display:grid;gap:10px}
+.rmp-ol{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}.rmp-key{display:flex;gap:10px}
+.rmp-key>span{display:inline-flex;align-items:center;gap:4px}
+.rmp-org i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--chip)}
+.rmp-key i.t,.rmp-org i.t.on{background:var(--green)}.rmp-key i.n,.rmp-org i.n.on{background:var(--gold)}
+.rmp-og{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.rmp-o{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:48px;padding:6px 0;border:0;border-radius:10px;background:var(--page);color:var(--ink);font-family:var(--f);cursor:pointer}
+.rmp-o small{font-size:10px;line-height:1.2;text-align:center;overflow-wrap:anywhere;padding:0 1px}.rmp-o>span{display:flex;gap:3px}
+.rmp-stage .tq-inv{margin:10px 0 0}
+.rmp-road{position:relative;margin:14px 0 0}
+.rmp-road>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rmp-road path{fill:none;stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.rmp-p0{stroke:var(--chip)}.rmp-p1{stroke:var(--gold)}.k-b .rmp-p1{stroke:var(--green)}
+.rmp-st{position:absolute;inset-inline:0;height:64px;padding:0;border:0;background:none;color:var(--ink);font-family:var(--f);cursor:pointer;display:block}
+.rmp-dot{position:absolute;top:6px;width:52px;height:52px;margin-left:-26px;border-radius:50%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;background:var(--card);border:2px solid var(--chip);color:var(--muted)}
+.rmp-dot svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.s-ok .rmp-dot{background:var(--gold);border-color:var(--gold);color:var(--peach-ink)}
+.k-b .s-ok .rmp-dot{background:var(--green);border-color:var(--green)}
+.s-cur .rmp-dot{top:2px;width:60px;height:60px;margin-left:-30px;border:3px solid var(--gold);color:var(--gold);box-shadow:0 0 0 7px rgba(230,200,145,.16),0 0 24px rgba(230,200,145,.3);animation:rmpPulse 2.4s ease-in-out infinite}
+.s-warn .rmp-dot{border-color:var(--red);color:var(--red)}
+@keyframes rmpPulse{50%{box-shadow:0 0 0 11px rgba(230,200,145,.08),0 0 30px rgba(230,200,145,.4)}}
+@media (prefers-reduced-motion:reduce){.s-cur .rmp-dot{animation:none}}
+.rmp-lb{position:absolute;top:0;height:64px;max-width:calc(76% - 40px);display:flex;flex-direction:column;justify-content:center;gap:2px}
+.rmp-lb b{font-size:14.5px;line-height:1.35}.rmp-lb small{font-size:11.5px;color:var(--muted)}
+.rmp-lb em{font-style:normal;font-size:11px;font-weight:600;color:var(--gold)}
+.s-next .rmp-lb b{color:var(--muted)}.s-warn .rmp-lb small{color:var(--red)}
+.rmp-st:focus-visible{outline:none}.rmp-st:focus-visible .rmp-dot{outline:2px solid var(--gold);outline-offset:3px}
+.rmp-how{text-align:center;margin:22px 0 8px}
+/* the station sheet */
+.rmp-sht{display:grid;gap:14px;padding:2px 2px 6px}
+.rmp-sth{display:flex;gap:14px;align-items:center}.rmp-sth .rmp-dot{position:static;margin:0;flex:none}
+.rmp-sth>span:nth-child(2){display:grid;gap:2px;flex:1;min-width:0}.rmp-sth small{color:var(--muted);font-size:12px}.rmp-sth h2{margin:0;font-size:18px;line-height:1.35}
+.rmp-sth em{font-style:normal;font-size:12px;padding:5px 10px;border-radius:14px;background:var(--amber-soft);color:var(--gold);white-space:nowrap}
+.rmp-sht.s-ok .rmp-sth em{background:var(--green-soft);color:var(--green)}.rmp-sht.s-warn .rmp-sth em{background:var(--red-soft);color:var(--red)}
+.rmp-sht.s-cur .rmp-dot{width:56px;height:56px;animation:none}
+.rmp-aim{margin:0;font-size:14px;line-height:1.8;color:var(--muted)}
+.rmp-pr{display:grid;gap:8px}.rmp-pr>div{display:flex;justify-content:space-between;font-size:13px}
+.rmp-pr>i{display:block;height:8px;border-radius:4px;background:var(--chip);overflow:hidden}.rmp-pr>i>i{display:block;height:100%;background:var(--gold)}
+.rmp-pr .pth-sh{margin:0}
+.rmp-chs{max-height:220px;overflow:auto;border-radius:16px;background:var(--page);padding:4px 14px}
+.rmp-chs>div{display:flex;align-items:center;gap:10px;min-height:42px;border-bottom:1px solid var(--card-line);font-size:13.5px}.rmp-chs>div:last-child{border:0}
+.rmp-chs span{flex:1}.rmp-chs small{color:var(--muted)}
+.rmp-chs i{width:10px;height:10px;border-radius:50%;border:2px solid var(--chip);flex:none}.rmp-chs .on i{background:var(--gold);border-color:var(--gold)}.rmp-chs .ok i{background:var(--green);border-color:var(--green)}
+.rmp-need{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px dashed var(--chip)}
+.rmp-need svg{width:18px;height:18px;flex:none;margin-top:3px;fill:none;stroke:var(--gold);stroke-width:2}
+.rmp-need p{margin:0;font-size:13px;line-height:1.7;color:var(--muted)}.rmp-need b{color:var(--ink)}
+.rmp-sht .pth-lk{display:flex;flex-wrap:wrap;gap:8px}
+.rmp-sb{display:flex;gap:10px}.rmp-sb .btn{flex:1;min-height:48px}
+/* «الطريق»: the map in the middle of the provisions */
+.rmh-t .rmh-map{grid-column:1/-1;position:relative}
+.rmh-im{position:relative;display:block;aspect-ratio:16/7;overflow:hidden}
+.rmh-im img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;display:block}
+.rmh-pc{position:absolute;top:10px;inset-inline-start:10px;font-style:normal;font-weight:700;font-size:14px;padding:5px 10px;border-radius:14px;background:rgba(24,17,12,.75);color:#F3E3C0}
+.rmh-tx{display:grid;gap:3px;padding:12px 10px 14px}.rmh-tx b{font-size:17px}.rmh-tx small{font-weight:400;font-size:12.5px;color:var(--muted)}
