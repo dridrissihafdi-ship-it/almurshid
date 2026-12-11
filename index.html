@@ -6255,7 +6255,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-11 09:19';
+const APP_VER='2026-12-11 09:40';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -9326,11 +9326,28 @@ function mrqTick(now){if(!MQ.on)return;const dt=Math.min(100,now-(MQ.last||now))
       mrqGlow(e,inb);if(k!==h.ph){h.ph=k;mrqTone(inb?'i':'o')}}
     if(h.t>=h.ms){MQ.hold=null;mrqGlow(null);h.then&&h.then()}return}
 }
-function mrqSrc(){const x=MRQ_SEQ[MQ.i],P=MRQ_PARTS[x.a];return P?P.p[MQ.pi]:x.a}
+/* the voice plays through two players in turn: while one speaks, the next piece is already loaded in the other,
+   so a sentence starts at once and its first word is never lost. A quiet keep-alive sound runs under the whole session,
+   so the phone (or the earphones) never put the sound to sleep between two sentences. */
+function mrqSrcAt(i,pi){const x=MRQ_SEQ[i];if(!x||!x.a)return null;const P=MRQ_PARTS[x.a];return P?P.p[pi]:x.a}
+function mrqSrc(){return mrqSrcAt(MQ.i,MQ.pi)}
+function mrqNextSrc(){const x=MRQ_SEQ[MQ.i],P=x&&x.a&&MRQ_PARTS[x.a];
+  if(P&&MQ.pi<P.p.length-1)return P.p[MQ.pi+1];if(x&&x.r&&MQ.r<x.r-1)return mrqSrcAt(MQ.i,0);return mrqSrcAt(MQ.i+1,0)}
 function mrqPlay(){const x=MRQ_SEQ[MQ.i];MQ.hold=null;MQ.pi=0;MQ.paused=false;
-  if(!x||!x.a){mrqUI();if(x&&x.tap)mrqHold(Infinity,true);return}
+  if(!x||!x.a){mrqUI();if(x&&x.tap)mrqHold(Infinity,true);mrqPreload(mrqSrcAt(MQ.i+1,0));return}
   mrqPart();mrqUI()}
-function mrqPart(){const A=MQ.au;A.src=mrqSrc();A.currentTime=0;A.play().catch(()=>{})}
+function mrqPreload(src){const B=MQ.au===MQ.p[0]?MQ.p[1]:MQ.p[0];if(!src||B.dataset.src===src)return;B.dataset.src=src;B.src=src;try{B.load()}catch(e){}
+  /* a silent start and stop, so the next piece is decoded and ready before its turn */
+  B.muted=true;const q=B.play();const back=()=>{if(MQ.au!==B){B.pause();try{B.currentTime=0}catch(e){}}B.muted=false};if(q&&q.then)q.then(()=>setTimeout(back,60)).catch(back);else back()}
+function mrqPart(){const src=mrqSrc(),B=MQ.au===MQ.p[0]?MQ.p[1]:MQ.p[0];
+  if(B.dataset.src===src)MQ.au=B;else if(MQ.au.dataset.src!==src){MQ.au.dataset.src=src;MQ.au.src=src}
+  const A=MQ.au;try{A.currentTime=0}catch(e){}A.play().catch(()=>{});
+  setTimeout(()=>{if(MQ.on&&MQ.au===A){const o=A===MQ.p[0]?MQ.p[1]:MQ.p[0];o.pause();mrqPreload(mrqNextSrc())}},400)}
+/* about one second of near silence (a tiny hiss far below hearing), played in a loop under the session */
+function mrqQuiet(){const sr=22050,n=sr,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.round((Math.random()-.5)*4),true);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
 function mrqNext(){const x=MRQ_SEQ[MQ.i];if(x&&x.r&&MQ.r<x.r-1){MQ.r++;mrqPlay();return}MQ.r=0;MQ.i++;if(MQ.i>=MRQ_SEQ.length){mrqStop();return}mrqPlay()}
 /* the end of a recording: a breath of room before the next one */
 function mrqEnded(){if(!MQ.on)return;const x=MRQ_SEQ[MQ.i],P=x&&x.a&&MRQ_PARTS[x.a];
@@ -9339,14 +9356,17 @@ function mrqEnded(){if(!MQ.on)return;const x=MRQ_SEQ[MQ.i],P=x&&x.a&&MRQ_PARTS[x
     if(g){const B=mrqBr(),n=Math.max(2,Math.round(g*1000/B));mrqHold(n*B,true,mrqPart)}else mrqHold(MRQ_SENT,false,mrqPart);return}
   const nx=MRQ_SEQ[MQ.i+1];if((x&&x.r&&MQ.r<x.r-1)||(nx&&nx.a))mrqHold(MRQ_CLIP,false,mrqNext);else mrqNext()}
 function mrqStart(){try{if(typeof SAL!=='undefined'&&SAL.on)salStop()}catch(e){}try{ADA.pause()}catch(e){}
-  if(!MQ.au){MQ.au=new Audio();MQ.au.preload='auto';MQ.au.setAttribute('playsinline','');MQ.au.addEventListener('ended',mrqEnded);MQ.au.addEventListener('error',()=>{if(MQ.on&&MQ.au.src)setTimeout(mrqEnded,800)})}
-  /* the breath tones are opened inside this touch, so the phone lets them sound later */
+  if(!MQ.p){MQ.p=[0,1].map(()=>{const A=new Audio();A.preload='auto';A.setAttribute('playsinline','');
+      A.addEventListener('ended',()=>{if(MQ.au===A)mrqEnded()});A.addEventListener('error',()=>{if(MQ.on&&MQ.au===A&&A.src)setTimeout(mrqEnded,800)});return A});
+    MQ.au=MQ.p[0];MQ.ka=new Audio(mrqQuiet());MQ.ka.loop=true;MQ.ka.setAttribute('playsinline','')}
+  /* every player is opened inside this touch, so the phone lets each of them sound later */
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-  try{Object.values(typeof bwChimes==='function'?bwChimes():{}).forEach(a=>{a.muted=true;const p=a.play();if(p&&p.then)p.then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})})}catch(e){}
+  try{MQ.ka.play().catch(()=>{})}catch(e){}
+  try{[MQ.p[1],...Object.values(typeof bwChimes==='function'?bwChimes():{})].forEach(a=>{if(!a.src)a.src=mrqQuiet();a.muted=true;const p=a.play();if(p&&p.then)p.then(()=>{a.pause();try{a.currentTime=0}catch(e){}a.muted=false}).catch(()=>{a.muted=false})})}catch(e){}
   Object.assign(MQ,{i:0,r:0,pi:0,on:true,paused:false,hold:null,last:0});keepAwake(true);cancelAnimationFrame(MQ.raf);MQ.raf=requestAnimationFrame(mrqTick);mrqPlay()}
 function mrqPause(){const A=MQ.au;if(!A)return;MQ.paused=!MQ.paused;
-  if(MQ.paused)A.pause();else{keepAwake(true);const x=MRQ_SEQ[MQ.i];if(!MQ.hold&&x&&x.a)A.play().catch(()=>{})}mrqUI()}
-function mrqStop(){MQ.on=false;MQ.hold=null;cancelAnimationFrame(MQ.raf);if(MQ.au){MQ.au.pause();MQ.au.removeAttribute('src');MQ.au.load()}document.getElementById('mrqFs')?.remove();keepAwake(false)}
+  if(MQ.paused){A.pause();MQ.ka&&MQ.ka.pause()}else{keepAwake(true);MQ.ka&&MQ.ka.play().catch(()=>{});const x=MRQ_SEQ[MQ.i];if(!MQ.hold&&x&&x.a)A.play().catch(()=>{})}mrqUI()}
+function mrqStop(){MQ.on=false;MQ.hold=null;cancelAnimationFrame(MQ.raf);(MQ.p||[]).forEach(A=>{A.pause();A.removeAttribute('src');delete A.dataset.src;A.load()});MQ.ka&&MQ.ka.pause();document.getElementById('mrqFs')?.remove();keepAwake(false)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mrqbr]');if(!b)return;e.preventDefault();S.bwBr=+b.dataset.mrqbr;save();render()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-mrqgo]')){e.preventDefault();mrqStart()}});
 /* leaving the screen ends the session */

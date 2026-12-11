@@ -1,4 +1,4 @@
-const CACHE='murshid-1796977183',LIB='murshid-lib-v1',MEDIA='murshid-media-v1',QURAN='murshid-quran-v2',IMG='murshid-img-v2',AUD='murshid-audio-v1',BOOKS='murshid-books-v1';
+const CACHE='murshid-1796978459',LIB='murshid-lib-v1',MEDIA='murshid-media-v1',QURAN='murshid-quran-v2',IMG='murshid-img-v2',AUD='murshid-audio-v1',BOOKS='murshid-books-v1';
 /* the books of «جبل الشروط» (books/<id>.<lang>.txt): the Arabic ones are saved at install, the reader's language with the interface */
 const BOOK_IDS=['fiqh','aqida','tawba','mujahada'];
 async function cacheBooks(l){try{const c=await caches.open(BOOKS);await Promise.all(BOOK_IDS.map(async id=>{const u=new URL('books/'+id+'.'+l+'.txt',self.registration.scope).href;try{const r=await fetch(u,{cache:'no-cache'});if(r.ok&&!/html/.test(r.headers.get('Content-Type')||''))await c.put(u,r)}catch(x){}}))}catch(x){}}
