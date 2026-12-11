@@ -120,7 +120,7 @@ async function onAuthUser(u){
     lsSet(OWNER,u.uid);AUTH.state='in';
   }
   pendingName='';
-  FB.touchUser(u,S.name||nm,LANG).catch(e=>console.warn('user',e));setTimeout(inboxLoad,1500);setTimeout(ttFlush,4000);
+  FB.touchUser(u,S.name||nm,LANG).catch(e=>console.warn('user',e));setTimeout(inboxLoad,1500);setTimeout(ttFlush,4000);setTimeout(()=>{if(typeof murBoot==='function')murBoot()},2200);
   FB.loadContent().then(c=>{if(c){CONTENT=Object.assign({announcement:null,extra:[]},c);try{localStorage.setItem('murshid-content',JSON.stringify({ui:CONTENT.ui||null}))}catch(e){}edTheme();if(AUTH.state==='in')render()}}).catch(()=>{});
   render();
 }
@@ -147,7 +147,7 @@ setInterval(ttTick,15000);document.addEventListener('visibilitychange',()=>{if(d
 /* private messages from the administration */
 let INBOX=[];
 async function inboxLoad(){if(!AUTH.user||!window.FB||!FB.inboxOf)return;try{INBOX=await FB.inboxOf(AUTH.user.uid);if(screen==='home')render()}catch(e){}}
-function inboxCard(){const L=INBOX.filter(m=>!m.read);if(!L.length)return '';
+function inboxCard(){return '';const L=INBOX.filter(m=>!m.read);if(!L.length)return '';
   return L.map(m=>`<div class="box pad inbox-c"><small>✉️ <span>رسالة خاصة من الإدارة</span></small><p class="notr" dir="auto">${esc(m.text)}</p><div class="btns"><button class="btn small ok" data-inread="${esc(m.id)}">قرأتها ✓</button></div></div>`).join('')}
 const fmtDur=x=>{x=Math.round((x||0)/60);if(x<60)return x+' '+Tx('د');return Math.floor(x/60)+' '+Tx('س')+(x%60?' '+(x%60)+' '+Tx('د'):'')};
 async function adminLoad(){if(!isAdmin())return;adminData.loading=true;render();
@@ -176,7 +176,7 @@ function adUsersBlock(users,fmt){if(adminData.loading)return '<p class="muted" s
       <h4 class="st-h">التبويبات الأكثر استعمالًا</h4>${scrTop(u.scr,8)}
       <h4 class="st-h">تأكيد المرشد لعلامات الأهداف الأربعة</h4><p class="meta">ما تؤكّده هنا يُحتسب للسالك في «مساري» ويتقدّم به على الخريطة.</p><div class="btns ad-end">${[['g1','التعظيم لأمر الله'],['g2','التعظيم لأمر رسول الله ﷺ'],['g3','الشفقة على الخلق'],['g4','الحضور مع الله']].map(([g,n])=>{const on=!!(((adminData.end||{})[u.id]||{})[g]);return `<button class="btn small${on?' ok':''}" data-auend="${esc(u.id)}" data-g="${g}">${on?'✓ ':''}${n}</button>`}).join('')}</div>
       <label class="muted" for="an-${esc(u.id)}">الاسم الظاهر عند الإدارة</label><div class="ad-inl"><input id="an-${esc(u.id)}" type="text" dir="auto" value="${esc(uName(u))}"><button class="btn small" data-auname="${esc(u.id)}">احفظ</button></div>
-      <label class="muted" for="am-${esc(u.id)}">رسالة خاصة إلى هذا السالك</label><textarea id="am-${esc(u.id)}" rows="3" dir="auto" placeholder="تظهر له في أعلى الصفحة الرئيسية، ويصله إشعار إن فعّل الإشعارات"></textarea><div class="btns"><button class="btn small ok" data-aumsg="${esc(u.id)}">أرسل الرسالة</button><button class="btn small" data-auinbox="${esc(u.id)}">${IB?'تحديث الرسائل السابقة':'الرسائل السابقة'}</button></div>
+      <label class="muted" for="am-${esc(u.id)}">رسالة خاصة إلى هذا السالك</label><textarea id="am-${esc(u.id)}" rows="3" dir="auto" placeholder="تصل إلى علبة رسائله، ويصله إشعار إن فعّل الإشعارات"></textarea><div class="btns"><button class="btn small ok" data-aumsg="${esc(u.id)}">أرسل الرسالة</button><button class="btn small" data-auinbox="${esc(u.id)}">${IB?'تحديث الرسائل السابقة':'الرسائل السابقة'}</button></div>
       ${IB?(IB.length?`<ul class="ad-ib">${IB.map(m=>`<li><span class="notr" dir="auto">${esc(m.text)}</span><small><span class="notr">${fmt(m.createdAt)}</span> · ${m.read?'قرأها ✓':'لم يقرأها بعد'}</small><button class="btn small dl-del" data-auibdel="${esc(m.id)}" data-uid="${esc(u.id)}">حذف</button></li>`).join('')}</ul>`:'<p class="meta">لا توجد رسائل سابقة.</p>'):''}
       <div class="btns ad-del"><button class="btn small slip" data-audel="${esc(u.id)}">حذف البروفايل</button></div></div></details>`}).join('')}</div>`}
 function adStatsBlock(users){if(adminData.loading)return '<p class="muted" style="margin:0">جارٍ التحميل…</p>';
@@ -224,8 +224,9 @@ function viewAdmin(){
   return `<section class="ad-hero"><div class="ad-tiles">${tile(nU,'المستعملون','users')}${tile(nM,'الرسائل','msgs')}${tile(X.length,'الأعمال المقترحة','extra')}</div>
     ${adminData.msg?`<p class="logged" id="adMsgP" style="margin:12px 0 0">${esc(adminData.msg)}</p>`:''}</section>
    <p class="ab-g">السالكون</p>
-   <div class="acc-card">${acc('ad-stats','list','إحصائيات السالكين',statsB,'')}${acc('ad-use','list','ما ينفع فعلًا: إحصاء مجهول',stBlock(),'')}${acc('ad-users','users','السالكون',usersB,String(nU))}${acc('ad-msgs','mail','رسائل السالكين',msgsB,String(nM))}${acc('ad-maj','list','المجالس والدروس المباشرة',adMajBlock(),String((CONTENT.majalis||[]).length))}${acc('ad-yt','list','قناة يوتيوب للبث المباشر',adYtBlock(),'')}${acc('ad-fb','list','صفحة فيسبوك للبث المباشر',adFbBlock(),'')}${acc('ad-rec','list','الدروس المسجّلة (يوتيوب)',adRecBlock(),String(recList().length))}${acc('ad-sal','list','مجلس الصلاة على النبي ﷺ',adSalBlock(),'')}</div>
+   <div class="acc-card">${acc('ad-stats','list','إحصائيات السالكين',statsB,'')}${acc('ad-use','list','ما ينفع فعلًا: إحصاء مجهول',stBlock(),'')}${acc('ad-users','users','السالكون',usersB,String(nU))}${acc('ad-msgs','mail','رسائل السالكين',msgsB,String(nM))}${acc('ad-mur','users','المرشدون',admMurBlock(),String((MUR.list||[]).length))}${acc('ad-maj','list','المجالس والدروس المباشرة',adMajBlock(),String((CONTENT.majalis||[]).length))}${acc('ad-yt','list','قناة يوتيوب للبث المباشر',adYtBlock(),'')}${acc('ad-fb','list','صفحة فيسبوك للبث المباشر',adFbBlock(),'')}${acc('ad-rec','list','الدروس المسجّلة (يوتيوب)',adRecBlock(),String(recList().length))}${acc('ad-sal','list','مجلس الصلاة على النبي ﷺ',adSalBlock(),'')}</div>
    <p class="ab-g">التواصل مع السالكين</p>
+   <div class="btns" style="margin:0 0 10px"><button class="btn ok" data-go="mail">علبة الرسائل والرسائل العامة</button></div>
    <div class="acc-card">${acc('ad-push','bell','إشعار على هواتف المستعملين',pushB)}${acc('ad-ann','megaphone','رسالة في الصفحة الرئيسية',annB,A.on?'منشورة':'غير منشورة')}</div>
    <p class="ab-g">المحتوى</p>
    <div class="acc-card">${acc('ad-rm','list','بداية رمضان',rmAdminBlock(),CONTENT.rm&&CONTENT.rm.s?CONTENT.rm.s:'')}${acc('ad-edit','font','محرّر المحتوى والتصميم',edAdminBlock(),ED?'مفعّل':'')}${acc('ad-ser','list','السلاسل الصوتية والمرئية',adSerBlock(),String((CONTENT.series||[]).length))}${acc('ad-extra','list','أعمال مقترحة من الإدارة',extraB,String(X.length))}${acc('ad-upd','code','تحديث التطبيق نفسه',updB)}</div>`;

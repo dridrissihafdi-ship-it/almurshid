@@ -57,3 +57,7 @@ html[data-theme=light] .qs-six>b{color:#7a5608}
 .qs-hero .qs-img{margin:0 0 8px}
 .qs-end .qs-img{margin:-4px -4px 4px}
 .qs-life .qs-img{margin:6px 0 10px}
+#mrqFs.br .mrq-glow{animation:none;transition:transform .12s linear}
+.mrq-bl{margin:-14px 0 0;min-height:20px;font-size:15px;color:rgba(245,241,232,.7);letter-spacing:.02em}
+.mrq-br{justify-content:center;flex-wrap:wrap}
+.mrq-br button{border-color:var(--card-line);color:var(--ink)}.mrq-br button.on{background:var(--gold);color:var(--peach-ink)}

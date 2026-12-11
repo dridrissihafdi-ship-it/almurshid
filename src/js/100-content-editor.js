@@ -112,7 +112,7 @@ function accountSection(){
 async function authClick(d){
   if(d.amode){AUTH.mode=d.amode;AUTH.err='';AUTH.info='';render();return true}
   if(d.google){googleSignIn();return true}
-  if(d.signout){if(window.FB){cloudSaveNow();ttFlush();INBOX=[];FB.signOut()}return true}
+  if(d.signout){if(window.FB){cloudSaveNow();ttFlush();INBOX=[];MUR.mail=null;MUR.link=undefined;MUR.list=null;FB.signOut()}return true}
   if(d.inread){const m=INBOX.find(x=>x.id===d.inread);if(m)m.read=true;render();FB.readInbox(d.inread).catch(()=>{});return true}
   if(d.resend){try{await FB.resendVerify();acctMsg='أُرسلت رسالة التأكيد إلى بريدك.'}catch(e){acctMsg=authErr(e)}render();return true}
   if(d.verified){try{const u=await FB.reloadUser();AUTH.user=u;acctMsg=u&&u.emailVerified?'':'لم يُؤكَّد بعد. افتح الرابط في الرسالة ثم أعد المحاولة.'}catch(e){acctMsg=authErr(e)}render();return true}

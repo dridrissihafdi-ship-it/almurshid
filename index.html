@@ -2479,6 +2479,10 @@ html[data-theme=light] .qs-six>b{color:#7a5608}
 .qs-hero .qs-img{margin:0 0 8px}
 .qs-end .qs-img{margin:-4px -4px 4px}
 .qs-life .qs-img{margin:6px 0 10px}
+#mrqFs.br .mrq-glow{animation:none;transition:transform .12s linear}
+.mrq-bl{margin:-14px 0 0;min-height:20px;font-size:15px;color:rgba(245,241,232,.7);letter-spacing:.02em}
+.mrq-br{justify-content:center;flex-wrap:wrap}
+.mrq-br button{border-color:var(--card-line);color:var(--ink)}.mrq-br button.on{background:var(--gold);color:var(--peach-ink)}
 /* «الفقه» reader */
 .fq{display:grid;gap:14px}
 .fq-hd{display:grid;gap:10px}.fq-mz{margin:0;text-align:center;color:var(--muted);font-size:13px}
@@ -2643,6 +2647,50 @@ html[data-theme=light] .pm-all{border-color:rgba(0,0,0,.12);background:rgba(0,0,
 .rmh-im img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;display:block}
 .rmh-pc{position:absolute;top:10px;inset-inline-start:10px;font-style:normal;font-weight:700;font-size:14px;padding:5px 10px;border-radius:14px;background:rgba(24,17,12,.75);color:#F3E3C0}
 .rmh-tx{display:grid;gap:3px;padding:12px 10px 14px}.rmh-tx b{font-size:17px}.rmh-tx small{font-weight:400;font-size:12.5px;color:var(--muted)}
+/* mailbox and guides */
+.ml-guide{display:flex;gap:12px;align-items:center;width:100%;padding:14px;margin:0 0 14px;border-radius:18px;text-align:start;font-family:var(--f);color:var(--ink);cursor:pointer;border:1px solid var(--gold)}
+.ml-guide>span:nth-child(2){display:grid;gap:3px;flex:1}.ml-guide small{color:var(--muted);line-height:1.6}
+.ml-ic{width:44px;height:44px;flex:none;border-radius:50%;background:var(--amber-soft);display:flex;align-items:center;justify-content:center}
+.ml-ic svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ml-list{padding:4px 0;border-radius:18px;overflow:hidden}
+.ml-th{display:flex;gap:12px;align-items:center;width:100%;min-height:68px;padding:10px 14px;border:0;border-bottom:1px solid var(--card-line);background:none;color:var(--ink);font-family:var(--f);text-align:start;cursor:pointer}
+.ml-th:last-child{border-bottom:0}
+.ml-tt{display:grid;gap:3px;flex:1;min-width:0}.ml-tr{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ml-tr b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ml-tr small{flex:none;color:var(--muted);font-size:11.5px}
+.ml-s{color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ml-th.new .ml-tr b{color:var(--gold)}.ml-th.new .ml-s{color:var(--ink)}
+.ml-n{flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--red);color:#fff;font-style:normal;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.me-row .ml-n{margin-inline-start:auto}
+.ml-hd{display:flex;gap:12px;align-items:center;margin:0 0 14px}.ml-hd>span:nth-child(2){display:grid;gap:2px;flex:1;min-width:0}.ml-hd small{color:var(--muted);font-size:12px}
+.ml-msgs{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.ml-b{position:relative;max-width:84%;align-self:flex-start;padding:10px 14px 8px;border-radius:18px 18px 18px 6px;background:var(--card);border:1px solid var(--card-line)}
+[dir=rtl] .ml-b{border-radius:18px 18px 6px 18px}
+.ml-b.me{align-self:flex-end;background:var(--amber-soft);border-color:transparent;border-radius:18px 18px 6px 18px}
+[dir=rtl] .ml-b.me{border-radius:18px 18px 18px 6px}
+.ml-b.all{border-color:var(--gold)}
+.ml-b p{margin:0;white-space:pre-wrap;line-height:1.7;font-size:14.5px;overflow-wrap:anywhere}
+.ml-who{display:block;color:var(--gold);font-size:11.5px;font-weight:600;margin:0 0 3px}.ml-at{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.ml-del{position:absolute;top:2px;inset-inline-end:4px;width:28px;height:28px;border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer}
+.ml-chg{display:grid;gap:4px;padding:8px 10px;margin:0 0 8px;border-radius:12px;background:var(--page);border:1px dashed var(--gold)}.ml-chg small{color:var(--muted)}
+.ml-empty{text-align:center;margin:20px 0}
+.ml-cmp textarea{width:100%;box-sizing:border-box}
+.mr-c{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin:0 0 12px}.mr-c>div:nth-child(2){flex:1;min-width:0;display:grid;gap:4px}.mr-c p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+.mr-c .btns{flex-basis:100%;margin:0}.mr-c.on{border-color:var(--gold)}
+.mr-chg summary{cursor:pointer}.mr-chg select,.mr-chg textarea{width:100%;box-sizing:border-box}
+.mr-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mr-sum>span{display:grid;gap:2px;padding:12px;border-radius:16px;background:var(--card);text-align:center}.mr-sum b{font-size:22px;color:var(--gold)}.mr-sum small{color:var(--muted);font-size:12px}
+.mr-st{margin:0 0 12px}.mr-sg{display:grid;gap:6px;margin:0 0 12px}
+.mr-row{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--card-line)}.mr-row:last-child{border:0}.mr-row small{color:var(--muted)}.mr-row.ok small{color:var(--green)}
+.mr-d7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:90px}
+.mr-d7>span{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+.mr-d7 i{display:block;width:60%;min-height:3px;border-radius:4px;background:var(--gold)}.mr-d7 small{font-size:11px;color:var(--muted)}.mr-d7 em{position:absolute;top:0;font-style:normal;color:var(--gold);font-size:12px}
+.mr-ad{display:flex;justify-content:space-between;gap:10px;align-items:center}.mr-ad>div:first-child{display:grid;gap:2px;min-width:0}.mr-ad small{color:var(--muted)}
+.ask-to{border:0;padding:0;margin:0 0 10px;display:grid;gap:6px}.ask-to label{display:flex;gap:6px;align-items:center;min-height:36px}
+.ask-m{color:var(--gold);font-size:12px}
+/* five round buttons at the top of «اليوم»: the same room as the four before */
+.h2-btns{gap:5px}.h2-btns .h2-ib,.h2-btns .h2-av{width:40px;height:40px}.h2-btns .h2-av svg,.h2-btns .h2-av img{width:40px;height:40px}
+.h2-btns .h2-ib svg{width:20px;height:20px}.h2-btns .h2-ib .badge{top:7px;inset-inline-end:8px}
+.ml-del{top:auto;bottom:2px}
 </style>
 
 </head>
@@ -3034,7 +3082,7 @@ async function onAuthUser(u){
     lsSet(OWNER,u.uid);AUTH.state='in';
   }
   pendingName='';
-  FB.touchUser(u,S.name||nm,LANG).catch(e=>console.warn('user',e));setTimeout(inboxLoad,1500);setTimeout(ttFlush,4000);
+  FB.touchUser(u,S.name||nm,LANG).catch(e=>console.warn('user',e));setTimeout(inboxLoad,1500);setTimeout(ttFlush,4000);setTimeout(()=>{if(typeof murBoot==='function')murBoot()},2200);
   FB.loadContent().then(c=>{if(c){CONTENT=Object.assign({announcement:null,extra:[]},c);try{localStorage.setItem('murshid-content',JSON.stringify({ui:CONTENT.ui||null}))}catch(e){}edTheme();if(AUTH.state==='in')render()}}).catch(()=>{});
   render();
 }
@@ -3061,7 +3109,7 @@ setInterval(ttTick,15000);document.addEventListener('visibilitychange',()=>{if(d
 /* private messages from the administration */
 let INBOX=[];
 async function inboxLoad(){if(!AUTH.user||!window.FB||!FB.inboxOf)return;try{INBOX=await FB.inboxOf(AUTH.user.uid);if(screen==='home')render()}catch(e){}}
-function inboxCard(){const L=INBOX.filter(m=>!m.read);if(!L.length)return '';
+function inboxCard(){return '';const L=INBOX.filter(m=>!m.read);if(!L.length)return '';
   return L.map(m=>`<div class="box pad inbox-c"><small>✉️ <span>رسالة خاصة من الإدارة</span></small><p class="notr" dir="auto">${esc(m.text)}</p><div class="btns"><button class="btn small ok" data-inread="${esc(m.id)}">قرأتها ✓</button></div></div>`).join('')}
 const fmtDur=x=>{x=Math.round((x||0)/60);if(x<60)return x+' '+Tx('د');return Math.floor(x/60)+' '+Tx('س')+(x%60?' '+(x%60)+' '+Tx('د'):'')};
 async function adminLoad(){if(!isAdmin())return;adminData.loading=true;render();
@@ -3090,7 +3138,7 @@ function adUsersBlock(users,fmt){if(adminData.loading)return '<p class="muted" s
       <h4 class="st-h">التبويبات الأكثر استعمالًا</h4>${scrTop(u.scr,8)}
       <h4 class="st-h">تأكيد المرشد لعلامات الأهداف الأربعة</h4><p class="meta">ما تؤكّده هنا يُحتسب للسالك في «مساري» ويتقدّم به على الخريطة.</p><div class="btns ad-end">${[['g1','التعظيم لأمر الله'],['g2','التعظيم لأمر رسول الله ﷺ'],['g3','الشفقة على الخلق'],['g4','الحضور مع الله']].map(([g,n])=>{const on=!!(((adminData.end||{})[u.id]||{})[g]);return `<button class="btn small${on?' ok':''}" data-auend="${esc(u.id)}" data-g="${g}">${on?'✓ ':''}${n}</button>`}).join('')}</div>
       <label class="muted" for="an-${esc(u.id)}">الاسم الظاهر عند الإدارة</label><div class="ad-inl"><input id="an-${esc(u.id)}" type="text" dir="auto" value="${esc(uName(u))}"><button class="btn small" data-auname="${esc(u.id)}">احفظ</button></div>
-      <label class="muted" for="am-${esc(u.id)}">رسالة خاصة إلى هذا السالك</label><textarea id="am-${esc(u.id)}" rows="3" dir="auto" placeholder="تظهر له في أعلى الصفحة الرئيسية، ويصله إشعار إن فعّل الإشعارات"></textarea><div class="btns"><button class="btn small ok" data-aumsg="${esc(u.id)}">أرسل الرسالة</button><button class="btn small" data-auinbox="${esc(u.id)}">${IB?'تحديث الرسائل السابقة':'الرسائل السابقة'}</button></div>
+      <label class="muted" for="am-${esc(u.id)}">رسالة خاصة إلى هذا السالك</label><textarea id="am-${esc(u.id)}" rows="3" dir="auto" placeholder="تصل إلى علبة رسائله، ويصله إشعار إن فعّل الإشعارات"></textarea><div class="btns"><button class="btn small ok" data-aumsg="${esc(u.id)}">أرسل الرسالة</button><button class="btn small" data-auinbox="${esc(u.id)}">${IB?'تحديث الرسائل السابقة':'الرسائل السابقة'}</button></div>
       ${IB?(IB.length?`<ul class="ad-ib">${IB.map(m=>`<li><span class="notr" dir="auto">${esc(m.text)}</span><small><span class="notr">${fmt(m.createdAt)}</span> · ${m.read?'قرأها ✓':'لم يقرأها بعد'}</small><button class="btn small dl-del" data-auibdel="${esc(m.id)}" data-uid="${esc(u.id)}">حذف</button></li>`).join('')}</ul>`:'<p class="meta">لا توجد رسائل سابقة.</p>'):''}
       <div class="btns ad-del"><button class="btn small slip" data-audel="${esc(u.id)}">حذف البروفايل</button></div></div></details>`}).join('')}</div>`}
 function adStatsBlock(users){if(adminData.loading)return '<p class="muted" style="margin:0">جارٍ التحميل…</p>';
@@ -3138,8 +3186,9 @@ function viewAdmin(){
   return `<section class="ad-hero"><div class="ad-tiles">${tile(nU,'المستعملون','users')}${tile(nM,'الرسائل','msgs')}${tile(X.length,'الأعمال المقترحة','extra')}</div>
     ${adminData.msg?`<p class="logged" id="adMsgP" style="margin:12px 0 0">${esc(adminData.msg)}</p>`:''}</section>
    <p class="ab-g">السالكون</p>
-   <div class="acc-card">${acc('ad-stats','list','إحصائيات السالكين',statsB,'')}${acc('ad-use','list','ما ينفع فعلًا: إحصاء مجهول',stBlock(),'')}${acc('ad-users','users','السالكون',usersB,String(nU))}${acc('ad-msgs','mail','رسائل السالكين',msgsB,String(nM))}${acc('ad-maj','list','المجالس والدروس المباشرة',adMajBlock(),String((CONTENT.majalis||[]).length))}${acc('ad-yt','list','قناة يوتيوب للبث المباشر',adYtBlock(),'')}${acc('ad-fb','list','صفحة فيسبوك للبث المباشر',adFbBlock(),'')}${acc('ad-rec','list','الدروس المسجّلة (يوتيوب)',adRecBlock(),String(recList().length))}${acc('ad-sal','list','مجلس الصلاة على النبي ﷺ',adSalBlock(),'')}</div>
+   <div class="acc-card">${acc('ad-stats','list','إحصائيات السالكين',statsB,'')}${acc('ad-use','list','ما ينفع فعلًا: إحصاء مجهول',stBlock(),'')}${acc('ad-users','users','السالكون',usersB,String(nU))}${acc('ad-msgs','mail','رسائل السالكين',msgsB,String(nM))}${acc('ad-mur','users','المرشدون',admMurBlock(),String((MUR.list||[]).length))}${acc('ad-maj','list','المجالس والدروس المباشرة',adMajBlock(),String((CONTENT.majalis||[]).length))}${acc('ad-yt','list','قناة يوتيوب للبث المباشر',adYtBlock(),'')}${acc('ad-fb','list','صفحة فيسبوك للبث المباشر',adFbBlock(),'')}${acc('ad-rec','list','الدروس المسجّلة (يوتيوب)',adRecBlock(),String(recList().length))}${acc('ad-sal','list','مجلس الصلاة على النبي ﷺ',adSalBlock(),'')}</div>
    <p class="ab-g">التواصل مع السالكين</p>
+   <div class="btns" style="margin:0 0 10px"><button class="btn ok" data-go="mail">علبة الرسائل والرسائل العامة</button></div>
    <div class="acc-card">${acc('ad-push','bell','إشعار على هواتف المستعملين',pushB)}${acc('ad-ann','megaphone','رسالة في الصفحة الرئيسية',annB,A.on?'منشورة':'غير منشورة')}</div>
    <p class="ab-g">المحتوى</p>
    <div class="acc-card">${acc('ad-rm','list','بداية رمضان',rmAdminBlock(),CONTENT.rm&&CONTENT.rm.s?CONTENT.rm.s:'')}${acc('ad-edit','font','محرّر المحتوى والتصميم',edAdminBlock(),ED?'مفعّل':'')}${acc('ad-ser','list','السلاسل الصوتية والمرئية',adSerBlock(),String((CONTENT.series||[]).length))}${acc('ad-extra','list','أعمال مقترحة من الإدارة',extraB,String(X.length))}${acc('ad-upd','code','تحديث التطبيق نفسه',updB)}</div>`;
@@ -3271,7 +3320,7 @@ function accountSection(){
 async function authClick(d){
   if(d.amode){AUTH.mode=d.amode;AUTH.err='';AUTH.info='';render();return true}
   if(d.google){googleSignIn();return true}
-  if(d.signout){if(window.FB){cloudSaveNow();ttFlush();INBOX=[];FB.signOut()}return true}
+  if(d.signout){if(window.FB){cloudSaveNow();ttFlush();INBOX=[];MUR.mail=null;MUR.link=undefined;MUR.list=null;FB.signOut()}return true}
   if(d.inread){const m=INBOX.find(x=>x.id===d.inread);if(m)m.read=true;render();FB.readInbox(d.inread).catch(()=>{});return true}
   if(d.resend){try{await FB.resendVerify();acctMsg='أُرسلت رسالة التأكيد إلى بريدك.'}catch(e){acctMsg=authErr(e)}render();return true}
   if(d.verified){try{const u=await FB.reloadUser();AUTH.user=u;acctMsg=u&&u.emailVerified?'':'لم يُؤكَّد بعد. افتح الرابط في الرسالة ثم أعد المحاولة.'}catch(e){acctMsg=authErr(e)}render();return true}
@@ -3398,8 +3447,8 @@ const MENU=[
 ,
  {id:'about',art:'<g transform="translate(13 3) scale(.22)"><path d="M50,3 C53,11 60,16 68,24 C79,35 86,47 86,61 C86,77 72,87 69,99 C68,105 72,109 76,113 C83,119 86,127 86,137 C86,151 70,157 50,157 C30,157 14,151 14,137 C14,127 17,119 24,113 C28,109 32,105 31,99 C28,87 14,77 14,61 C14,47 21,35 32,24 C40,16 47,11 50,3 Z" stroke-width="7.5"/></g>',t:'عن التطبيق',ic:'<circle cx="24" cy="24" r="16"/><path d="M24 22v10"/><circle cx="24" cy="16.5" r="1.2"/>'}
 ];
-const TITLES={rmap:'خريطة الطريق إلى رضا الله',dhikrp:'الذكر الشخصي',ramadan:'رمضان',subhat:'سبحة الوقت',taqyim:'تقييم المستوى الروحي',bawwaba:'بوابة الحضور',tasbih:'التسبيح بعد الصلاة',week:'التقرير الأسبوعي',search:'البحث',h_quran:'القرآن',h_ibadat:'عبادات',h_ruh:'التزكية',h_ilm:'العلم والصحبة',h_shurut:'جبل الشروط الأربعة',tasmi:'التسميع',me:'أنا',amrad:'أمراض القلب',wudu:'الوضوء',salat:'الصلاة',khushu:'الخشوع',khr:'الخشوع',ikhub:'الإخلاص',ikhlas:'ورقة الإخلاص',sirr:'أعمال السر',ikhl:'الإخلاص',ahdaf:'جبل الأهداف الأربعة',tawba:'التوبة',mujahada:'المجاهدة',series:'',fatur:'عند الفتور وضيق الصدر',tools:'أدوات السالك',duas:'سنن الرسول ﷺ',qibla:'اتجاه القبلة',hifz:'حفظ القرآن وتسميعه',ask:'اسأل المرشد',majalis:'المجالس والدروس',path:'مساري إلى رضا الله',fiqh:'الفقه',roadmap:'الطريق',aqida:'العقيدة',audio:'الاستماع',sira:'السيرة النبوية العطرة',qiyama:'يوم القيامة',method:'المنهج المحمدي',tazkiya:'التزكية',uyub:'اعرف عيوبك وعالجها',muraqabat:'حالتك الروحية اليومية',sura:'حالة قلبك',aamal:'الأعمال',dhikr_run:'الذكر الشخصي',adh_sabah:'أذكار الصباح',adh_masa:'أذكار المساء',install:'تثبيت التطبيق',notif:'الإشعارات',profile:'الإعدادات',admin:'لوحة الإدارة',taammulat:'تأملات',mraqib:'مراقبات',munajat:'مناجاة',muhasaba:'محاسبة الليلة',ruhi:'بياناتك الروحية',about:'عن التطبيق',tahlil:'تحليل الزلّات',qa:'سؤال وجواب',mushaf:'المصحف',subha:'السبحة',qalb:'أمراض القلب',quran:'القرآن',umrah:'العمرة',khalwa:'الخلوة والاعتكاف'};
-const VERSES={rmap:'﴿وَأَنَّ هَٰذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ﴾',dhikrp:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',ramadan:'﴿شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ﴾',taqyim:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',bawwaba:'﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ﴾',week:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',search:'﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾',h_quran:'﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾',h_ibadat:'﴿وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ﴾',h_ruh:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',h_ilm:'﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾',h_shurut:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',tasmi:'﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾',me:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',amrad:'﴿إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ﴾',wudu:'﴿إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ﴾',salat:'﴿وَأَقِمِ الصَّلَاةَ لِذِكْرِي﴾',khushu:'﴿الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ﴾',khr:'﴿الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ﴾',ikhub:'﴿أَلَا لِلَّهِ الدِّينُ الْخَالِصُ﴾',ikhlas:'﴿وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ﴾',sirr:'«صدقة السر تطفئ غضب الرب»',ikhl:'﴿أَلَا لِلَّهِ الدِّينُ الْخَالِصُ﴾',ahdaf:'﴿وَأَنَّ إِلَىٰ رَبِّكَ الْمُنتَهَىٰ﴾',tawba:'﴿إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ﴾',mujahada:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',series:'',fatur:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',tools:'﴿وَمَا جَعَلَ عَلَيْكُمْ فِي الدِّينِ مِنْ حَرَجٍ﴾',duas:'﴿ادْعُونِي أَسْتَجِبْ لَكُمْ﴾',qibla:'﴿فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ﴾',hifz:'﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾',ask:'﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾',majalis:'«ما جلس قوم يذكرون الله إلا حفّتهم الملائكة»',path:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',fiqh:'﴿فَلَوْلَا نَفَرَ مِن كُلِّ فِرْقَةٍ مِّنْهُمْ طَائِفَةٌ لِّيَتَفَقَّهُوا فِي الدِّينِ﴾',aqida:'﴿فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ﴾',roadmap:'﴿وَأَنَّ هَٰذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ﴾',qiyama:'﴿يَوْمَ يَقُومُ النَّاسُ لِرَبِّ الْعَالَمِينَ﴾',sira:'﴿لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ﴾',audio:'﴿فَبَشِّرْ عِبَادِ ۝ الَّذِينَ يَسْتَمِعُونَ الْقَوْلَ فَيَتَّبِعُونَ أَحْسَنَهُ﴾',qalb:'﴿إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ﴾',quran:'﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾',umrah:'﴿وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ﴾',khalwa:'﴿وَاذْكُرِ اسْمَ رَبِّكَ وَتَبَتَّلْ إِلَيْهِ تَبْتِيلًا﴾',subha:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',mushaf:'﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾',qa:'﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾',dhikr_run:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',adh_sabah:'﴿'+ADHKAR.verse.slice(ADHKAR.verse.indexOf('وَسَ'))+'﴾',adh_masa:'﴿'+ADHKAR.verse.slice(ADHKAR.verse.indexOf('وَسَ'))+'﴾',install:'﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾',method:'«أن تعبد الله كأنك تراه»',tazkiya:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',uyub:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',muraqabat:'﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ﴾',sura:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',aamal:'«أحبّ الأعمال إلى الله أدومها وإن قلّ»',notif:'﴿وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ﴾',profile:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',admin:'﴿إِنْ أُرِيدُ إِلَّا الْإِصْلَاحَ مَا اسْتَطَعْتُ﴾',taammulat:'﴿الَّذِينَ يَذْكُرُونَ اللَّهَ قِيَامًا وَقُعُودًا وَعَلَىٰ جُنُوبِهِمْ وَيَتَفَكَّرُونَ﴾',mraqib:'﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ﴾',munajat:'﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ﴾',muhasaba:'﴿وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ﴾',ruhi:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',about:'﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾',tahlil:'﴿إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ﴾'};
+const TITLES={mail:'علبة الرسائل',mailt:'الرسائل',murshidi:'مرشدي',mrsd:'لوحة المرشد',mrsds:'حال السالك',rmap:'خريطة الطريق إلى رضا الله',dhikrp:'الذكر الشخصي',ramadan:'رمضان',subhat:'سبحة الوقت',taqyim:'تقييم المستوى الروحي',bawwaba:'بوابة الحضور',tasbih:'التسبيح بعد الصلاة',week:'التقرير الأسبوعي',search:'البحث',h_quran:'القرآن',h_ibadat:'عبادات',h_ruh:'التزكية',h_ilm:'العلم والصحبة',h_shurut:'جبل الشروط الأربعة',tasmi:'التسميع',me:'أنا',amrad:'أمراض القلب',wudu:'الوضوء',salat:'الصلاة',khushu:'الخشوع',khr:'الخشوع',ikhub:'الإخلاص',ikhlas:'ورقة الإخلاص',sirr:'أعمال السر',ikhl:'الإخلاص',ahdaf:'جبل الأهداف الأربعة',tawba:'التوبة',mujahada:'المجاهدة',series:'',fatur:'عند الفتور وضيق الصدر',tools:'أدوات السالك',duas:'سنن الرسول ﷺ',qibla:'اتجاه القبلة',hifz:'حفظ القرآن وتسميعه',ask:'اسأل المرشد',majalis:'المجالس والدروس',path:'مساري إلى رضا الله',fiqh:'الفقه',roadmap:'الطريق',aqida:'العقيدة',audio:'الاستماع',sira:'السيرة النبوية العطرة',qiyama:'يوم القيامة',method:'المنهج المحمدي',tazkiya:'التزكية',uyub:'اعرف عيوبك وعالجها',muraqabat:'حالتك الروحية اليومية',sura:'حالة قلبك',aamal:'الأعمال',dhikr_run:'الذكر الشخصي',adh_sabah:'أذكار الصباح',adh_masa:'أذكار المساء',install:'تثبيت التطبيق',notif:'الإشعارات',profile:'الإعدادات',admin:'لوحة الإدارة',taammulat:'تأملات',mraqib:'مراقبات',munajat:'مناجاة',muhasaba:'محاسبة الليلة',ruhi:'بياناتك الروحية',about:'عن التطبيق',tahlil:'تحليل الزلّات',qa:'سؤال وجواب',mushaf:'المصحف',subha:'السبحة',qalb:'أمراض القلب',quran:'القرآن',umrah:'العمرة',khalwa:'الخلوة والاعتكاف'};
+const VERSES={mail:'﴿وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ﴾',mailt:'﴿وَقُولُوا لِلنَّاسِ حُسْنًا﴾',murshidi:'﴿مَن يَهْدِ اللَّهُ فَهُوَ الْمُهْتَدِ وَمَن يُضْلِلْ فَلَن تَجِدَ لَهُ وَلِيًّا مُّرْشِدًا﴾',mrsd:'﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ﴾',mrsds:'﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ﴾',rmap:'﴿وَأَنَّ هَٰذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ﴾',dhikrp:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',ramadan:'﴿شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ﴾',taqyim:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',bawwaba:'﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ﴾',week:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',search:'﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾',h_quran:'﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾',h_ibadat:'﴿وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ﴾',h_ruh:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',h_ilm:'﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾',h_shurut:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',tasmi:'﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾',me:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',amrad:'﴿إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ﴾',wudu:'﴿إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ﴾',salat:'﴿وَأَقِمِ الصَّلَاةَ لِذِكْرِي﴾',khushu:'﴿الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ﴾',khr:'﴿الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ﴾',ikhub:'﴿أَلَا لِلَّهِ الدِّينُ الْخَالِصُ﴾',ikhlas:'﴿وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ﴾',sirr:'«صدقة السر تطفئ غضب الرب»',ikhl:'﴿أَلَا لِلَّهِ الدِّينُ الْخَالِصُ﴾',ahdaf:'﴿وَأَنَّ إِلَىٰ رَبِّكَ الْمُنتَهَىٰ﴾',tawba:'﴿إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ﴾',mujahada:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',series:'',fatur:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',tools:'﴿وَمَا جَعَلَ عَلَيْكُمْ فِي الدِّينِ مِنْ حَرَجٍ﴾',duas:'﴿ادْعُونِي أَسْتَجِبْ لَكُمْ﴾',qibla:'﴿فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ﴾',hifz:'﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾',ask:'﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾',majalis:'«ما جلس قوم يذكرون الله إلا حفّتهم الملائكة»',path:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',fiqh:'﴿فَلَوْلَا نَفَرَ مِن كُلِّ فِرْقَةٍ مِّنْهُمْ طَائِفَةٌ لِّيَتَفَقَّهُوا فِي الدِّينِ﴾',aqida:'﴿فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ﴾',roadmap:'﴿وَأَنَّ هَٰذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ﴾',qiyama:'﴿يَوْمَ يَقُومُ النَّاسُ لِرَبِّ الْعَالَمِينَ﴾',sira:'﴿لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ﴾',audio:'﴿فَبَشِّرْ عِبَادِ ۝ الَّذِينَ يَسْتَمِعُونَ الْقَوْلَ فَيَتَّبِعُونَ أَحْسَنَهُ﴾',qalb:'﴿إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ﴾',quran:'﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾',umrah:'﴿وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ﴾',khalwa:'﴿وَاذْكُرِ اسْمَ رَبِّكَ وَتَبَتَّلْ إِلَيْهِ تَبْتِيلًا﴾',subha:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',mushaf:'﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾',qa:'﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾',dhikr_run:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',adh_sabah:'﴿'+ADHKAR.verse.slice(ADHKAR.verse.indexOf('وَسَ'))+'﴾',adh_masa:'﴿'+ADHKAR.verse.slice(ADHKAR.verse.indexOf('وَسَ'))+'﴾',install:'﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾',method:'«أن تعبد الله كأنك تراه»',tazkiya:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',uyub:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',muraqabat:'﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ﴾',sura:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',aamal:'«أحبّ الأعمال إلى الله أدومها وإن قلّ»',notif:'﴿وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ﴾',profile:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',admin:'﴿إِنْ أُرِيدُ إِلَّا الْإِصْلَاحَ مَا اسْتَطَعْتُ﴾',taammulat:'﴿الَّذِينَ يَذْكُرُونَ اللَّهَ قِيَامًا وَقُعُودًا وَعَلَىٰ جُنُوبِهِمْ وَيَتَفَكَّرُونَ﴾',mraqib:'﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ﴾',munajat:'﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ﴾',muhasaba:'﴿وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ﴾',ruhi:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',about:'﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾',tahlil:'﴿إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ﴾'};
 
 const AVATAR='<svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#eceae6"/><circle cx="26" cy="20" r="9" fill="#c9c4bc"/><path d="M8 52c2-11 9-16 18-16s16 5 18 16z" fill="#c9c4bc"/></svg>';
 function avatarImg(){const src=S.photo||(AUTH.user&&AUTH.user.photoURL)||'';
@@ -3423,7 +3472,7 @@ function heroHome(){
   const ki=F.findIndex(p=>p[0]===nx.k);
   return `<header class="hero home2">
    <div class="h2-top"><div class="h2-brand"><h1>المرشد</h1><button class="h2-city notr" data-go="profile" data-cityfocus="1">${esc(cityName(S.loc))} · ${dateL} · ${hijriLabel}</button></div>
-    <div class="h2-btns"><button class="h2-ib" data-go="search" aria-label="${esc(Tx('بحث'))}"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></button><button class="h2-ib" data-go="notif" aria-label="${esc(Tx('الإشعارات'))}"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><i class="badge" id="badge" hidden></i></button>${pmBtn('h2-ib')}<button class="avatar h2-av" data-go="profile" aria-label="الإعدادات">${avatarImg()}</button></div></div>
+    <div class="h2-btns">${mailHomeBtn()}<button class="h2-ib" data-go="search" aria-label="${esc(Tx('بحث'))}"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></button><button class="h2-ib" data-go="notif" aria-label="${esc(Tx('الإشعارات'))}"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><i class="badge" id="badge" hidden></i></button>${pmBtn('h2-ib')}<button class="avatar h2-av" data-go="profile" aria-label="الإعدادات">${avatarImg()}</button></div></div>
    <section class="h2-pr" aria-label="مواقيت الصلاة"><div class="h2-prh"><span>مواقيت الصلاة</span><b><span>صلاة</span> ${nx.n} <span>بعد</span> ${mins>=60?Math.floor(mins/60)+' <span>س</span> ':''}${mins%60} <span>د</span></b></div>
     <svg class="h2-curve" viewBox="0 0 340 50" aria-hidden="true"><path d="M6 14 Q90 46 170 40 T334 12" fill="none" stroke="rgba(243,237,230,.32)" stroke-width="1.2"/>${(RTL()?X:X.slice().reverse()).map((x,i)=>i===ki?`<circle cx="${x}" cy="${Y[i]}" r="8" fill="none" stroke="#E6C891" stroke-width="1.6"/><circle cx="${x}" cy="${Y[i]}" r="3.6" fill="#E6C891"/>`:`<circle cx="${x}" cy="${Y[i]}" r="2.8" fill="#F3EDE6"/>`).join('')}</svg>
     <div class="h2-pl">${F.map(([k,n])=>`<div class="${k===nx.k?'on':''}"><span>${n}</span><small>${hm(pt[k])}</small></div>`).join('')}</div></section>
@@ -5032,15 +5081,16 @@ function viewAsk(){if(AUTH.state!=='in'||!AUTH.user)return '<section class="box 
   if(askData.list===null&&!askData.busy){askData.busy=true;setTimeout(()=>askLoad().then(()=>{askData.busy=false}),0)}
   const L=askData.list||[],ans=L.filter(q=>q.answer).length;if(ans>(+S.qSeen||0)){S.qSeen=ans;save()}
   const f=t=>{const m=tsMs(t);return m?new Date(m).toLocaleDateString(LOC[LANG],{day:'numeric',month:'short',year:'numeric'}):'…'};
-  return `<section><p class="muted">اكتب سؤالك في السلوك أو العبادة أو حال قلبك، فيصل إلى المرشد، ويظهر جوابه هنا. سؤالك لا يراه إلا أنت والإدارة.</p>
-   <div class="box pad"><label class="muted" for="askT">سؤالك</label><textarea id="askT" dir="auto" maxlength="2000" rows="4" placeholder="مثال: كيف أحافظ على حضور القلب في الصلاة؟">${esc(askData.draft)}</textarea>
+  return `<section><p class="muted">اكتب سؤالك في السلوك أو العبادة أو حال قلبك، فيصل إلى المرشد، ويظهر جوابه هنا. سؤالك لا يراه إلا أنت والإدارة، ومرشدك إن أرسلته إليه.</p>
+   <div class="box pad">${typeof myGuide==='function'&&myGuide()?`<fieldset class="ask-to"><legend class="muted">إلى من تُرسل سؤالك؟</legend><label><input type="radio" name="askTo" value="m"${askData.to!=='a'?' checked':''}> <span>مرشدي:</span> <b class="notr" dir="auto">${esc(myGuide().name||'')}</b></label><label><input type="radio" name="askTo" value="a"${askData.to==='a'?' checked':''}> <span>الإدارة</span></label></fieldset>`:typeof murOn==='function'&&murOn().length?`<p class="meta"><button class="chip" data-go="murshidi">اختر مرشدك</button> <span>ليصله سؤالك ويتابع حالك.</span></p>`:''}<label class="muted" for="askT">سؤالك</label><textarea id="askT" dir="auto" maxlength="2000" rows="4" placeholder="مثال: كيف أحافظ على حضور القلب في الصلاة؟">${esc(askData.draft)}</textarea>
     <div class="btns"><button class="btn ok" data-asksend="1">أرسل السؤال</button></div>${askData.msg?`<p class="logged">${esc(askData.msg)}</p>`:''}</div>
    <div class="sh" style="margin:20px 2px 10px"><h2>أسئلتي</h2><span>${L.length}</span></div>
    ${askData.list===null?'<p class="muted">جارٍ التحميل…</p>':L.length?L.map(q=>`<div class="box pad ask-q${q.answer?' ok':''}"><div class="ask-h"><small>${f(q.createdAt)}</small><span class="pill ${q.answer?'p-tanwir':''}">${q.answer?'أجاب المرشد':'في انتظار الجواب'}</span></div>
-     <p class="notr ask-t" dir="auto">${esc(q.text)}</p>${q.answer?`<div class="ask-a"><b>الجواب</b><p class="notr" dir="auto">${esc(q.answer)}</p></div>`:''}</div>`).join(''):'<p class="muted">لم تسأل بعد.</p>'}</section>`}
+     ${q.m?`<small class="ask-m"><span>إلى مرشدك</span></small>`:''}<p class="notr ask-t" dir="auto">${esc(q.text)}</p>${q.answer?`<div class="ask-a"><b>الجواب</b>${q.ab?` <small class="notr" dir="auto">— ${esc(q.ab)}</small>`:''}<p class="notr" dir="auto">${esc(q.answer)}</p></div>`:''}</div>`).join(''):'<p class="muted">لم تسأل بعد.</p>'}</section>`}
 async function askSend(){const t=(document.getElementById('askT').value||'').trim();if(!t){askData.msg='اكتب سؤالك أولًا.';return render()}
+  const r=document.querySelector('input[name=askTo]:checked'),g=typeof myGuide==='function'?myGuide():null;askData.to=r?r.value:'m';
   askData.draft=t;askData.msg='جارٍ الإرسال…';render();
-  try{await FB.askQ(AUTH.user,t,S.name||'',LANG);askData.draft='';askData.msg='وصل سؤالك. سيظهر الجواب هنا إن شاء الله.';await askLoad()}catch(e){askData.msg='تعذّر الإرسال: '+(e.code||e.message)}render()}
+  try{await FB.askQ(AUTH.user,t,S.name||'',LANG,g&&askData.to!=='a'?g.id:'');askData.draft='';askData.msg='وصل سؤالك. سيظهر الجواب هنا إن شاء الله.';await askLoad()}catch(e){askData.msg='تعذّر الإرسال: '+(e.code||e.message)}render()}
 /* admin side */
 let adQ=null;
 async function adQLoad(){try{adQ=await adminTry(()=>FB.allQs())}catch(e){adQ=[];adminData.msg='تعذّر تحميل الأسئلة: '+(e.code||e.message)+' — تأكّد من تحديث قواعد Firestore.'}render()}
@@ -5241,7 +5291,7 @@ function askClick(d){
     adminData.msg='جارٍ إنشاء الحساب…';render();FB.addSeeker(em,nm).then(()=>{adminData.msg='أُضيف السالك، وأُرسل إليه إيميل ليختار كلمة السر.';adminLoad()}).catch(e=>{adminData.msg=e.code==='auth/email-already-in-use'?'هذا الإيميل مسجّل من قبل.':'تعذّر إنشاء الحساب: '+(e.code||e.message);render()});return true}
   if(d.auname){const v=(document.getElementById('an-'+d.auname).value||'').trim();adU.open=d.auname;adminTry(()=>FB.setAName(d.auname,v)).then(()=>{const u=(adminData.users||[]).find(x=>x.id===d.auname);if(u)u.aName=v;adminData.msg='حُفظ الاسم.';render()}).catch(e=>{adminData.msg='تعذّر الحفظ: '+(e.code||e.message);render()});return true}
   if(d.aumsg){const t=(document.getElementById('am-'+d.aumsg).value||'').trim();if(!t){adminData.msg='اكتب الرسالة أولًا.';render();return true}adU.open=d.aumsg;
-    adminTry(()=>FB.sendInbox(d.aumsg,t)).then(()=>{adminData.msg='أُرسلت الرسالة.';delete adU.inbox[d.aumsg];render()}).catch(e=>{adminData.msg='تعذّر الإرسال: '+(e.code||e.message);render()});return true}
+    adminTry(()=>FB.mailSend({from:AUTH.user.uid,fn:Tx('الإدارة'),fr:'a',to:d.aumsg,text:t})).then(()=>{adminData.msg='أُرسلت الرسالة.';delete adU.inbox[d.aumsg];render()}).catch(e=>{adminData.msg='تعذّر الإرسال: '+(e.code||e.message);render()});return true}
   if(d.auinbox){adU.open=d.auinbox;adminTry(()=>FB.inboxOf(d.auinbox)).then(L=>{adU.inbox[d.auinbox]=L;render()}).catch(e=>{adminData.msg='تعذّر التحميل: '+(e.code||e.message);render()});return true}
   if(d.auibdel){adU.open=d.uid;adminTry(()=>FB.delInbox(d.auibdel)).then(()=>{adU.inbox[d.uid]=(adU.inbox[d.uid]||[]).filter(m=>m.id!==d.auibdel);render()}).catch(e=>{adminData.msg='تعذّر الحذف: '+(e.code||e.message);render()});return true}
   if(d.audel){const u=(adminData.users||[]).find(x=>x.id===d.audel);if(!confirm('حذف بروفايل «'+(uName(u||{})||(u&&u.email)||'')+'» وكل بياناته نهائيًا؟'))return true;
@@ -6205,7 +6255,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-11 02:24';
+const APP_VER='2026-12-11 02:26';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -6921,6 +6971,192 @@ function ashFly(el,c){const st=document.getElementById('ashStage'),up=document.g
   /* a thin trail of light behind it */
   const t=document.createElement('i');t.className='ash-trail';const L=Math.hypot(dx,dy),an=Math.atan2(dy,dx)*180/Math.PI;
   Object.assign(t.style,{left:c.x+'%',top:(c.y/1.5)+'%',width:L+'px',rotate:an+'deg'});document.getElementById('ashFx').appendChild(t);setTimeout(()=>t.remove(),1000)}
+/* ---------- guides (المرشدون) and the mailbox (علبة الرسائل) ----------
+   murshids/{uid}  a guide, named by the admin: {name, bio, on}
+   links/{seeker}  the guide a seeker chose: {m, n}. He chooses once; a change goes through the admin (a 'chg' letter).
+   state/{seeker}  a short summary of his spiritual state, written by his own app, read by his guide
+   mail/{id}       {from, fn, fr:'a'|'m'|'s', to: uid|'admins'|'all', text, k:'msg'|'chg', want, at}
+   The old admin letters (inbox/{id}) are shown in the same mailbox, in the thread of the administration. */
+const MUR={list:null,link:undefined,mail:null,seekers:null,qs:null,st:{},links:null,busy:false,msg:'',sel:null,pick:null,chg:false,lastPush:'',pushAt:0};
+const murMe=()=>AUTH.user&&MUR.list?MUR.list.find(m=>m.id===AUTH.user.uid&&m.on!==false)||null:null;
+const murById=id=>(MUR.list||[]).find(m=>m.id===id)||null;
+const murOn=()=>(MUR.list||[]).filter(m=>m.on!==false);
+const myGuide=()=>MUR.link&&MUR.link.m?murById(MUR.link.m):null;
+const myName=()=>{const m=murMe();return (m&&m.name)||S.name||(AUTH.user&&AUTH.user.displayName)||''};
+const mlMs=t=>typeof tsMs==='function'?tsMs(t):0;
+const mlWhen=t=>{const m=mlMs(t);if(!m)return '…';const d=new Date(m),td=new Date();
+  return d.toDateString()===td.toDateString()?d.toLocaleTimeString(LOC[LANG],{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString(LOC[LANG],{day:'numeric',month:'short'})};
+async function murBoot(){if(!(window.FB&&FB.murList&&AUTH.user&&AUTH.state==='in'))return;const uid=AUTH.user.uid;
+  try{MUR.list=await FB.murList()}catch(e){MUR.list=MUR.list||[]}
+  try{MUR.link=await FB.linkGet(uid)}catch(e){MUR.link=MUR.link===undefined?null:MUR.link}
+  if(MUR.link&&MUR.link.m&&(S.name||'')&&MUR.link.n!==S.name)FB.linkName(uid,S.name).then(()=>{MUR.link.n=S.name}).catch(()=>{});
+  await mailLoad();statePush(true);render()}
+async function mailLoad(){if(!(window.FB&&FB.mailMine&&AUTH.user))return;
+  try{MUR.mail=isAdmin()?await FB.mailAll():await FB.mailMine(AUTH.user.uid)}catch(e){MUR.mail=MUR.mail||[]}
+  mailBadge();if(['mail','mailt','home','mrsd','mrsds'].includes(screen))render()}
+/* every letter as one list; the old admin letters too */
+function mailAllItems(){const me=AUTH.user?AUTH.user.uid:'';const L=(MUR.mail||[]).slice();
+  if(!isAdmin())(typeof INBOX!=='undefined'?INBOX:[]).forEach(m=>L.push({id:'ib-'+m.id,ib:m.id,read:m.read,from:'',fn:'',fr:'a',to:me,text:m.text,k:'msg',at:m.createdAt}));
+  return L.sort((a,b)=>mlMs(a.at)-mlMs(b.at))}
+/* which conversation a letter belongs to */
+function mailKey(m){const me=AUTH.user?AUTH.user.uid:'';
+  if(isAdmin()){if(m.to==='all')return 'all';if(m.to==='admins')return 'u:'+m.from;if(m.fr==='a')return 'u:'+m.to;return null}
+  if(m.fr==='a'||m.to==='admins')return 'a';
+  const o=m.from===me?m.to:m.from;return o&&o!==me?'u:'+o:null}
+const mailMine=m=>isAdmin()?(m.fr==='a'):(AUTH.user&&m.from===AUTH.user.uid);
+function mailThreads(){const T={},me=AUTH.user?AUTH.user.uid:'';
+  mailAllItems().forEach(m=>{const k=mailKey(m);if(!k)return;(T[k]=T[k]||{key:k,msgs:[]}).msgs.push(m)});
+  const g=myGuide();if(!isAdmin()){T.a=T.a||{key:'a',msgs:[]};if(g&&!T['u:'+g.id])T['u:'+g.id]={key:'u:'+g.id,msgs:[]}}
+  if(isAdmin())T.all=T.all||{key:'all',msgs:[]};
+  const seen=S.mailSeen||{};
+  return Object.values(T).map(t=>{const last=t.msgs[t.msgs.length-1],sn=seen[t.key]||0;
+    t.unread=t.msgs.filter(m=>!mailMine(m)&&(m.ib?!m.read:mlMs(m.at)>sn)).length;t.last=last;t.title=mailTitle(t);return t})
+   .sort((a,b)=>(b.unread>0)-(a.unread>0)||(b.last?mlMs(b.last.at):0)-(a.last?mlMs(a.last.at):0))}
+function mailTitle(t){if(t.key==='a')return {t:'الإدارة',s:'رسائل عامة وخاصة من إدارة التطبيق',ic:'admin'};
+  if(t.key==='all')return {t:'رسالة عامة إلى الجميع',s:'تصل إلى علبة كل الأعضاء',ic:'all'};
+  const id=t.key.slice(2),g=murById(id),me=AUTH.user?AUTH.user.uid:'';
+  const theirs=t.msgs.find(m=>m.from===id&&m.fn);
+  const sk=(MUR.seekers||[]).find(x=>x.id===id)||((adminData&&adminData.users)||[]).find(u=>u.id===id);
+  const nm=(g&&MUR.link&&MUR.link.m===id&&g.name)||(theirs&&theirs.fn)||(sk&&(sk.n||sk.aName||sk.name))||(g&&g.name)||'—';
+  return {t:nm,s:MUR.link&&MUR.link.m===id?'مرشدي':isAdmin()?'عضو':g?'مرشد':'سالك',ic:MUR.link&&MUR.link.m===id?'guide':'user',raw:1}}
+const mailUnread=()=>!AUTH.user?0:mailThreads().reduce((n,t)=>n+t.unread,0);
+function mailBadge(){const b=document.getElementById('mailBadge');if(b)b.hidden=!mailUnread()}
+const ML_IC={admin:'<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/>',all:'<path d="M4 10v4h3l6 4V6L7 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+  guide:'<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6M12 14l-1.5 3 1.5 3 1.5-3z"/>',user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/>',
+  mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/>'};
+const mlIc=k=>`<span class="ml-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ML_IC[k]||ML_IC.user}</svg></span>`;
+function mailHomeBtn(){return `<button class="h2-ib" data-go="mail" aria-label="${esc(Tx('علبة الرسائل'))}"><svg viewBox="0 0 24 24">${ML_IC.mail}</svg><i class="badge" id="mailBadge"${mailUnread()?'':' hidden'}></i></button>`}
+/* ---- the mailbox ---- */
+function viewMail(){if(AUTH.state!=='in'||!AUTH.user)return `<section class="box pad"><p>علبة الرسائل للأعضاء: سجّل الدخول بحسابك لتصلك رسائل الإدارة ومرشدك، وتراسلهم.</p><div class="btns"><button class="btn ok" data-go="profile">الحساب</button></div></section>`;
+  if(MUR.mail===null&&!MUR.busy){MUR.busy=true;setTimeout(()=>murBoot().then(()=>{MUR.busy=false}),0)}
+  const T=mailThreads(),g=myGuide();
+  const guideCard=!isAdmin()&&!murMe()&&!g&&murOn().length?`<button class="box ml-guide" data-go="murshidi">${mlIc('guide')}<span><b>اختر مرشدك</b><small>مرشد يتابع حالك الروحية، ويجيب أسئلتك، ويوجّهك. يمكنك أيضًا أن تسير دون مرشد.</small></span><svg class="h2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`:'';
+  return `<section class="ml">${guideCard}${MUR.mail===null?'<p class="muted">جارٍ التحميل…</p>':''}
+   <div class="box ml-list">${T.map(t=>{const L=t.last,ti=t.title;return `<button class="ml-th${t.unread?' new':''}" data-mlopen="${esc(t.key)}">${mlIc(ti.ic)}
+     <span class="ml-tt"><span class="ml-tr"><b${ti.raw?' class="notr" dir="auto"':''}>${ti.raw?esc(ti.t):ti.t}</b><small>${L?mlWhen(L.at):''}</small></span><small class="ml-s">${L?`<span class="notr" dir="auto">${esc(L.text.slice(0,90))}</span>`:ti.s}</small></span>${t.unread?`<i class="ml-n" dir="ltr">${t.unread}</i>`:''}</button>`}).join('')}</div>
+   <div class="btns"><button class="btn small" data-mlreload="1">تحديث</button>${!isAdmin()?`<button class="btn small" data-go="murshidi">مرشدي</button>`:''}${murMe()?`<button class="btn small" data-go="mrsd">لوحة المرشد</button>`:''}</div></section>`}
+function viewMailT(){const k=MUR.sel;if(!k||AUTH.state!=='in')return viewMail();const T=mailThreads().find(t=>t.key===k)||{key:k,msgs:[],title:mailTitle({key:k,msgs:[]})};
+  /* reading the thread marks it seen */
+  S.mailSeen=S.mailSeen||{};const now=Date.now();if((S.mailSeen[k]||0)<now-1000){S.mailSeen[k]=now;save()}
+  T.msgs.filter(m=>m.ib&&!m.read).forEach(m=>{m.read=true;const o=(INBOX||[]).find(x=>x.id===m.ib);if(o)o.read=true;FB.readInbox(m.ib).catch(()=>{})});setTimeout(mailBadge,0);
+  const ti=T.title,can=mailCan(k);
+  const bub=m=>{const mine=mailMine(m),who=mine?'':m.fr==='a'?Tx('الإدارة'):m.fn||'';
+    const chg=m.k==='chg'?`<div class="ml-chg"><b>طلب تغيير المرشد</b><small><span>المطلوب:</span> <span class="notr" dir="auto">${esc(m.want?(murById(m.want)||{}).name||'—':Tx('بدون مرشد'))}</span></small>${isAdmin()?(MUR.chgDone&&MUR.chgDone[m.id]?'<small class="logged">✓ نُفّذ الطلب</small>':`<button class="btn small ok" data-mlchg="${esc(m.id)}">نفّذ الطلب</button>`):''}</div>`:'';
+    return `<div class="ml-b${mine?' me':''}${m.to==='all'?' all':''}">${who&&!mine?`<small class="ml-who notr" dir="auto">${esc(who)}</small>`:''}${m.to==='all'&&!isAdmin()?'<small class="ml-who">رسالة عامة</small>':''}${chg}<p class="notr" dir="auto">${esc(m.text)}</p><small class="ml-at">${mlWhen(m.at)}</small>${isAdmin()&&m.id&&!m.ib?`<button class="ml-del" data-mldel="${esc(m.id)}" aria-label="${esc(Tx('حذف'))}">×</button>`:''}</div>`};
+  return `<section class="ml mlt"><div class="ml-hd">${mlIc(ti.ic)}<span><b${ti.raw?' class="notr" dir="auto"':''}>${ti.raw?esc(ti.t):ti.t}</b><small>${ti.s}</small></span></div>
+   <div class="ml-msgs">${T.msgs.length?T.msgs.map(bub).join(''):'<p class="muted ml-empty">لا رسائل بعد. اكتب أول رسالة.</p>'}</div>
+   ${can?`<div class="box pad ml-cmp"><label class="sr" for="mlT">رسالتك</label><textarea id="mlT" dir="auto" rows="3" maxlength="2000" placeholder="${esc(Tx('اكتب رسالتك…'))}"></textarea><div class="btns"><button class="btn ok" data-mlsend="${esc(k)}">أرسل</button></div>${MUR.msg?`<p class="logged">${esc(MUR.msg)}</p>`:''}</div>`:''}</section>`}
+/* who may write in a thread, and as whom */
+function mailCan(k){if(isAdmin())return k==='all'||k.startsWith('u:')?{fr:'a',to:k==='all'?'all':k.slice(2)}:null;
+  if(k==='a')return {fr:murMe()?'m':'s',to:'admins'};const id=k.slice(2);
+  if(MUR.link&&MUR.link.m===id)return {fr:'s',to:id};
+  if(murMe()&&(MUR.seekers||[]).some(x=>x.id===id))return {fr:'m',to:id};
+  return null}
+async function mailSend(k,text,extra){const c=mailCan(k);if(!c||!text)return false;
+  await FB.mailSend(Object.assign({from:AUTH.user.uid,fn:myName(),fr:c.fr,to:c.to,text},extra||{}));await mailLoad();return true}
+/* ---- choosing a guide ---- */
+function viewMurshidi(){if(AUTH.state!=='in'||!AUTH.user)return `<section class="box pad"><p>سجّل الدخول بحسابك لتختار مرشدك.</p></section>`;
+  if(MUR.list===null&&!MUR.busy){MUR.busy=true;setTimeout(()=>murBoot().then(()=>{MUR.busy=false}),0);return '<p class="muted">جارٍ التحميل…</p>'}
+  const g=myGuide(),L=murOn().filter(m=>m.id!==AUTH.user.uid);
+  const card=(m,act)=>`<div class="box pad mr-c${MUR.pick===m.id?' on':''}">${mlIc('guide')}<div><b class="notr" dir="auto">${esc(m.name||'—')}</b>${m.bio?`<p class="notr" dir="auto">${esc(m.bio)}</p>`:''}</div>${act||''}</div>`;
+  if(g){const others=L.filter(m=>m.id!==g.id);
+    return `<section class="mr"><p class="muted">مرشدك يرى ملخّص حالك الروحية (تقدّمك في الطريق، والجوارح، وصلواتك ومحاسبتك في الأسبوع)، ولا يرى ما تكتبه في محاسبتك ولا ملاحظاتك.</p>
+     ${card(g,`<div class="btns"><button class="btn ok small" data-mlopen="u:${esc(g.id)}">راسله</button><button class="btn small" data-go="ask">اسأله</button></div>`)}
+     <details class="box pad mr-chg"${MUR.chg?' open':''}><summary><b>اطلب تغيير المرشد</b></summary><p class="meta">يصل طلبك إلى الإدارة، وهي التي تغيّر المرشد.</p>
+      <label class="muted" for="mrW">المرشد الذي تريده</label><select id="mrW"><option value="">بدون مرشد</option>${others.map(m=>`<option value="${esc(m.id)}">${esc(m.name||'—')}</option>`).join('')}</select>
+      <label class="muted" for="mrR">السبب</label><textarea id="mrR" dir="auto" rows="3" maxlength="1000" placeholder="${esc(Tx('اذكر سبب طلبك…'))}"></textarea>
+      <div class="btns"><button class="btn ok" data-mrchg="1">أرسل الطلب</button></div></details>${MUR.msg?`<p class="logged">${esc(MUR.msg)}</p>`:''}</section>`}
+  return `<section class="mr"><p class="muted">اختر مرشدًا يتابع حالك الروحية ويجيب أسئلتك ويراسلك. هذا اختيار لا يلزمك: يمكنك أن تسير دون مرشد. وإن أردت تغييره بعد ذلك فبطلب إلى الإدارة.</p>
+   ${L.length?L.map(m=>card(m,MUR.pick===m.id?`<div class="btns"><button class="btn ok small" data-mrok="${esc(m.id)}">تأكيد الاختيار</button><button class="btn small" data-mrpick="">إلغاء</button></div>`:`<div class="btns"><button class="btn small" data-mrpick="${esc(m.id)}">اختره مرشدًا</button></div>`)).join(''):'<p class="muted">لم تُعيّن الإدارة مرشدين بعد.</p>'}
+   ${MUR.msg?`<p class="logged">${esc(MUR.msg)}</p>`:''}</section>`}
+/* ---- the seeker's summary for his guide ---- */
+function stateCalc(){const P=pathData(),w=pathWhere(P),T=typeof tqV3==='function'&&tqV3(S.tq)?S.tq:null;let tq=null;
+  if(T){const st=tqStart(T);tq={at:T.at||'',k:st?st.k:'done',g:st&&st.g||'',ph:st&&st.ph||''}}
+  const mh=typeof mhState==='function'?mhState():{};
+  return {pc:pathPct(P),w:w?w.x.id:'',st:P.map(G=>G.steps.map(x=>[x.id,x.n,x.goal,x.done?1:0])),org:ORGANS.map(g=>typeof rmpOrgLv==='function'?rmpOrgLv(g.id):0),tq,
+    d7:lastDays(7).map(d=>[d,Math.min(5,((S.log[d]||{}).prayers||[]).length),mh[d]&&mh[d].saved?1:0]),last:TODAY}}
+function statePush(force){if(!(window.FB&&FB.stateSet&&AUTH.user&&AUTH.state==='in'&&MUR.link&&MUR.link.m))return;
+  let s;try{s=stateCalc()}catch(e){return}const j=JSON.stringify(s);if(!force&&j===MUR.lastPush)return;if(!force&&Date.now()-MUR.pushAt<5*6e4)return;
+  MUR.lastPush=j;MUR.pushAt=Date.now();FB.stateSet(AUTH.user.uid,s,S.name||'').catch(()=>{})}
+setInterval(()=>{if(document.visibilityState==='visible')statePush(false)},6e4);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){MUR.pushAt=0;statePush(false)}});
+/* ---- the guide's panel ---- */
+async function mrsdLoad(){const me=murMe();if(!me)return;
+  try{MUR.seekers=(await FB.linksOf(me.id)).sort((a,b)=>String(a.n||'').localeCompare(String(b.n||'')))}catch(e){MUR.seekers=MUR.seekers||[];MUR.msg='تعذّر التحميل: '+(e.code||e.message)}
+  try{MUR.qs=(await FB.qsOfM(me.id)).sort((a,b)=>mlMs(b.createdAt)-mlMs(a.createdAt))}catch(e){MUR.qs=MUR.qs||[]}
+  await Promise.all((MUR.seekers||[]).map(async x=>{try{MUR.st[x.id]=await FB.stateGet(x.id)}catch(e){}}));
+  if(['mrsd','mrsds','mail','mailt'].includes(screen))render()}
+const stepT=()=>{const o={};try{pathData().forEach(G=>G.steps.forEach(x=>{o[x.id]=x.t}))}catch(e){}return o};
+function viewMrsd(){const me=murMe();if(!me)return '<section class="box pad"><p class="muted">هذه اللوحة خاصة بالمرشدين الذين عيّنتهم الإدارة.</p></section>';
+  if(MUR.seekers===null){MUR.seekers=undefined;setTimeout(mrsdLoad,0)}
+  const L=MUR.seekers||[],T=stepT(),open=(MUR.qs||[]).filter(q=>!q.answer).length,th=mailThreads();
+  return `<section class="mr"><div class="mr-sum"><span><b dir="ltr">${L.length}</b><small>سالك</small></span><span><b dir="ltr">${open}</b><small>سؤال ينتظر</small></span><span><b dir="ltr">${th.filter(t=>t.key.startsWith('u:')).reduce((n,t)=>n+t.unread,0)}</b><small>رسالة جديدة</small></span></div>
+   <div class="sh" style="margin:18px 2px 10px"><h2>السالكون التابعون لك</h2></div>
+   ${MUR.seekers===undefined?'<p class="muted">جارٍ التحميل…</p>':L.length?`<div class="box ml-list">${L.map(x=>{const st=MUR.st[x.id],s=st&&st.s,un=(th.find(t=>t.key==='u:'+x.id)||{}).unread||0,q=(MUR.qs||[]).filter(z=>z.uid===x.id&&!z.answer).length;
+     return `<button class="ml-th" data-mrsk="${esc(x.id)}">${mlIc('user')}<span class="ml-tt"><span class="ml-tr"><b class="notr" dir="auto">${esc(x.n||(st&&st.n)||'—')}</b><small>${st?mlWhen(st.at):''}</small></span>
+      <small class="ml-s">${s?`<span dir="ltr">${s.pc}%</span> · <span>${T[s.w]||'—'}</span>`:'<span>لم يصل ملخّص حاله بعد</span>'}${q?` · <span>${q}</span> <span>سؤال</span>`:''}</small></span>${un?`<i class="ml-n" dir="ltr">${un}</i>`:''}</button>`}).join('')}</div>`:'<p class="muted">لم يختَرك أي سالك بعد.</p>'}
+   <div class="sh" style="margin:22px 2px 10px"><h2>أسئلة السالكين</h2><span>${open}</span></div>${mrQBlock(MUR.qs||[])}
+   <div class="btns"><button class="btn small" data-mrreload="1">تحديث</button></div>${MUR.msg?`<p class="logged">${esc(MUR.msg)}</p>`:''}</section>`}
+function mrQBlock(L){return L.length?L.map(q=>`<div class="box pad ask-q${q.answer?' ok':''}"><div class="ask-h"><b class="notr" dir="auto">${esc(q.name||'—')}</b><small>${mlWhen(q.createdAt)}</small></div><p class="notr ask-t" dir="auto">${esc(q.text)}</p>
+   <textarea id="mrq-${esc(q.id)}" dir="auto" rows="3" maxlength="4000" placeholder="${esc(Tx('اكتب الجواب…'))}">${esc(q.answer||'')}</textarea><div class="btns"><button class="btn small ok" data-mrans="${esc(q.id)}">${q.answer?'تحديث الجواب':'أرسل الجواب'}</button></div></div>`).join(''):'<p class="muted">لا توجد أسئلة.</p>'}
+function viewMrsdS(){const me=murMe(),id=MUR.sk;if(!me||!id)return viewMrsd();const x=(MUR.seekers||[]).find(z=>z.id===id)||{id},st=MUR.st[id],s=st&&st.s,T=stepT();
+  if(!st&&!MUR['ld'+id]){MUR['ld'+id]=1;FB.stateGet(id).then(v=>{MUR.st[id]=v;render()}).catch(()=>{})}
+  const lv=['—','✓','✓✓'],stages=['جبل الشروط الأربعة','جسر التزكية','جبل الأهداف الأربعة'];
+  const body=!s?'<p class="muted">لم يصل ملخّص حاله بعد. يصل حين يفتح السالك التطبيق.</p>':`
+   <div class="box pad mr-st"><div class="rmp-mr"><span class="rmp-ring"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="32"/><circle class="on" cx="38" cy="38" r="32" stroke-dasharray="${(2*Math.PI*32*s.pc/100).toFixed(1)} 201" transform="rotate(-90 38 38)"/></svg><b dir="ltr">${s.pc}%</b></span>
+    <span class="rmp-mt"><small>المحطة الحالية</small><b>${T[s.w]||'بلغ آخر الخريطة'}</b><small><span>آخر تحديث:</span> <span>${mlWhen(st.at)}</span></small></span></div></div>
+   ${(s.st||[]).map((G,i)=>`<div class="box pad mr-sg"><b>${stages[i]}</b>${G.map(([k,n,g,d])=>`<div class="mr-row${d?' ok':''}"><span>${T[k]||k}</span><small dir="ltr">${d?'✓':n+' / '+g}</small></div>`).join('')}</div>`).join('')}
+   <div class="box pad mr-sg"><b>الجوارح السبع</b><div class="rmp-og">${ORGANS.map((g,i)=>{const v=(s.org||[])[i]||0;return `<span class="rmp-o"><small>${g.name}</small><span aria-label="${esc(Tx(['لم تبدأ','طُهّرت','طُهّرت ونُوّرت'][v]))}"><i class="t${v>=1?' on':''}"></i><i class="n${v>=2?' on':''}"></i></span></span>`}).join('')}</div>
+    ${s.tq?`<p class="meta"><span>تقييمه الروحي:</span> <span dir="ltr">${esc(s.tq.at)}</span> · <span>${s.tq.k==='done'?'أتمّ مراحل التزكية':s.tq.k==='org'?(s.tq.ph==='n'?'يبدأ من تنوير':'يبدأ من تطهير'):s.tq.k==='aql'?'يبدأ من تزكية العقل':'يبدأ من تزكية القلب'}</span>${s.tq.k==='org'&&s.tq.g?` <span>${(ORGANS.find(o=>o.id===s.tq.g)||{}).name||''}</span>`:''}</p>`:''}</div>
+   <div class="box pad mr-sg"><b>آخر سبعة أيام</b><div class="mr-d7">${(s.d7||[]).slice().reverse().map(([d,p,m])=>`<span><i style="height:${p*20}%"></i><small dir="ltr">${String(d).slice(8)}</small>${m?'<em aria-label="محاسبة">☾</em>':''}</span>`).join('')}</div><p class="meta">طول العمود: عدد الصلوات المسجّلة في اليوم (من 5) · ☾ محاسبة الليلة.</p></div>`;
+  const q=(MUR.qs||[]).filter(z=>z.uid===id);
+  return `<section class="mr"><div class="ml-hd">${mlIc('user')}<span><b class="notr" dir="auto">${esc(x.n||(st&&st.n)||'—')}</b><small>سالك تابع لك</small></span><button class="btn ok small" data-mlopen="u:${esc(id)}">راسله</button></div>
+   ${body}${q.length?`<div class="sh" style="margin:18px 2px 10px"><h2>أسئلته</h2></div>${mrQBlock(q)}`:''}</section>`}
+/* ---- the admin: guides and assignments ---- */
+async function admMurLoad(){try{MUR.list=await FB.murList();MUR.links=await adminTry(()=>FB.linksAll())}catch(e){MUR.links=MUR.links||[];adminData.msg='تعذّر تحميل المرشدين: '+(e.code||e.message)+' — تأكّد من تحديث قواعد Firestore.'}render()}
+function admMurBlock(){if(MUR.links===null){MUR.links=undefined;setTimeout(admMurLoad,0)}if(MUR.links===undefined)return '<p class="muted" style="margin:0">جارٍ التحميل…</p>';
+  const U=adminData.users||[],un=id=>{const u=U.find(z=>z.id===id);return u?(uName(u)||u.email||'—'):'—'},L=MUR.list||[],K=MUR.links||[];
+  const opt=(arr,sel,none)=>(none?`<option value="">${esc(Tx(none))}</option>`:'')+arr.map(([v,t])=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(t)}</option>`).join('');
+  return `<p class="muted" style="margin:0 0 8px">المرشد يرى ملخّص الحالة الروحية للسالكين الذين اختاروه، ويجيب أسئلتهم، ويراسلهم.</p>
+   ${L.length?`<div class="ad-list">${L.map(m=>`<div class="ad-row mr-ad"><div><b class="notr" dir="auto">${esc(m.name||'—')}</b><small><span>${K.filter(k=>k.m===m.id).length}</span> <span>سالك</span>${m.on===false?' · <span>موقوف</span>':''}</small>${m.bio?`<small class="notr" dir="auto">${esc(m.bio)}</small>`:''}</div>
+     <div class="btns"><button class="btn small" data-admon="${esc(m.id)}">${m.on===false?'تفعيل':'إيقاف'}</button><button class="btn small dl-del" data-admdel="${esc(m.id)}">حذف</button></div></div>`).join('')}</div>`:'<p class="muted">لا يوجد مرشدون بعد.</p>'}
+   <details class="ad-add"><summary>＋ عيّن مرشدًا من الأعضاء</summary><label class="muted" for="amU">العضو</label><select id="amU">${opt(U.filter(u=>!L.some(m=>m.id===u.id)).map(u=>[u.id,(uName(u)||'—')+' · '+(u.email||'')]),'','اختر')}</select>
+    <label class="muted" for="amN">الاسم الظاهر للسالكين</label><input id="amN" type="text" dir="auto" maxlength="100"><label class="muted" for="amB">تعريف قصير (اختياري)</label><textarea id="amB" dir="auto" rows="2" maxlength="300"></textarea>
+    <div class="btns"><button class="btn ok" data-admadd="1">عيّنه مرشدًا</button></div></details>
+   <h4 class="st-h">من يرشد من</h4>${K.length?`<div class="ad-list">${K.map(k=>`<div class="ad-row mr-ad"><div><b class="notr" dir="auto">${esc(k.n||un(k.id))}</b><small><span>مرشده:</span> <span class="notr" dir="auto">${esc((L.find(m=>m.id===k.m)||{}).name||'—')}</span></small></div><button class="btn small dl-del" data-admunl="${esc(k.id)}">إلغاء الربط</button></div>`).join('')}</div>`:'<p class="muted">لم يختر أي سالك مرشدًا بعد.</p>'}
+   <details class="ad-add"><summary>＋ عيّن لسالك مرشده أو غيّره</summary><label class="muted" for="alU">السالك</label><select id="alU">${opt(U.map(u=>[u.id,(uName(u)||'—')+' · '+(u.email||'')]),'','اختر')}</select>
+    <label class="muted" for="alM">المرشد</label><select id="alM">${opt(L.filter(m=>m.on!==false).map(m=>[m.id,m.name||'—']),'','بدون مرشد')}</select><div class="btns"><button class="btn ok" data-admlink="1">احفظ</button></div></details>
+   <div class="btns"><button class="btn small" data-go="mail">علبة الرسائل</button><button class="btn small" data-admreload="1">تحديث</button></div>`}
+async function admSetLink(uid,m){const U=adminData.users||[],u=U.find(z=>z.id===uid),cur=(MUR.links||[]).find(k=>k.id===uid);
+  if(m)await adminTry(()=>FB.linkSet(uid,m,(cur&&cur.n)||(u&&(u.name||uName(u)))||''));else await adminTry(()=>FB.linkDel(uid))}
+/* ---- clicks ---- */
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-mlopen],[data-mlsend],[data-mlreload],[data-mldel],[data-mlchg],[data-mrpick],[data-mrok],[data-mrchg],[data-mrsk],[data-mrans],[data-mrreload],[data-admadd],[data-admon],[data-admdel],[data-admunl],[data-admlink],[data-admreload]');if(!b)return;
+  e.preventDefault();e.stopPropagation();const d=b.dataset;MUR.msg='';
+  try{
+  if(d.mlopen!==undefined){MUR.sel=d.mlopen;go('mailt');setTimeout(()=>{const s=SCR();s.scrollTo(0,s.scrollHeight)},60);return}
+  if(d.mlreload){MUR.mail=null;render();await murBoot();return}
+  if(d.mlsend){const t=(document.getElementById('mlT').value||'').trim();if(!t)return;b.disabled=true;await mailSend(d.mlsend,t);MUR.msg='';render();setTimeout(()=>{const s=SCR();s.scrollTo(0,s.scrollHeight)},60);return}
+  if(d.mldel){await adminTry(()=>FB.mailDel(d.mldel));MUR.mail=(MUR.mail||[]).filter(m=>m.id!==d.mldel);render();return}
+  if(d.mlchg){const m=(MUR.mail||[]).find(x=>x.id===d.mlchg);if(!m)return;if(!adminData.users)adminData.users=await adminTry(()=>FB.listUsers());
+    await admSetLink(m.from,m.want||'');await FB.mailSend({from:AUTH.user.uid,fn:Tx('الإدارة'),fr:'a',to:m.from,text:m.want?Tx('غُيّر مرشدك كما طلبت.')+' '+((murById(m.want)||{}).name||''):Tx('أُلغي ربطك بالمرشد كما طلبت.')});
+    MUR.chgDone=MUR.chgDone||{};MUR.chgDone[m.id]=1;MUR.links=null;await mailLoad();MUR.msg='';render();return}
+  if(d.mrpick!==undefined){MUR.pick=d.mrpick||null;render();return}
+  if(d.mrok){b.disabled=true;await FB.linkSet(AUTH.user.uid,d.mrok,S.name||'');MUR.link={m:d.mrok,n:S.name||''};MUR.pick=null;statePush(true);MUR.msg=Tx('صار لك مرشد. يمكنك الآن مراسلته وسؤاله.');render();return}
+  if(d.mrchg){const r=(document.getElementById('mrR').value||'').trim(),w=document.getElementById('mrW').value||'';if(!r){MUR.chg=true;MUR.msg=Tx('اذكر سبب طلبك.');render();return}
+    b.disabled=true;await FB.mailSend({from:AUTH.user.uid,fn:myName(),fr:'s',to:'admins',k:'chg',want:w,text:r});MUR.chg=false;MUR.msg=Tx('وصل طلبك إلى الإدارة.');await mailLoad();render();return}
+  if(d.mrsk){MUR.sk=d.mrsk;go('mrsds');return}
+  if(d.mrans){const t=(document.getElementById('mrq-'+d.mrans).value||'').trim();if(!t)return;b.disabled=true;await FB.answerQ(d.mrans,t,myName());const q=(MUR.qs||[]).find(x=>x.id===d.mrans);if(q)q.answer=t;MUR.msg=Tx('أُرسل الجواب.');render();return}
+  if(d.mrreload){MUR.seekers=null;MUR.st={};render();return}
+  if(d.admreload){MUR.links=null;render();return}
+  if(d.admadd){const uid=document.getElementById('amU').value,n=(document.getElementById('amN').value||'').trim(),bio=(document.getElementById('amB').value||'').trim();if(!uid){adminData.msg='اختر العضو أولًا.';render();return}
+    const u=(adminData.users||[]).find(z=>z.id===uid);await adminTry(()=>FB.murSet(uid,{name:n||(u&&(uName(u)||u.name))||'',bio,on:true}));MUR.links=null;adminData.msg='عُيّن المرشد.';render();return}
+  if(d.admon){const m=murById(d.admon);if(!m)return;await adminTry(()=>FB.murSet(m.id,{name:m.name,bio:m.bio,on:m.on===false}));MUR.links=null;render();return}
+  if(d.admdel){await adminTry(()=>FB.murDel(d.admdel));MUR.links=null;adminData.msg='حُذف المرشد. السالكون المرتبطون به يبقون دون مرشد حتى يُعيَّن لهم غيره.';render();return}
+  if(d.admunl){await admSetLink(d.admunl,'');MUR.links=null;render();return}
+  if(d.admlink){const uid=document.getElementById('alU').value,m=document.getElementById('alM').value;if(!uid){adminData.msg='اختر السالك أولًا.';render();return}await admSetLink(uid,m);MUR.links=null;adminData.msg='حُفظ.';render();return}
+  }catch(x){const t='تعذّر: '+(x.code||x.message);if(screen==='admin')adminData.msg=t;else MUR.msg=t;render()}},true);
+/* the mailbox refreshes itself while it is open */
+setInterval(()=>{if(document.visibilityState==='visible'&&AUTH.state==='in'&&AUTH.user&&MUR.mail!==null&&(['mail','mailt','mrsd'].includes(screen)||Date.now()%(5*6e4)<6e4))mailLoad()},6e4);
 /* ---------- personal dhikr: list + timed session ---------- */
 function dlList(){const M=S.marks||(S.marks={});if(!M.dhikrList){M.dhikrList=M.dhikrText?[{text:M.dhikrText,min:10}]:[]}return M.dhikrList}
 const dlTotal=()=>dlList().reduce((a,d)=>a+(+d.min||0),0);
@@ -7351,6 +7587,7 @@ function viewMe(){const u=AUTH.user,ex=S.amEx&&AMRAD.ar[S.amEx.id]?S.amEx:null,A
     ${row('data-go="uyub"','اعرف عيوبك وعالجها','<ellipse cx="12" cy="10" rx="6" ry="7"/><path d="M12 17v4M9 21h6"/>')}
     ${row('data-go="ijtihad"','التقرير الأسبوعي: مرآة أعمالك','<path d="M5 19V13M10 19V9M15 19V11M20 19V5"/>')}
    </div><div class="me-ins">${amInsights(ptDay())}</div></details>
+   <div class="box h2-more me-list">${row('data-go="mail"','علبة الرسائل','<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/>',mailUnread()?`<i class="ml-n" dir="ltr">${mailUnread()}</i>`:'')}${isAdmin()?'':row('data-go="murshidi"','مرشدي','<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/>',myGuide()?`<small class="me-x notr" dir="auto">${esc(myGuide().name||'')}</small>`:'')}${murMe()?row('data-go="mrsd"','لوحة المرشد','<path d="M4 19h16M6 16V9M10 16V5M14 16v-6M18 16V8"/>'):''}</div>
    <div class="box h2-more me-list">${row('data-go="profile"','الإعدادات','<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',`<small class="me-x">${Tx('الحساب، اللغة، المدينة، التذكيرات')}</small>`)}</div>
    ${meG('help','المساعدة',['البحث','دليل الاستعمال','الخصوصية','التواصل'])}<div class="box h2-more me-list">
     ${row('data-go="search"','البحث في التطبيق','<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>')}
@@ -7915,7 +8152,7 @@ document.addEventListener('change',e=>{const el=e.target;if(!el||!el.dataset||!e
   else if(k==='a1'){t.a1=+el.value;if(t.a2<t.a1)t.a2=t.a1}else if(k==='a2'){t.a2=+el.value;if(t.a2<t.a1)t.a1=t.a2}
   tsRes=null;save();render()});
 
-const VIEWS={search:viewSearch,h_quran:viewHub('h_quran'),h_ibadat:viewHub('h_ibadat'),h_ruh:viewHub('h_ruh'),h_ilm:viewHub('h_ilm'),h_shurut:viewHub('h_shurut'),tasmi:viewTasmi,me:viewMe,amrad:viewAmrad,wudu:()=>viewGuide('wudu'),salat:()=>viewGuide('salat'),khushu:viewKhushu,khr:viewKhushuR,ikhub:viewIkhub,ikhlas:viewIkhlas,sirr:viewSirr,ikhl:()=>viewLesson('ikhlas'),ahdaf:viewAhdaf,tawba:viewTawba,mujahada:viewMujahada,series:viewSeries,fatur:viewFatur,tools:viewTools,duas:viewDuas,qibla:viewQibla,hifz:viewHifz,ask:viewAsk,majalis:viewMajalis,path:viewPath,roadmap:viewRoadmapHub,rmap:viewRmap,fiqh:viewFiqh,aqida:viewAqida,audio:()=>viewAudio(SIRA_K),sira:()=>viewYS('sira'),qiyama:()=>viewYS('qiy'),method:viewMethod,tazkiya:viewTazkiya,uyub:viewUyub,muraqabat:viewMuraqabat,sura:viewSura,aamal:viewAamal,dhikr_run:viewDhikrRun,dhikrp:viewDhikrP,adh_sabah:()=>viewAdhkar('sabah'),adh_masa:()=>viewAdhkar('masa'),install:viewInstall,notif:viewNotif,profile:viewProfile,admin:viewAdmin,taammulat:viewTaammulat,muhasaba:viewMuhasaba,organ:viewOrgan,qalb:viewQalb,quran:viewQuran,umrah:viewUmrah,khalwa:viewKhalwa,subha:viewSubha,mushaf:viewMushaf,qa:viewQA,week:viewWeek,about:viewAbout,tahlil:viewTahlil,ruhi:viewRuhi,mraqib:viewMraqib,munajat:viewMraqib};
+const VIEWS={search:viewSearch,h_quran:viewHub('h_quran'),h_ibadat:viewHub('h_ibadat'),h_ruh:viewHub('h_ruh'),h_ilm:viewHub('h_ilm'),h_shurut:viewHub('h_shurut'),tasmi:viewTasmi,me:viewMe,amrad:viewAmrad,wudu:()=>viewGuide('wudu'),salat:()=>viewGuide('salat'),khushu:viewKhushu,khr:viewKhushuR,ikhub:viewIkhub,ikhlas:viewIkhlas,sirr:viewSirr,ikhl:()=>viewLesson('ikhlas'),ahdaf:viewAhdaf,tawba:viewTawba,mujahada:viewMujahada,series:viewSeries,fatur:viewFatur,tools:viewTools,duas:viewDuas,qibla:viewQibla,hifz:viewHifz,ask:viewAsk,majalis:viewMajalis,path:viewPath,roadmap:viewRoadmapHub,rmap:viewRmap,mail:viewMail,mailt:viewMailT,murshidi:viewMurshidi,mrsd:viewMrsd,mrsds:viewMrsdS,fiqh:viewFiqh,aqida:viewAqida,audio:()=>viewAudio(SIRA_K),sira:()=>viewYS('sira'),qiyama:()=>viewYS('qiy'),method:viewMethod,tazkiya:viewTazkiya,uyub:viewUyub,muraqabat:viewMuraqabat,sura:viewSura,aamal:viewAamal,dhikr_run:viewDhikrRun,dhikrp:viewDhikrP,adh_sabah:()=>viewAdhkar('sabah'),adh_masa:()=>viewAdhkar('masa'),install:viewInstall,notif:viewNotif,profile:viewProfile,admin:viewAdmin,taammulat:viewTaammulat,muhasaba:viewMuhasaba,organ:viewOrgan,qalb:viewQalb,quran:viewQuran,umrah:viewUmrah,khalwa:viewKhalwa,subha:viewSubha,mushaf:viewMushaf,qa:viewQA,week:viewWeek,about:viewAbout,tahlil:viewTahlil,ruhi:viewRuhi,mraqib:viewMraqib,munajat:viewMraqib};
 const TOPTABS=['aamal','tazkiya','quran'];
 /* ---------- «تقييم المستوى الروحي»: where the seeker stands in tazkiya, and nothing else.
    1. Does he know what tazkiya is, and has he begun its stages?
@@ -9033,38 +9270,78 @@ SMT.qissa='قصتنا بأكملها';IL_ALIAS.qissa='qs01';IL_IMG.add('qs01');i
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qsage],[data-qsto]');if(!b||screen!=='qissa')return;e.preventDefault();
   if(b.dataset.qsage){S.qsAge=Math.max(7,Math.min(80,(+S.qsAge||30)+(+b.dataset.qsage)));save();const y=SCR().scrollTop;render();SCR().scrollTo(0,y);return}
   if(b.dataset.qsto){const el=document.getElementById('qs-'+b.dataset.qsto);if(el){const s=SCR();s.scrollTo({top:el.getBoundingClientRect().top-s.getBoundingClientRect().top+s.scrollTop-70,behavior:'smooth'})}}});
-/* ---------- the guided muraqaba: the narrator's voice (mrq/a–h), the Sheikh's own salat ibrahimiyya (adhkar/open),
-   and five stations where the voice waits until the seeker touches the screen. Full screen, eyes closed, screen kept awake. ---------- */
-const MRQ_SEQ=[{a:'mrq/a.mp3',l:'الافتتاح'},{a:'adhkar/open.mp3',l:'الصلاة الإبراهيمية',s:'بصوت الشيخ أحمد الدباغ',r:3},
+/* ---------- the guided muraqaba: the narrator's voice (mrq/a–h), the salat ibrahimiyya of «بوابة الحضور» (bwv/o2, the reciter),
+   and five stations where the voice waits until the seeker touches the screen. Full screen, eyes closed, screen kept awake.
+   As in «بوابة الحضور»: the breath is marked by two soft tones (up on the in-breath, down on the out-breath), the long silences
+   of the recordings become breaths, and the voice leaves room between its sentences. ---------- */
+const MRQ_IBR={a:'bwv/o2.mp3',l:'الصلاة الإبراهيمية',s:'ردّد مع الصوت'};
+const MRQ_SEQ=[{a:'mrq/a.mp3',l:'الافتتاح'},Object.assign({r:3},MRQ_IBR),
  {a:'mrq/b.mp3',l:'النور'},{tap:1,l:'سبعة ذنوب كبيرة'},{a:'mrq/c.mp3',l:'سبع نعم'},{tap:1,l:'سبع نعم'},
  {a:'mrq/d.mp3',l:'سبع حاجات'},{tap:1,l:'سبع حاجات'},{a:'mrq/e.mp3',l:'سبع صعوبات'},{tap:1,l:'سبع صعوبات'},
  {a:'mrq/f.mp3',l:'الهداية والتوكل'},{tap:1,l:'التوكل على الله'},{a:'mrq/g.mp3',l:'التسليم لله'},
- {a:'adhkar/open.mp3',l:'الصلاة الإبراهيمية',s:'بصوت الشيخ أحمد الدباغ'},{a:'mrq/h.mp3',l:'الختام'},{end:1,l:'تقبّل الله منك'}];
+ Object.assign({},MRQ_IBR),{a:'mrq/h.mp3',l:'الختام'},{end:1,l:'تقبّل الله منك'}];
+/* the pauses inside each recording (seconds): [t] a pause between two sentences, lengthened;
+   [from, to, length] a long silence, replaced by breaths (the voice resumes at «to") */
+const MRQ_GAPS={
+ 'mrq/a.mp3':[[2.24],[4.30],[6.33],[8.74],[10.94],[13.06,18.20,5.6],[22.64],[23.93],[25.34,28.27,3.4],[29.95,32.89,3.4],[34.73,39.87,5.6],[42.36],[43.43],[45.21],[47.13],[49.11],[52.27],[55.51],[58.83]],
+ 'mrq/b.mp3':[[2.20,5.07,3.4],[9.26],[13.65,18.57,5.4],[23.44,28.34,5.4],[31.37],[35.82],[40.44,45.35,5.4],[50.87],[52.02],[53.24],[54.47,64.43,10.5],[69.61],[77.25],[78.50,93.43,15.4],[95.53],[100.78],[102.19],[106.62,121.58,15.5]],
+ 'mrq/c.mp3':[[1.16]],
+ 'mrq/f.mp3':[[5.07,25.04,20.5]],
+ 'mrq/g.mp3':[[9.30,19.21,10.4]],
+ 'mrq/h.mp3':[[2.15,5.03,3.4]]};
+const MRQ_SENT=1800,MRQ_CLIP=1200;   // extra room after a sentence, and between two recordings (as between the lines of «بوابة الحضور»)
 const MRQ_AU=[...new Set(MRQ_SEQ.filter(x=>x.a).map(x=>x.a))];
-const MQ={i:0,r:0,on:false,paused:false,au:null};
+const MQ={i:0,r:0,on:false,paused:false,au:null,g:0,hold:null,last:0,raf:0};
+const mrqBr=()=>typeof bwBr==='function'?bwBr():8000;
 function mrqCard(){if(!mrqCard.pf){mrqCard.pf=1;setTimeout(()=>MRQ_AU.forEach(u=>fetch(u).catch(()=>{})),1500)}
   return `<section class="box pad mrq-go"><div class="mrq-go-ic" aria-hidden="true"><span class="notr" lang="ar">الله</span></div>
-   <b>المراقبة بالتوجيه الصوتي</b><p class="meta">نحو اثنتي عشرة دقيقة. أغمض عينيك واتبع الصوت. يتوقف التوجيه عند كل محطة من المحطات الخمس حتى تلمس الشاشة.</p>
+   <b>المراقبة بالتوجيه الصوتي</b><p class="meta">نحو اثنتي عشرة دقيقة. أغمض عينيك واتبع الصوت. يتوقف التوجيه عند كل محطة من المحطات الخمس حتى تلمس الشاشة.</p><p class="meta">مع النغمة الصاعدة خذ شهيقًا، ومع النغمة النازلة أخرج الزفير.</p>
+   <div class="bw-br mrq-br"><span>مدة النَّفَس</span>${[6,8,10,12].map(s=>`<button class="${(S.bwBr||8)===s?'on':''}" data-mrqbr="${s}" dir="ltr">${s}s</button>`).join('')}</div>
    <button class="btn ok big" data-mrqgo="1">ابدأ المراقبة</button></section>`}
 function mrqUI(){let o=document.getElementById('mrqFs');const x=MRQ_SEQ[MQ.i]||{};
   if(!o){o=document.createElement('div');o.id='mrqFs';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o);
     o.addEventListener('click',e=>{if(e.target.closest('[data-mrqx]')){mrqStop();return}if(e.target.closest('[data-mrqp]')){mrqPause();return}const y=MRQ_SEQ[MQ.i];if(y&&(y.tap||y.end)){y.end?mrqStop():mrqNext()}})}
   const done=MRQ_SEQ.slice(0,MQ.i).filter(y=>y.tap).length,wait=!!(x.tap||x.end);
-  o.className=wait?'wait':MQ.paused?'paused':'';
+  o.className=(wait?'wait':MQ.paused?'paused':'')+(MQ.hold&&MQ.hold.br?' br':'');
   o.innerHTML=`<button class="mrq-x" data-mrqx="1" aria-label="${esc(Tx('إنهاء'))}">✕</button>
-   <div class="mrq-glow" aria-hidden="true"><span class="notr" lang="ar">الله</span></div>
+   <div class="mrq-glow" id="mrqGlow" aria-hidden="true"><span class="notr" lang="ar">الله</span></div><p class="mrq-bl" id="mrqBL" aria-live="off"></p>
    <div class="mrq-cap"><small>${x.tap?'حين تنتهي':x.end?'انتهت المراقبة':x.s?esc(Tx(x.s)):''}</small><h2>${x.l?Tx(x.l):''}</h2>
     ${x.tap?'<p class="mrq-tap">اضغط على الشاشة للمتابعة</p>':x.end?'<p class="mrq-tap">اضغط على الشاشة للخروج</p>':x.r?`<p class="meta"><span dir="ltr">${MQ.r+1} / ${x.r}</span></p>`:''}</div>
    <div class="mrq-dots" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</div>
-   ${wait?'':`<button class="mrq-p" data-mrqp="1" aria-label="${esc(Tx(MQ.paused?'متابعة':'إيقاف مؤقت'))}">${MQ.paused?'▶':'❚❚'}</button>`}`;
+   ${wait&&!x.tap?'':`<button class="mrq-p" data-mrqp="1" aria-label="${esc(Tx(MQ.paused?'متابعة':'إيقاف مؤقت'))}">${MQ.paused?'▶':'❚❚'}</button>`}`;
   i18nApply&&i18nApply(o)}
-function mrqPlay(){const x=MRQ_SEQ[MQ.i];if(!x||!x.a){mrqUI();return}const A=MQ.au;A.src=x.a;A.currentTime=0;MQ.paused=false;A.play().catch(()=>{});mrqUI()}
+/* a wait: ms of silence (Infinity for a station), with the breath marked when br is set; then the voice resumes at seek, or the next item */
+function mrqHold(ms,br,then){MQ.hold={ms,t:0,br,then,ph:-1};if(!br)mrqGlow(null)}
+function mrqTone(k){const C=typeof bwChimes==='function'?bwChimes():{},a=C[k];if(!a)return;try{a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate(k==='i'?18:8)}catch(e){}}
+function mrqGlow(e,inb){const g=document.getElementById('mrqGlow'),l=document.getElementById('mrqBL');
+  const o=document.getElementById('mrqFs');if(o)o.classList.toggle('br',e!=null);
+  if(g)g.style.transform=e==null?'':`scale(${(.86+.26*e).toFixed(3)})`;if(l)l.textContent=e==null?'':Tx(inb?'شهيق':'زفير')}
+function mrqTick(now){if(!MQ.on)return;const dt=Math.min(100,now-(MQ.last||now));MQ.last=now;MQ.raf=requestAnimationFrame(mrqTick);
+  if(MQ.paused)return;const h=MQ.hold,A=MQ.au;
+  if(h){h.t+=dt;if(h.br){const B=mrqBr(),ph=(h.t%B)/B,inb=ph<.5,s=inb?ph*2:1-(ph-.5)*2,e=.5-.5*Math.cos(Math.PI*s),k=inb?0:1;
+      mrqGlow(e,inb);if(k!==h.ph){h.ph=k;mrqTone(inb?'i':'o')}}
+    if(h.t>=h.ms){MQ.hold=null;mrqGlow(null);h.then&&h.then()}return}
+  const x=MRQ_SEQ[MQ.i];if(!x||!x.a||!A||A.paused)return;const G=MRQ_GAPS[x.a]||[],gp=G[MQ.g];
+  if(gp&&A.currentTime>=gp[0]){MQ.g++;A.pause();
+    if(gp.length>1){const B=mrqBr(),n=Math.max(2,Math.round(gp[2]*1000/B));mrqHold(n*B,true,()=>{try{A.currentTime=gp[1]}catch(e){}A.play().catch(()=>{})})}
+    else mrqHold(MRQ_SENT,false,()=>A.play().catch(()=>{}))}}
+function mrqPlay(){const x=MRQ_SEQ[MQ.i];MQ.hold=null;MQ.g=0;MQ.paused=false;
+  if(!x||!x.a){mrqUI();if(x&&x.tap)mrqHold(Infinity,true);return}
+  const A=MQ.au;A.src=x.a;A.currentTime=0;A.play().catch(()=>{});mrqUI()}
 function mrqNext(){const x=MRQ_SEQ[MQ.i];if(x&&x.r&&MQ.r<x.r-1){MQ.r++;mrqPlay();return}MQ.r=0;MQ.i++;if(MQ.i>=MRQ_SEQ.length){mrqStop();return}mrqPlay()}
+/* the end of a recording: a breath of room before the next one */
+function mrqEnded(){if(!MQ.on)return;const nx=MRQ_SEQ[MQ.i+1],x=MRQ_SEQ[MQ.i];if((x&&x.r&&MQ.r<x.r-1)||(nx&&nx.a))mrqHold(MRQ_CLIP,false,mrqNext);else mrqNext()}
 function mrqStart(){try{if(typeof SAL!=='undefined'&&SAL.on)salStop()}catch(e){}try{ADA.pause()}catch(e){}
-  if(!MQ.au){MQ.au=new Audio();MQ.au.preload='auto';MQ.au.addEventListener('ended',()=>{if(MQ.on)mrqNext()});MQ.au.addEventListener('error',()=>{if(MQ.on&&MQ.au.src)setTimeout(mrqNext,800)})}
-  Object.assign(MQ,{i:0,r:0,on:true,paused:false});keepAwake(true);mrqPlay()}
-function mrqPause(){const A=MQ.au;if(!A)return;if(A.paused){A.play().catch(()=>{});MQ.paused=false;keepAwake(true)}else{A.pause();MQ.paused=true}mrqUI()}
-function mrqStop(){MQ.on=false;if(MQ.au){MQ.au.pause();MQ.au.removeAttribute('src');MQ.au.load()}document.getElementById('mrqFs')?.remove();keepAwake(false)}
+  if(!MQ.au){MQ.au=new Audio();MQ.au.preload='auto';MQ.au.setAttribute('playsinline','');MQ.au.addEventListener('ended',mrqEnded);MQ.au.addEventListener('error',()=>{if(MQ.on&&MQ.au.src)setTimeout(mrqNext,800)})}
+  /* the breath tones are opened inside this touch, so the phone lets them sound later */
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{Object.values(typeof bwChimes==='function'?bwChimes():{}).forEach(a=>{a.muted=true;const p=a.play();if(p&&p.then)p.then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false})})}catch(e){}
+  Object.assign(MQ,{i:0,r:0,on:true,paused:false,hold:null,last:0});keepAwake(true);cancelAnimationFrame(MQ.raf);MQ.raf=requestAnimationFrame(mrqTick);mrqPlay()}
+function mrqPause(){const A=MQ.au;if(!A)return;MQ.paused=!MQ.paused;
+  if(MQ.paused)A.pause();else{keepAwake(true);const x=MRQ_SEQ[MQ.i];if(!MQ.hold&&x&&x.a)A.play().catch(()=>{})}mrqUI()}
+function mrqStop(){MQ.on=false;MQ.hold=null;cancelAnimationFrame(MQ.raf);if(MQ.au){MQ.au.pause();MQ.au.removeAttribute('src');MQ.au.load()}document.getElementById('mrqFs')?.remove();keepAwake(false)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mrqbr]');if(!b)return;e.preventDefault();S.bwBr=+b.dataset.mrqbr;save();render()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-mrqgo]')){e.preventDefault();mrqStart()}});
 /* leaving the screen ends the session */
 {const g0=go;go=function(){if(MQ.on)mrqStop();return g0.apply(this,arguments)}}
@@ -9120,7 +9397,7 @@ const NAVH=[];let navBack=false,navRoute=null,navRestore=null,navBkAt=0;
    e.g. after the app reloaded itself): a page inside a section goes back to that section, never to «today» */
 const NAV_UP={tools:'roadmap',dhikrp:'tools',quran:'tools',duas:'tools',fatur:'tools',qibla:'tools',subha:'tools',subhat:'tools',tasbih:'tools',mushaf:'quran',tasmi:'hifz',organ:'tazkiya',
  ikhub:'tazkiya',ikhlas:'ikhub',ikhl:'ikhub',sirr:'ikhub',adh_sabah:'aamal',adh_masa:'aamal',dhikr_run:'aamal',mutawwif:'umrah',
- profile:'me',about:'me',admin:'me',notif:'me',install:'me',muhasaba:'me',ruhi:'me',week:'me',taqyim:'me',audio:'me',search:'home',ahdaf:'roadmap',rmap:'roadmap'};
+ profile:'me',about:'me',admin:'me',notif:'me',install:'me',muhasaba:'me',ruhi:'me',week:'me',taqyim:'me',audio:'me',search:'home',ahdaf:'roadmap',rmap:'roadmap',mail:'home',mailt:'mail',murshidi:'me',mrsd:'me',mrsds:'mrsd'};
 function parentOf(s){if(NAV_UP[s])return NAV_UP[s];
   for(const k in HUBS)if(HUBS[k].includes(s))return k==='h_quran'?(s==='quran'?'roadmap':'quran'):k;
   if(/^h_/.test(s))return 'roadmap';const t=tabOf(s);return t==='more'||t===s?'home':t}
@@ -9748,7 +10025,7 @@ if(inFrame){window.onFbFail()}else(async()=>{
    claims:async()=>{const r=await auth.currentUser.getIdTokenResult(true);return{email:r.claims.email,v:r.claims.email_verified,p:r.signInProvider}},
    reloadUser:async()=>{if(auth.currentUser){await U.reload(auth.currentUser);await auth.currentUser.getIdToken(true)}return auth.currentUser},
    deleteAccount:async()=>{const u=auth.currentUser;if(!u)return;
-     await F.deleteDoc(d('progress',u.uid));await F.deleteDoc(d('users',u.uid));try{await F.deleteDoc(d('push',u.uid))}catch(e){}await U.deleteUser(u)},
+     await F.deleteDoc(d('progress',u.uid));await F.deleteDoc(d('users',u.uid));try{await F.deleteDoc(d('push',u.uid))}catch(e){}try{await F.deleteDoc(d('state',u.uid))}catch(e){}await U.deleteUser(u)},
    loadProgress:async uid=>{const s=await F.getDoc(d('progress',uid));return s.exists()?s.data():null},
    saveProgress:(uid,data,at)=>F.setDoc(d('progress',uid),{data,updatedAt:at}),
    touchUser:async(u,name,lang)=>{const r=d('users',u.uid),s=await F.getDoc(r);
@@ -9762,7 +10039,7 @@ if(inFrame){window.onFbFail()}else(async()=>{
    readInbox:id=>F.updateDoc(d('inbox',id),{read:true}),
    delInbox:id=>F.deleteDoc(d('inbox',id)),
    setAName:(uid,aName)=>F.updateDoc(d('users',uid),{aName}),
-   delProfile:async uid=>{await F.setDoc(d('deletions',uid),{uid,at:F.serverTimestamp()});for(const c of ['progress','push','users'])try{await F.deleteDoc(d(c,uid))}catch(e){}},
+   delProfile:async uid=>{await F.setDoc(d('deletions',uid),{uid,at:F.serverTimestamp()});for(const c of ['progress','push','users','state','links'])try{await F.deleteDoc(d(c,uid))}catch(e){}},
    addSeeker:async(email,name)=>{const a2=A.getApps().find(x=>x.name==='adder')||A.initializeApp(cfg,'adder'),au2=U.getAuth(a2),db2=F.getFirestore(a2);au2.languageCode='ar';
      const pw=Array.from(crypto.getRandomValues(new Uint8Array(18)),b=>('0'+b.toString(16)).slice(-2)).join('')+'Aa1!';
      const c=await U.createUserWithEmailAndPassword(au2,email,pw);try{await U.updateProfile(c.user,{displayName:name})}catch(e){}
@@ -9781,10 +10058,10 @@ if(inFrame){window.onFbFail()}else(async()=>{
    sendMessage:(u,text,name,lang)=>F.addDoc(F.collection(db,'messages'),{uid:u.uid,email:u.email||'',name:name||u.displayName||'',lang:lang||'ar',text,createdAt:F.serverTimestamp()}),
    listMessages:async()=>(await F.getDocs(F.query(F.collection(db,'messages'),F.orderBy('createdAt','desc'),F.limit(100)))).docs.map(x=>({id:x.id,...x.data()})),
    deleteMessage:id=>F.deleteDoc(d('messages',id)),
-   askQ:(u,text,name,lang)=>F.addDoc(F.collection(db,'questions'),{uid:u.uid,email:u.email||'',name:name||u.displayName||'',lang:lang||'ar',text,createdAt:F.serverTimestamp()}),
+   askQ:(u,text,name,lang,m)=>{const v={uid:u.uid,email:u.email||'',name:name||u.displayName||'',lang:lang||'ar',text,createdAt:F.serverTimestamp()};if(m)v.m=m;return F.addDoc(F.collection(db,'questions'),v)},
    myQs:async uid=>(await F.getDocs(F.query(F.collection(db,'questions'),F.where('uid','==',uid)))).docs.map(x=>({id:x.id,...x.data()})),
    allQs:async()=>(await F.getDocs(F.query(F.collection(db,'questions'),F.orderBy('createdAt','desc'),F.limit(200)))).docs.map(x=>({id:x.id,...x.data()})),
-   answerQ:(id,answer)=>F.updateDoc(d('questions',id),{answer,answeredAt:F.serverTimestamp()}),
+   answerQ:(id,answer,ab)=>{const v={answer,answeredAt:F.serverTimestamp()};if(ab)v.ab=String(ab).slice(0,100);return F.updateDoc(d('questions',id),v)},
    delQ:id=>F.deleteDoc(d('questions',id)),
    listUsers:async()=>(await F.getDocs(F.collection(db,'users'))).docs.map(x=>({id:x.id,...x.data()})),
    getEndorse:async uid=>{const s=await F.getDoc(d('endorse',uid));return s.exists()?s.data():null},
@@ -9793,6 +10070,24 @@ if(inFrame){window.onFbFail()}else(async()=>{
    stat:(day,keys)=>{const v={},m={};keys.forEach(k=>{v[k]=F.increment(1);if(k.startsWith('m_'))m[k]=F.increment(1)});
      const b=F.writeBatch(db);b.set(d('stats','d-'+day),v,{merge:true});if(Object.keys(m).length)b.set(d('stats','all'),m,{merge:true});return b.commit()},
    statRead:async days=>{const R=await Promise.all([...days.map(k=>F.getDoc(d('stats','d-'+k)).then(s=>[k,s.exists()?s.data():{}])),F.getDoc(d('stats','all')).then(s=>['all',s.exists()?s.data():{}])]);return Object.fromEntries(R)},
+   /* guides (murshids), the seeker's chosen guide (links), his spiritual summary for the guide (state), the mailbox (mail) */
+   murList:async()=>(await F.getDocs(F.collection(db,'murshids'))).docs.map(x=>({id:x.id,...x.data()})),
+   murSet:(uid,v)=>F.setDoc(d('murshids',uid),{name:String(v.name||'').slice(0,100),bio:String(v.bio||'').slice(0,300),on:v.on!==false,at:F.serverTimestamp()}),
+   murDel:uid=>F.deleteDoc(d('murshids',uid)),
+   linkGet:async uid=>{const s=await F.getDoc(d('links',uid));return s.exists()?s.data():null},
+   linkSet:(uid,m,n)=>F.setDoc(d('links',uid),{m,n:String(n||'').slice(0,100),at:F.serverTimestamp()}),
+   linkName:(uid,n)=>F.updateDoc(d('links',uid),{n:String(n||'').slice(0,100)}),
+   linkDel:uid=>F.deleteDoc(d('links',uid)),
+   linksOf:async m=>(await F.getDocs(F.query(F.collection(db,'links'),F.where('m','==',m)))).docs.map(x=>({id:x.id,...x.data()})),
+   linksAll:async()=>(await F.getDocs(F.collection(db,'links'))).docs.map(x=>({id:x.id,...x.data()})),
+   stateSet:(uid,s,n)=>F.setDoc(d('state',uid),{s,n:String(n||'').slice(0,100),at:F.serverTimestamp()}),
+   stateGet:async uid=>{const s=await F.getDoc(d('state',uid));return s.exists()?s.data():null},
+   mailSend:o=>{const v={from:o.from,fn:String(o.fn||'').slice(0,100),fr:o.fr,to:o.to,text:o.text,k:o.k||'msg',at:F.serverTimestamp(),pushed:false};if(o.want!=null)v.want=String(o.want);return F.addDoc(F.collection(db,'mail'),v)},
+   mailMine:async uid=>{const q=w=>F.getDocs(F.query(F.collection(db,'mail'),F.where(...w)));const R=await Promise.all([q(['to','==',uid]),q(['from','==',uid]),q(['to','==','all'])]);
+     const m=new Map();R.forEach(r=>r.docs.forEach(x=>m.set(x.id,{id:x.id,...x.data()})));return [...m.values()]},
+   mailAll:async()=>(await F.getDocs(F.query(F.collection(db,'mail'),F.orderBy('at','desc'),F.limit(500)))).docs.map(x=>({id:x.id,...x.data()})),
+   mailDel:id=>F.deleteDoc(d('mail',id)),
+   qsOfM:async m=>(await F.getDocs(F.query(F.collection(db,'questions'),F.where('m','==',m)))).docs.map(x=>({id:x.id,...x.data()})),
    listEndorse:async()=>Object.fromEntries((await F.getDocs(F.collection(db,'endorse'))).docs.map(x=>[x.id,x.data()]))
   };
   U.getRedirectResult(auth).catch(e=>window.onAuthRedirectError&&window.onAuthRedirectError(e));

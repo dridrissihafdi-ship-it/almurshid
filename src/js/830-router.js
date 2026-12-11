@@ -50,7 +50,7 @@ const NAVH=[];let navBack=false,navRoute=null,navRestore=null,navBkAt=0;
    e.g. after the app reloaded itself): a page inside a section goes back to that section, never to «today» */
 const NAV_UP={tools:'roadmap',dhikrp:'tools',quran:'tools',duas:'tools',fatur:'tools',qibla:'tools',subha:'tools',subhat:'tools',tasbih:'tools',mushaf:'quran',tasmi:'hifz',organ:'tazkiya',
  ikhub:'tazkiya',ikhlas:'ikhub',ikhl:'ikhub',sirr:'ikhub',adh_sabah:'aamal',adh_masa:'aamal',dhikr_run:'aamal',mutawwif:'umrah',
- profile:'me',about:'me',admin:'me',notif:'me',install:'me',muhasaba:'me',ruhi:'me',week:'me',taqyim:'me',audio:'me',search:'home',ahdaf:'roadmap',rmap:'roadmap'};
+ profile:'me',about:'me',admin:'me',notif:'me',install:'me',muhasaba:'me',ruhi:'me',week:'me',taqyim:'me',audio:'me',search:'home',ahdaf:'roadmap',rmap:'roadmap',mail:'home',mailt:'mail',murshidi:'me',mrsd:'me',mrsds:'mrsd'};
 function parentOf(s){if(NAV_UP[s])return NAV_UP[s];
   for(const k in HUBS)if(HUBS[k].includes(s))return k==='h_quran'?(s==='quran'?'roadmap':'quran'):k;
   if(/^h_/.test(s))return 'roadmap';const t=tabOf(s);return t==='more'||t===s?'home':t}

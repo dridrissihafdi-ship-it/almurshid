@@ -16,6 +16,7 @@ function viewMe(){const u=AUTH.user,ex=S.amEx&&AMRAD.ar[S.amEx.id]?S.amEx:null,A
     ${row('data-go="uyub"','اعرف عيوبك وعالجها','<ellipse cx="12" cy="10" rx="6" ry="7"/><path d="M12 17v4M9 21h6"/>')}
     ${row('data-go="ijtihad"','التقرير الأسبوعي: مرآة أعمالك','<path d="M5 19V13M10 19V9M15 19V11M20 19V5"/>')}
    </div><div class="me-ins">${amInsights(ptDay())}</div></details>
+   <div class="box h2-more me-list">${row('data-go="mail"','علبة الرسائل','<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/>',mailUnread()?`<i class="ml-n" dir="ltr">${mailUnread()}</i>`:'')}${isAdmin()?'':row('data-go="murshidi"','مرشدي','<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/>',myGuide()?`<small class="me-x notr" dir="auto">${esc(myGuide().name||'')}</small>`:'')}${murMe()?row('data-go="mrsd"','لوحة المرشد','<path d="M4 19h16M6 16V9M10 16V5M14 16v-6M18 16V8"/>'):''}</div>
    <div class="box h2-more me-list">${row('data-go="profile"','الإعدادات','<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',`<small class="me-x">${Tx('الحساب، اللغة، المدينة، التذكيرات')}</small>`)}</div>
    ${meG('help','المساعدة',['البحث','دليل الاستعمال','الخصوصية','التواصل'])}<div class="box h2-more me-list">
     ${row('data-go="search"','البحث في التطبيق','<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>')}

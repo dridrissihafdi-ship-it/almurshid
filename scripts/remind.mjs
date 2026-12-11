@@ -229,6 +229,28 @@ for (const doc of snap.docs) {
   }
   if (Object.keys(upd).length) await doc.ref.update(upd);
 }
+/* new letters in the mailbox (mail/{id}): a notification to the one it was written to, or to everyone for a letter to all */
+try {
+  const ms = await retry(() => db.collection('mail').where('pushed', '==', false).limit(200).get(), 'read mail');
+  if (!ms.empty) {
+    const tok = {}; snap.docs.forEach(d => { const u = d.data(); if (u.token) tok[d.id] = u; });
+    const MT = {ar: ['رسالة من الإدارة', 'رسالة من مرشدك', 'رسالة جديدة'], en: ['A letter from the administration', 'A letter from your guide', 'A new letter'],
+      fr: ['Un message de l’administration', 'Un message de votre guide', 'Un nouveau message'], es: ['Un mensaje de la administración', 'Un mensaje de tu guía', 'Un mensaje nuevo'],
+      ru: ['Письмо от администрации', 'Письмо от вашего наставника', 'Новое письмо'], ur: ['انتظامیہ کا پیغام', 'آپ کے مرشد کا پیغام', 'نیا پیغام']};
+    let n = 0;
+    for (const m of ms.docs) {
+      const x = m.data();
+      await m.ref.update({pushed: true});                   // mark first, so a slow run never sends twice
+      const to = x.to === 'all' ? Object.keys(tok) : tok[x.to] ? [x.to] : [];
+      for (const uid of to) {
+        const u = tok[uid], T = MT[u.lang] || MT.ar, title = x.fr === 'a' ? T[0] : x.fr === 'm' ? T[1] : T[2] + (x.fn ? ' · ' + x.fn : '');
+        try { await fcm.send({token: u.token, data: {title, body: String(x.text || '').slice(0, 160), tag: 'murshid-mail', url: URL_APP + '#/mail'},
+          webpush: {headers: {TTL: '86400', Urgency: 'high'}}}); n++; } catch (e) {}
+      }
+    }
+    console.log(`mail: ${ms.size} letters, ${n} notifications`);
+  }
+} catch (e) { console.warn('mail push', e.message); }
 /* a message the admin wrote in the app ("إشعار على هواتف المستعملين"): sent once to everyone with reminders on */
 try {
   const main = (await db.doc('content/main').get()).data() || {}, P = main.push;
