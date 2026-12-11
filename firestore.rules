@@ -11,6 +11,17 @@ service cloud.firestore {
     function myEmail() {
       return request.auth.token.get('email', '');
     }
+    // a guide (murshid) is named by the admin: murshids/{uid} exists and is on
+    function isMurshid() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/murshids/$(request.auth.uid))
+        && get(/databases/$(database)/documents/murshids/$(request.auth.uid)).data.on == true;
+    }
+    // the guide a seeker chose (links/{seeker}.m)
+    function guideOf(uid) {
+      return exists(/databases/$(database)/documents/links/$(uid))
+        ? get(/databases/$(database)/documents/links/$(uid)).data.m : '';
+    }
     // only the fields being written are checked, so older profiles keep working
     function okProfile(d, ks) {
       return (!('email' in ks) || d.email == myEmail() || d.email == '')
@@ -72,7 +83,8 @@ service cloud.firestore {
     match /questions/{id} {
       allow create: if request.auth != null
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid','email','name','lang','text','createdAt'])
+        && request.resource.data.keys().hasOnly(['uid','email','name','lang','text','createdAt','m'])
+        && (!('m' in request.resource.data.keys()) || request.resource.data.m == guideOf(request.auth.uid))
         && id.matches('^[A-Za-z0-9]{20}$')
         && request.resource.data.email == myEmail()
         && request.resource.data.createdAt == request.time
@@ -81,10 +93,62 @@ service cloud.firestore {
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0
         && request.resource.data.text.size() <= 2000;
-      allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin());
-      allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer','answeredAt']);
+      // the seeker, the admin, and the guide the question was sent to
+      allow read: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin() || resource.data.get('m', '') == request.auth.uid);
+      allow update: if (isAdmin() || (isMurshid() && resource.data.get('m', '') == request.auth.uid))
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer','answeredAt','ab'])
+        && (!('ab' in request.resource.data.keys()) || (request.resource.data.ab is string && request.resource.data.ab.size() <= 100));
       allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+    // the guides: named by the admin; every signed-in member may read the list (name and a short word only)
+    match /murshids/{uid} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+    // the guide a seeker chose. He chooses once (when he has none); a change goes through the admin.
+    match /links/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || resource.data.m == request.auth.uid || isAdmin());
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['m','n','at'])
+        && request.resource.data.m is string && request.resource.data.m != uid
+        && exists(/databases/$(database)/documents/murshids/$(request.resource.data.m))
+        && get(/databases/$(database)/documents/murshids/$(request.resource.data.m)).data.on == true
+        && request.resource.data.n is string && request.resource.data.n.size() <= 100
+        && request.resource.data.at == request.time;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
+        && request.resource.data.n is string && request.resource.data.n.size() <= 100;
+      allow write: if isAdmin();
+    }
+    // a short summary of the seeker's spiritual state, written by his own app, read by his guide (and the admin)
+    match /state/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isAdmin() || guideOf(uid) == request.auth.uid);
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['s','n','at'])
+        && request.resource.data.n is string && request.resource.data.n.size() <= 100;
+      allow delete: if request.auth != null && (request.auth.uid == uid || isAdmin());
+    }
+    // the mailbox. fr: 'a' the admin, 'm' a guide, 's' a seeker. to: a uid, 'admins', or 'all' (admin only).
+    function okMail(d) {
+      return d.keys().hasOnly(['from','fn','fr','to','text','k','want','at','pushed'])
+        && d.from == request.auth.uid && d.at == request.time && d.pushed == false
+        && d.text is string && d.text.size() > 0 && d.text.size() <= 2000
+        && d.fn is string && d.fn.size() <= 100
+        && d.to is string && d.to.size() > 0 && d.to.size() <= 128
+        && d.k in ['msg', 'chg']
+        && (!('want' in d.keys()) || (d.want is string && d.want.size() <= 128));
+    }
+    match /mail/{id} {
+      allow create: if request.auth != null && okMail(request.resource.data) && (
+        (request.resource.data.fr == 'a' && isAdmin())
+        || (request.resource.data.fr == 'm' && isMurshid() && request.resource.data.k == 'msg'
+            && (request.resource.data.to == 'admins' || guideOf(request.resource.data.to) == request.auth.uid))
+        || (request.resource.data.fr == 's' && request.resource.data.to != 'all'
+            && (request.resource.data.to == 'admins'
+                || (request.resource.data.k == 'msg' && guideOf(request.auth.uid) == request.resource.data.to))));
+      allow read: if request.auth != null && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid
+        || resource.data.to == 'all' || isAdmin());
+      allow delete: if isAdmin();
     }
     // anonymous usage counters (src/js/875-stats.js): anyone may add to them, only the admin reads them.
     // No identifier is ever stored; each phone adds +1 at most once a day per counter.
