@@ -19,6 +19,7 @@ concurrency: deploy-sftp
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     env:
       HOST: ${{ secrets.SFTP_HOST }}
       USER: ${{ secrets.SFTP_USER }}
@@ -88,15 +89,31 @@ jobs:
             if [ -z "${!v}" ]; then echo "::error::Missing secret for $v"; exit 1; fi
           done
 
+      - name: Test the connection to the hosting
+        timeout-minutes: 4
+        run: |
+          # a short test first, so a hosting that does not answer is named clearly (and fast) instead of failing after minutes
+          for i in 1 2 3; do
+            if lftp -e "set cmd:fail-exit yes; set sftp:auto-confirm yes; set net:timeout 20; set net:max-retries 1; open --env-password -u \"$USER\" -p \"${PORT:-22}\" \"sftp://$HOST\"; cd \"$DIR\"; cls -1 >/dev/null; bye" >/tmp/t.log 2>&1; then
+              echo "the hosting answers (try $i)"; exit 0
+            fi
+            echo "try $i: the hosting did not answer:"; sed 's/^/   /' /tmp/t.log | tail -5
+            [ $i -lt 3 ] && sleep 30
+          done
+          echo "::error title=الاستضافة لا تجيب::تعذّر الاتصال بالاستضافة عبر SFTP بعد 3 محاولات. التطبيق بُني وحُفظ في المستودع، والموقع ما زال على النسخة السابقة. أعد التشغيل لاحقًا (Re-run jobs)، وإن تكرر فتحقق من الاستضافة أو من أسرار SFTP."
+          exit 1
+
       - name: Upload over SFTP
+        timeout-minutes: 30
         run: |
           {
             echo 'set sftp:auto-confirm yes'
             echo "open --env-password -u \"$USER\" -p \"${PORT:-22}\" \"sftp://$HOST\""
             echo 'set cmd:fail-exit yes'
-            echo 'set net:max-retries 4'
-            echo 'set net:timeout 60'
+            echo 'set net:max-retries 3'
+            echo 'set net:timeout 30'
             echo 'set net:reconnect-interval-base 5'
+            echo 'set net:reconnect-interval-max 30'
             echo "cd \"$DIR\""
             # files removed by _delete.txt leave the hosting too
             if [ -s /tmp/deleted.txt ]; then
@@ -119,4 +136,11 @@ jobs:
             echo 'cls -l index.html sw.js'
             echo 'bye'
           } > /tmp/up.lftp
-          lftp -f /tmp/up.lftp
+          # the copy is safe to repeat: a second try only sends what the first did not finish
+          for i in 1 2 3; do
+            if lftp -f /tmp/up.lftp; then echo "the site is updated (try $i)"; exit 0; fi
+            echo "::warning::the copy to the hosting stopped (try $i of 3); trying again"
+            [ $i -lt 3 ] && sleep $((i*30))
+          done
+          echo "::error title=النسخ إلى الاستضافة لم يكتمل::انقطع النسخ إلى الاستضافة 3 مرات. التطبيق بُني وحُفظ في المستودع، والموقع ما زال على النسخة السابقة (لا يُستبدل index.html إلا في آخر النسخ). أعد التشغيل لاحقًا (Re-run jobs)."
+          exit 1
