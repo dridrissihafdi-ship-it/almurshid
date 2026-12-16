@@ -142,13 +142,43 @@ service cloud.firestore {
       allow create: if request.auth != null && okMail(request.resource.data) && (
         (request.resource.data.fr == 'a' && isAdmin())
         || (request.resource.data.fr == 'm' && isMurshid() && request.resource.data.k == 'msg'
-            && (request.resource.data.to == 'admins' || guideOf(request.resource.data.to) == request.auth.uid))
+            && (request.resource.data.to == 'admins' || request.resource.data.to == 'g:' + request.auth.uid
+                || guideOf(request.resource.data.to) == request.auth.uid))
         || (request.resource.data.fr == 's' && request.resource.data.to != 'all'
             && (request.resource.data.to == 'admins'
                 || (request.resource.data.k == 'msg' && guideOf(request.auth.uid) == request.resource.data.to))));
       allow read: if request.auth != null && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid
-        || resource.data.to == 'all' || isAdmin());
+        || resource.data.to == 'all' || isAdmin()
+        || resource.data.to == 'g:' + guideOf(request.auth.uid));
       allow delete: if isAdmin();
+    }
+    // a guide's tasks for one of his seekers. The seeker only ticks them (done); the guide writes and removes them.
+    match /tasks/{id} {
+      allow read: if request.auth != null && (resource.data.u == request.auth.uid || resource.data.m == request.auth.uid || isAdmin());
+      allow create: if isMurshid() && request.resource.data.m == request.auth.uid
+        && request.resource.data.u is string && guideOf(request.resource.data.u) == request.auth.uid
+        && request.resource.data.keys().hasOnly(['m','u','t','k','a','b','done','at'])
+        && request.resource.data.t is string && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 200
+        && request.resource.data.k in ['d', 'o']
+        && request.resource.data.a is string && request.resource.data.a.size() == 10
+        && request.resource.data.b is string && request.resource.data.b.size() == 10
+        && request.resource.data.done is map && request.resource.data.done.size() == 0
+        && request.resource.data.at == request.time;
+      allow update: if request.auth != null && request.auth.uid == resource.data.u
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done'])
+        && request.resource.data.done is map && request.resource.data.done.size() <= 120;
+      allow delete: if request.auth != null && (resource.data.m == request.auth.uid || isAdmin());
+    }
+    // anonymous error reports (src/js/876-errs.js): anyone may add one, only the admin reads and deletes them
+    match /errs/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['v','s','m','l','p','at'])
+        && request.resource.data.at == request.time
+        && request.resource.data.v is string && request.resource.data.v.size() <= 20
+        && request.resource.data.s is string && request.resource.data.s.size() <= 20
+        && request.resource.data.m is string && request.resource.data.m.size() > 0 && request.resource.data.m.size() <= 300
+        && request.resource.data.l is string && request.resource.data.l.size() <= 5
+        && request.resource.data.p is string && request.resource.data.p.size() <= 20;
+      allow read, delete: if isAdmin();
     }
     // anonymous usage counters (src/js/875-stats.js): anyone may add to them, only the admin reads them.
     // No identifier is ever stored; each phone adds +1 at most once a day per counter.

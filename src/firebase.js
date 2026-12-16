@@ -68,6 +68,10 @@ if(inFrame){window.onFbFail()}else(async()=>{
    stat:(day,keys)=>{const v={},m={};keys.forEach(k=>{v[k]=F.increment(1);if(k.startsWith('m_'))m[k]=F.increment(1)});
      const b=F.writeBatch(db);b.set(d('stats','d-'+day),v,{merge:true});if(Object.keys(m).length)b.set(d('stats','all'),m,{merge:true});return b.commit()},
    statRead:async days=>{const R=await Promise.all([...days.map(k=>F.getDoc(d('stats','d-'+k)).then(s=>[k,s.exists()?s.data():{}])),F.getDoc(d('stats','all')).then(s=>['all',s.exists()?s.data():{}])]);return Object.fromEntries(R)},
+   /* anonymous error reports (src/js/876-errs.js): version, screen, message, language, kind of phone */
+   errSend:list=>{const b=F.writeBatch(db);list.forEach(e=>b.set(F.doc(F.collection(db,'errs')),{v:String(e.v||'').slice(0,20),s:String(e.s||'').slice(0,20),m:String(e.m||'').slice(0,300),l:String(e.l||'').slice(0,5),p:String(e.p||'').slice(0,20),at:F.serverTimestamp()}));return b.commit()},
+   errList:async()=>(await F.getDocs(F.query(F.collection(db,'errs'),F.orderBy('at','desc'),F.limit(300)))).docs.map(x=>({id:x.id,...x.data()})),
+   errDel:async ids=>{for(let i=0;i<ids.length;i+=400){const b=F.writeBatch(db);ids.slice(i,i+400).forEach(id=>b.delete(d('errs',id)));await b.commit()}},
    /* guides (murshids), the seeker's chosen guide (links), his spiritual summary for the guide (state), the mailbox (mail) */
    murList:async()=>(await F.getDocs(F.collection(db,'murshids'))).docs.map(x=>({id:x.id,...x.data()})),
    murSet:(uid,v)=>F.setDoc(d('murshids',uid),{name:String(v.name||'').slice(0,100),bio:String(v.bio||'').slice(0,300),on:v.on!==false,at:F.serverTimestamp()}),
@@ -81,10 +85,16 @@ if(inFrame){window.onFbFail()}else(async()=>{
    stateSet:(uid,s,n)=>F.setDoc(d('state',uid),{s,n:String(n||'').slice(0,100),at:F.serverTimestamp()}),
    stateGet:async uid=>{const s=await F.getDoc(d('state',uid));return s.exists()?s.data():null},
    mailSend:o=>{const v={from:o.from,fn:String(o.fn||'').slice(0,100),fr:o.fr,to:o.to,text:o.text,k:o.k||'msg',at:F.serverTimestamp(),pushed:false};if(o.want!=null)v.want=String(o.want);return F.addDoc(F.collection(db,'mail'),v)},
-   mailMine:async uid=>{const q=w=>F.getDocs(F.query(F.collection(db,'mail'),F.where(...w)));const R=await Promise.all([q(['to','==',uid]),q(['from','==',uid]),q(['to','==','all'])]);
+   mailMine:async(uid,g)=>{const q=w=>F.getDocs(F.query(F.collection(db,'mail'),F.where(...w)));const R=await Promise.all([q(['to','==',uid]),q(['from','==',uid]),q(['to','==','all']),...(g?[q(['to','==','g:'+g])]:[])]);
      const m=new Map();R.forEach(r=>r.docs.forEach(x=>m.set(x.id,{id:x.id,...x.data()})));return [...m.values()]},
    mailAll:async()=>(await F.getDocs(F.query(F.collection(db,'mail'),F.orderBy('at','desc'),F.limit(500)))).docs.map(x=>({id:x.id,...x.data()})),
    mailDel:id=>F.deleteDoc(d('mail',id)),
+   /* a guide's tasks for one of his seekers: tasks/{id} {m, u, t, k:'d' daily | 'o' once, a: first day, b: last day, done: {day:true}} */
+   taskAdd:o=>F.addDoc(F.collection(db,'tasks'),{m:o.m,u:o.u,t:String(o.t).slice(0,200),k:o.k,a:o.a,b:o.b,done:{},at:F.serverTimestamp()}),
+   taskDone:(id,done)=>F.updateDoc(d('tasks',id),{done}),
+   taskDel:id=>F.deleteDoc(d('tasks',id)),
+   tasksOfU:async uid=>(await F.getDocs(F.query(F.collection(db,'tasks'),F.where('u','==',uid)))).docs.map(x=>({id:x.id,...x.data()})),
+   tasksOfM:async m=>(await F.getDocs(F.query(F.collection(db,'tasks'),F.where('m','==',m)))).docs.map(x=>({id:x.id,...x.data()})),
    qsOfM:async m=>(await F.getDocs(F.query(F.collection(db,'questions'),F.where('m','==',m)))).docs.map(x=>({id:x.id,...x.data()})),
    listEndorse:async()=>Object.fromEntries((await F.getDocs(F.collection(db,'endorse'))).docs.map(x=>[x.id,x.data()]))
   };

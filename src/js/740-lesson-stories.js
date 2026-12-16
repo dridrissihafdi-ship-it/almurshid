@@ -11,7 +11,7 @@ let stSpeakTok=0;
 function stSay(el){if(!TTS_OK)return;speechSynthesis.cancel();const tok=++stSpeakTok,parts=ttsChunks(ttsText(el));let k=0;
   const next=()=>{if(tok!==stSpeakTok||k>=parts.length)return;const txt=parts[k++],urd=LANG==='ur'&&/[ٹڈڑںےۓہھکگپچژیۂ]/.test(txt),arab=!urd&&(txt.match(/[؀-ۿ]/g)||[]).length>txt.length/4;
     const u=new SpeechSynthesisUtterance(txt);u.lang=arab?'ar-SA':(TTS_LANG[LANG]||'ar-SA');const v=ttsVoice(arab?'ar':LANG)||(LANG==='ur'?ttsVoice('ar'):null);if(v){u.voice=v;u.lang=v.lang}u.rate=ttsRateFor(arab||LANG==='ar');u.onend=()=>setTimeout(next,60);speechSynthesis.speak(u)};next()}
-function storyOpen(k){const SL=storySlides(k);if(!SL.length)return;let i=0;const dir=lsL(k)?'auto':'rtl';
+function storyOpen(k,start){const SL=storySlides(k);if(!SL.length)return;let i=Math.max(0,Math.min(SL.length-1,+start||0));const dir=lsL(k)?'auto':'rtl';
   const o=document.createElement('div');o.className='st-ov';o.dir=RTL()?'rtl':'ltr';
   const paint=()=>{const s=SL[i];o.innerHTML=`<div class="st-bars" dir="${RTL()?'rtl':'ltr'}">${SL.length<=24?SL.map((_,j)=>`<i class="${j<i?'d':j===i?'on':''}"></i>`).join(''):`<i class="on" style="flex:1"><b style="width:${(i+1)/SL.length*100}%"></b></i>`}</div>
     <div class="st-top"><span class="st-n" dir="ltr">${i+1} / ${SL.length}</span><button class="st-x" aria-label="${esc(Tx('إغلاق'))}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -27,3 +27,9 @@ function storyOpen(k){const SL=storySlides(k);if(!SL.length)return;let i=0;const
   o.addEventListener('touchend',e=>{if(!sx)return;const dx=e.changedTouches[0].clientX-sx[0],dy=e.changedTouches[0].clientY-sx[1];sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go_((dx<0)===!RTL()?1:-1);else if(dy>110&&Math.abs(dy)>Math.abs(dx)*1.5)close()},{passive:true});
   paint();document.body.appendChild(o)}
 
+
+/* the lesson in pictures: one picture card for each part, opening the story at that part */
+function lsPics(k,X){let SL=[];try{SL=storySlides(k)}catch(e){}if(!SL.length)return '';
+  const C=[{i:0,t:Tx('مدخل'),img:SL[0].img}];SL.forEach((s,j)=>{if(s.first)C.push({i:j,t:s.t,img:s.img})});
+  return `<div class="ls-pics"><div class="ls-ph"><b>الدرس في صور</b><small>صورة وفكرة في كل صفحة · <span dir="ltr">${SL.length}</span> <span>صفحة</span></small></div>
+   <div class="ls-pr" role="list">${C.map((c,n)=>`<button class="ls-pc" role="listitem" data-story="${k}" data-stfrom="${c.i}">${ilSvg(c.img)}<span><i dir="ltr">${n+1}</i><b class="notr" ${lsDir(k)}>${c.t}</b></span></button>`).join('')}</div></div>`}

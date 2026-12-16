@@ -35,7 +35,7 @@ function render(){
   if(isMedia(screen)){const ph=document.getElementById('mqVideo');if(keepV&&ph&&keepV!==ph&&keepV.getAttribute('src')===ph.getAttribute('src'))ph.replaceWith(keepV);mqBind()}
   if(keepU){const ph=document.getElementById('umVideo');if(ph&&ph!==keepU)ph.replaceWith(keepU)}
   if(screen==='fiqh'||screen==='series'){const ph=document.getElementById('vdV');if(keepF&&ph&&keepF!==ph&&keepF.getAttribute('src')===ph.getAttribute('src'))ph.replaceWith(keepF);vdBind()}
-  if(screen==='dhikr_run')paintRun();if(screen==='amrad')amBind();
+  if(screen==='dhikr_run')paintRun();if(screen==='amrad')amBind();if(typeof p3Bind==='function')p3Bind();
   auUi();try{sndUi()}catch(e){}
   if(typeof deedPulse==='function')deedPulse();
   const bd=document.getElementById('badge');if(bd)bd.hidden=!notifCount();
@@ -48,7 +48,7 @@ function go(s){if(s==='amrad')s='uyub';if(s==='khushu'){S.gTab=S.gTab||{};S.gTab
 const NAVH=[];let navBack=false,navRoute=null,navRestore=null,navBkAt=0;
 /* the page above each page (used by the back button and the swipe when there is no history,
    e.g. after the app reloaded itself): a page inside a section goes back to that section, never to «today» */
-const NAV_UP={tools:'roadmap',dhikrp:'tools',quran:'tools',duas:'tools',fatur:'tools',qibla:'tools',subha:'tools',subhat:'tools',tasbih:'tools',mushaf:'quran',tasmi:'hifz',organ:'tazkiya',
+const NAV_UP={tools:'roadmap',v360:'tools',dhikrp:'tools',quran:'tools',duas:'tools',fatur:'tools',qibla:'tools',subha:'tools',subhat:'tools',tasbih:'tools',mushaf:'quran',tasmi:'hifz',organ:'tazkiya',
  ikhub:'tazkiya',ikhlas:'ikhub',ikhl:'ikhub',sirr:'ikhub',adh_sabah:'aamal',adh_masa:'aamal',dhikr_run:'aamal',mutawwif:'umrah',
  profile:'me',about:'me',admin:'me',notif:'me',install:'me',muhasaba:'me',ruhi:'me',week:'me',taqyim:'me',audio:'me',search:'home',ahdaf:'roadmap',rmap:'roadmap',mail:'home',mailt:'mail',murshidi:'me',mrsd:'me',mrsds:'mrsd'};
 function parentOf(s){if(NAV_UP[s])return NAV_UP[s];

@@ -17,9 +17,9 @@ async function murBoot(){if(!(window.FB&&FB.murList&&AUTH.user&&AUTH.state==='in
   try{MUR.list=await FB.murList()}catch(e){MUR.list=MUR.list||[]}
   try{MUR.link=await FB.linkGet(uid)}catch(e){MUR.link=MUR.link===undefined?null:MUR.link}
   if(MUR.link&&MUR.link.m&&(S.name||'')&&MUR.link.n!==S.name)FB.linkName(uid,S.name).then(()=>{MUR.link.n=S.name}).catch(()=>{});
-  await mailLoad();statePush(true);render()}
+  await mailLoad();if(typeof taskLoad==='function')await taskLoad();statePush(true);render()}
 async function mailLoad(){if(!(window.FB&&FB.mailMine&&AUTH.user))return;
-  try{MUR.mail=isAdmin()?await FB.mailAll():await FB.mailMine(AUTH.user.uid)}catch(e){MUR.mail=MUR.mail||[]}
+  try{MUR.mail=isAdmin()?await FB.mailAll():await FB.mailMine(AUTH.user.uid,MUR.link&&MUR.link.m)}catch(e){MUR.mail=MUR.mail||[]}
   mailBadge();if(['mail','mailt','home','mrsd','mrsds'].includes(screen))render()}
 /* every letter as one list; the old admin letters too */
 function mailAllItems(){const me=AUTH.user?AUTH.user.uid:'';const L=(MUR.mail||[]).slice();
@@ -29,18 +29,21 @@ function mailAllItems(){const me=AUTH.user?AUTH.user.uid:'';const L=(MUR.mail||[
 function mailKey(m){const me=AUTH.user?AUTH.user.uid:'';
   if(isAdmin()){if(m.to==='all')return 'all';if(m.to==='admins')return 'u:'+m.from;if(m.fr==='a')return 'u:'+m.to;return null}
   if(m.fr==='a'||m.to==='admins')return 'a';
+  if(String(m.to).startsWith('g:'))return m.from===me?'grp':'u:'+m.from;
   const o=m.from===me?m.to:m.from;return o&&o!==me?'u:'+o:null}
 const mailMine=m=>isAdmin()?(m.fr==='a'):(AUTH.user&&m.from===AUTH.user.uid);
 function mailThreads(){const T={},me=AUTH.user?AUTH.user.uid:'';
   mailAllItems().forEach(m=>{const k=mailKey(m);if(!k)return;(T[k]=T[k]||{key:k,msgs:[]}).msgs.push(m)});
   const g=myGuide();if(!isAdmin()){T.a=T.a||{key:'a',msgs:[]};if(g&&!T['u:'+g.id])T['u:'+g.id]={key:'u:'+g.id,msgs:[]}}
   if(isAdmin())T.all=T.all||{key:'all',msgs:[]};
+  if(murMe())T.grp=T.grp||{key:'grp',msgs:[]};
   const seen=S.mailSeen||{};
   return Object.values(T).map(t=>{const last=t.msgs[t.msgs.length-1],sn=seen[t.key]||0;
     t.unread=t.msgs.filter(m=>!mailMine(m)&&(m.ib?!m.read:mlMs(m.at)>sn)).length;t.last=last;t.title=mailTitle(t);return t})
    .sort((a,b)=>(b.unread>0)-(a.unread>0)||(b.last?mlMs(b.last.at):0)-(a.last?mlMs(a.last.at):0))}
 function mailTitle(t){if(t.key==='a')return {t:'الإدارة',s:'رسائل عامة وخاصة من إدارة التطبيق',ic:'admin'};
   if(t.key==='all')return {t:'رسالة عامة إلى الجميع',s:'تصل إلى علبة كل الأعضاء',ic:'all'};
+  if(t.key==='grp')return {t:'رسالة إلى كل السالكين التابعين لك',s:'تصل إلى علبة كل من اختارك مرشدًا',ic:'all'};
   const id=t.key.slice(2),g=murById(id),me=AUTH.user?AUTH.user.uid:'';
   const theirs=t.msgs.find(m=>m.from===id&&m.fn);
   const sk=(MUR.seekers||[]).find(x=>x.id===id)||((adminData&&adminData.users)||[]).find(u=>u.id===id);
@@ -69,13 +72,13 @@ function viewMailT(){const k=MUR.sel;if(!k||AUTH.state!=='in')return viewMail();
   const ti=T.title,can=mailCan(k);
   const bub=m=>{const mine=mailMine(m),who=mine?'':m.fr==='a'?Tx('الإدارة'):m.fn||'';
     const chg=m.k==='chg'?`<div class="ml-chg"><b>طلب تغيير المرشد</b><small><span>المطلوب:</span> <span class="notr" dir="auto">${esc(m.want?(murById(m.want)||{}).name||'—':Tx('بدون مرشد'))}</span></small>${isAdmin()?(MUR.chgDone&&MUR.chgDone[m.id]?'<small class="logged">✓ نُفّذ الطلب</small>':`<button class="btn small ok" data-mlchg="${esc(m.id)}">نفّذ الطلب</button>`):''}</div>`:'';
-    return `<div class="ml-b${mine?' me':''}${m.to==='all'?' all':''}">${who&&!mine?`<small class="ml-who notr" dir="auto">${esc(who)}</small>`:''}${m.to==='all'&&!isAdmin()?'<small class="ml-who">رسالة عامة</small>':''}${chg}<p class="notr" dir="auto">${esc(m.text)}</p><small class="ml-at">${mlWhen(m.at)}</small>${isAdmin()&&m.id&&!m.ib?`<button class="ml-del" data-mldel="${esc(m.id)}" aria-label="${esc(Tx('حذف'))}">×</button>`:''}</div>`};
+    return `<div class="ml-b${mine?' me':''}${m.to==='all'?' all':''}">${who&&!mine?`<small class="ml-who notr" dir="auto">${esc(who)}</small>`:''}${m.to==='all'&&!isAdmin()?'<small class="ml-who">رسالة عامة</small>':''}${String(m.to).startsWith('g:')&&!mine?'<small class="ml-who">رسالة إلى كل السالكين</small>':''}${chg}<p class="notr" dir="auto">${esc(m.text)}</p><small class="ml-at">${mlWhen(m.at)}</small>${isAdmin()&&m.id&&!m.ib?`<button class="ml-del" data-mldel="${esc(m.id)}" aria-label="${esc(Tx('حذف'))}">×</button>`:''}</div>`};
   return `<section class="ml mlt"><div class="ml-hd">${mlIc(ti.ic)}<span><b${ti.raw?' class="notr" dir="auto"':''}>${ti.raw?esc(ti.t):ti.t}</b><small>${ti.s}</small></span></div>
    <div class="ml-msgs">${T.msgs.length?T.msgs.map(bub).join(''):'<p class="muted ml-empty">لا رسائل بعد. اكتب أول رسالة.</p>'}</div>
    ${can?`<div class="box pad ml-cmp"><label class="sr" for="mlT">رسالتك</label><textarea id="mlT" dir="auto" rows="3" maxlength="2000" placeholder="${esc(Tx('اكتب رسالتك…'))}"></textarea><div class="btns"><button class="btn ok" data-mlsend="${esc(k)}">أرسل</button></div>${MUR.msg?`<p class="logged">${esc(MUR.msg)}</p>`:''}</div>`:''}</section>`}
 /* who may write in a thread, and as whom */
 function mailCan(k){if(isAdmin())return k==='all'||k.startsWith('u:')?{fr:'a',to:k==='all'?'all':k.slice(2)}:null;
-  if(k==='a')return {fr:murMe()?'m':'s',to:'admins'};const id=k.slice(2);
+  if(k==='a')return {fr:murMe()?'m':'s',to:'admins'};if(k==='grp')return murMe()?{fr:'m',to:'g:'+AUTH.user.uid}:null;const id=k.slice(2);
   if(MUR.link&&MUR.link.m===id)return {fr:'s',to:id};
   if(murMe()&&(MUR.seekers||[]).some(x=>x.id===id))return {fr:'m',to:id};
   return null}
@@ -101,7 +104,11 @@ function stateCalc(){const P=pathData(),w=pathWhere(P),T=typeof tqV3==='function
   if(T){const st=tqStart(T);tq={at:T.at||'',k:st?st.k:'done',g:st&&st.g||'',ph:st&&st.ph||''}}
   const mh=typeof mhState==='function'?mhState():{};
   return {pc:pathPct(P),w:w?w.x.id:'',st:P.map(G=>G.steps.map(x=>[x.id,x.n,x.goal,x.done?1:0])),org:ORGANS.map(g=>typeof rmpOrgLv==='function'?rmpOrgLv(g.id):0),tq,
-    d7:lastDays(7).map(d=>[d,Math.min(5,((S.log[d]||{}).prayers||[]).length),mh[d]&&mh[d].saved?1:0]),last:TODAY}}
+    d7:lastDays(7).map(d=>[d,Math.min(5,((S.log[d]||{}).prayers||[]).length),mh[d]&&mh[d].saved?1:0]),last:TODAY,wk:wkHist(pathPct(P))}}
+/* the progress at the start of each week, kept on the phone (the last 6 weeks), so the guide sees the change */
+function wkKey(d){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-((x.getDay()+1)%7));return x.toISOString().slice(0,10)}
+function wkHist(pc){const k=wkKey(TODAY);S.pcw=S.pcw||{};if(S.pcw[k]==null){S.pcw[k]=pc;const ks=Object.keys(S.pcw).sort();ks.slice(0,-6).forEach(x=>delete S.pcw[x]);save()}
+  return Object.keys(S.pcw).sort().map(x=>[x,S.pcw[x]])}
 function statePush(force){if(!(window.FB&&FB.stateSet&&AUTH.user&&AUTH.state==='in'&&MUR.link&&MUR.link.m))return;
   let s;try{s=stateCalc()}catch(e){return}const j=JSON.stringify(s);if(!force&&j===MUR.lastPush)return;if(!force&&Date.now()-MUR.pushAt<5*6e4)return;
   MUR.lastPush=j;MUR.pushAt=Date.now();FB.stateSet(AUTH.user.uid,s,S.name||'').catch(()=>{})}
@@ -110,6 +117,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ---- the guide's panel ---- */
 async function mrsdLoad(){const me=murMe();if(!me)return;
   try{MUR.seekers=(await FB.linksOf(me.id)).sort((a,b)=>String(a.n||'').localeCompare(String(b.n||'')))}catch(e){MUR.seekers=MUR.seekers||[];MUR.msg='تعذّر التحميل: '+(e.code||e.message)}
+  try{MUR.mt=await FB.tasksOfM(me.id)}catch(e){MUR.mt=MUR.mt||[]}
   try{MUR.qs=(await FB.qsOfM(me.id)).sort((a,b)=>mlMs(b.createdAt)-mlMs(a.createdAt))}catch(e){MUR.qs=MUR.qs||[]}
   await Promise.all((MUR.seekers||[]).map(async x=>{try{MUR.st[x.id]=await FB.stateGet(x.id)}catch(e){}}));
   if(['mrsd','mrsds','mail','mailt'].includes(screen))render()}
@@ -118,6 +126,8 @@ function viewMrsd(){const me=murMe();if(!me)return '<section class="box pad"><p 
   if(MUR.seekers===null){MUR.seekers=undefined;setTimeout(mrsdLoad,0)}
   const L=MUR.seekers||[],T=stepT(),open=(MUR.qs||[]).filter(q=>!q.answer).length,th=mailThreads();
   return `<section class="mr"><div class="mr-sum"><span><b dir="ltr">${L.length}</b><small>سالك</small></span><span><b dir="ltr">${open}</b><small>سؤال ينتظر</small></span><span><b dir="ltr">${th.filter(t=>t.key.startsWith('u:')).reduce((n,t)=>n+t.unread,0)}</b><small>رسالة جديدة</small></span></div>
+   <div class="btns" style="margin:12px 0 0"><button class="btn ok" data-mlopen="grp">رسالة إلى كل السالكين التابعين لك</button></div>
+   ${typeof wkReport==='function'&&L.length?wkReport(L):''}
    <div class="sh" style="margin:18px 2px 10px"><h2>السالكون التابعون لك</h2></div>
    ${MUR.seekers===undefined?'<p class="muted">جارٍ التحميل…</p>':L.length?`<div class="box ml-list">${L.map(x=>{const st=MUR.st[x.id],s=st&&st.s,un=(th.find(t=>t.key==='u:'+x.id)||{}).unread||0,q=(MUR.qs||[]).filter(z=>z.uid===x.id&&!z.answer).length;
      return `<button class="ml-th" data-mrsk="${esc(x.id)}">${mlIc('user')}<span class="ml-tt"><span class="ml-tr"><b class="notr" dir="auto">${esc(x.n||(st&&st.n)||'—')}</b><small>${st?mlWhen(st.at):''}</small></span>
@@ -126,7 +136,7 @@ function viewMrsd(){const me=murMe();if(!me)return '<section class="box pad"><p 
    <div class="btns"><button class="btn small" data-mrreload="1">تحديث</button></div>${MUR.msg?`<p class="logged">${esc(MUR.msg)}</p>`:''}</section>`}
 function mrQBlock(L){return L.length?L.map(q=>`<div class="box pad ask-q${q.answer?' ok':''}"><div class="ask-h"><b class="notr" dir="auto">${esc(q.name||'—')}</b><small>${mlWhen(q.createdAt)}</small></div><p class="notr ask-t" dir="auto">${esc(q.text)}</p>
    <textarea id="mrq-${esc(q.id)}" dir="auto" rows="3" maxlength="4000" placeholder="${esc(Tx('اكتب الجواب…'))}">${esc(q.answer||'')}</textarea><div class="btns"><button class="btn small ok" data-mrans="${esc(q.id)}">${q.answer?'تحديث الجواب':'أرسل الجواب'}</button></div></div>`).join(''):'<p class="muted">لا توجد أسئلة.</p>'}
-function viewMrsdS(){const me=murMe(),id=MUR.sk;if(!me||!id)return viewMrsd();const x=(MUR.seekers||[]).find(z=>z.id===id)||{id},st=MUR.st[id],s=st&&st.s,T=stepT();
+function viewMrsdS(){const me=murMe(),id=MUR.sk;if(!me||!id)return viewMrsd();if(MUR.seekers===null){MUR.seekers=undefined;setTimeout(mrsdLoad,0)}const x=(MUR.seekers||[]).find(z=>z.id===id)||{id},st=MUR.st[id],s=st&&st.s,T=stepT();
   if(!st&&!MUR['ld'+id]){MUR['ld'+id]=1;FB.stateGet(id).then(v=>{MUR.st[id]=v;render()}).catch(()=>{})}
   const lv=['—','✓','✓✓'],stages=['جبل الشروط الأربعة','جسر التزكية','جبل الأهداف الأربعة'];
   const body=!s?'<p class="muted">لم يصل ملخّص حاله بعد. يصل حين يفتح السالك التطبيق.</p>':`
@@ -138,7 +148,7 @@ function viewMrsdS(){const me=murMe(),id=MUR.sk;if(!me||!id)return viewMrsd();co
    <div class="box pad mr-sg"><b>آخر سبعة أيام</b><div class="mr-d7">${(s.d7||[]).slice().reverse().map(([d,p,m])=>`<span><i style="height:${p*20}%"></i><small dir="ltr">${String(d).slice(8)}</small>${m?'<em aria-label="محاسبة">☾</em>':''}</span>`).join('')}</div><p class="meta">طول العمود: عدد الصلوات المسجّلة في اليوم (من 5) · ☾ محاسبة الليلة.</p></div>`;
   const q=(MUR.qs||[]).filter(z=>z.uid===id);
   return `<section class="mr"><div class="ml-hd">${mlIc('user')}<span><b class="notr" dir="auto">${esc(x.n||(st&&st.n)||'—')}</b><small>سالك تابع لك</small></span><button class="btn ok small" data-mlopen="u:${esc(id)}">راسله</button></div>
-   ${body}${q.length?`<div class="sh" style="margin:18px 2px 10px"><h2>أسئلته</h2></div>${mrQBlock(q)}`:''}</section>`}
+   ${typeof mtBlock==='function'?mtBlock(id):''}${body}${q.length?`<div class="sh" style="margin:18px 2px 10px"><h2>أسئلته</h2></div>${mrQBlock(q)}`:''}</section>`}
 /* ---- the admin: guides and assignments ---- */
 async function admMurLoad(){try{MUR.list=await FB.murList();MUR.links=await adminTry(()=>FB.linksAll())}catch(e){MUR.links=MUR.links||[];adminData.msg='تعذّر تحميل المرشدين: '+(e.code||e.message)+' — تأكّد من تحديث قواعد Firestore.'}render()}
 function admMurBlock(){if(MUR.links===null){MUR.links=undefined;setTimeout(admMurLoad,0)}if(MUR.links===undefined)return '<p class="muted" style="margin:0">جارٍ التحميل…</p>';

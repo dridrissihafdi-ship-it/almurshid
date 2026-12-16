@@ -241,7 +241,11 @@ try {
     for (const m of ms.docs) {
       const x = m.data();
       await m.ref.update({pushed: true});                   // mark first, so a slow run never sends twice
-      const to = x.to === 'all' ? Object.keys(tok) : tok[x.to] ? [x.to] : [];
+      let to = x.to === 'all' ? Object.keys(tok) : tok[x.to] ? [x.to] : [];
+      if (String(x.to).startsWith('g:')) {            // a guide's letter to all his seekers
+        const ls = await db.collection('links').where('m', '==', String(x.to).slice(2)).get();
+        to = ls.docs.map(d => d.id).filter(id => tok[id]);
+      }
       for (const uid of to) {
         const u = tok[uid], T = MT[u.lang] || MT.ar, title = x.fr === 'a' ? T[0] : x.fr === 'm' ? T[1] : T[2] + (x.fn ? ' · ' + x.fn : '');
         try { await fcm.send({token: u.token, data: {title, body: String(x.text || '').slice(0, 160), tag: 'murshid-mail', url: URL_APP + '#/mail'},
@@ -251,6 +255,38 @@ try {
     console.log(`mail: ${ms.size} letters, ${n} notifications`);
   }
 } catch (e) { console.warn('mail push', e.message); }
+/* Friday morning: each guide gets one notification with the report of his seekers' week */
+try {
+  const now = new Date(), parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone: 'Africa/Casablanca', weekday: 'short', hour: '2-digit', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(now).map(p => [p.type, p.value]));
+  const day = `${parts.year}-${parts.month}-${parts.day}`, hour = +parts.hour;
+  if (parts.weekday === 'Fri' && hour >= 9) {
+    const metaRef = db.collection('meta').doc('weekly'), meta = await metaRef.get();
+    if (!meta.exists || meta.data().d !== day) {
+      await metaRef.set({d: day});                     // once per Friday, even if a later run comes back here
+      const tok = {}; snap.docs.forEach(d => { const u = d.data(); if (u.token) tok[d.id] = u; });
+      const gs = await db.collection('murshids').get();
+      const WT = {ar: ['تقرير الأسبوع', n => `${n[0]} سالك · ${n[1]} يحتاجون كلمة منك`], en: ['The report of the week', n => `${n[0]} seekers · ${n[1]} need a word from you`],
+        fr: ['Le rapport de la semaine', n => `${n[0]} cheminants · ${n[1]} ont besoin d’un mot de vous`], es: ['El informe de la semana', n => `${n[0]} caminantes · ${n[1]} necesitan una palabra tuya`],
+        ru: ['Отчёт недели', n => `Учеников: ${n[0]} · ждут вашего слова: ${n[1]}`], ur: ['ہفتے کی رپورٹ', n => `${n[0]} سالک · ${n[1]} کو آپ کی بات کی ضرورت ہے`]};
+      let sent = 0;
+      for (const g of gs.docs) {
+        if (g.data().on === false || !tok[g.id]) continue;
+        const ls = await db.collection('links').where('m', '==', g.id).get();
+        if (ls.empty) continue;
+        let need = 0;
+        for (const l of ls.docs) {
+          const st = await db.collection('state').doc(l.id).get(), s = st.exists ? st.data().s : null;
+          const ago = st.exists && st.data().at ? (Date.now() - st.data().at.toMillis()) / 864e5 : 99;
+          const d7 = (s && s.d7) || [], act = d7.filter(d => d[1] > 0 || d[2]).length, pr = d7.reduce((n, d) => n + d[1], 0);
+          if (!s || ago >= 3 || act < 3 || pr < 18) need++;
+        }
+        const u = tok[g.id], T = WT[u.lang] || WT.ar;
+        try { await fcm.send({token: u.token, data: {title: T[0], body: T[1]([ls.size, need]), tag: 'murshid-week', url: URL_APP + '#/mrsd'}, webpush: {headers: {TTL: '43200', Urgency: 'normal'}}}); sent++; } catch (e) {}
+      }
+      console.log(`weekly report: ${sent} guides notified`);
+    }
+  }
+} catch (e) { console.warn('weekly report', e.message); }
 /* a message the admin wrote in the app ("إشعار على هواتف المستعملين"): sent once to everyone with reminders on */
 try {
   const main = (await db.doc('content/main').get()).data() || {}, P = main.push;

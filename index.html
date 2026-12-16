@@ -2691,6 +2691,67 @@ html[data-theme=light] .pm-all{border-color:rgba(0,0,0,.12);background:rgba(0,0,
 .h2-btns{gap:5px}.h2-btns .h2-ib,.h2-btns .h2-av{width:40px;height:40px}.h2-btns .h2-av svg,.h2-btns .h2-av img{width:40px;height:40px}
 .h2-btns .h2-ib svg{width:20px;height:20px}.h2-btns .h2-ib .badge{top:7px;inset-inline-end:8px}
 .ml-del{top:auto;bottom:2px}
+.er-row code{display:block;font-size:12.5px;overflow-wrap:anywhere;white-space:pre-wrap;direction:ltr;text-align:left}.er-row{flex-direction:row!important;justify-content:space-between;gap:10px}.er-row>div{display:grid;gap:3px;min-width:0}
+/* the guide's tasks in «اليوم» */
+.tk-card{display:grid;gap:12px;border:1px solid var(--gold)}
+.tk-h{display:flex;gap:12px;align-items:center}.tk-h>span:last-child{display:grid;gap:2px}.tk-h small{color:var(--muted);font-size:12.5px}
+.tk-list{display:grid;gap:8px}
+.tk-i{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;padding:8px 12px;border-radius:14px;border:1px solid var(--card-line);background:var(--page);color:var(--ink);font-family:var(--f);text-align:start;cursor:pointer}
+.tk-i>i{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--chip);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;color:var(--peach-ink)}
+.tk-i.on>i{background:var(--green);border-color:var(--green);color:#fff}.tk-i.on b{color:var(--muted);text-decoration:line-through}
+.tk-i>span{display:grid;gap:2px;min-width:0}.tk-i small{color:var(--muted);font-size:12px}
+.tk-m{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--card-line)}.tk-m:last-child{border:0}
+.tk-m>div{display:grid;gap:4px;flex:1;min-width:0}.tk-m small{color:var(--muted);font-size:12.5px}
+.tk-bar{display:block;height:6px;border-radius:3px;background:var(--chip);overflow:hidden}.tk-bar>i{display:block;height:100%;background:var(--green)}
+.tk-new summary{cursor:pointer}.tk-new textarea,.tk-new select{width:100%;box-sizing:border-box}.tk-sug{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+/* the report of the week */
+.wk-rep{display:flex;flex-direction:column;gap:8px;margin-top:16px}.wk-h{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}.wk-h b{font-size:17px}.wk-h small{color:var(--muted);font-size:12.5px}
+.wk-r{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--card-line);background:var(--page);color:var(--ink);font-family:var(--f);text-align:start;cursor:pointer}
+.wk-r.need{border-color:var(--red)}.wk-n{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.wk-n small{color:var(--red);font-size:12px}.wk-n small.ok{color:var(--green)}
+.wk-s{display:flex;flex-wrap:wrap;gap:6px;width:100%}.wk-s>span{display:grid;justify-items:center;min-width:56px;padding:4px 6px;border-radius:10px;background:var(--card)}
+.wk-s b{font-size:14px}.wk-s small{font-size:10.5px;color:var(--muted)}.wk-s b.up{color:var(--green)}.wk-s b.dn{color:var(--red)}
+/* the season of worship */
+.sn-card{padding:0;overflow:hidden;border:1px solid var(--gold);background:var(--card)!important}
+.sn-im{position:relative;aspect-ratio:16/7;overflow:hidden;background:var(--card)}.sn-im img{width:100%;height:100%;object-fit:cover;display:block}
+.sn-im::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(18,12,8,.55))}
+.sn-tag{position:absolute;bottom:10px;inset-inline-start:12px;z-index:1;padding:4px 10px;border-radius:12px;background:rgba(24,17,12,.75);color:#F3E3C0;font-size:12px;font-weight:600}
+.sn-x{position:absolute;top:8px;inset-inline-end:8px;z-index:1;width:36px;height:36px;border:0;border-radius:18px;background:rgba(24,17,12,.6);color:#fff;font-size:20px;cursor:pointer}
+.sn-b{padding:14px 16px 16px;display:grid;gap:8px}.sn-b h2{margin:0;font-size:20px}.sn-s{margin:0;color:var(--muted);font-size:13.5px}
+.sn-hd{margin:4px 0;padding:10px 12px;border-radius:12px;background:var(--amber-soft);font-size:15px;line-height:1.8}
+.sn-hd cite{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+.sn-acts{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:14px}
+/* the lesson in pictures */
+.ls-pics{margin:0 0 14px}.ls-ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 8px}.ls-ph b{font-size:17px}.ls-ph small{color:var(--muted);font-size:12px}
+.ls-pr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.ls-pr::-webkit-scrollbar{display:none}
+.ls-pc{flex:0 0 46%;max-width:200px;scroll-snap-align:start;padding:0;border:1px solid var(--card-line);border-radius:18px;overflow:hidden;background:var(--card);color:var(--ink);font-family:var(--f);text-align:start;cursor:pointer}
+.ls-pc>img,.ls-pc>svg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ls-pc>span{display:flex;gap:8px;align-items:flex-start;padding:8px 10px 10px}.ls-pc i{font-style:normal;font-size:12px;font-weight:700;color:var(--gold);flex:none;margin-top:2px}.ls-pc b{font-size:13.5px;line-height:1.45}
+.ls-full{margin:16px 2px 8px;font-size:15px;color:var(--muted);font-weight:500}
+/* the advice for slackness, each with its picture */
+.fat-p{display:flex;gap:12px;align-items:flex-start;padding:12px}.fat-im{width:84px;flex:none;border-radius:14px;overflow:hidden}.fat-im>img,.fat-im>svg{display:block;width:84px;height:84px;object-fit:cover}
+.fat-t{min-width:0}.fat-t .fat-h{margin-top:2px}.fat-t p{margin:4px 0 0}
+/* a picture for each goal */
+.ah-im{border-radius:20px;overflow:hidden;margin:0 0 12px;aspect-ratio:16/7}.ah-im>img,.ah-im>svg{display:block;width:100%;height:100%;object-fit:cover}
+/* «٣٦٠» viewer */
+.p3-v{position:relative;width:100%;aspect-ratio:4/5;max-height:72vh;border-radius:18px;overflow:hidden;background:#0b0f0d;box-shadow:0 6px 22px rgba(0,0,0,.25)}
+.p3-v canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+.p3-v canvas:active{cursor:grabbing}
+.p3-v:fullscreen,.p3-v:-webkit-full-screen{max-height:none;aspect-ratio:auto;width:100vw;height:100vh;border-radius:0}
+.p3-v.full{position:fixed;inset:0;z-index:999;max-height:none;aspect-ratio:auto;border-radius:0}
+.p3-ld{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#e8e2cf;font-size:14px;text-align:center;padding:20px}
+.p3-ld[hidden]{display:none}
+.p3-sp{width:30px;height:30px;border-radius:50%;border:3px solid rgba(232,226,207,.25);border-top-color:var(--gold,#c9a54a);animation:p3s 1s linear infinite}
+@keyframes p3s{to{transform:rotate(360deg)}}
+.p3-bar{position:absolute;bottom:12px;inset-inline-end:12px;display:flex;gap:8px}
+.p3-b{width:42px;height:42px;border-radius:50%;border:0;background:rgba(10,14,12,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff}
+.p3-b svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.p3-b.on{background:var(--gold,#c9a54a);color:#1b1608}
+.p3-cap{display:flex;flex-direction:column;gap:3px;margin:12px 4px 4px}
+.p3-cap b{font-size:17px}.p3-cap small{color:var(--muted);font-size:13px}
+.p3-cr{font-size:11px!important;opacity:.8}
+.p3-list{display:flex;gap:8px;overflow-x:auto;margin:10px 0}
+.p3-it{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit}
+.p3-it.on{border-color:var(--gold);color:var(--gold)}
 </style>
 
 </head>
@@ -3186,12 +3247,12 @@ function viewAdmin(){
   return `<section class="ad-hero"><div class="ad-tiles">${tile(nU,'المستعملون','users')}${tile(nM,'الرسائل','msgs')}${tile(X.length,'الأعمال المقترحة','extra')}</div>
     ${adminData.msg?`<p class="logged" id="adMsgP" style="margin:12px 0 0">${esc(adminData.msg)}</p>`:''}</section>
    <p class="ab-g">السالكون</p>
-   <div class="acc-card">${acc('ad-stats','list','إحصائيات السالكين',statsB,'')}${acc('ad-use','list','ما ينفع فعلًا: إحصاء مجهول',stBlock(),'')}${acc('ad-users','users','السالكون',usersB,String(nU))}${acc('ad-msgs','mail','رسائل السالكين',msgsB,String(nM))}${acc('ad-mur','users','المرشدون',admMurBlock(),String((MUR.list||[]).length))}${acc('ad-maj','list','المجالس والدروس المباشرة',adMajBlock(),String((CONTENT.majalis||[]).length))}${acc('ad-yt','list','قناة يوتيوب للبث المباشر',adYtBlock(),'')}${acc('ad-fb','list','صفحة فيسبوك للبث المباشر',adFbBlock(),'')}${acc('ad-rec','list','الدروس المسجّلة (يوتيوب)',adRecBlock(),String(recList().length))}${acc('ad-sal','list','مجلس الصلاة على النبي ﷺ',adSalBlock(),'')}</div>
+   <div class="acc-card">${acc('ad-stats','list','إحصائيات السالكين',statsB,'')}${acc('ad-use','list','ما ينفع فعلًا: إحصاء مجهول',stBlock(),'')}${acc('ad-errs','shield','أخطاء التطبيق عند المستخدمين',errAdmBlock(),ERA.list&&ERA.list.length?String(ERA.list.length):'')}${acc('ad-users','users','السالكون',usersB,String(nU))}${acc('ad-msgs','mail','رسائل السالكين',msgsB,String(nM))}${acc('ad-mur','users','المرشدون',admMurBlock(),String((MUR.list||[]).length))}${acc('ad-maj','list','المجالس والدروس المباشرة',adMajBlock(),String((CONTENT.majalis||[]).length))}${acc('ad-yt','list','قناة يوتيوب للبث المباشر',adYtBlock(),'')}${acc('ad-fb','list','صفحة فيسبوك للبث المباشر',adFbBlock(),'')}${acc('ad-rec','list','الدروس المسجّلة (يوتيوب)',adRecBlock(),String(recList().length))}${acc('ad-sal','list','مجلس الصلاة على النبي ﷺ',adSalBlock(),'')}</div>
    <p class="ab-g">التواصل مع السالكين</p>
    <div class="btns" style="margin:0 0 10px"><button class="btn ok" data-go="mail">علبة الرسائل والرسائل العامة</button></div>
    <div class="acc-card">${acc('ad-push','bell','إشعار على هواتف المستعملين',pushB)}${acc('ad-ann','megaphone','رسالة في الصفحة الرئيسية',annB,A.on?'منشورة':'غير منشورة')}</div>
    <p class="ab-g">المحتوى</p>
-   <div class="acc-card">${acc('ad-rm','list','بداية رمضان',rmAdminBlock(),CONTENT.rm&&CONTENT.rm.s?CONTENT.rm.s:'')}${acc('ad-edit','font','محرّر المحتوى والتصميم',edAdminBlock(),ED?'مفعّل':'')}${acc('ad-ser','list','السلاسل الصوتية والمرئية',adSerBlock(),String((CONTENT.series||[]).length))}${acc('ad-extra','list','أعمال مقترحة من الإدارة',extraB,String(X.length))}${acc('ad-upd','code','تحديث التطبيق نفسه',updB)}</div>`;
+   <div class="acc-card">${acc('ad-hjo','bell','مواسم العبادة: فرق التاريخ الهجري',snAdminBlock(),String(SN_OFF()))}${acc('ad-rm','list','بداية رمضان',rmAdminBlock(),CONTENT.rm&&CONTENT.rm.s?CONTENT.rm.s:'')}${acc('ad-edit','font','محرّر المحتوى والتصميم',edAdminBlock(),ED?'مفعّل':'')}${acc('ad-ser','list','السلاسل الصوتية والمرئية',adSerBlock(),String((CONTENT.series||[]).length))}${acc('ad-extra','list','أعمال مقترحة من الإدارة',extraB,String(X.length))}${acc('ad-upd','code','تحديث التطبيق نفسه',updB)}</div>`;
 }
 
 /* short action words become icons (label kept for screen readers and as a tooltip) */
@@ -3447,8 +3508,8 @@ const MENU=[
 ,
  {id:'about',art:'<g transform="translate(13 3) scale(.22)"><path d="M50,3 C53,11 60,16 68,24 C79,35 86,47 86,61 C86,77 72,87 69,99 C68,105 72,109 76,113 C83,119 86,127 86,137 C86,151 70,157 50,157 C30,157 14,151 14,137 C14,127 17,119 24,113 C28,109 32,105 31,99 C28,87 14,77 14,61 C14,47 21,35 32,24 C40,16 47,11 50,3 Z" stroke-width="7.5"/></g>',t:'عن التطبيق',ic:'<circle cx="24" cy="24" r="16"/><path d="M24 22v10"/><circle cx="24" cy="16.5" r="1.2"/>'}
 ];
-const TITLES={mail:'علبة الرسائل',mailt:'الرسائل',murshidi:'مرشدي',mrsd:'لوحة المرشد',mrsds:'حال السالك',rmap:'خريطة الطريق إلى رضا الله',dhikrp:'الذكر الشخصي',ramadan:'رمضان',subhat:'سبحة الوقت',taqyim:'تقييم المستوى الروحي',bawwaba:'بوابة الحضور',tasbih:'التسبيح بعد الصلاة',week:'التقرير الأسبوعي',search:'البحث',h_quran:'القرآن',h_ibadat:'عبادات',h_ruh:'التزكية',h_ilm:'العلم والصحبة',h_shurut:'جبل الشروط الأربعة',tasmi:'التسميع',me:'أنا',amrad:'أمراض القلب',wudu:'الوضوء',salat:'الصلاة',khushu:'الخشوع',khr:'الخشوع',ikhub:'الإخلاص',ikhlas:'ورقة الإخلاص',sirr:'أعمال السر',ikhl:'الإخلاص',ahdaf:'جبل الأهداف الأربعة',tawba:'التوبة',mujahada:'المجاهدة',series:'',fatur:'عند الفتور وضيق الصدر',tools:'أدوات السالك',duas:'سنن الرسول ﷺ',qibla:'اتجاه القبلة',hifz:'حفظ القرآن وتسميعه',ask:'اسأل المرشد',majalis:'المجالس والدروس',path:'مساري إلى رضا الله',fiqh:'الفقه',roadmap:'الطريق',aqida:'العقيدة',audio:'الاستماع',sira:'السيرة النبوية العطرة',qiyama:'يوم القيامة',method:'المنهج المحمدي',tazkiya:'التزكية',uyub:'اعرف عيوبك وعالجها',muraqabat:'حالتك الروحية اليومية',sura:'حالة قلبك',aamal:'الأعمال',dhikr_run:'الذكر الشخصي',adh_sabah:'أذكار الصباح',adh_masa:'أذكار المساء',install:'تثبيت التطبيق',notif:'الإشعارات',profile:'الإعدادات',admin:'لوحة الإدارة',taammulat:'تأملات',mraqib:'مراقبات',munajat:'مناجاة',muhasaba:'محاسبة الليلة',ruhi:'بياناتك الروحية',about:'عن التطبيق',tahlil:'تحليل الزلّات',qa:'سؤال وجواب',mushaf:'المصحف',subha:'السبحة',qalb:'أمراض القلب',quran:'القرآن',umrah:'العمرة',khalwa:'الخلوة والاعتكاف'};
-const VERSES={mail:'﴿وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ﴾',mailt:'﴿وَقُولُوا لِلنَّاسِ حُسْنًا﴾',murshidi:'﴿مَن يَهْدِ اللَّهُ فَهُوَ الْمُهْتَدِ وَمَن يُضْلِلْ فَلَن تَجِدَ لَهُ وَلِيًّا مُّرْشِدًا﴾',mrsd:'﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ﴾',mrsds:'﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ﴾',rmap:'﴿وَأَنَّ هَٰذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ﴾',dhikrp:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',ramadan:'﴿شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ﴾',taqyim:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',bawwaba:'﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ﴾',week:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',search:'﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾',h_quran:'﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾',h_ibadat:'﴿وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ﴾',h_ruh:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',h_ilm:'﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾',h_shurut:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',tasmi:'﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾',me:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',amrad:'﴿إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ﴾',wudu:'﴿إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ﴾',salat:'﴿وَأَقِمِ الصَّلَاةَ لِذِكْرِي﴾',khushu:'﴿الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ﴾',khr:'﴿الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ﴾',ikhub:'﴿أَلَا لِلَّهِ الدِّينُ الْخَالِصُ﴾',ikhlas:'﴿وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ﴾',sirr:'«صدقة السر تطفئ غضب الرب»',ikhl:'﴿أَلَا لِلَّهِ الدِّينُ الْخَالِصُ﴾',ahdaf:'﴿وَأَنَّ إِلَىٰ رَبِّكَ الْمُنتَهَىٰ﴾',tawba:'﴿إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ﴾',mujahada:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',series:'',fatur:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',tools:'﴿وَمَا جَعَلَ عَلَيْكُمْ فِي الدِّينِ مِنْ حَرَجٍ﴾',duas:'﴿ادْعُونِي أَسْتَجِبْ لَكُمْ﴾',qibla:'﴿فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ﴾',hifz:'﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾',ask:'﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾',majalis:'«ما جلس قوم يذكرون الله إلا حفّتهم الملائكة»',path:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',fiqh:'﴿فَلَوْلَا نَفَرَ مِن كُلِّ فِرْقَةٍ مِّنْهُمْ طَائِفَةٌ لِّيَتَفَقَّهُوا فِي الدِّينِ﴾',aqida:'﴿فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ﴾',roadmap:'﴿وَأَنَّ هَٰذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ﴾',qiyama:'﴿يَوْمَ يَقُومُ النَّاسُ لِرَبِّ الْعَالَمِينَ﴾',sira:'﴿لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ﴾',audio:'﴿فَبَشِّرْ عِبَادِ ۝ الَّذِينَ يَسْتَمِعُونَ الْقَوْلَ فَيَتَّبِعُونَ أَحْسَنَهُ﴾',qalb:'﴿إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ﴾',quran:'﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾',umrah:'﴿وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ﴾',khalwa:'﴿وَاذْكُرِ اسْمَ رَبِّكَ وَتَبَتَّلْ إِلَيْهِ تَبْتِيلًا﴾',subha:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',mushaf:'﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾',qa:'﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾',dhikr_run:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',adh_sabah:'﴿'+ADHKAR.verse.slice(ADHKAR.verse.indexOf('وَسَ'))+'﴾',adh_masa:'﴿'+ADHKAR.verse.slice(ADHKAR.verse.indexOf('وَسَ'))+'﴾',install:'﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾',method:'«أن تعبد الله كأنك تراه»',tazkiya:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',uyub:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',muraqabat:'﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ﴾',sura:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',aamal:'«أحبّ الأعمال إلى الله أدومها وإن قلّ»',notif:'﴿وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ﴾',profile:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',admin:'﴿إِنْ أُرِيدُ إِلَّا الْإِصْلَاحَ مَا اسْتَطَعْتُ﴾',taammulat:'﴿الَّذِينَ يَذْكُرُونَ اللَّهَ قِيَامًا وَقُعُودًا وَعَلَىٰ جُنُوبِهِمْ وَيَتَفَكَّرُونَ﴾',mraqib:'﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ﴾',munajat:'﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ﴾',muhasaba:'﴿وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ﴾',ruhi:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',about:'﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾',tahlil:'﴿إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ﴾'};
+const TITLES={v360:'٣٦٠',mail:'علبة الرسائل',mailt:'الرسائل',murshidi:'مرشدي',mrsd:'لوحة المرشد',mrsds:'حال السالك',rmap:'خريطة الطريق إلى رضا الله',dhikrp:'الذكر الشخصي',ramadan:'رمضان',subhat:'سبحة الوقت',taqyim:'تقييم المستوى الروحي',bawwaba:'بوابة الحضور',tasbih:'التسبيح بعد الصلاة',week:'التقرير الأسبوعي',search:'البحث',h_quran:'القرآن',h_ibadat:'عبادات',h_ruh:'التزكية',h_ilm:'العلم والصحبة',h_shurut:'جبل الشروط الأربعة',tasmi:'التسميع',me:'أنا',amrad:'أمراض القلب',wudu:'الوضوء',salat:'الصلاة',khushu:'الخشوع',khr:'الخشوع',ikhub:'الإخلاص',ikhlas:'ورقة الإخلاص',sirr:'أعمال السر',ikhl:'الإخلاص',ahdaf:'جبل الأهداف الأربعة',tawba:'التوبة',mujahada:'المجاهدة',series:'',fatur:'عند الفتور وضيق الصدر',tools:'أدوات السالك',duas:'سنن الرسول ﷺ',qibla:'اتجاه القبلة',hifz:'حفظ القرآن وتسميعه',ask:'اسأل المرشد',majalis:'المجالس والدروس',path:'مساري إلى رضا الله',fiqh:'الفقه',roadmap:'الطريق',aqida:'العقيدة',audio:'الاستماع',sira:'السيرة النبوية العطرة',qiyama:'يوم القيامة',method:'المنهج المحمدي',tazkiya:'التزكية',uyub:'اعرف عيوبك وعالجها',muraqabat:'حالتك الروحية اليومية',sura:'حالة قلبك',aamal:'الأعمال',dhikr_run:'الذكر الشخصي',adh_sabah:'أذكار الصباح',adh_masa:'أذكار المساء',install:'تثبيت التطبيق',notif:'الإشعارات',profile:'الإعدادات',admin:'لوحة الإدارة',taammulat:'تأملات',mraqib:'مراقبات',munajat:'مناجاة',muhasaba:'محاسبة الليلة',ruhi:'بياناتك الروحية',about:'عن التطبيق',tahlil:'تحليل الزلّات',qa:'سؤال وجواب',mushaf:'المصحف',subha:'السبحة',qalb:'أمراض القلب',quran:'القرآن',umrah:'العمرة',khalwa:'الخلوة والاعتكاف'};
+const VERSES={v360:'«ما بين بيتي ومنبري روضة من رياض الجنة»',mail:'﴿وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ﴾',mailt:'﴿وَقُولُوا لِلنَّاسِ حُسْنًا﴾',murshidi:'﴿مَن يَهْدِ اللَّهُ فَهُوَ الْمُهْتَدِ وَمَن يُضْلِلْ فَلَن تَجِدَ لَهُ وَلِيًّا مُّرْشِدًا﴾',mrsd:'﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ﴾',mrsds:'﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ﴾',rmap:'﴿وَأَنَّ هَٰذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ﴾',dhikrp:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',ramadan:'﴿شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ﴾',taqyim:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',bawwaba:'﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ﴾',week:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',search:'﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾',h_quran:'﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾',h_ibadat:'﴿وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ﴾',h_ruh:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',h_ilm:'﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾',h_shurut:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',tasmi:'﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾',me:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',amrad:'﴿إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ﴾',wudu:'﴿إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ﴾',salat:'﴿وَأَقِمِ الصَّلَاةَ لِذِكْرِي﴾',khushu:'﴿الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ﴾',khr:'﴿الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ﴾',ikhub:'﴿أَلَا لِلَّهِ الدِّينُ الْخَالِصُ﴾',ikhlas:'﴿وَمَا أُمِرُوا إِلَّا لِيَعْبُدُوا اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ﴾',sirr:'«صدقة السر تطفئ غضب الرب»',ikhl:'﴿أَلَا لِلَّهِ الدِّينُ الْخَالِصُ﴾',ahdaf:'﴿وَأَنَّ إِلَىٰ رَبِّكَ الْمُنتَهَىٰ﴾',tawba:'﴿إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ﴾',mujahada:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',series:'',fatur:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',tools:'﴿وَمَا جَعَلَ عَلَيْكُمْ فِي الدِّينِ مِنْ حَرَجٍ﴾',duas:'﴿ادْعُونِي أَسْتَجِبْ لَكُمْ﴾',qibla:'﴿فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ﴾',hifz:'﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾',ask:'﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾',majalis:'«ما جلس قوم يذكرون الله إلا حفّتهم الملائكة»',path:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',fiqh:'﴿فَلَوْلَا نَفَرَ مِن كُلِّ فِرْقَةٍ مِّنْهُمْ طَائِفَةٌ لِّيَتَفَقَّهُوا فِي الدِّينِ﴾',aqida:'﴿فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ﴾',roadmap:'﴿وَأَنَّ هَٰذَا صِرَاطِي مُسْتَقِيمًا فَاتَّبِعُوهُ﴾',qiyama:'﴿يَوْمَ يَقُومُ النَّاسُ لِرَبِّ الْعَالَمِينَ﴾',sira:'﴿لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ﴾',audio:'﴿فَبَشِّرْ عِبَادِ ۝ الَّذِينَ يَسْتَمِعُونَ الْقَوْلَ فَيَتَّبِعُونَ أَحْسَنَهُ﴾',qalb:'﴿إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ﴾',quran:'﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾',umrah:'﴿وَأَتِمُّوا الْحَجَّ وَالْعُمْرَةَ لِلَّهِ﴾',khalwa:'﴿وَاذْكُرِ اسْمَ رَبِّكَ وَتَبَتَّلْ إِلَيْهِ تَبْتِيلًا﴾',subha:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',mushaf:'﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾',qa:'﴿فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ﴾',dhikr_run:'﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',adh_sabah:'﴿'+ADHKAR.verse.slice(ADHKAR.verse.indexOf('وَسَ'))+'﴾',adh_masa:'﴿'+ADHKAR.verse.slice(ADHKAR.verse.indexOf('وَسَ'))+'﴾',install:'﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾',method:'«أن تعبد الله كأنك تراه»',tazkiya:'﴿قَدْ أَفْلَحَ مَن زَكَّاهَا﴾',uyub:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',muraqabat:'﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ﴾',sura:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',aamal:'«أحبّ الأعمال إلى الله أدومها وإن قلّ»',notif:'﴿وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ﴾',profile:'﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا﴾',admin:'﴿إِنْ أُرِيدُ إِلَّا الْإِصْلَاحَ مَا اسْتَطَعْتُ﴾',taammulat:'﴿الَّذِينَ يَذْكُرُونَ اللَّهَ قِيَامًا وَقُعُودًا وَعَلَىٰ جُنُوبِهِمْ وَيَتَفَكَّرُونَ﴾',mraqib:'﴿أَلَمْ يَعْلَم بِأَنَّ اللَّهَ يَرَىٰ﴾',munajat:'﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ﴾',muhasaba:'﴿وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ﴾',ruhi:'﴿بَلِ الْإِنسَانُ عَلَىٰ نَفْسِهِ بَصِيرَةٌ﴾',about:'﴿وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ﴾',tahlil:'﴿إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ﴾'};
 
 const AVATAR='<svg viewBox="0 0 52 52"><rect width="52" height="52" fill="#eceae6"/><circle cx="26" cy="20" r="9" fill="#c9c4bc"/><path d="M8 52c2-11 9-16 18-16s16 5 18 16z" fill="#c9c4bc"/></svg>';
 function avatarImg(){const src=S.photo||(AUTH.user&&AUTH.user.photoURL)||'';
@@ -3651,8 +3712,8 @@ function viewHome(){
   if(SIMPLE()){const eve=dH()>=ptDay().maghrib&&!qmDone(),fs=fsCard();
     /* «اليوم»: the prayer times, the one thing to do now, today's fruits; the rest only when it matters */
     const acc=fs?'':(AUTH.state==='local'&&!acctKnown()&&!(S.locBan&&S.locBan>addDays(TODAY,-7))?banner.slice(banner.indexOf('<div class="box loc-ban">')):'');
-    return heroHome()+`<main class="sheet sm-home">${inboxCard()}${contCard()}${moved}${announcementBanner()}${nightCard()}${fs}${eve?qmCard(1):''}${ramCard()}${majCard()}${acc}</main>`}
-  return heroHome()+`<main class="sheet">${inboxCard()}${banner}${nightCard()}${fsCard()}${careCard()}${ramCard()}${majCard()}${qaGrid()}${homeProg()}<button class="me-ui" data-uimode="simple"><span>الواجهة المبسّطة</span><small>صور، وأقسام أقل، وكل شيء أقرب</small></button></main>`;
+    return heroHome()+`<main class="sheet sm-home">${inboxCard()}${typeof taskCard==='function'?taskCard():''}${typeof seasonCard==='function'?seasonCard():''}${contCard()}${moved}${announcementBanner()}${nightCard()}${fs}${eve?qmCard(1):''}${ramCard()}${majCard()}${acc}</main>`}
+  return heroHome()+`<main class="sheet">${inboxCard()}${typeof taskCard==='function'?taskCard():''}${typeof seasonCard==='function'?seasonCard():''}${banner}${nightCard()}${fsCard()}${careCard()}${ramCard()}${majCard()}${qaGrid()}${homeProg()}<button class="me-ui" data-uimode="simple"><span>الواجهة المبسّطة</span><small>صور، وأقسام أقل، وكل شيء أقرب</small></button></main>`;
 }
 
 function ring(days,phase){
@@ -5417,6 +5478,7 @@ function viewTools(){const row=(go,ic,t,sub)=>`<button class="h2-row" ${go==='su
     ${row('subha','<circle cx="24" cy="10" r="3.2"/><circle cx="35" cy="16" r="3.2"/><circle cx="38" cy="28" r="3.2"/><circle cx="30" cy="37" r="3.2"/><circle cx="13" cy="16" r="3.2"/><circle cx="10" cy="28" r="3.2"/><circle cx="18" cy="37" r="3.2"/><path d="M24 40v5"/>','السبحة','<span>عدّاد الأذكار والتسبيح بعد الصلاة</span>')}
     ${row('qibla','<circle cx="24" cy="24" r="16"/><path d="M24 12l5 12-5 12-5-12z"/>','اتجاه القبلة',`<span class="notr" dir="ltr">${qiblaDeg().toFixed(0)}°</span> · <span>بوصلة</span>`)}
     ${row('duas','<path d="M14 22c0-6 4-12 10-12s10 6 10 12v8l4 6H10l4-6z"/><path d="M20 40h8"/>','سنن الرسول ﷺ',`<span>أدعية النبي ﷺ وأذكاره في أحوال اليوم</span>`)}
+    ${row('v360','<circle cx="24" cy="24" r="16"/><ellipse cx="24" cy="24" rx="16" ry="6"/><path d="M24 8c-5 5-5 27 0 32"/>','٣٦٠','<span>الروضة الشريفة من كل الجهات</span>')}
    ${row('fatur','<path d="M24 40s-13-8-13-18a7 7 0 0 1 13-4 7 7 0 0 1 13 4c0 10-13 18-13 18z"/>','عند الفتور وضيق الصدر','<span>كيف تستعيد همّتك برفق</span>')}</div>
 </section>`}
 function toolsClick(d){
@@ -5798,8 +5860,8 @@ function viewIkhub(){const K=ikS(),R=ikDays(),wk=new Date(Date.now()-6*864e5).to
     ${tzRow('data-go="ikhl"',Q2('book'),'درس الإخلاص','<span>ملخص الدرس في ستة أقسام</span>')}</div></section>`}
 const ttsBtn=(t,from)=>TTS_OK?`<button class="tts-all" ${from?`data-ttsfrom="${from}"`:'data-ttsall="1"'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>${t||'استمع إلى النص كاملًا'}</span></button>`:'';
 function viewLesson(k){const X=lessonGet(k);
-  return `<section class="ls">${LANG!=='ar'&&!lsL(k)?'<p class="ls-ar">هذا الدرس متوفر بالعربية فقط.</p>':''}<button class="st-btn" data-story="${k}">${ilSvg(ST_MOTIF[k]||'m_path')}<span><b>اعرضه كقصص مصوّرة</b><small>صورة وفكرة في كل صفحة</small></span></button>${ttsBtn('استمع إلى الدرس كاملًا')}<div class="box pad ls-lead tts-s notr" ${lsDir(k)}>${X.lead}</div>
-   ${lsAcc(X,0)}
+  return `<section class="ls">${LANG!=='ar'&&!lsL(k)?'<p class="ls-ar">هذا الدرس متوفر بالعربية فقط.</p>':''}${typeof lsPics==='function'?lsPics(k,X):''}${ttsBtn('استمع إلى الدرس كاملًا')}<div class="box pad ls-lead tts-s notr" ${lsDir(k)}>${X.lead}</div>
+   <h3 class="ls-full">النص الكامل</h3>${lsAcc(X,-1)}
    <div class="btns">${X.go.map(([g,t],i)=>`<button class="btn${i?' small':' ok'}" data-go="${g}">${t}</button>`).join('')}</div>
    <p class="meta">ملخّص منقّح لمادة الدرس. يُستحسن مراجعته مع المرشد.</p></section>`}
 const AHDAF=[
@@ -5827,6 +5889,7 @@ let ahTab='g1';
 function viewAhdaf(){const G0=AHDAF.find(g=>g.id===ahTab)||AHDAF[0],GA=lsL('AHDAF'),G=Object.assign({},G0,GA&&GA[G0.id]||{}),gd=GA?'dir="auto"':'dir="rtl"',man=pathMan(),m=!!man[G.id];
   return `<section><p class="muted" style="margin:0 2px 12px">جبل الأهداف هو غاية الطريق: يبلغه السالك بعد جبل الشروط وجسر التزكية، وتُعرف كل غاية بعلامتها في حياته.</p>
    <div class="rtabs tz-stg" role="tablist">${AHDAF.map((g,i)=>`<button role="tab" aria-selected="${g.id===G.id}" class="${g.id===G.id?'on':''}${man[g.id]?' dn':''}" data-ahtab="${g.id}"><i>${man[g.id]?'✓':i+1}</i><span>${g.tab}</span></button>`).join('')}</div>
+   <div class="ah-im"><img src="il/${{g1:'m_mosque',g2:'madina_fajr',g3:'m_tree',g4:'taammulat'}[G.id]||'m_path'}.webp" alt="" loading="lazy" decoding="async"></div>
    ${ttsBtn('استمع إلى هذه الغاية')}<div class="box pad tz-sh tts-s"><b class="notr">${G.t}</b><p class="notr" ${gd} style="color:var(--ink);font-size:15px">${G.def}</p></div>
    <div class="box pad ah-b tts-s"><h3 class="notr">${G.h}</h3><div class="ls-b notr" ${gd} style="padding:0"><p class="ls-q">${G.ev}</p></div></div>
    <div class="box pad ah-b tts-s"><h3>عَلَامَتُهُ فِي حَيَاةِ السَّالِكِ</h3><p class="notr" ${gd}>${G.sign}</p>
@@ -5834,7 +5897,7 @@ function viewAhdaf(){const G0=AHDAF.find(g=>g.id===ahTab)||AHDAF[0],GA=lsL('AHDA
    <div class="sh" style="margin:18px 2px 8px"><h2>ما يعينك عليه في التطبيق</h2></div>
    <div class="box h2-more tz-more">${G.go.map(([g,t])=>tzRow(`data-go="${g}"`,TZI.book,t,'')).join('')}</div>
    <p class="meta">الدليل والعلامة من إضافة التطبيق، يُستحسن مراجعتهما مع المرشد.</p></section>`}
-function viewFatur(){const blk=(t,x)=>`<div class="box pad fat tts-s"><h3 class="fat-h">${t}</h3><p>${x}</p></div>`;
+function viewFatur(){let fi=0;const FIM=['m_path','m_door','m_climb','rm_body','majalis','m_lamp'];const blk=(t,x)=>`<div class="box fat fat-p tts-s"><span class="fat-im">${ilSvg(FIM[fi++]||'m_path')}</span><div class="fat-t"><h3 class="fat-h">${t}</h3><p>${x}</p></div></div>`;
   return `<section>${ttsBtn()}<p class="muted tts-s">الْفُتُورُ يَعْرِضُ لِكُلِّ سَالِكٍ، وَلَيْسَ عَلَامَةً عَلَى الْفَشَلِ. قَالَ النَّبِيُّ ﷺ: «إِنَّ لِكُلِّ عَمَلٍ شِرَّةً، وَلِكُلِّ شِرَّةٍ فَتْرَةً، فَمَنْ كَانَتْ فَتْرَتُهُ إِلَى سُنَّتِي فَقَدِ اهْتَدَى».</p>
    ${blk('حَافِظْ عَلَى الْحَدِّ الْأَدْنَى','لَا تَتْرُكِ الْفَرَائِضَ مَهْمَا ضَعُفَتْ هِمَّتُكَ، وَاكْتَفِ مُؤَقَّتًا بِالْقَلِيلِ مِنَ النَّوَافِلِ وَالْأَذْكَارِ. الْمُهِمُّ أَلَّا يَنْقَطِعَ الْحَبْلُ.')}
    ${blk('جَدِّدِ النِّيَّةَ وَالتَّوْبَةَ','ارْجِعْ إِلَى اللَّهِ بِلَا جَلْدٍ لِلذَّاتِ: «كُلُّ ابْنِ آدَمَ خَطَّاءٌ، وَخَيْرُ الْخَطَّائِينَ التَّوَّابُونَ».')}
@@ -6255,8 +6318,8 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-13 13:56';
-function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)))}catch(e){}}
+const APP_VER='2026-12-16 02:14';
+function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)));if(typeof errQueue==='function')errQueue(L[L.length-1])}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
 let OFFREADY=null,OFFST=null;
@@ -6990,9 +7053,9 @@ async function murBoot(){if(!(window.FB&&FB.murList&&AUTH.user&&AUTH.state==='in
   try{MUR.list=await FB.murList()}catch(e){MUR.list=MUR.list||[]}
   try{MUR.link=await FB.linkGet(uid)}catch(e){MUR.link=MUR.link===undefined?null:MUR.link}
   if(MUR.link&&MUR.link.m&&(S.name||'')&&MUR.link.n!==S.name)FB.linkName(uid,S.name).then(()=>{MUR.link.n=S.name}).catch(()=>{});
-  await mailLoad();statePush(true);render()}
+  await mailLoad();if(typeof taskLoad==='function')await taskLoad();statePush(true);render()}
 async function mailLoad(){if(!(window.FB&&FB.mailMine&&AUTH.user))return;
-  try{MUR.mail=isAdmin()?await FB.mailAll():await FB.mailMine(AUTH.user.uid)}catch(e){MUR.mail=MUR.mail||[]}
+  try{MUR.mail=isAdmin()?await FB.mailAll():await FB.mailMine(AUTH.user.uid,MUR.link&&MUR.link.m)}catch(e){MUR.mail=MUR.mail||[]}
   mailBadge();if(['mail','mailt','home','mrsd','mrsds'].includes(screen))render()}
 /* every letter as one list; the old admin letters too */
 function mailAllItems(){const me=AUTH.user?AUTH.user.uid:'';const L=(MUR.mail||[]).slice();
@@ -7002,18 +7065,21 @@ function mailAllItems(){const me=AUTH.user?AUTH.user.uid:'';const L=(MUR.mail||[
 function mailKey(m){const me=AUTH.user?AUTH.user.uid:'';
   if(isAdmin()){if(m.to==='all')return 'all';if(m.to==='admins')return 'u:'+m.from;if(m.fr==='a')return 'u:'+m.to;return null}
   if(m.fr==='a'||m.to==='admins')return 'a';
+  if(String(m.to).startsWith('g:'))return m.from===me?'grp':'u:'+m.from;
   const o=m.from===me?m.to:m.from;return o&&o!==me?'u:'+o:null}
 const mailMine=m=>isAdmin()?(m.fr==='a'):(AUTH.user&&m.from===AUTH.user.uid);
 function mailThreads(){const T={},me=AUTH.user?AUTH.user.uid:'';
   mailAllItems().forEach(m=>{const k=mailKey(m);if(!k)return;(T[k]=T[k]||{key:k,msgs:[]}).msgs.push(m)});
   const g=myGuide();if(!isAdmin()){T.a=T.a||{key:'a',msgs:[]};if(g&&!T['u:'+g.id])T['u:'+g.id]={key:'u:'+g.id,msgs:[]}}
   if(isAdmin())T.all=T.all||{key:'all',msgs:[]};
+  if(murMe())T.grp=T.grp||{key:'grp',msgs:[]};
   const seen=S.mailSeen||{};
   return Object.values(T).map(t=>{const last=t.msgs[t.msgs.length-1],sn=seen[t.key]||0;
     t.unread=t.msgs.filter(m=>!mailMine(m)&&(m.ib?!m.read:mlMs(m.at)>sn)).length;t.last=last;t.title=mailTitle(t);return t})
    .sort((a,b)=>(b.unread>0)-(a.unread>0)||(b.last?mlMs(b.last.at):0)-(a.last?mlMs(a.last.at):0))}
 function mailTitle(t){if(t.key==='a')return {t:'الإدارة',s:'رسائل عامة وخاصة من إدارة التطبيق',ic:'admin'};
   if(t.key==='all')return {t:'رسالة عامة إلى الجميع',s:'تصل إلى علبة كل الأعضاء',ic:'all'};
+  if(t.key==='grp')return {t:'رسالة إلى كل السالكين التابعين لك',s:'تصل إلى علبة كل من اختارك مرشدًا',ic:'all'};
   const id=t.key.slice(2),g=murById(id),me=AUTH.user?AUTH.user.uid:'';
   const theirs=t.msgs.find(m=>m.from===id&&m.fn);
   const sk=(MUR.seekers||[]).find(x=>x.id===id)||((adminData&&adminData.users)||[]).find(u=>u.id===id);
@@ -7042,13 +7108,13 @@ function viewMailT(){const k=MUR.sel;if(!k||AUTH.state!=='in')return viewMail();
   const ti=T.title,can=mailCan(k);
   const bub=m=>{const mine=mailMine(m),who=mine?'':m.fr==='a'?Tx('الإدارة'):m.fn||'';
     const chg=m.k==='chg'?`<div class="ml-chg"><b>طلب تغيير المرشد</b><small><span>المطلوب:</span> <span class="notr" dir="auto">${esc(m.want?(murById(m.want)||{}).name||'—':Tx('بدون مرشد'))}</span></small>${isAdmin()?(MUR.chgDone&&MUR.chgDone[m.id]?'<small class="logged">✓ نُفّذ الطلب</small>':`<button class="btn small ok" data-mlchg="${esc(m.id)}">نفّذ الطلب</button>`):''}</div>`:'';
-    return `<div class="ml-b${mine?' me':''}${m.to==='all'?' all':''}">${who&&!mine?`<small class="ml-who notr" dir="auto">${esc(who)}</small>`:''}${m.to==='all'&&!isAdmin()?'<small class="ml-who">رسالة عامة</small>':''}${chg}<p class="notr" dir="auto">${esc(m.text)}</p><small class="ml-at">${mlWhen(m.at)}</small>${isAdmin()&&m.id&&!m.ib?`<button class="ml-del" data-mldel="${esc(m.id)}" aria-label="${esc(Tx('حذف'))}">×</button>`:''}</div>`};
+    return `<div class="ml-b${mine?' me':''}${m.to==='all'?' all':''}">${who&&!mine?`<small class="ml-who notr" dir="auto">${esc(who)}</small>`:''}${m.to==='all'&&!isAdmin()?'<small class="ml-who">رسالة عامة</small>':''}${String(m.to).startsWith('g:')&&!mine?'<small class="ml-who">رسالة إلى كل السالكين</small>':''}${chg}<p class="notr" dir="auto">${esc(m.text)}</p><small class="ml-at">${mlWhen(m.at)}</small>${isAdmin()&&m.id&&!m.ib?`<button class="ml-del" data-mldel="${esc(m.id)}" aria-label="${esc(Tx('حذف'))}">×</button>`:''}</div>`};
   return `<section class="ml mlt"><div class="ml-hd">${mlIc(ti.ic)}<span><b${ti.raw?' class="notr" dir="auto"':''}>${ti.raw?esc(ti.t):ti.t}</b><small>${ti.s}</small></span></div>
    <div class="ml-msgs">${T.msgs.length?T.msgs.map(bub).join(''):'<p class="muted ml-empty">لا رسائل بعد. اكتب أول رسالة.</p>'}</div>
    ${can?`<div class="box pad ml-cmp"><label class="sr" for="mlT">رسالتك</label><textarea id="mlT" dir="auto" rows="3" maxlength="2000" placeholder="${esc(Tx('اكتب رسالتك…'))}"></textarea><div class="btns"><button class="btn ok" data-mlsend="${esc(k)}">أرسل</button></div>${MUR.msg?`<p class="logged">${esc(MUR.msg)}</p>`:''}</div>`:''}</section>`}
 /* who may write in a thread, and as whom */
 function mailCan(k){if(isAdmin())return k==='all'||k.startsWith('u:')?{fr:'a',to:k==='all'?'all':k.slice(2)}:null;
-  if(k==='a')return {fr:murMe()?'m':'s',to:'admins'};const id=k.slice(2);
+  if(k==='a')return {fr:murMe()?'m':'s',to:'admins'};if(k==='grp')return murMe()?{fr:'m',to:'g:'+AUTH.user.uid}:null;const id=k.slice(2);
   if(MUR.link&&MUR.link.m===id)return {fr:'s',to:id};
   if(murMe()&&(MUR.seekers||[]).some(x=>x.id===id))return {fr:'m',to:id};
   return null}
@@ -7074,7 +7140,11 @@ function stateCalc(){const P=pathData(),w=pathWhere(P),T=typeof tqV3==='function
   if(T){const st=tqStart(T);tq={at:T.at||'',k:st?st.k:'done',g:st&&st.g||'',ph:st&&st.ph||''}}
   const mh=typeof mhState==='function'?mhState():{};
   return {pc:pathPct(P),w:w?w.x.id:'',st:P.map(G=>G.steps.map(x=>[x.id,x.n,x.goal,x.done?1:0])),org:ORGANS.map(g=>typeof rmpOrgLv==='function'?rmpOrgLv(g.id):0),tq,
-    d7:lastDays(7).map(d=>[d,Math.min(5,((S.log[d]||{}).prayers||[]).length),mh[d]&&mh[d].saved?1:0]),last:TODAY}}
+    d7:lastDays(7).map(d=>[d,Math.min(5,((S.log[d]||{}).prayers||[]).length),mh[d]&&mh[d].saved?1:0]),last:TODAY,wk:wkHist(pathPct(P))}}
+/* the progress at the start of each week, kept on the phone (the last 6 weeks), so the guide sees the change */
+function wkKey(d){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-((x.getDay()+1)%7));return x.toISOString().slice(0,10)}
+function wkHist(pc){const k=wkKey(TODAY);S.pcw=S.pcw||{};if(S.pcw[k]==null){S.pcw[k]=pc;const ks=Object.keys(S.pcw).sort();ks.slice(0,-6).forEach(x=>delete S.pcw[x]);save()}
+  return Object.keys(S.pcw).sort().map(x=>[x,S.pcw[x]])}
 function statePush(force){if(!(window.FB&&FB.stateSet&&AUTH.user&&AUTH.state==='in'&&MUR.link&&MUR.link.m))return;
   let s;try{s=stateCalc()}catch(e){return}const j=JSON.stringify(s);if(!force&&j===MUR.lastPush)return;if(!force&&Date.now()-MUR.pushAt<5*6e4)return;
   MUR.lastPush=j;MUR.pushAt=Date.now();FB.stateSet(AUTH.user.uid,s,S.name||'').catch(()=>{})}
@@ -7083,6 +7153,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ---- the guide's panel ---- */
 async function mrsdLoad(){const me=murMe();if(!me)return;
   try{MUR.seekers=(await FB.linksOf(me.id)).sort((a,b)=>String(a.n||'').localeCompare(String(b.n||'')))}catch(e){MUR.seekers=MUR.seekers||[];MUR.msg='تعذّر التحميل: '+(e.code||e.message)}
+  try{MUR.mt=await FB.tasksOfM(me.id)}catch(e){MUR.mt=MUR.mt||[]}
   try{MUR.qs=(await FB.qsOfM(me.id)).sort((a,b)=>mlMs(b.createdAt)-mlMs(a.createdAt))}catch(e){MUR.qs=MUR.qs||[]}
   await Promise.all((MUR.seekers||[]).map(async x=>{try{MUR.st[x.id]=await FB.stateGet(x.id)}catch(e){}}));
   if(['mrsd','mrsds','mail','mailt'].includes(screen))render()}
@@ -7091,6 +7162,8 @@ function viewMrsd(){const me=murMe();if(!me)return '<section class="box pad"><p 
   if(MUR.seekers===null){MUR.seekers=undefined;setTimeout(mrsdLoad,0)}
   const L=MUR.seekers||[],T=stepT(),open=(MUR.qs||[]).filter(q=>!q.answer).length,th=mailThreads();
   return `<section class="mr"><div class="mr-sum"><span><b dir="ltr">${L.length}</b><small>سالك</small></span><span><b dir="ltr">${open}</b><small>سؤال ينتظر</small></span><span><b dir="ltr">${th.filter(t=>t.key.startsWith('u:')).reduce((n,t)=>n+t.unread,0)}</b><small>رسالة جديدة</small></span></div>
+   <div class="btns" style="margin:12px 0 0"><button class="btn ok" data-mlopen="grp">رسالة إلى كل السالكين التابعين لك</button></div>
+   ${typeof wkReport==='function'&&L.length?wkReport(L):''}
    <div class="sh" style="margin:18px 2px 10px"><h2>السالكون التابعون لك</h2></div>
    ${MUR.seekers===undefined?'<p class="muted">جارٍ التحميل…</p>':L.length?`<div class="box ml-list">${L.map(x=>{const st=MUR.st[x.id],s=st&&st.s,un=(th.find(t=>t.key==='u:'+x.id)||{}).unread||0,q=(MUR.qs||[]).filter(z=>z.uid===x.id&&!z.answer).length;
      return `<button class="ml-th" data-mrsk="${esc(x.id)}">${mlIc('user')}<span class="ml-tt"><span class="ml-tr"><b class="notr" dir="auto">${esc(x.n||(st&&st.n)||'—')}</b><small>${st?mlWhen(st.at):''}</small></span>
@@ -7099,7 +7172,7 @@ function viewMrsd(){const me=murMe();if(!me)return '<section class="box pad"><p 
    <div class="btns"><button class="btn small" data-mrreload="1">تحديث</button></div>${MUR.msg?`<p class="logged">${esc(MUR.msg)}</p>`:''}</section>`}
 function mrQBlock(L){return L.length?L.map(q=>`<div class="box pad ask-q${q.answer?' ok':''}"><div class="ask-h"><b class="notr" dir="auto">${esc(q.name||'—')}</b><small>${mlWhen(q.createdAt)}</small></div><p class="notr ask-t" dir="auto">${esc(q.text)}</p>
    <textarea id="mrq-${esc(q.id)}" dir="auto" rows="3" maxlength="4000" placeholder="${esc(Tx('اكتب الجواب…'))}">${esc(q.answer||'')}</textarea><div class="btns"><button class="btn small ok" data-mrans="${esc(q.id)}">${q.answer?'تحديث الجواب':'أرسل الجواب'}</button></div></div>`).join(''):'<p class="muted">لا توجد أسئلة.</p>'}
-function viewMrsdS(){const me=murMe(),id=MUR.sk;if(!me||!id)return viewMrsd();const x=(MUR.seekers||[]).find(z=>z.id===id)||{id},st=MUR.st[id],s=st&&st.s,T=stepT();
+function viewMrsdS(){const me=murMe(),id=MUR.sk;if(!me||!id)return viewMrsd();if(MUR.seekers===null){MUR.seekers=undefined;setTimeout(mrsdLoad,0)}const x=(MUR.seekers||[]).find(z=>z.id===id)||{id},st=MUR.st[id],s=st&&st.s,T=stepT();
   if(!st&&!MUR['ld'+id]){MUR['ld'+id]=1;FB.stateGet(id).then(v=>{MUR.st[id]=v;render()}).catch(()=>{})}
   const lv=['—','✓','✓✓'],stages=['جبل الشروط الأربعة','جسر التزكية','جبل الأهداف الأربعة'];
   const body=!s?'<p class="muted">لم يصل ملخّص حاله بعد. يصل حين يفتح السالك التطبيق.</p>':`
@@ -7111,7 +7184,7 @@ function viewMrsdS(){const me=murMe(),id=MUR.sk;if(!me||!id)return viewMrsd();co
    <div class="box pad mr-sg"><b>آخر سبعة أيام</b><div class="mr-d7">${(s.d7||[]).slice().reverse().map(([d,p,m])=>`<span><i style="height:${p*20}%"></i><small dir="ltr">${String(d).slice(8)}</small>${m?'<em aria-label="محاسبة">☾</em>':''}</span>`).join('')}</div><p class="meta">طول العمود: عدد الصلوات المسجّلة في اليوم (من 5) · ☾ محاسبة الليلة.</p></div>`;
   const q=(MUR.qs||[]).filter(z=>z.uid===id);
   return `<section class="mr"><div class="ml-hd">${mlIc('user')}<span><b class="notr" dir="auto">${esc(x.n||(st&&st.n)||'—')}</b><small>سالك تابع لك</small></span><button class="btn ok small" data-mlopen="u:${esc(id)}">راسله</button></div>
-   ${body}${q.length?`<div class="sh" style="margin:18px 2px 10px"><h2>أسئلته</h2></div>${mrQBlock(q)}`:''}</section>`}
+   ${typeof mtBlock==='function'?mtBlock(id):''}${body}${q.length?`<div class="sh" style="margin:18px 2px 10px"><h2>أسئلته</h2></div>${mrQBlock(q)}`:''}</section>`}
 /* ---- the admin: guides and assignments ---- */
 async function admMurLoad(){try{MUR.list=await FB.murList();MUR.links=await adminTry(()=>FB.linksAll())}catch(e){MUR.links=MUR.links||[];adminData.msg='تعذّر تحميل المرشدين: '+(e.code||e.message)+' — تأكّد من تحديث قواعد Firestore.'}render()}
 function admMurBlock(){if(MUR.links===null){MUR.links=undefined;setTimeout(admMurLoad,0)}if(MUR.links===undefined)return '<p class="muted" style="margin:0">جارٍ التحميل…</p>';
@@ -7157,6 +7230,101 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-mlop
   }catch(x){const t='تعذّر: '+(x.code||x.message);if(screen==='admin')adminData.msg=t;else MUR.msg=t;render()}},true);
 /* the mailbox refreshes itself while it is open */
 setInterval(()=>{if(document.visibilityState==='visible'&&AUTH.state==='in'&&AUTH.user&&MUR.mail!==null&&(['mail','mailt','mrsd'].includes(screen)||Date.now()%(5*6e4)<6e4))mailLoad()},6e4);
+/* ---------- the guide's tasks (تكليفات) and his weekly report ----------
+   tasks/{id} {m: the guide, u: the seeker, t: the task, k: 'd' every day | 'o' once, a: first day, b: last day, done: {day:true}}
+   The seeker ticks them in «اليوم»; the guide sees what was done, in the seeker's page and in the report of the week. */
+const TK={list:null,busy:false};
+const tkDays=(a,b)=>{const o=[];let d=new Date(a+'T12:00:00');const e=new Date(b+'T12:00:00');while(d<=e&&o.length<400){o.push(d.toISOString().slice(0,10));d.setDate(d.getDate()+1)}return o};
+const tkAdd=(day,n)=>{const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const tkLive=x=>x.a<=TODAY&&(x.k==='o'?true:x.b>=TODAY);
+const tkDoneToday=x=>x.k==='o'?Object.keys(x.done||{}).length>0:!!(x.done||{})[TODAY];
+/* how far a task went: [done, out of] (the days already passed, for a daily one) */
+function tkProg(x,upTo){const D=x.done||{};if(x.k==='o')return [Object.keys(D).length?1:0,1];
+  const end=(upTo||TODAY)<x.b?(upTo||TODAY):x.b,days=x.a<=end?tkDays(x.a,end):[];return [days.filter(d=>D[d]).length,days.length]}
+async function taskLoad(){if(!(window.FB&&FB.tasksOfU&&AUTH.user&&AUTH.state==='in'))return;
+  if(!(MUR.link&&MUR.link.m)){TK.list=[];return}
+  try{TK.list=(await FB.tasksOfU(AUTH.user.uid)).filter(x=>x.m===MUR.link.m).sort((a,b)=>String(a.a).localeCompare(String(b.a)))}catch(e){TK.list=TK.list||[]}
+  if(screen==='home')render()}
+/* «اليوم»: the tasks of the guide for today */
+function taskCard(){if(!TK.list||!TK.list.length)return '';const L=TK.list.filter(x=>tkLive(x)&&!(x.k==='o'&&tkDoneToday(x)&&!(x.done||{})[TODAY]));if(!L.length)return '';
+  const g=typeof myGuide==='function'?myGuide():null,n=L.filter(tkDoneToday).length;
+  return `<section class="box pad tk-card"><div class="tk-h">${typeof mlIc==='function'?mlIc('guide'):''}<span><b>تكليفات مرشدك</b><small>${g?`<span class="notr" dir="auto">${esc(g.name||'')}</span> · `:''}<span dir="ltr">${n} / ${L.length}</span></small></span></div>
+   <div class="tk-list">${L.map(x=>{const on=tkDoneToday(x),[d,of]=tkProg(x);return `<button class="tk-i${on?' on':''}" data-tkdo="${esc(x.id)}" aria-pressed="${on}"><i aria-hidden="true">${on?'✓':''}</i>
+     <span><b class="notr" dir="auto">${esc(x.t)}</b><small>${x.k==='o'?'<span>مرة واحدة</span>':`<span>كل يوم حتى</span> <span dir="ltr">${x.b.slice(5).replace('-','/')}</span> · <span dir="ltr">${d} / ${of}</span>`}</small></span></button>`}).join('')}</div></section>`}
+/* ---- the guide's side: in the seeker's page ---- */
+const TK_SUG=['محاسبة النفس كل ليلة قبل النوم','مئة استغفار كل يوم','صلاة الضحى','ورد القرآن اليومي','أذكار الصباح والمساء','صلاة الفجر في وقتها'];
+function mtBlock(uid){const L=(MUR.mt||[]).filter(x=>x.u===uid).sort((a,b)=>String(b.a).localeCompare(String(a.a)));
+  return `<div class="sh" style="margin:6px 2px 10px"><h2>تكليفاته</h2></div>
+   ${L.length?`<div class="box pad mr-sg">${L.map(x=>{const [d,of]=tkProg(x),pc=of?Math.round(d/of*100):0,end=x.k==='d'&&x.b<TODAY;
+     return `<div class="tk-m"><div><b class="notr" dir="auto">${esc(x.t)}</b><small>${x.k==='o'?(d?'<span>✓ أنجزه</span>':'<span>مرة واحدة · لم ينجزه بعد</span>'):`<span>كل يوم</span> <span dir="ltr">${x.a.slice(5).replace('-','/')} – ${x.b.slice(5).replace('-','/')}</span> · <span dir="ltr">${d} / ${of}</span>${end?' · <span>انتهى</span>':''}`}</small>
+      ${x.k==='d'?`<i class="tk-bar" aria-hidden="true"><i style="width:${pc}%"></i></i>`:''}</div><button class="btn small dl-del" data-tkdel="${esc(x.id)}">حذف</button></div>`}).join('')}</div>`:'<p class="muted">لا تكليفات بعد.</p>'}
+   <details class="box pad tk-new"><summary><b>＋ كلّفه بعمل</b></summary>
+    <div class="tk-sug">${TK_SUG.map(t=>`<button class="chip" data-tksug="${esc(t)}">${t}</button>`).join('')}</div>
+    <label class="muted" for="tkT">التكليف</label><textarea id="tkT" dir="auto" rows="2" maxlength="200" placeholder="${esc(Tx('مثال: محاسبة النفس كل ليلة قبل النوم'))}"></textarea>
+    <label class="muted" for="tkK">المدة</label><select id="tkK"><option value="d7">كل يوم، لمدة أسبوع</option><option value="d14">كل يوم، لمدة أسبوعين</option><option value="d30">كل يوم، لمدة شهر</option><option value="o">مرة واحدة</option></select>
+    <div class="btns"><button class="btn ok" data-tkadd="${esc(uid)}">أضف التكليف</button></div><p class="meta">يظهر التكليف للسالك في صفحة «اليوم»، وتصله رسالة به.</p></details>`}
+/* ---- the report of the week: each seeker in one line, those who need a word first ---- */
+function wkLine(x){const st=MUR.st[x.id],s=st&&st.s;if(!s)return {x,need:1,why:'لم يصل ملخّص حاله',act:0,pr:0,mh:0,tk:null,dl:null,ago:99};
+  const ago=Math.max(0,Math.round((Date.now()-((typeof tsMs==='function'?tsMs(st.at):0)||0))/864e5));
+  const d7=s.d7||[],act=d7.filter(d=>d[1]>0||d[2]).length,pr=d7.reduce((n,d)=>n+d[1],0),mh=d7.filter(d=>d[2]).length;
+  const T=(MUR.mt||[]).filter(t=>t.u===x.id&&t.k==='d'&&t.a<=TODAY&&t.b>=tkAdd(TODAY,-6));let td=0,tof=0;T.forEach(t=>{const D=t.done||{};tkDays(t.a<tkAdd(TODAY,-6)?tkAdd(TODAY,-6):t.a,t.b<TODAY?t.b:TODAY).forEach(d=>{tof++;if(D[d])td++})});
+  const wk=s.wk||[],dl=wk.length>1?s.pc-wk[wk.length-2][1]:null;
+  const why=ago>=3?'لم يفتح التطبيق منذ أيام':act<3?'قليل النشاط هذا الأسبوع':pr<18?'صلواته المسجّلة قليلة':tof&&td/tof<.5?'لم يُنجز أكثر تكليفاته':'';
+  return {x,need:why?1:0,why,act,pr,mh,tk:tof?[td,tof]:null,dl,ago}}
+function wkReport(L){const R=L.map(wkLine).sort((a,b)=>b.need-a.need),fri=new Date().getDay()===5,nd=R.filter(r=>r.need).length;
+  return `<section class="box pad wk-rep"><div class="wk-h"><b>${fri?'تقرير الجمعة':'تقرير الأسبوع'}</b><small><span>آخر سبعة أيام</span> · <span dir="ltr">${nd}</span> <span>يحتاجون كلمة منك</span></small></div>
+   ${R.map(r=>`<button class="wk-r${r.need?' need':''}" data-mrsk="${esc(r.x.id)}"><span class="wk-n"><b class="notr" dir="auto">${esc(r.x.n||(MUR.st[r.x.id]&&MUR.st[r.x.id].n)||'—')}</b>${r.why?`<small>${r.why}</small>`:'<small class="ok">على الطريق</small>'}</span>
+     <span class="wk-s"><span title="${esc(Tx('أيام النشاط'))}"><b dir="ltr">${r.act}/7</b><small>نشاط</small></span><span><b dir="ltr">${r.pr}/35</b><small>صلوات</small></span><span><b dir="ltr">${r.mh}/7</b><small>محاسبة</small></span>${r.tk?`<span><b dir="ltr">${r.tk[0]}/${r.tk[1]}</b><small>تكليفات</small></span>`:''}${r.dl!=null?`<span><b dir="ltr" class="${r.dl>0?'up':r.dl<0?'dn':''}">${r.dl>0?'+':''}${r.dl}%</b><small>الطريق</small></span>`:''}</span></button>`).join('')}</section>`}
+/* ---- clicks ---- */
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-tkdo],[data-tkdel],[data-tkadd],[data-tksug]');if(!b)return;e.preventDefault();e.stopPropagation();const d=b.dataset;
+  try{
+  if(d.tksug){const t=document.getElementById('tkT');if(t){t.value=d.tksug;t.focus()}return}
+  if(d.tkdo){const x=(TK.list||[]).find(z=>z.id===d.tkdo);if(!x)return;const D=Object.assign({},x.done||{});
+    if(D[TODAY])delete D[TODAY];else{if(x.k==='o')Object.keys(D).forEach(k=>delete D[k]);D[TODAY]=true}
+    const ks=Object.keys(D).sort();ks.slice(0,-110).forEach(k=>delete D[k]);
+    const old=x.done;x.done=D;render();try{await FB.taskDone(x.id,D);statePush&&statePush(true)}catch(err){x.done=old;render()}return}
+  if(d.tkdel){b.disabled=true;await FB.taskDel(d.tkdel);MUR.mt=(MUR.mt||[]).filter(x=>x.id!==d.tkdel);render();return}
+  if(d.tkadd){const t=(document.getElementById('tkT').value||'').trim(),k=document.getElementById('tkK').value;if(!t)return;b.disabled=true;
+    const n=k==='o'?6:+k.slice(1)-1,o={m:AUTH.user.uid,u:d.tkadd,t,k:k==='o'?'o':'d',a:TODAY,b:tkAdd(TODAY,n)};
+    const ref=await FB.taskAdd(o);MUR.mt=(MUR.mt||[]).concat([Object.assign({id:ref.id,done:{}},o)]);
+    try{await FB.mailSend({from:AUTH.user.uid,fn:myName(),fr:'m',to:d.tkadd,text:Tx('كلّفك مرشدك:')+' '+t+(o.k==='d'?' — '+Tx('كل يوم حتى')+' '+o.b:'')})}catch(err){}
+    MUR.msg=Tx('أُضيف التكليف، ووصلته رسالة به.');render();return}
+  }catch(x){MUR.msg='تعذّر: '+(x.code||x.message);render()}},true);
+/* ---------- the seasons of the year (مواسم السنة) ----------
+   One card at the top of «اليوم» when a season of worship is here (or tomorrow): its virtue, in a sound hadith or a verse,
+   and what to do in it. The Hijri date follows Umm al-Qura, moved by the admin's day offset for his country (CONTENT.hjo). */
+const SN_OFF=()=>{const o=+((typeof CONTENT!=='undefined'&&CONTENT&&CONTENT.hjo)||0);return o>=-2&&o<=2?o:0};
+function snHj(day){const d=new Date(day+'T12:00:00');d.setDate(d.getDate()+SN_OFF());
+  try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{month:'numeric',day:'numeric'}).formatToParts(d).map(q=>[q.type,q.value]));return {m:+p.month,d:+p.day}}catch(e){return {m:0,d:0}}}
+const SN=[
+ {k:'eid_a',img:'rm_kaaba',when:h=>h.m===12&&h.d===10,t:'عيد الأضحى',s:'تقبّل الله منا ومنكم',hd:'﴿فَصَلِّ لِرَبِّكَ وَانْحَرْ﴾',src:'الكوثر: 2',acts:['صلاة العيد والتكبير','الأضحية لمن قدر عليها','صلة الأرحام وإدخال السرور']},
+ {k:'tashriq',img:'madina_maghrib',when:h=>h.m===12&&h.d>=11&&h.d<=13,t:'أيام التشريق',s:'أيام ذكر لله، لا صيام فيها',hd:'«أيامُ التشريق أيامُ أكلٍ وشربٍ وذكرٍ لله»',src:'رواه مسلم',acts:['التكبير بعد الصلوات','الإكثار من ذكر الله','الأكل من الأضحية وإطعام الناس']},
+ {k:'arafa',img:'rm_kaaba',when:h=>h.m===12&&(h.d===9||h.d===8),t:h=>h.d===8?'غدًا يوم عرفة':'يوم عرفة',s:'خير يوم طلعت فيه الشمس من أيام السنة',hd:'«صيامُ يومِ عرفة أحتسبُ على الله أن يكفّر السنةَ التي قبله والسنةَ التي بعده»',src:'رواه مسلم',acts:['صيامه لغير الحاج','الإكثار من الدعاء، وخيره دعاء يوم عرفة','التهليل: لا إله إلا الله وحده لا شريك له']},
+ {k:'dhul',img:'rm_kaaba',when:(h,w,hr,h1)=>h.m===12&&h.d<=7||h1.m===12&&h1.d===1,t:h=>h.m===11?'غدًا تبدأ العشر من ذي الحجة':'العشر الأوائل من ذي الحجة',s:'أفضل أيام الدنيا',hd:'«ما من أيامٍ العملُ الصالحُ فيهن أحبُّ إلى الله من هذه الأيام» يعني أيام العشر',src:'رواه البخاري',acts:['التكبير والتهليل والتحميد','الصيام، وآكده يوم عرفة','الصدقة وكل عمل صالح']},
+ {k:'ashura',img:'madina_fajr',when:h=>h.m===1&&h.d>=8&&h.d<=10,t:h=>h.d===8?'غدًا تاسوعاء، وبعده عاشوراء':h.d===9?'اليوم تاسوعاء، وغدًا عاشوراء':'اليوم عاشوراء',s:'يوم نجّى الله فيه موسى وقومه',hd:'«صيامُ يومِ عاشوراء أحتسبُ على الله أن يكفّر السنةَ التي قبله»',src:'رواه مسلم',acts:['صيام العاشر','وصيام التاسع معه، فقد قال ﷺ: «لئن بقيتُ إلى قابلٍ لأصومنّ التاسع»','التوبة واستقبال العام بعزم جديد']},
+ {k:'muharram',img:'m_lamp',when:h=>h.m===1&&h.d<=7,t:'شهر الله المحرّم',s:'بداية العام الهجري، وأحد الأشهر الحُرُم',hd:'«أفضلُ الصيامِ بعد رمضان شهرُ الله المحرّم»',src:'رواه مسلم',acts:['الإكثار من الصيام فيه','محاسبة العام الماضي وتجديد التوبة','التهيّؤ لصيام تاسوعاء وعاشوراء']},
+ {k:'shawwal',img:'rm_after',when:h=>h.m===10&&h.d>=2&&h.d<=15,t:'ستٌّ من شوال',s:'تُتمّ بها أجر رمضان',hd:'«من صام رمضانَ ثم أتبعه ستًّا من شوال كان كصيام الدهر»',src:'رواه مسلم',acts:['صيام ستة أيام، متتابعة أو متفرقة','الثبات على ما اعتدته في رمضان']},
+ {k:'shaban',img:'rm_ten',when:h=>h.m===8&&h.d<=5,t:'شهر شعبان',s:'شهر الاستعداد لرمضان',hd:'قالت عائشة رضي الله عنها: «ما رأيته ﷺ أكثرَ صيامًا منه في شعبان»',src:'رواه البخاري',acts:['الإكثار من الصيام','قضاء ما فات من رمضان الماضي','تعويد النفس على القيام والقرآن']},
+ {k:'bid',img:'madina_isha',when:(h,w,hr,h1)=>h.m!==9&&!(h.m===12&&h.d===13)&&(h1.d===13&&h1.m!==9||h.d>=13&&h.d<=15),t:h=>h.d<13?'غدًا تبدأ الأيام البيض':'الأيام البيض',s:'الثالث عشر والرابع عشر والخامس عشر من كل شهر هجري',hd:'«صيامُ ثلاثةِ أيامٍ من كل شهرٍ صيامُ الدهرِ كلِّه»',src:'متفق عليه',acts:['صيام الأيام الثلاثة','قيام ليلة منها والقمر بدر']},
+ {k:'jumua',img:'m_mosque',when:(h,w,hr)=>w===5||w===4&&hr>=17,t:(h,w)=>w===4?'ليلة الجمعة':'يوم الجمعة',s:'سيّد الأيام',hd:'«إنّ من أفضل أيامكم يومَ الجمعة… فأكثروا عليّ من الصلاة فيه»',src:'رواه أبو داود',acts:['الإكثار من الصلاة على النبي ﷺ','قراءة سورة الكهف','الغُسل والتبكير إلى الجمعة','الدعاء في آخر ساعة بعد العصر']},
+ {k:'monthu',img:'rm_first',when:(h,w,hr)=>h.m!==9&&((w===1||w===4)&&hr<18||(w===0||w===3)&&hr>=12),t:(h,w)=>w===0?'غدًا الاثنين':w===3?'غدًا الخميس':w===1?'اليوم الاثنين':'اليوم الخميس',s:'يومان تُعرض فيهما الأعمال',hd:'«تُعرض الأعمالُ يومَ الاثنين والخميس، فأحبُّ أن يُعرض عملي وأنا صائم»',src:'رواه الترمذي',acts:['الصيام إن استطعت','محاسبة النفس على أعمال الأيام الماضية']},
+ {k:'hurum',img:'m_path',when:h=>(h.m===7||h.m===11)&&h.d<=3,t:h=>h.m===7?'شهر رجب':'شهر ذي القعدة',s:'من الأشهر الحُرُم',hd:'﴿مِنْهَا أَرْبَعَةٌ حُرُمٌ ۚ ذَٰلِكَ الدِّينُ الْقَيِّمُ ۚ فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ﴾',src:'التوبة: 36',acts:['اجتناب المعاصي فيها أشدّ','الإكثار من العمل الصالح']}];
+/* the season of the day: the first that fits, unless the seeker closed it today */
+function seasonNow(){const h=snHj(TODAY),h1=snHj(addDays(TODAY,1)),n=new Date(),w=n.getDay(),hr=n.getHours(),hid=(S.snHide||{});
+  for(const x of SN){if(x.when(h,w,hr,h1)&&hid[x.k]!==TODAY)return {x,h,w}}return null}
+function seasonCard(){if(S.demo)return '';const c=seasonNow();if(!c)return '';const {x,h,w}=c,t=typeof x.t==='function'?x.t(h,w):x.t;
+  const ar=LANG==='ar';
+  return `<section class="box sn-card"><div class="sn-im"><img src="il/${x.img}.webp" alt="" loading="lazy" decoding="async"><span class="sn-tag">موسم عبادة</span>
+    <button class="sn-x" data-snhide="${x.k}" aria-label="${esc(Tx('إخفاء اليوم'))}">×</button></div>
+   <div class="sn-b"><h2>${t}</h2><p class="sn-s">${x.s}</p>
+    <blockquote class="sn-hd">${ar?`<span class="notr" lang="ar">${x.hd}</span>`:`<span>${x.hd}</span>`}<cite>${x.src}</cite></blockquote>
+    <ul class="sn-acts">${x.acts.map(a=>`<li>${a}</li>`).join('')}</ul></div></section>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-snhide]');if(!b)return;e.preventDefault();e.stopPropagation();S.snHide=S.snHide||{};S.snHide[b.dataset.snhide]=TODAY;save();render()},true);
+/* the admin: how many days his country's Hijri date differs from Umm al-Qura */
+function snAdminBlock(){const o=SN_OFF(),h=snHj(TODAY);
+  return `<p class="meta">مواسم العبادة (العشر، عرفة، عاشوراء، الأيام البيض…) تُحسب بتقويم أم القرى. إن كان التاريخ الهجري في بلدك يختلف عنه، حدّد الفرق هنا فيصل إلى كل السالكين. اليوم عندنا: <b dir="ltr">${h.d}/${h.m}</b> (يوم/شهر).</p>
+   <div class="btns">${[-2,-1,0,1,2].map(v=>`<button class="btn small${v===o?' ok':''}" data-snoff="${v}" dir="ltr">${v>0?'+':''}${v}</button>`).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-snoff]');if(!b)return;e.preventDefault();e.stopPropagation();adminSave({hjo:+b.dataset.snoff},'حُفظ فرق التاريخ الهجري.').then(()=>render())},true);
 /* ---------- personal dhikr: list + timed session ---------- */
 function dlList(){const M=S.marks||(S.marks={});if(!M.dhikrList){M.dhikrList=M.dhikrText?[{text:M.dhikrText,min:10}]:[]}return M.dhikrList}
 const dlTotal=()=>dlList().reduce((a,d)=>a+(+d.min||0),0);
@@ -7665,7 +7833,7 @@ let stSpeakTok=0;
 function stSay(el){if(!TTS_OK)return;speechSynthesis.cancel();const tok=++stSpeakTok,parts=ttsChunks(ttsText(el));let k=0;
   const next=()=>{if(tok!==stSpeakTok||k>=parts.length)return;const txt=parts[k++],urd=LANG==='ur'&&/[ٹڈڑںےۓہھکگپچژیۂ]/.test(txt),arab=!urd&&(txt.match(/[؀-ۿ]/g)||[]).length>txt.length/4;
     const u=new SpeechSynthesisUtterance(txt);u.lang=arab?'ar-SA':(TTS_LANG[LANG]||'ar-SA');const v=ttsVoice(arab?'ar':LANG)||(LANG==='ur'?ttsVoice('ar'):null);if(v){u.voice=v;u.lang=v.lang}u.rate=ttsRateFor(arab||LANG==='ar');u.onend=()=>setTimeout(next,60);speechSynthesis.speak(u)};next()}
-function storyOpen(k){const SL=storySlides(k);if(!SL.length)return;let i=0;const dir=lsL(k)?'auto':'rtl';
+function storyOpen(k,start){const SL=storySlides(k);if(!SL.length)return;let i=Math.max(0,Math.min(SL.length-1,+start||0));const dir=lsL(k)?'auto':'rtl';
   const o=document.createElement('div');o.className='st-ov';o.dir=RTL()?'rtl':'ltr';
   const paint=()=>{const s=SL[i];o.innerHTML=`<div class="st-bars" dir="${RTL()?'rtl':'ltr'}">${SL.length<=24?SL.map((_,j)=>`<i class="${j<i?'d':j===i?'on':''}"></i>`).join(''):`<i class="on" style="flex:1"><b style="width:${(i+1)/SL.length*100}%"></b></i>`}</div>
     <div class="st-top"><span class="st-n" dir="ltr">${i+1} / ${SL.length}</span><button class="st-x" aria-label="${esc(Tx('إغلاق'))}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -7681,6 +7849,12 @@ function storyOpen(k){const SL=storySlides(k);if(!SL.length)return;let i=0;const
   o.addEventListener('touchend',e=>{if(!sx)return;const dx=e.changedTouches[0].clientX-sx[0],dy=e.changedTouches[0].clientY-sx[1];sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go_((dx<0)===!RTL()?1:-1);else if(dy>110&&Math.abs(dy)>Math.abs(dx)*1.5)close()},{passive:true});
   paint();document.body.appendChild(o)}
 
+
+/* the lesson in pictures: one picture card for each part, opening the story at that part */
+function lsPics(k,X){let SL=[];try{SL=storySlides(k)}catch(e){}if(!SL.length)return '';
+  const C=[{i:0,t:Tx('مدخل'),img:SL[0].img}];SL.forEach((s,j)=>{if(s.first)C.push({i:j,t:s.t,img:s.img})});
+  return `<div class="ls-pics"><div class="ls-ph"><b>الدرس في صور</b><small>صورة وفكرة في كل صفحة · <span dir="ltr">${SL.length}</span> <span>صفحة</span></small></div>
+   <div class="ls-pr" role="list">${C.map((c,n)=>`<button class="ls-pc" role="listitem" data-story="${k}" data-stfrom="${c.i}">${ilSvg(c.img)}<span><i dir="ltr">${n+1}</i><b class="notr" ${lsDir(k)}>${c.t}</b></span></button>`).join('')}</div></div>`}
 /* ---------- simplified التزكية: where am I, today's step, two buttons — everything else on request ---------- */
 const TZ_K=['prep','jawarih','aql','qalb'];
 function tzStage0(st){return TZ_K.find(k=>!st[k].done)||'qalb'}
@@ -8152,7 +8326,7 @@ document.addEventListener('change',e=>{const el=e.target;if(!el||!el.dataset||!e
   else if(k==='a1'){t.a1=+el.value;if(t.a2<t.a1)t.a2=t.a1}else if(k==='a2'){t.a2=+el.value;if(t.a2<t.a1)t.a1=t.a2}
   tsRes=null;save();render()});
 
-const VIEWS={search:viewSearch,h_quran:viewHub('h_quran'),h_ibadat:viewHub('h_ibadat'),h_ruh:viewHub('h_ruh'),h_ilm:viewHub('h_ilm'),h_shurut:viewHub('h_shurut'),tasmi:viewTasmi,me:viewMe,amrad:viewAmrad,wudu:()=>viewGuide('wudu'),salat:()=>viewGuide('salat'),khushu:viewKhushu,khr:viewKhushuR,ikhub:viewIkhub,ikhlas:viewIkhlas,sirr:viewSirr,ikhl:()=>viewLesson('ikhlas'),ahdaf:viewAhdaf,tawba:viewTawba,mujahada:viewMujahada,series:viewSeries,fatur:viewFatur,tools:viewTools,duas:viewDuas,qibla:viewQibla,hifz:viewHifz,ask:viewAsk,majalis:viewMajalis,path:viewPath,roadmap:viewRoadmapHub,rmap:viewRmap,mail:viewMail,mailt:viewMailT,murshidi:viewMurshidi,mrsd:viewMrsd,mrsds:viewMrsdS,fiqh:viewFiqh,aqida:viewAqida,audio:()=>viewAudio(SIRA_K),sira:()=>viewYS('sira'),qiyama:()=>viewYS('qiy'),method:viewMethod,tazkiya:viewTazkiya,uyub:viewUyub,muraqabat:viewMuraqabat,sura:viewSura,aamal:viewAamal,dhikr_run:viewDhikrRun,dhikrp:viewDhikrP,adh_sabah:()=>viewAdhkar('sabah'),adh_masa:()=>viewAdhkar('masa'),install:viewInstall,notif:viewNotif,profile:viewProfile,admin:viewAdmin,taammulat:viewTaammulat,muhasaba:viewMuhasaba,organ:viewOrgan,qalb:viewQalb,quran:viewQuran,umrah:viewUmrah,khalwa:viewKhalwa,subha:viewSubha,mushaf:viewMushaf,qa:viewQA,week:viewWeek,about:viewAbout,tahlil:viewTahlil,ruhi:viewRuhi,mraqib:viewMraqib,munajat:viewMraqib};
+const VIEWS={v360:viewP360,search:viewSearch,h_quran:viewHub('h_quran'),h_ibadat:viewHub('h_ibadat'),h_ruh:viewHub('h_ruh'),h_ilm:viewHub('h_ilm'),h_shurut:viewHub('h_shurut'),tasmi:viewTasmi,me:viewMe,amrad:viewAmrad,wudu:()=>viewGuide('wudu'),salat:()=>viewGuide('salat'),khushu:viewKhushu,khr:viewKhushuR,ikhub:viewIkhub,ikhlas:viewIkhlas,sirr:viewSirr,ikhl:()=>viewLesson('ikhlas'),ahdaf:viewAhdaf,tawba:viewTawba,mujahada:viewMujahada,series:viewSeries,fatur:viewFatur,tools:viewTools,duas:viewDuas,qibla:viewQibla,hifz:viewHifz,ask:viewAsk,majalis:viewMajalis,path:viewPath,roadmap:viewRoadmapHub,rmap:viewRmap,mail:viewMail,mailt:viewMailT,murshidi:viewMurshidi,mrsd:viewMrsd,mrsds:viewMrsdS,fiqh:viewFiqh,aqida:viewAqida,audio:()=>viewAudio(SIRA_K),sira:()=>viewYS('sira'),qiyama:()=>viewYS('qiy'),method:viewMethod,tazkiya:viewTazkiya,uyub:viewUyub,muraqabat:viewMuraqabat,sura:viewSura,aamal:viewAamal,dhikr_run:viewDhikrRun,dhikrp:viewDhikrP,adh_sabah:()=>viewAdhkar('sabah'),adh_masa:()=>viewAdhkar('masa'),install:viewInstall,notif:viewNotif,profile:viewProfile,admin:viewAdmin,taammulat:viewTaammulat,muhasaba:viewMuhasaba,organ:viewOrgan,qalb:viewQalb,quran:viewQuran,umrah:viewUmrah,khalwa:viewKhalwa,subha:viewSubha,mushaf:viewMushaf,qa:viewQA,week:viewWeek,about:viewAbout,tahlil:viewTahlil,ruhi:viewRuhi,mraqib:viewMraqib,munajat:viewMraqib};
 const TOPTABS=['aamal','tazkiya','quran'];
 /* ---------- «تقييم المستوى الروحي»: where the seeker stands in tazkiya, and nothing else.
    1. Does he know what tazkiya is, and has he begun its stages?
@@ -9097,6 +9271,87 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go="bawwab
     if(bwCnt>=st.n)bwAt(700,()=>bwGo(bwI+1));return}
   if(['key','br','st','nur','gate'].includes(st.k)){if(bwPause){bwT0+=performance.now()-bwPaused;bwPause=false}else{bwPause=true;bwPaused=performance.now()}document.getElementById('ashf').classList.toggle('paused',bwPause)}},true);
 VIEWS.bawwaba=viewBawwaba;
+/* ---------- «٣٦٠»: places of worship seen all around (equirectangular photos, drawn with WebGL) ----------
+   Each photo is a 2:1 equirectangular JPEG in p360/. A photo whose file is not on the site shows a short note. */
+const P360=[{id:'rawda',src:'p360/rawda.jpg',t:'الروضة الشريفة',s:'المحراب النبوي · المسجد النبوي، المدينة المنورة',cr:''}];
+let p3Sel=0,p3=null;
+function viewP360(){const P=P360[p3Sel]||P360[0];
+  return `<section class="p3"><div class="p3-v" id="p3v"><canvas id="p3cv" aria-label="صورة ٣٦٠ درجة: اسحب بإصبعك لتنظر حولك"></canvas>
+    <div class="p3-ld" id="p3ld"><i class="p3-sp"></i><span>جارٍ تحميل الصورة…</span></div>
+    <div class="p3-bar"><button class="p3-b" data-p3gyro="1" id="p3gy" aria-label="حرّك هاتفك لتنظر"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 9c-1 2-1 4 0 6M21 9c1 2 1 4 0 6"/></svg></button>
+      <button class="p3-b" data-p3fs="1" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
+   <div class="p3-cap"><b>${P.t}</b><small>${P.s}</small>${P.cr?`<small class="p3-cr notr" dir="auto">${esc(P.cr)}</small>`:''}</div>
+   ${P360.length>1?`<div class="p3-list">${P360.map((x,i)=>`<button class="p3-it${i===p3Sel?' on':''}" data-p3sel="${i}"><span>${x.t}</span></button>`).join('')}</div>`:''}
+   <p class="meta">اسحب بإصبعك لتنظر حولك، وقرّب بإصبعين. زرّ الهاتف يجعلك تنظر بتحريك الهاتف نفسه.</p></section>`}
+const P3_VS='attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
+const P3_FS=`precision highp float;varying vec2 v;uniform sampler2D t;uniform mat3 R;uniform vec2 k;
+void main(){vec3 d=normalize(R*vec3(v.x*k.x,v.y*k.y,1.));float lon=atan(d.x,d.y),lat=asin(clamp(d.z,-1.,1.));
+gl_FragColor=texture2D(t,vec2(fract(.5+lon/6.2831853),.5-lat/3.1415927));}`;
+function p3Stop(){if(!p3)return;p3.dead=true;cancelAnimationFrame(p3.raf);removeEventListener('deviceorientation',p3.or);removeEventListener('resize',p3.rs);p3=null}
+function p3Bind(){const cv=document.getElementById('p3cv');if(!cv){p3Stop();return}if(p3&&p3.cv===cv)return;p3Stop();
+  const gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:false})||cv.getContext('experimental-webgl');const ld=document.getElementById('p3ld');
+  if(!gl){ld.innerHTML='<span>هذا الجهاز لا يعرض صور ٣٦٠.</span>';return}
+  const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,P3_VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,P3_FS));gl.linkProgram(pr);gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
+  const uR=gl.getUniformLocation(pr,'R'),uK=gl.getUniformLocation(pr,'k');
+  const S3={cv,gl,yaw:0,pitch:0,fov:75,gyro:false,gq:null,off:0,ok:false,dirty:true,dead:false,vx:0};p3=S3;
+  const P=P360[p3Sel]||P360[0],img=new Image();img.decoding='async';
+  img.onload=()=>{if(S3.dead)return;const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
+    let src=img;const mx=gl.getParameter(gl.MAX_TEXTURE_SIZE)||4096;
+    if(img.width>mx){const c=document.createElement('canvas');c.width=mx;c.height=mx/2;c.getContext('2d').drawImage(img,0,0,mx,mx/2);src=c}
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);
+    const pot=(src.width&(src.width-1))===0&&(src.height&(src.height-1))===0;
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,pot?gl.REPEAT:gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    S3.ok=true;S3.dirty=true;ld.hidden=true};
+  img.onerror=()=>{if(S3.dead)return;ld.innerHTML='<span>'+Tx('هذه الصورة لم تُرفع إلى التطبيق بعد.')+'</span>'};img.src=P.src;
+  const size=()=>{const r=cv.getBoundingClientRect(),dp=Math.min(devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(r.width*dp));cv.height=Math.max(1,Math.round(r.height*dp));gl.viewport(0,0,cv.width,cv.height);S3.dirty=true};
+  S3.rs=size;addEventListener('resize',size);size();
+  /* the view: right, up and forward vectors in a world where x is east, y north, z up */
+  const basis=()=>{if(S3.gyro&&S3.gq){const m=S3.gq,c=Math.cos(S3.off),s=Math.sin(S3.off),rz=a=>[c*a[0]-s*a[1],s*a[0]+c*a[1],a[2]];return [rz(m[0]),rz(m[1]),rz(m[2])]}
+    const y=S3.yaw,p=S3.pitch,f=[Math.cos(p)*Math.sin(y),Math.cos(p)*Math.cos(y),Math.sin(p)],r=[Math.cos(y),-Math.sin(y),0],u=[-Math.sin(p)*Math.sin(y),-Math.sin(p)*Math.cos(y),Math.cos(p)];return [r,u,f]};
+  const draw=()=>{if(S3.dead)return;S3.raf=requestAnimationFrame(draw);
+    if(!S3.gyro&&Math.abs(S3.vx)>1e-4){S3.yaw+=S3.vx;S3.vx*=.92;S3.dirty=true}
+    if(!S3.ok||!S3.dirty)return;S3.dirty=false;if(!document.getElementById('p3cv')){p3Stop();return}
+    const [r,u,f]=basis(),th=Math.tan(S3.fov*Math.PI/360),as=cv.width/cv.height;
+    gl.uniformMatrix3fv(uR,false,new Float32Array([...r,...u,...f]));gl.uniform2f(uK,th*as,th);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+  draw();
+  /* drag to look, two fingers (or the wheel) to come closer */
+  const pts=new Map();let pd=0,pf=0;
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);S3.vx=0;if(pts.size===2){const [a,c]=[...pts.values()];pd=Math.hypot(a[0]-c[0],a[1]-c[1]);pf=S3.fov}});
+  cv.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];pts.set(e.pointerId,n);
+    if(pts.size===2){const [a,c]=[...pts.values()],d=Math.hypot(a[0]-c[0],a[1]-c[1]);if(pd>0){S3.fov=Math.max(30,Math.min(100,pf*pd/d));S3.dirty=true}return}
+    const k=S3.fov/cv.getBoundingClientRect().height*Math.PI/180,dx=(n[0]-o[0])*k,dy=(n[1]-o[1])*k;
+    if(S3.gyro)S3.off+=dx;else{S3.yaw-=dx;S3.vx=-dx;S3.pitch=Math.max(-1.45,Math.min(1.45,S3.pitch+dy))}S3.dirty=true});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pd=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{e.preventDefault();S3.fov=Math.max(30,Math.min(100,S3.fov*(1+e.deltaY/600)));S3.dirty=true},{passive:false});
+  /* look by moving the phone: the device's rotation gives the camera directly */
+  S3.or=e=>{if(!S3.gyro||e.alpha==null)return;const r=Math.PI/180,a=e.alpha*r,b=e.beta*r,g=e.gamma*r,so=((screen.orientation&&screen.orientation.angle)||window.orientation||0)*r;
+    const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cg=Math.cos(g),sg=Math.sin(g);
+    /* columns of Rz(a)·Rx(b)·Ry(g): device x, y, z in the world */
+    const X=[ca*cg-sa*sb*sg,sa*cg+ca*sb*sg,-cb*sg],Y=[-sa*cb,ca*cb,sb],Z=[ca*sg+sa*sb*cg,sa*sg-ca*sb*cg,cb*cg];
+    const cs=Math.cos(so),ss=Math.sin(so),rt=[X[0]*cs-Y[0]*ss,X[1]*cs-Y[1]*ss,X[2]*cs-Y[2]*ss],upv=[X[0]*ss+Y[0]*cs,X[1]*ss+Y[1]*cs,X[2]*ss+Y[2]*cs];
+    const fw=[-Z[0],-Z[1],-Z[2]];
+    if(!S3.gq){const yaw0=Math.atan2(fw[0],fw[1]);S3.off=yaw0-S3.yaw}
+    S3.gq=[rt,upv,fw];S3.dirty=true};
+  addEventListener('deviceorientation',S3.or)}
+function p3Gyro(){if(!p3)return;const b=document.getElementById('p3gy');
+  if(p3.gyro){/* keep looking where the phone was looking */
+    if(p3.gq){const f=p3.gq[2],c=Math.cos(p3.off),s=Math.sin(p3.off),x=c*f[0]-s*f[1],y=s*f[0]+c*f[1];p3.yaw=Math.atan2(x,y);p3.pitch=Math.max(-1.45,Math.min(1.45,Math.asin(Math.max(-1,Math.min(1,f[2])))))}
+    p3.gyro=false;p3.gq=null;p3.dirty=true;if(b)b.classList.remove('on');return}
+  const on=()=>{if(!p3)return;p3.gyro=true;p3.gq=null;if(b)b.classList.add('on');edToast(Tx('حرّك هاتفك لتنظر حولك.'))};
+  try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().then(r=>r==='granted'?on():edToast(Tx('لم يُسمح باستعمال حساس الحركة.'))).catch(()=>edToast(Tx('لم يُسمح باستعمال حساس الحركة.')));
+    else if(window.DeviceOrientationEvent)on();else edToast(Tx('هذا الجهاز لا يوفّر حساس الحركة.'))}catch(e){edToast(Tx('هذا الجهاز لا يوفّر حساس الحركة.'))}}
+function p3Click(d){
+  if(d.p3gyro){p3Gyro();return true}
+  if(d.p3fs){const v=document.getElementById('p3v');if(!v)return true;
+    if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+    else if(v.requestFullscreen)v.requestFullscreen().catch(()=>v.classList.toggle('full'));else if(v.webkitRequestFullscreen)v.webkitRequestFullscreen();else v.classList.toggle('full');
+    setTimeout(()=>p3&&p3.rs(),300);return true}
+  if(d.p3sel!==undefined){p3Sel=+d.p3sel;p3Stop();render();return true}
+  return false}
 /* ---------- listening: lessons uploaded to the repo's audio/ folder ---------- */
 const AU_REPO='dridrissihafdi-ship-it/almurshid',AU_EXT=/\.(mp3|m4a|aac|ogg|oga|opus|wav)$/i;
 const SIRA_K='السيرة_النبوية_العطرة',QIY_K='يوم_القيامة',AQ_K='العقيدة_الأشعرية',auScr=()=>['audio','sira','qiyama'].includes(screen)||(screen==='series'&&serCur()&&serCur().kind!=='video'),
@@ -9408,7 +9663,7 @@ function render(){
   if(isMedia(screen)){const ph=document.getElementById('mqVideo');if(keepV&&ph&&keepV!==ph&&keepV.getAttribute('src')===ph.getAttribute('src'))ph.replaceWith(keepV);mqBind()}
   if(keepU){const ph=document.getElementById('umVideo');if(ph&&ph!==keepU)ph.replaceWith(keepU)}
   if(screen==='fiqh'||screen==='series'){const ph=document.getElementById('vdV');if(keepF&&ph&&keepF!==ph&&keepF.getAttribute('src')===ph.getAttribute('src'))ph.replaceWith(keepF);vdBind()}
-  if(screen==='dhikr_run')paintRun();if(screen==='amrad')amBind();
+  if(screen==='dhikr_run')paintRun();if(screen==='amrad')amBind();if(typeof p3Bind==='function')p3Bind();
   auUi();try{sndUi()}catch(e){}
   if(typeof deedPulse==='function')deedPulse();
   const bd=document.getElementById('badge');if(bd)bd.hidden=!notifCount();
@@ -9421,7 +9676,7 @@ function go(s){if(s==='amrad')s='uyub';if(s==='khushu'){S.gTab=S.gTab||{};S.gTab
 const NAVH=[];let navBack=false,navRoute=null,navRestore=null,navBkAt=0;
 /* the page above each page (used by the back button and the swipe when there is no history,
    e.g. after the app reloaded itself): a page inside a section goes back to that section, never to «today» */
-const NAV_UP={tools:'roadmap',dhikrp:'tools',quran:'tools',duas:'tools',fatur:'tools',qibla:'tools',subha:'tools',subhat:'tools',tasbih:'tools',mushaf:'quran',tasmi:'hifz',organ:'tazkiya',
+const NAV_UP={tools:'roadmap',v360:'tools',dhikrp:'tools',quran:'tools',duas:'tools',fatur:'tools',qibla:'tools',subha:'tools',subhat:'tools',tasbih:'tools',mushaf:'quran',tasmi:'hifz',organ:'tazkiya',
  ikhub:'tazkiya',ikhlas:'ikhub',ikhl:'ikhub',sirr:'ikhub',adh_sabah:'aamal',adh_masa:'aamal',dhikr_run:'aamal',mutawwif:'umrah',
  profile:'me',about:'me',admin:'me',notif:'me',install:'me',muhasaba:'me',ruhi:'me',week:'me',taqyim:'me',audio:'me',search:'home',ahdaf:'roadmap',rmap:'roadmap',mail:'home',mailt:'mail',murshidi:'me',mrsd:'me',mrsds:'mrsd'};
 function parentOf(s){if(NAV_UP[s])return NAV_UP[s];
@@ -9512,6 +9767,7 @@ document.addEventListener('click',e=>{
   if(askClick(d))return;
   if(tsClick(d))return;
   if(toolsClick(d))return;
+  if(typeof p3Click==='function'&&p3Click(d))return;
   if(adzClick(d))return;
   if(serClick(d))return;
   if(d.pathman){const m=pathMan();if(m[d.pathman])delete m[d.pathman];else m[d.pathman]=TODAY;save();const y=SCR().scrollTop;render();SCR().scrollTo(0,y);return}
@@ -9593,7 +9849,7 @@ document.addEventListener('click',e=>{
   if(d.wdi!==undefined){S.gStep=S.gStep||{};S.gStep.wdi=+d.wdi;save();render();SCR().scrollTo(0,0);return}
   if(d.sltab){const [k,t]=d.sltab.includes(':')?d.sltab.split(':'):['salat',d.sltab];S.gTab=S.gTab||{};S.gTab[k]=t;save();render();SCR().scrollTo(0,0);return}
   if(d.gstep){const [k,j]=d.gstep.split(':');S.gStep=S.gStep||{};S.gStep[k]=+j;save();render();const c=document.querySelector('.um-dots');SCR().scrollTo({top:c?c.getBoundingClientRect().top+SCR().scrollTop-20:0});return}
-  if(d.story){storyOpen(d.story);return}
+  if(d.story){storyOpen(d.story,d.stfrom);return}
   if(d.nav)return go(d.nav);
   if(d.adhkar){e.preventDefault();return go('adh_'+d.adhkar)}
   if(d.adate!==undefined){const v=+d.adate;if(v===0)aDate=null;else{const n=addDays(aDate||TODAY,v);aDate=n>=TODAY?null:n}render();return}
@@ -10020,6 +10276,44 @@ function stBlock(){if(!stData){setTimeout(stRead,0);return '<p class="muted" sty
 document.addEventListener('click',e=>{const t=e.target.closest('[data-streload],[data-stoff]');if(!t)return;
   if(t.dataset.streload){stData=null;render();return}
   if(t.dataset.stoff){S.statsOff=!S.statsOff;save();render()}});
+/* ---------- the errors seen on the seekers' phones reach the admin panel ----------
+   Only what is needed to fix the app: version, screen, the error message, language, and the kind of phone
+   (ios / android / desktop + browser). No account, no name, nothing the seeker wrote.
+   At most 5 reports a day per phone, the same message once a week; off with the anonymous statistics switch. */
+const ER_NOISE=/ResizeObserver loop|^Script error\.?( @:)?$|Load failed|NetworkError|Failed to fetch|AbortError|The play\(\) request|NotAllowedError|interrupted by a (new load|call to pause)/i;
+const erKind=()=>{const u=navigator.userAgent||'';const os=/iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':'desktop';
+  const br=/CriOS|Chrome/.test(u)?'chrome':/FxiOS|Firefox/.test(u)?'firefox':/Safari/.test(u)?'safari':'other';
+  return os+'/'+br+((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone?'/app':'')};
+const erHash=m=>{let h=0;for(let i=0;i<m.length;i++)h=(h*31+m.charCodeAt(i))|0;return String(h)};
+function erState(){try{const s=JSON.parse(localStorage.getItem('murshid-errq')||'null');if(s&&s.q)return s}catch(e){}return {q:[],day:'',n:0,seen:{}}}
+function erSave(s){try{localStorage.setItem('murshid-errq',JSON.stringify(s))}catch(e){}}
+function errQueue(e){if(!e||!e.m||ER_NOISE.test(e.m)||S&&(S.statsOff||S.demo))return;if(typeof isAdmin==='function'&&isAdmin())return;
+  const s=erState(),h=erHash(e.m.replace(/:\d+$/,'')),now=Date.now();
+  if(s.seen[h]&&now-s.seen[h]<7*864e5)return;s.seen[h]=now;
+  Object.keys(s.seen).forEach(k=>{if(now-s.seen[k]>7*864e5)delete s.seen[k]});
+  s.q.push({v:e.v,s:e.s,m:e.m,l:typeof LANG==='string'?LANG:'',p:erKind()});s.q=s.q.slice(-10);erSave(s);setTimeout(errFlush,4000)}
+let erBusy=false;
+async function errFlush(){if(erBusy||!navigator.onLine||!(window.FB&&FB.errSend))return;const s=erState();if(!s.q.length)return;
+  const day=new Date().toISOString().slice(0,10);if(s.day!==day){s.day=day;s.n=0}if(s.n>=5){s.q=[];erSave(s);return}
+  const send=s.q.slice(0,5-s.n);erBusy=true;
+  try{await FB.errSend(send);s.n+=send.length;s.q=s.q.slice(send.length);erSave(s)}catch(x){}erBusy=false}
+setTimeout(errFlush,8000);window.addEventListener('online',()=>setTimeout(errFlush,2000));
+/* ---- the admin: the same message grouped, newest first ---- */
+const ERA={list:null,msg:''};
+async function errAdmLoad(){try{ERA.list=await adminTry(()=>FB.errList())}catch(e){ERA.list=[];ERA.msg='تعذّر التحميل: '+(e.code||e.message)+' — تأكّد من تحديث قواعد Firestore.'}render()}
+function errAdmBlock(){if(ERA.list===null){ERA.list=undefined;setTimeout(errAdmLoad,0)}if(ERA.list===undefined)return '<p class="muted" style="margin:0">جارٍ التحميل…</p>';
+  const G={};ERA.list.forEach(e=>{const k=String(e.m||'').replace(/:\d+$/,'');(G[k]=G[k]||{m:e.m,n:0,ids:[],v:new Set(),s:new Set(),p:new Set(),at:0});const g=G[k];g.n++;g.ids.push(e.id);if(e.v)g.v.add(e.v);if(e.s)g.s.add(e.s);if(e.p)g.p.add(e.p);g.at=Math.max(g.at,typeof tsMs==='function'?tsMs(e.at):0)});
+  const L=Object.values(G).sort((a,b)=>b.at-a.at);
+  return `<p class="muted" style="margin:0 0 8px">الأخطاء التي وقعت عند المستخدمين، مجهولة الهوية: النسخة، والصفحة، ونص الخطأ، ونوع الهاتف. الخطأ نفسه يُجمع في سطر واحد.</p>
+   ${ERA.msg?`<p class="logged">${esc(ERA.msg)}</p>`:''}
+   ${L.length?`<div class="ad-list">${L.map(g=>`<div class="ad-row er-row"><div><code class="notr" dir="ltr">${esc(g.m)}</code>
+     <small><span dir="ltr">×${g.n}</span> · <span>${new Date(g.at).toLocaleString('ar-MA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></small>
+     <small class="notr" dir="ltr">${esc([...g.s].join(', '))} · ${esc([...g.p].join(', '))} · ${esc([...g.v].slice(0,3).join(', '))}</small></div>
+     <button class="btn small dl-del" data-errdel="${esc(g.ids.join(','))}">حذف</button></div>`).join('')}</div>
+     <div class="btns"><button class="btn small" data-errreload="1">تحديث</button><button class="btn small dl-del" data-errdel="${esc(ERA.list.map(e=>e.id).join(','))}">مسح الكل</button></div>`:'<p class="muted">لا أخطاء مسجّلة. الحمد لله.</p><div class="btns"><button class="btn small" data-errreload="1">تحديث</button></div>'}`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-errdel],[data-errreload]');if(!b)return;e.preventDefault();e.stopPropagation();
+  if(b.dataset.errreload){ERA.list=null;ERA.msg='';render();return}
+  const ids=b.dataset.errdel.split(',').filter(Boolean);b.disabled=true;try{await adminTry(()=>FB.errDel(ids));ERA.list=(ERA.list||[]).filter(x=>!ids.includes(x.id))}catch(x){ERA.msg='تعذّر الحذف: '+(x.code||x.message)}render()},true);
 let lastSig='';setInterval(()=>{if(!(screen==='ruhi'&&ruhiTab==='muraqabat')||document.activeElement&&document.activeElement.id==='dhikrText')return;const l=lights(),sig=[l.p.key,l.p.kind,l.halo,l.head,l.heart,l.body].join();if(lastSig&&sig!==lastSig)render();lastSig=sig},30000);
 setInterval(()=>{const c=document.getElementById('clock');if(c){const n=new Date();c.textContent=pad(n.getHours())+':'+pad(n.getMinutes())}},15000);
 TODAY=dayKey();
@@ -10096,6 +10390,10 @@ if(inFrame){window.onFbFail()}else(async()=>{
    stat:(day,keys)=>{const v={},m={};keys.forEach(k=>{v[k]=F.increment(1);if(k.startsWith('m_'))m[k]=F.increment(1)});
      const b=F.writeBatch(db);b.set(d('stats','d-'+day),v,{merge:true});if(Object.keys(m).length)b.set(d('stats','all'),m,{merge:true});return b.commit()},
    statRead:async days=>{const R=await Promise.all([...days.map(k=>F.getDoc(d('stats','d-'+k)).then(s=>[k,s.exists()?s.data():{}])),F.getDoc(d('stats','all')).then(s=>['all',s.exists()?s.data():{}])]);return Object.fromEntries(R)},
+   /* anonymous error reports (src/js/876-errs.js): version, screen, message, language, kind of phone */
+   errSend:list=>{const b=F.writeBatch(db);list.forEach(e=>b.set(F.doc(F.collection(db,'errs')),{v:String(e.v||'').slice(0,20),s:String(e.s||'').slice(0,20),m:String(e.m||'').slice(0,300),l:String(e.l||'').slice(0,5),p:String(e.p||'').slice(0,20),at:F.serverTimestamp()}));return b.commit()},
+   errList:async()=>(await F.getDocs(F.query(F.collection(db,'errs'),F.orderBy('at','desc'),F.limit(300)))).docs.map(x=>({id:x.id,...x.data()})),
+   errDel:async ids=>{for(let i=0;i<ids.length;i+=400){const b=F.writeBatch(db);ids.slice(i,i+400).forEach(id=>b.delete(d('errs',id)));await b.commit()}},
    /* guides (murshids), the seeker's chosen guide (links), his spiritual summary for the guide (state), the mailbox (mail) */
    murList:async()=>(await F.getDocs(F.collection(db,'murshids'))).docs.map(x=>({id:x.id,...x.data()})),
    murSet:(uid,v)=>F.setDoc(d('murshids',uid),{name:String(v.name||'').slice(0,100),bio:String(v.bio||'').slice(0,300),on:v.on!==false,at:F.serverTimestamp()}),
@@ -10109,10 +10407,16 @@ if(inFrame){window.onFbFail()}else(async()=>{
    stateSet:(uid,s,n)=>F.setDoc(d('state',uid),{s,n:String(n||'').slice(0,100),at:F.serverTimestamp()}),
    stateGet:async uid=>{const s=await F.getDoc(d('state',uid));return s.exists()?s.data():null},
    mailSend:o=>{const v={from:o.from,fn:String(o.fn||'').slice(0,100),fr:o.fr,to:o.to,text:o.text,k:o.k||'msg',at:F.serverTimestamp(),pushed:false};if(o.want!=null)v.want=String(o.want);return F.addDoc(F.collection(db,'mail'),v)},
-   mailMine:async uid=>{const q=w=>F.getDocs(F.query(F.collection(db,'mail'),F.where(...w)));const R=await Promise.all([q(['to','==',uid]),q(['from','==',uid]),q(['to','==','all'])]);
+   mailMine:async(uid,g)=>{const q=w=>F.getDocs(F.query(F.collection(db,'mail'),F.where(...w)));const R=await Promise.all([q(['to','==',uid]),q(['from','==',uid]),q(['to','==','all']),...(g?[q(['to','==','g:'+g])]:[])]);
      const m=new Map();R.forEach(r=>r.docs.forEach(x=>m.set(x.id,{id:x.id,...x.data()})));return [...m.values()]},
    mailAll:async()=>(await F.getDocs(F.query(F.collection(db,'mail'),F.orderBy('at','desc'),F.limit(500)))).docs.map(x=>({id:x.id,...x.data()})),
    mailDel:id=>F.deleteDoc(d('mail',id)),
+   /* a guide's tasks for one of his seekers: tasks/{id} {m, u, t, k:'d' daily | 'o' once, a: first day, b: last day, done: {day:true}} */
+   taskAdd:o=>F.addDoc(F.collection(db,'tasks'),{m:o.m,u:o.u,t:String(o.t).slice(0,200),k:o.k,a:o.a,b:o.b,done:{},at:F.serverTimestamp()}),
+   taskDone:(id,done)=>F.updateDoc(d('tasks',id),{done}),
+   taskDel:id=>F.deleteDoc(d('tasks',id)),
+   tasksOfU:async uid=>(await F.getDocs(F.query(F.collection(db,'tasks'),F.where('u','==',uid)))).docs.map(x=>({id:x.id,...x.data()})),
+   tasksOfM:async m=>(await F.getDocs(F.query(F.collection(db,'tasks'),F.where('m','==',m)))).docs.map(x=>({id:x.id,...x.data()})),
    qsOfM:async m=>(await F.getDocs(F.query(F.collection(db,'questions'),F.where('m','==',m)))).docs.map(x=>({id:x.id,...x.data()})),
    listEndorse:async()=>Object.fromEntries((await F.getDocs(F.collection(db,'endorse'))).docs.map(x=>[x.id,x.data()]))
   };

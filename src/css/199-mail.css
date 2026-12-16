@@ -42,3 +42,44 @@
 .h2-btns{gap:5px}.h2-btns .h2-ib,.h2-btns .h2-av{width:40px;height:40px}.h2-btns .h2-av svg,.h2-btns .h2-av img{width:40px;height:40px}
 .h2-btns .h2-ib svg{width:20px;height:20px}.h2-btns .h2-ib .badge{top:7px;inset-inline-end:8px}
 .ml-del{top:auto;bottom:2px}
+.er-row code{display:block;font-size:12.5px;overflow-wrap:anywhere;white-space:pre-wrap;direction:ltr;text-align:left}.er-row{flex-direction:row!important;justify-content:space-between;gap:10px}.er-row>div{display:grid;gap:3px;min-width:0}
+/* the guide's tasks in «اليوم» */
+.tk-card{display:grid;gap:12px;border:1px solid var(--gold)}
+.tk-h{display:flex;gap:12px;align-items:center}.tk-h>span:last-child{display:grid;gap:2px}.tk-h small{color:var(--muted);font-size:12.5px}
+.tk-list{display:grid;gap:8px}
+.tk-i{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;padding:8px 12px;border-radius:14px;border:1px solid var(--card-line);background:var(--page);color:var(--ink);font-family:var(--f);text-align:start;cursor:pointer}
+.tk-i>i{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--chip);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;color:var(--peach-ink)}
+.tk-i.on>i{background:var(--green);border-color:var(--green);color:#fff}.tk-i.on b{color:var(--muted);text-decoration:line-through}
+.tk-i>span{display:grid;gap:2px;min-width:0}.tk-i small{color:var(--muted);font-size:12px}
+.tk-m{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--card-line)}.tk-m:last-child{border:0}
+.tk-m>div{display:grid;gap:4px;flex:1;min-width:0}.tk-m small{color:var(--muted);font-size:12.5px}
+.tk-bar{display:block;height:6px;border-radius:3px;background:var(--chip);overflow:hidden}.tk-bar>i{display:block;height:100%;background:var(--green)}
+.tk-new summary{cursor:pointer}.tk-new textarea,.tk-new select{width:100%;box-sizing:border-box}.tk-sug{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+/* the report of the week */
+.wk-rep{display:flex;flex-direction:column;gap:8px;margin-top:16px}.wk-h{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}.wk-h b{font-size:17px}.wk-h small{color:var(--muted);font-size:12.5px}
+.wk-r{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--card-line);background:var(--page);color:var(--ink);font-family:var(--f);text-align:start;cursor:pointer}
+.wk-r.need{border-color:var(--red)}.wk-n{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.wk-n small{color:var(--red);font-size:12px}.wk-n small.ok{color:var(--green)}
+.wk-s{display:flex;flex-wrap:wrap;gap:6px;width:100%}.wk-s>span{display:grid;justify-items:center;min-width:56px;padding:4px 6px;border-radius:10px;background:var(--card)}
+.wk-s b{font-size:14px}.wk-s small{font-size:10.5px;color:var(--muted)}.wk-s b.up{color:var(--green)}.wk-s b.dn{color:var(--red)}
+/* the season of worship */
+.sn-card{padding:0;overflow:hidden;border:1px solid var(--gold);background:var(--card)!important}
+.sn-im{position:relative;aspect-ratio:16/7;overflow:hidden;background:var(--card)}.sn-im img{width:100%;height:100%;object-fit:cover;display:block}
+.sn-im::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(18,12,8,.55))}
+.sn-tag{position:absolute;bottom:10px;inset-inline-start:12px;z-index:1;padding:4px 10px;border-radius:12px;background:rgba(24,17,12,.75);color:#F3E3C0;font-size:12px;font-weight:600}
+.sn-x{position:absolute;top:8px;inset-inline-end:8px;z-index:1;width:36px;height:36px;border:0;border-radius:18px;background:rgba(24,17,12,.6);color:#fff;font-size:20px;cursor:pointer}
+.sn-b{padding:14px 16px 16px;display:grid;gap:8px}.sn-b h2{margin:0;font-size:20px}.sn-s{margin:0;color:var(--muted);font-size:13.5px}
+.sn-hd{margin:4px 0;padding:10px 12px;border-radius:12px;background:var(--amber-soft);font-size:15px;line-height:1.8}
+.sn-hd cite{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+.sn-acts{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:14px}
+/* the lesson in pictures */
+.ls-pics{margin:0 0 14px}.ls-ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 8px}.ls-ph b{font-size:17px}.ls-ph small{color:var(--muted);font-size:12px}
+.ls-pr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.ls-pr::-webkit-scrollbar{display:none}
+.ls-pc{flex:0 0 46%;max-width:200px;scroll-snap-align:start;padding:0;border:1px solid var(--card-line);border-radius:18px;overflow:hidden;background:var(--card);color:var(--ink);font-family:var(--f);text-align:start;cursor:pointer}
+.ls-pc>img,.ls-pc>svg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ls-pc>span{display:flex;gap:8px;align-items:flex-start;padding:8px 10px 10px}.ls-pc i{font-style:normal;font-size:12px;font-weight:700;color:var(--gold);flex:none;margin-top:2px}.ls-pc b{font-size:13.5px;line-height:1.45}
+.ls-full{margin:16px 2px 8px;font-size:15px;color:var(--muted);font-weight:500}
+/* the advice for slackness, each with its picture */
+.fat-p{display:flex;gap:12px;align-items:flex-start;padding:12px}.fat-im{width:84px;flex:none;border-radius:14px;overflow:hidden}.fat-im>img,.fat-im>svg{display:block;width:84px;height:84px;object-fit:cover}
+.fat-t{min-width:0}.fat-t .fat-h{margin-top:2px}.fat-t p{margin:4px 0 0}
+/* a picture for each goal */
+.ah-im{border-radius:20px;overflow:hidden;margin:0 0 12px;aspect-ratio:16/7}.ah-im>img,.ah-im>svg{display:block;width:100%;height:100%;object-fit:cover}

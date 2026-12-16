@@ -28,6 +28,7 @@ document.addEventListener('click',e=>{
   if(askClick(d))return;
   if(tsClick(d))return;
   if(toolsClick(d))return;
+  if(typeof p3Click==='function'&&p3Click(d))return;
   if(adzClick(d))return;
   if(serClick(d))return;
   if(d.pathman){const m=pathMan();if(m[d.pathman])delete m[d.pathman];else m[d.pathman]=TODAY;save();const y=SCR().scrollTop;render();SCR().scrollTo(0,y);return}
@@ -109,7 +110,7 @@ document.addEventListener('click',e=>{
   if(d.wdi!==undefined){S.gStep=S.gStep||{};S.gStep.wdi=+d.wdi;save();render();SCR().scrollTo(0,0);return}
   if(d.sltab){const [k,t]=d.sltab.includes(':')?d.sltab.split(':'):['salat',d.sltab];S.gTab=S.gTab||{};S.gTab[k]=t;save();render();SCR().scrollTo(0,0);return}
   if(d.gstep){const [k,j]=d.gstep.split(':');S.gStep=S.gStep||{};S.gStep[k]=+j;save();render();const c=document.querySelector('.um-dots');SCR().scrollTo({top:c?c.getBoundingClientRect().top+SCR().scrollTop-20:0});return}
-  if(d.story){storyOpen(d.story);return}
+  if(d.story){storyOpen(d.story,d.stfrom);return}
   if(d.nav)return go(d.nav);
   if(d.adhkar){e.preventDefault();return go('adh_'+d.adhkar)}
   if(d.adate!==undefined){const v=+d.adate;if(v===0)aDate=null;else{const n=addDays(aDate||TODAY,v);aDate=n>=TODAY?null:n}render();return}

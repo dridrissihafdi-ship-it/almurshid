@@ -58,8 +58,8 @@ function viewIkhub(){const K=ikS(),R=ikDays(),wk=new Date(Date.now()-6*864e5).to
     ${tzRow('data-go="ikhl"',Q2('book'),'درس الإخلاص','<span>ملخص الدرس في ستة أقسام</span>')}</div></section>`}
 const ttsBtn=(t,from)=>TTS_OK?`<button class="tts-all" ${from?`data-ttsfrom="${from}"`:'data-ttsall="1"'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>${t||'استمع إلى النص كاملًا'}</span></button>`:'';
 function viewLesson(k){const X=lessonGet(k);
-  return `<section class="ls">${LANG!=='ar'&&!lsL(k)?'<p class="ls-ar">هذا الدرس متوفر بالعربية فقط.</p>':''}<button class="st-btn" data-story="${k}">${ilSvg(ST_MOTIF[k]||'m_path')}<span><b>اعرضه كقصص مصوّرة</b><small>صورة وفكرة في كل صفحة</small></span></button>${ttsBtn('استمع إلى الدرس كاملًا')}<div class="box pad ls-lead tts-s notr" ${lsDir(k)}>${X.lead}</div>
-   ${lsAcc(X,0)}
+  return `<section class="ls">${LANG!=='ar'&&!lsL(k)?'<p class="ls-ar">هذا الدرس متوفر بالعربية فقط.</p>':''}${typeof lsPics==='function'?lsPics(k,X):''}${ttsBtn('استمع إلى الدرس كاملًا')}<div class="box pad ls-lead tts-s notr" ${lsDir(k)}>${X.lead}</div>
+   <h3 class="ls-full">النص الكامل</h3>${lsAcc(X,-1)}
    <div class="btns">${X.go.map(([g,t],i)=>`<button class="btn${i?' small':' ok'}" data-go="${g}">${t}</button>`).join('')}</div>
    <p class="meta">ملخّص منقّح لمادة الدرس. يُستحسن مراجعته مع المرشد.</p></section>`}
 const AHDAF=[
@@ -87,6 +87,7 @@ let ahTab='g1';
 function viewAhdaf(){const G0=AHDAF.find(g=>g.id===ahTab)||AHDAF[0],GA=lsL('AHDAF'),G=Object.assign({},G0,GA&&GA[G0.id]||{}),gd=GA?'dir="auto"':'dir="rtl"',man=pathMan(),m=!!man[G.id];
   return `<section><p class="muted" style="margin:0 2px 12px">جبل الأهداف هو غاية الطريق: يبلغه السالك بعد جبل الشروط وجسر التزكية، وتُعرف كل غاية بعلامتها في حياته.</p>
    <div class="rtabs tz-stg" role="tablist">${AHDAF.map((g,i)=>`<button role="tab" aria-selected="${g.id===G.id}" class="${g.id===G.id?'on':''}${man[g.id]?' dn':''}" data-ahtab="${g.id}"><i>${man[g.id]?'✓':i+1}</i><span>${g.tab}</span></button>`).join('')}</div>
+   <div class="ah-im"><img src="il/${{g1:'m_mosque',g2:'madina_fajr',g3:'m_tree',g4:'taammulat'}[G.id]||'m_path'}.webp" alt="" loading="lazy" decoding="async"></div>
    ${ttsBtn('استمع إلى هذه الغاية')}<div class="box pad tz-sh tts-s"><b class="notr">${G.t}</b><p class="notr" ${gd} style="color:var(--ink);font-size:15px">${G.def}</p></div>
    <div class="box pad ah-b tts-s"><h3 class="notr">${G.h}</h3><div class="ls-b notr" ${gd} style="padding:0"><p class="ls-q">${G.ev}</p></div></div>
    <div class="box pad ah-b tts-s"><h3>عَلَامَتُهُ فِي حَيَاةِ السَّالِكِ</h3><p class="notr" ${gd}>${G.sign}</p>
@@ -94,7 +95,7 @@ function viewAhdaf(){const G0=AHDAF.find(g=>g.id===ahTab)||AHDAF[0],GA=lsL('AHDA
    <div class="sh" style="margin:18px 2px 8px"><h2>ما يعينك عليه في التطبيق</h2></div>
    <div class="box h2-more tz-more">${G.go.map(([g,t])=>tzRow(`data-go="${g}"`,TZI.book,t,'')).join('')}</div>
    <p class="meta">الدليل والعلامة من إضافة التطبيق، يُستحسن مراجعتهما مع المرشد.</p></section>`}
-function viewFatur(){const blk=(t,x)=>`<div class="box pad fat tts-s"><h3 class="fat-h">${t}</h3><p>${x}</p></div>`;
+function viewFatur(){let fi=0;const FIM=['m_path','m_door','m_climb','rm_body','majalis','m_lamp'];const blk=(t,x)=>`<div class="box fat fat-p tts-s"><span class="fat-im">${ilSvg(FIM[fi++]||'m_path')}</span><div class="fat-t"><h3 class="fat-h">${t}</h3><p>${x}</p></div></div>`;
   return `<section>${ttsBtn()}<p class="muted tts-s">الْفُتُورُ يَعْرِضُ لِكُلِّ سَالِكٍ، وَلَيْسَ عَلَامَةً عَلَى الْفَشَلِ. قَالَ النَّبِيُّ ﷺ: «إِنَّ لِكُلِّ عَمَلٍ شِرَّةً، وَلِكُلِّ شِرَّةٍ فَتْرَةً، فَمَنْ كَانَتْ فَتْرَتُهُ إِلَى سُنَّتِي فَقَدِ اهْتَدَى».</p>
    ${blk('حَافِظْ عَلَى الْحَدِّ الْأَدْنَى','لَا تَتْرُكِ الْفَرَائِضَ مَهْمَا ضَعُفَتْ هِمَّتُكَ، وَاكْتَفِ مُؤَقَّتًا بِالْقَلِيلِ مِنَ النَّوَافِلِ وَالْأَذْكَارِ. الْمُهِمُّ أَلَّا يَنْقَطِعَ الْحَبْلُ.')}
    ${blk('جَدِّدِ النِّيَّةَ وَالتَّوْبَةَ','ارْجِعْ إِلَى اللَّهِ بِلَا جَلْدٍ لِلذَّاتِ: «كُلُّ ابْنِ آدَمَ خَطَّاءٌ، وَخَيْرُ الْخَطَّائِينَ التَّوَّابُونَ».')}
