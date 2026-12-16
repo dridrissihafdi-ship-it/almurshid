@@ -1,6 +1,6 @@
 /* ---------- «٣٦٠»: places of worship seen all around (equirectangular photos, drawn with WebGL) ----------
    Each photo is a 2:1 equirectangular JPEG in p360/. A photo whose file is not on the site shows a short note. */
-const P360=[{id:'rawda',src:'p360/rawda.jpg',t:'الروضة الشريفة',s:'المحراب النبوي · المسجد النبوي، المدينة المنورة',cr:''}];
+const P360=[{id:'rawda',src:'p360/rawda.jpg?v=2',t:'الروضة الشريفة',s:'المحراب النبوي · المسجد النبوي، المدينة المنورة',cr:''}];
 let p3Sel=0,p3=null;
 function viewP360(){const P=P360[p3Sel]||P360[0];
   return `<section class="p3"><div class="p3-v" id="p3v"><canvas id="p3cv" aria-label="صورة ٣٦٠ درجة: اسحب بإصبعك لتنظر حولك"></canvas>
@@ -33,7 +33,7 @@ function p3Bind(){const cv=document.getElementById('p3cv');if(!cv){p3Stop();retu
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,pot?gl.REPEAT:gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
     S3.ok=true;S3.dirty=true;ld.hidden=true};
-  img.onerror=()=>{if(S3.dead)return;ld.innerHTML='<span>'+Tx('هذه الصورة لم تُرفع إلى التطبيق بعد.')+'</span>'};img.src=P.src;
+  let tried=0;img.onerror=()=>{if(S3.dead)return;/* a copy saved while the file was missing: ask the site once more */if(!tried++){img.src=P.src+(P.src.includes('?')?'&':'?')+'r='+Date.now();return}ld.innerHTML='<span>'+Tx('هذه الصورة لم تُرفع إلى التطبيق بعد.')+'</span>'};img.src=P.src;
   const size=()=>{const r=cv.getBoundingClientRect(),dp=Math.min(devicePixelRatio||1,2);cv.width=Math.max(1,Math.round(r.width*dp));cv.height=Math.max(1,Math.round(r.height*dp));gl.viewport(0,0,cv.width,cv.height);S3.dirty=true};
   S3.rs=size;addEventListener('resize',size);size();
   /* the view: right, up and forward vectors in a world where x is east, y north, z up */
