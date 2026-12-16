@@ -6,7 +6,10 @@
    Bluetooth on the web: Chrome (Android, computer), Bluefy on iPhone, or Safari with a Web Bluetooth extension. */
 const RG={dev:null,wr:null,on:false,busy:false,bat:null,goal:null,last:null,today:null,buf:[]};
 const RG_SVC=0xa00a,RG_WR='0000b002-0000-1000-8000-00805f9b34fb',RG_NT='0000b003-0000-1000-8000-00805f9b34fb';
-const rgBT=()=>navigator.bluetooth||null;
+/* Chrome gives navigator.bluetooth; on iPhone the WebBLE extension for Safari gives navigator.webble, the same API */
+const rgBT=()=>navigator.bluetooth||(navigator.webble&&navigator.webble.__webble===true?navigator.webble:null);
+const rgIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const rgHome=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 function rgCrc(d){let c=0;for(const b of d){c^=b;for(let i=0;i<8;i++)c=c&1?(c>>>1)^0xA001:c>>>1}return c}
 function rgFrame(type,body){const c=rgCrc(body),n=body.length;return new Uint8Array([0xAB,type,n>>8,n&255,c>>8,c&255,...body])}
 async function rgWrite(f){if(!RG.wr)return;try{await RG.wr.writeValueWithResponse(f)}catch(e){try{await RG.wr.writeValueWithoutResponse(f)}catch(e2){for(let i=0;i<f.length;i+=20)await RG.wr.writeValueWithoutResponse(f.slice(i,i+20))}}}
@@ -49,8 +52,13 @@ async function rgGoal(n){if(!RG.on)return;const a=[n>>>24&255,n>>>16&255,n>>>8&2
 /* the small ring button on the subha, and its sheet */
 function rgBtn(){return `<button class="tsb-x rg-b${RG.on?' on':''}" data-rg="1" aria-label="${esc(Tx('الخاتم'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="7.5" ry="6.5"/><ellipse cx="12" cy="13.5" rx="4.6" ry="3.8"/><path d="M9.5 6.5 12 3.5l2.5 3"/></svg></button>`}
 function rgBody(){const BT=rgBT();
+  if(!BT&&rgIOS())return `<p class="rg-p">${Tx('Safari على الآيفون لا يتصل بالبلوتوث وحده. لربط الخاتم اختر طريقة:')}</p>
+    <ol class="rg-ul"><li><b>${Tx('إضافة WebBLE في Safari')} <span dir="ltr">(iOS 26)</span></b>: ${Tx('ثبّتها، ثم فعّلها من Réglages ← Apps ← Safari ← Extensions، ثم افتح المرشد في Safari وارجع إلى هنا.')}
+      <a class="btn small rg-a" href="https://apps.apple.com/app/id6761301368" target="_blank" rel="noopener">${Tx('WebBLE في App Store')}</a></li>
+     <li><b>${Tx('متصفح Bluefy')}</b>: ${Tx('افتح almurshidapp.com فيه.')} <a class="btn small rg-a" href="https://apps.apple.com/app/id1492822055" target="_blank" rel="noopener">${Tx('Bluefy في App Store')}</a></li></ol>
+    ${rgHome()?`<p class="meta">${Tx('أنت الآن في المرشد المفتوح من الشاشة الرئيسية، والإضافات لا تعمل هنا: افتح almurshidapp.com في Safari نفسه.')}</p>`:''}`;
   if(!BT)return `<p class="rg-p">${Tx('هذا المتصفح لا يتصل بالبلوتوث، فلا يصل إلى الخاتم.')}</p>
-    <ul class="rg-ul"><li>${Tx('على أندرويد أو الحاسوب: افتح المرشد في Google Chrome.')}</li><li>${Tx('على الآيفون: افتح المرشد في متصفح Bluefy المجاني.')}</li></ul>`;
+    <ul class="rg-ul"><li>${Tx('على أندرويد أو الحاسوب: افتح المرشد في Google Chrome.')}</li><li>${Tx('على الآيفون: افتح المرشد في Safari مع إضافة WebBLE، أو في متصفح Bluefy.')}</li></ul>`;
   if(!RG.on)return `<p class="rg-p">${Tx('اربط خاتم التسبيح، فيتحرك عدّاد السبحة مع كل لمسة على الخاتم.')}</p>
     <button class="btn ok rg-go" data-rgc="1"${RG.busy?' disabled':''}>${RG.busy?Tx('جارٍ الاتصال…'):Tx('اربط خاتمك')}</button>
     <p class="meta">${Tx('أغلق تطبيق الخاتم (RWFit) قبل الربط، فالخاتم يقبل اتصالًا واحدًا.')}</p>`;

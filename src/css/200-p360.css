@@ -30,3 +30,4 @@
 .rg-n>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:4px}
 .rg-n b{font-size:24px}.rg-n small{color:var(--muted);font-size:12.5px}
 .rg-l{margin:6px 0;font-weight:600}.rg-q{display:flex;gap:8px;flex-wrap:wrap}
+.rg-a{display:inline-block;margin:6px 0 4px}.rg-ul li{margin-bottom:10px}
