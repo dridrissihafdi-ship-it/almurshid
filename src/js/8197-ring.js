@@ -1,0 +1,65 @@
+/* ---------- the dhikr ring (SR16 and the rings of the same family, app RWFit) ----------
+   Bluetooth LE: service A00A, the app writes to B002, the ring answers on B003.
+   Frame: AB | type (01 command, 11 answer, 21 push) | length (2) | CRC-16/ARC (2) | key (2) | flag | payload.
+   Each touch on the ring sends key 0x0253 with [0][time 4][count 4]: the subha moves with the finger.
+   What was counted while the app was closed stays in the ring, hour by hour (key 0x0517): shown as «today on the ring».
+   Bluetooth on the web: Chrome (Android, computer), Bluefy on iPhone, or Safari with a Web Bluetooth extension. */
+const RG={dev:null,wr:null,on:false,busy:false,bat:null,goal:null,last:null,today:null,buf:[]};
+const RG_SVC=0xa00a,RG_WR='0000b002-0000-1000-8000-00805f9b34fb',RG_NT='0000b003-0000-1000-8000-00805f9b34fb';
+const rgBT=()=>navigator.bluetooth||null;
+function rgCrc(d){let c=0;for(const b of d){c^=b;for(let i=0;i<8;i++)c=c&1?(c>>>1)^0xA001:c>>>1}return c}
+function rgFrame(type,body){const c=rgCrc(body),n=body.length;return new Uint8Array([0xAB,type,n>>8,n&255,c>>8,c&255,...body])}
+async function rgWrite(f){if(!RG.wr)return;try{await RG.wr.writeValueWithResponse(f)}catch(e){try{await RG.wr.writeValueWithoutResponse(f)}catch(e2){for(let i=0;i<f.length;i+=20)await RG.wr.writeValueWithoutResponse(f.slice(i,i+20))}}}
+const rgSend=body=>rgWrite(rgFrame(1,body));
+const u32=(p,i)=>((p[i]<<24)|(p[i+1]<<16)|(p[i+2]<<8)|p[i+3])>>>0;
+function rgNow(){const d=new Date();return[d.getFullYear()-2000,d.getMonth()+1,d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds()]}
+/* one whole frame from the ring */
+function rgOnFrame(f){const type=f[1],key=f[6]<<8|f[7],flag=f[8],p=f.slice(9);
+  if(type===1)rgWrite(rgFrame(0x11,[f[6],f[7],flag]));
+  if(key===0x0253&&p.length>=9){const c=u32(p,5);rgLive(c);return}
+  if(key===0x0203&&p.length){RG.bat=p[0];rgPaint();return}
+  if(key===0x0260&&p.length>=4){RG.goal=u32(p,0);rgPaint();return}
+  if(key===0x0517&&flag===0x10){/* hourly items: seconds since 2000 (local) + count; today's sum */
+    const t0=new Date();t0.setHours(0,0,0,0);const from=Math.round(t0.getTime()/1000-946684800-t0.getTimezoneOffset()*60);let s=0;
+    for(let i=0;i+8<=p.length;i+=8){if(u32(p,i)>=from)s+=u32(p,i+4)}RG.today=s;rgPaint()}}
+function rgOnNote(ev){const v=new Uint8Array(ev.target.value.buffer);RG.buf.push(...v);const b=RG.buf;
+  while(b.length>=6){const s=b.indexOf(0xAB);if(s<0){b.length=0;return}if(s>0)b.splice(0,s);if(b.length<6)return;
+    const n=b[2]<<8|b[3];if(b.length<6+n)return;const f=new Uint8Array(b.splice(0,6+n));if(rgCrc(f.slice(6))===(f[4]<<8|f[5]))rgOnFrame(f)}}
+/* the ring's own counter goes up by one for each touch: the subha takes the difference */
+function rgLive(c){const L=RG.last;RG.last=c;/* each push is a touch: the first one after linking counts as one */let d=L==null?1:c-L;if(d<0)d=1;if(d<=0||d>50)return;
+  if(RG.today!=null)RG.today+=d;
+  for(let k=0;k<d;k++){if(screen==='subha')sbTick();else{const B=sb(),T=B.day[TODAY];T[B.cur]=(T[B.cur]||0)+1;save()}}
+  rgPaint()}
+async function rgConnect(){const BT=rgBT();if(!BT){rgSheet();return}if(RG.busy)return;RG.busy=true;rgPaint();
+  try{const dev=await BT.requestDevice({filters:[{services:[RG_SVC]},{namePrefix:'SR'}],optionalServices:[RG_SVC]});
+    await rgOpen(dev);try{localStorage.setItem('murshid-ring',dev.name||'1')}catch(e){}}
+  catch(e){if(!/cancel/i.test(e.message||''))edToast(Tx('تعذّر الاتصال بالخاتم. أغلق التطبيقات الأخرى المتصلة به وحاول من جديد.'))}
+  RG.busy=false;rgPaint()}
+async function rgOpen(dev){RG.dev=dev;dev.addEventListener('gattserverdisconnected',()=>{RG.on=false;RG.wr=null;RG.last=null;rgPaint()});
+  const g=await dev.gatt.connect(),s=await g.getPrimaryService(RG_SVC);RG.wr=await s.getCharacteristic(RG_WR);
+  const nt=await s.getCharacteristic(RG_NT);await nt.startNotifications();nt.addEventListener('characteristicvaluechanged',rgOnNote);
+  RG.on=true;RG.buf=[];rgPaint();
+  /* set its clock, then ask: battery, goal, today's count */
+  const q=[[2,1,0,...rgNow()],[2,3,0x10],[2,0x60,0x10],[5,0x17,0x10]];for(const b of q){await rgSend(b);await new Promise(r=>setTimeout(r,350))}}
+/* a ring already allowed comes back without the chooser where the browser allows it (Chrome) */
+async function rgAuto(){const BT=rgBT();if(RG.on||RG.busy||!BT||!BT.getDevices)return;let had='';try{had=localStorage.getItem('murshid-ring')}catch(e){}if(!had)return;
+  try{const L=await BT.getDevices();const d=L.find(x=>/^SR/i.test(x.name||'')||x.name===had);if(!d)return;RG.busy=true;await rgOpen(d)}catch(e){}RG.busy=false;rgPaint()}
+function rgOff(){try{RG.dev&&RG.dev.gatt.disconnect()}catch(e){}RG.on=false;rgPaint()}
+async function rgGoal(n){if(!RG.on)return;const a=[n>>>24&255,n>>>16&255,n>>>8&255,n&255];await rgSend([2,0x60,0,...a]);RG.goal=n;rgPaint();edToast(Tx('صار هدف الخاتم')+' '+n)}
+/* the small ring button on the subha, and its sheet */
+function rgBtn(){return `<button class="tsb-x rg-b${RG.on?' on':''}" data-rg="1" aria-label="${esc(Tx('الخاتم'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="7.5" ry="6.5"/><ellipse cx="12" cy="13.5" rx="4.6" ry="3.8"/><path d="M9.5 6.5 12 3.5l2.5 3"/></svg></button>`}
+function rgBody(){const BT=rgBT();
+  if(!BT)return `<p class="rg-p">${Tx('هذا المتصفح لا يتصل بالبلوتوث، فلا يصل إلى الخاتم.')}</p>
+    <ul class="rg-ul"><li>${Tx('على أندرويد أو الحاسوب: افتح المرشد في Google Chrome.')}</li><li>${Tx('على الآيفون: افتح المرشد في متصفح Bluefy المجاني.')}</li></ul>`;
+  if(!RG.on)return `<p class="rg-p">${Tx('اربط خاتم التسبيح، فيتحرك عدّاد السبحة مع كل لمسة على الخاتم.')}</p>
+    <button class="btn ok rg-go" data-rgc="1"${RG.busy?' disabled':''}>${RG.busy?Tx('جارٍ الاتصال…'):Tx('اربط خاتمك')}</button>
+    <p class="meta">${Tx('أغلق تطبيق الخاتم (RWFit) قبل الربط، فالخاتم يقبل اتصالًا واحدًا.')}</p>`;
+  return `<div class="rg-st"><span class="rg-dot"></span><b>${esc(RG.dev&&RG.dev.name||'')}</b> · ${Tx('متصل')}${RG.bat!=null?` · <span dir="ltr">🔋 ${RG.bat}%</span>`:''}</div>
+   <div class="rg-n"><div><b dir="ltr">${RG.today!=null?RG.today:'—'}</b><small>${Tx('على الخاتم اليوم')}</small></div><div><b dir="ltr">${RG.goal!=null?RG.goal:'—'}</b><small>${Tx('هدف الخاتم')}</small></div></div>
+   <p class="rg-l">${Tx('هدف الخاتم')}</p><div class="rg-q">${[33,99,100,1000].map(n=>`<button class="btn small${RG.goal===n?' ok':''}" data-rgg="${n}" dir="ltr">${n}</button>`).join('')}</div>
+   <p class="meta">${Tx('كل لمسة على الخاتم تُحسب للذكر الظاهر في السبحة. وما سبّحته والتطبيق مغلق يبقى محفوظًا في الخاتم.')}</p>
+   <button class="btn rg-off" data-rgx="1">${Tx('قطع الاتصال')}</button>`}
+function rgSheet(){sheetOpen(`<div class="bs-top"><h2>${Tx('خاتم التسبيح')}</h2><button class="qa-ed" data-bsx="1">${Tx('إغلاق')}</button></div><div class="rg-box" id="rgBox">${rgBody()}</div>`)}
+function rgPaint(){const b=document.getElementById('rgBox');if(b)b.innerHTML=rgBody();document.querySelectorAll('.rg-b').forEach(x=>x.classList.toggle('on',RG.on))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rg],[data-rgc],[data-rgx],[data-rgg]');if(!b)return;e.stopPropagation();const d=b.dataset;
+  if(d.rg){rgSheet();return}if(d.rgc){rgConnect();return}if(d.rgx){rgOff();return}if(d.rgg){rgGoal(+d.rgg)}},true);
