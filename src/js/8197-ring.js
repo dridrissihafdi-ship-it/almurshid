@@ -26,14 +26,25 @@ function rgOnFrame(f){const type=f[1],key=f[6]<<8|f[7],flag=f[8],p=f.slice(9);
   if(key===0x0517&&flag===0x10){/* hourly items: seconds since 2000 (local) + count; today's sum */
     const t0=new Date();t0.setHours(0,0,0,0);const from=Math.round(t0.getTime()/1000-946684800-t0.getTimezoneOffset()*60);let s=0;
     for(let i=0;i+8<=p.length;i+=8){if(u32(p,i)>=from)s+=u32(p,i+4)}RG.today=s;rgPaint()}}
-function rgOnNote(ev){const v=new Uint8Array(ev.target.value.buffer);RG.buf.push(...v);const b=RG.buf;
+/* the bytes of a notification, whatever form the browser or the extension gives them in */
+function rgBytes(v){if(!v)return null;if(v instanceof ArrayBuffer)return new Uint8Array(v);if(ArrayBuffer.isView(v))return new Uint8Array(v.buffer,v.byteOffset,v.byteLength);
+  if(Array.isArray(v))return Uint8Array.from(v);if(typeof v==='string'&&/^[0-9a-f\s]+$/i.test(v)){const h=v.replace(/\s/g,'');return Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16))}return null}
+RG.log=[];RG.t=0;
+function rgOnNote(ev){const v=rgBytes((ev&&ev.target&&ev.target.value)||(ev&&ev.value)||(ev&&ev.detail&&(ev.detail.value||ev.detail))||(RG.nt&&RG.nt.value));if(!v||!v.length)return;
+  const now=Date.now();if(now-RG.t>1500&&v[0]===0xAB)RG.buf=[];RG.t=now;/* a stale half frame never blocks the next touch */
+  RG.log.unshift(Array.from(v,x=>x.toString(16).padStart(2,'0')).join(' '));RG.log.length=Math.min(RG.log.length,8);
+  const b=RG.buf;b.push(...v);
   while(b.length>=6){const s=b.indexOf(0xAB);if(s<0){b.length=0;return}if(s>0)b.splice(0,s);if(b.length<6)return;
-    const n=b[2]<<8|b[3];if(b.length<6+n)return;const f=new Uint8Array(b.splice(0,6+n));if(rgCrc(f.slice(6))===(f[4]<<8|f[5]))rgOnFrame(f)}}
+    const n=b[2]<<8|b[3];if(n>600){b.shift();continue}if(b.length<6+n)return;const f=new Uint8Array(b.splice(0,6+n));
+    if(rgCrc(f.slice(6))===(f[4]<<8|f[5]))rgOnFrame(f);else b.unshift(...f.slice(1))}}
 /* the ring's own counter goes up by one for each touch: the subha takes the difference */
-function rgLive(c){const L=RG.last;RG.last=c;/* each push is a touch: the first one after linking counts as one */let d=L==null?1:c-L;if(d<0)d=1;if(d<=0||d>50)return;
+function rgLive(c){const L=RG.last;RG.last=c;RG.cnt=c;/* each push is a touch: the first one after linking counts as one */let d=L==null?1:c-L;if(d<0)d=1;if(d<=0||d>50)return;
   if(RG.today!=null)RG.today+=d;
   for(let k=0;k<d;k++){if(screen==='subha')sbTick();else{const B=sb(),T=B.day[TODAY];T[B.cur]=(T[B.cur]||0)+1;save()}}
-  rgPaint()}
+  rgPaint();rgLivePaint()}
+function rgLivePaint(){const e=document.getElementById('rgLive');if(!e)return;e.hidden=!RG.on;const b=e.querySelector('b');if(b)b.textContent=RG.cnt!=null?RG.cnt:'—';
+  e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
+function rgLiveTag(){return `<span class="rg-live" id="rgLive"${RG.on?'':' hidden'}><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="7.5" ry="6.5"/><ellipse cx="12" cy="13.5" rx="4.6" ry="3.8"/></svg><span>${Tx('الخاتم')}</span> <b dir="ltr">${RG.cnt!=null?RG.cnt:'—'}</b></span>`}
 async function rgConnect(){const BT=rgBT();if(!BT){rgSheet();return}if(RG.busy)return;RG.busy=true;rgPaint();
   try{const dev=await BT.requestDevice({filters:[{services:[RG_SVC]},{namePrefix:'SR'}],optionalServices:[RG_SVC]});
     await rgOpen(dev);try{localStorage.setItem('murshid-ring',dev.name||'1')}catch(e){}}
@@ -41,7 +52,7 @@ async function rgConnect(){const BT=rgBT();if(!BT){rgSheet();return}if(RG.busy)r
   RG.busy=false;rgPaint()}
 async function rgOpen(dev){RG.dev=dev;dev.addEventListener('gattserverdisconnected',()=>{RG.on=false;RG.wr=null;RG.last=null;rgPaint()});
   const g=await dev.gatt.connect(),s=await g.getPrimaryService(RG_SVC);RG.wr=await s.getCharacteristic(RG_WR);
-  const nt=await s.getCharacteristic(RG_NT);await nt.startNotifications();nt.addEventListener('characteristicvaluechanged',rgOnNote);
+  const nt=await s.getCharacteristic(RG_NT);RG.nt=nt;nt.addEventListener('characteristicvaluechanged',rgOnNote);await nt.startNotifications();
   RG.on=true;RG.buf=[];rgPaint();
   /* set its clock, then ask: battery, goal, today's count */
   const q=[[2,1,0,...rgNow()],[2,3,0x10],[2,0x60,0x10],[5,0x17,0x10]];for(const b of q){await rgSend(b);await new Promise(r=>setTimeout(r,350))}}
@@ -67,8 +78,9 @@ function rgBody(){const BT=rgBT();
    <div class="rg-n"><div><b dir="ltr">${RG.today!=null?RG.today:'—'}</b><small>${Tx('على الخاتم اليوم')}</small></div><div><b dir="ltr">${RG.goal!=null?RG.goal:'—'}</b><small>${Tx('هدف الخاتم')}</small></div></div>
    <p class="rg-l">${Tx('هدف الخاتم')}</p><div class="rg-q">${[33,99,100,1000].map(n=>`<button class="btn small${RG.goal===n?' ok':''}" data-rgg="${n}" dir="ltr">${n}</button>`).join('')}</div>
    <p class="meta">${Tx('كل لمسة على الخاتم تُحسب للذكر الظاهر في السبحة. وما سبّحته والتطبيق مغلق يبقى محفوظًا في الخاتم.')}</p>
+   <details class="rg-dbg"><summary>${Tx('ما يصل من الخاتم')}</summary><pre dir="ltr">${RG.log.length?RG.log.join('\n'):'—'}</pre></details>
    <button class="btn rg-off" data-rgx="1">${Tx('قطع الاتصال')}</button>`}
 function rgSheet(){sheetOpen(`<div class="bs-top"><h2>${Tx('خاتم التسبيح')}</h2><button class="qa-ed" data-bsx="1">${Tx('إغلاق')}</button></div><div class="rg-box" id="rgBox">${rgBody()}</div>`)}
-function rgPaint(){const b=document.getElementById('rgBox');if(b)b.innerHTML=rgBody();document.querySelectorAll('.rg-b').forEach(x=>x.classList.toggle('on',RG.on))}
+function rgPaint(){const b=document.getElementById('rgBox');if(b)b.innerHTML=rgBody();rgLivePaint();document.querySelectorAll('.rg-b').forEach(x=>x.classList.toggle('on',RG.on))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rg],[data-rgc],[data-rgx],[data-rgg]');if(!b)return;e.stopPropagation();const d=b.dataset;
   if(d.rg){rgSheet();return}if(d.rgc){rgConnect();return}if(d.rgx){rgOff();return}if(d.rgg){rgGoal(+d.rgg)}},true);

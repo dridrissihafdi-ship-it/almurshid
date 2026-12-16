@@ -30,7 +30,7 @@ function viewSubha(){const B=sb(),i=B.cur,d=B.list[i]||{t:'',n:0},c=sbCount(i),s
    <div class="tsb-top"><button class="tsb-x" data-back="tools" aria-label="رجوع">✕</button><span class="tsb-src" id="sbTotL"><span>المجموع اليوم</span> <b id="sbTot">${sbTotal()}</b></span><button class="tsb-x" dir="ltr" data-sbundo="1" aria-label="تراجع واحدة"${c?'':' disabled'}>−1</button><button class="tsb-x" data-sbmore="1" aria-label="${esc(Tx('المزيد'))}">⋯</button>${typeof rgBtn==='function'?rgBtn():''}</div>
    <div class="sbx-chips">${chips}</div>
    <div class="tsb-head"><h2 class="tsb-t sbx-t notr" lang="ar" dir="rtl">${esc(d.t)}</h2>
-    <p class="tsb-c" dir="ltr"><strong id="sbNum">${c}</strong><small id="sbOf">${d.n?'/ '+d.n:''}</small><button class="sbx-rz" data-sbreset="1" aria-label="${esc(Tx('إعادة هذا الذكر من 0'))}"${c?'':' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button></p>
+    ${typeof rgLiveTag==='function'?rgLiveTag():''}<p class="tsb-c" dir="ltr"><strong id="sbNum">${c}</strong><small id="sbOf">${d.n?'/ '+d.n:''}</small><button class="sbx-rz" data-sbreset="1" aria-label="${esc(Tx('إعادة هذا الذكر من 0'))}"${c?'':' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button></p>
     ${d.n?`<div class="tsb-seg sbx-seg"><i class="cur"><b id="sbBar" style="width:${Math.min(c/d.n,1)*100}%"></b></i></div>`:''}</div>
    <svg class="tsb-sc" viewBox="0 0 360 140" aria-hidden="true"><line class="tsb-th" x1="-20" y1="130" x2="${(-20+TSB_L*Math.cos(TSB_A)).toFixed(0)}" y2="${(130-TSB_L*Math.sin(TSB_A)).toFixed(0)}"/><g id="tsbBeads">${beads}</g></svg>
    ${panel}<div class="tsb-sp"></div>
