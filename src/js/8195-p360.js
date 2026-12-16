@@ -1,6 +1,8 @@
 /* ---------- «٣٦٠»: places of worship seen all around (equirectangular photos, drawn with WebGL) ----------
    Each photo is a 2:1 equirectangular JPEG in p360/. A photo whose file is not on the site shows a short note. */
-const P360=[{id:'rawda',src:'p360/rawda.jpg?v=2',t:'الروضة الشريفة',s:'المحراب النبوي · المسجد النبوي، المدينة المنورة',cr:''}];
+const P360=[{id:'rawda',src:'p360/rawda.jpg?v=2',t:'الروضة الشريفة',s:'المحراب النبوي · المسجد النبوي، المدينة المنورة',cr:''},
+ {id:'hujra',src:'p360/hujra.jpg',t:'المواجهة الشريفة',s:'أمام الحجرة النبوية · المسجد النبوي، المدينة المنورة',cr:''},
+ {id:'minbar',src:'p360/minbar.jpg',t:'المنبر النبوي',s:'بين المنبر والأعمدة · المسجد النبوي، المدينة المنورة',cr:''}];
 let p3Sel=0,p3=null;
 function viewP360(){const P=P360[p3Sel]||P360[0];
   return `<section class="p3"><div class="p3-v" id="p3v"><canvas id="p3cv" aria-label="صورة ٣٦٠ درجة: اسحب بإصبعك لتنظر حولك"></canvas>
