@@ -6336,7 +6336,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-16 23:59';
+const APP_VER='2026-12-17 23:26';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)));if(typeof errQueue==='function')errQueue(L[L.length-1])}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -9415,10 +9415,10 @@ function rgOnNote(ev){const v=rgBytes((ev&&ev.target&&ev.target.value)||(ev&&ev.
 function rgLive(c){const L=RG.last;RG.last=c;RG.cnt=c;/* each push is a touch: the first one after linking counts as one */let d=L==null?1:c-L;if(d<0)d=1;if(d<=0||d>50)return;
   if(RG.today!=null)RG.today+=d;
   for(let k=0;k<d;k++){if(screen==='subha')sbTick();else{const B=sb(),T=B.day[TODAY];T[B.cur]=(T[B.cur]||0)+1;save()}}
-  rgPaint();rgLivePaint()}
+  RG.sk=rgKey();rgPaint();rgLivePaint()}
 function rgLivePaint(){const e=document.getElementById('rgLive');if(!e)return;e.hidden=!RG.on;const b=e.querySelector('b');if(b)b.textContent=RG.cnt!=null?RG.cnt:'—';
   e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
-function rgLiveTag(){return `<span class="rg-live" id="rgLive"${RG.on?'':' hidden'}><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="7.5" ry="6.5"/><ellipse cx="12" cy="13.5" rx="4.6" ry="3.8"/></svg><span>${Tx('الخاتم')}</span> <b dir="ltr">${RG.cnt!=null?RG.cnt:'—'}</b></span>`}
+function rgLiveTag(){return '';`<span class="rg-live" id="rgLive"${RG.on?'':' hidden'}><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="7.5" ry="6.5"/><ellipse cx="12" cy="13.5" rx="4.6" ry="3.8"/></svg><span>${Tx('الخاتم')}</span> <b dir="ltr">${RG.cnt!=null?RG.cnt:'—'}</b></span>`}
 async function rgConnect(){const BT=rgBT();if(!BT){rgSheet();return}if(RG.busy)return;RG.busy=true;rgPaint();
   try{const dev=await BT.requestDevice({filters:[{services:[RG_SVC]},{namePrefix:'SR'}],optionalServices:[RG_SVC]});
     await rgOpen(dev);try{localStorage.setItem('murshid-ring',dev.name||'1')}catch(e){}}
@@ -9427,9 +9427,9 @@ async function rgConnect(){const BT=rgBT();if(!BT){rgSheet();return}if(RG.busy)r
 async function rgOpen(dev){RG.dev=dev;dev.addEventListener('gattserverdisconnected',()=>{RG.on=false;RG.wr=null;RG.last=null;rgPaint()});
   const g=await dev.gatt.connect(),s=await g.getPrimaryService(RG_SVC);RG.wr=await s.getCharacteristic(RG_WR);
   const nt=await s.getCharacteristic(RG_NT);RG.nt=nt;nt.addEventListener('characteristicvaluechanged',rgOnNote);await nt.startNotifications();
-  RG.on=true;RG.buf=[];rgPaint();
+  RG.syncing=true;RG.on=true;RG.buf=[];rgPaint();
   /* set its clock, then ask: battery, goal, today's count */
-  const q=[[2,1,0,...rgNow()],[2,3,0x10],[2,0x60,0x10],[5,0x17,0x10]];for(const b of q){await rgSend(b);await new Promise(r=>setTimeout(r,350))}}
+  RG.syncing=true;const q=[[2,1,0,...rgNow()],[2,3,0x10],[2,0x60,0x10],[5,0x17,0x10]];try{for(const b of q){await rgSend(b);await new Promise(r=>setTimeout(r,350))}}finally{RG.syncing=false}RG.sk=null}
 /* a ring already allowed comes back without the chooser where the browser allows it (Chrome) */
 async function rgAuto(){const BT=rgBT();if(RG.on||RG.busy||!BT||!BT.getDevices)return;let had='';try{had=localStorage.getItem('murshid-ring')}catch(e){}if(!had)return;
   try{const L=await BT.getDevices();const d=L.find(x=>/^SR/i.test(x.name||'')||x.name===had);if(!d)return;RG.busy=true;await rgOpen(d)}catch(e){}RG.busy=false;rgPaint()}
@@ -9458,6 +9458,23 @@ function rgSheet(){sheetOpen(`<div class="bs-top"><h2>${Tx('خاتم التسب�
 function rgPaint(){const b=document.getElementById('rgBox');if(b)b.innerHTML=rgBody();rgLivePaint();document.querySelectorAll('.rg-b').forEach(x=>x.classList.toggle('on',RG.on))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rg],[data-rgc],[data-rgx],[data-rgg]');if(!b)return;e.stopPropagation();const d=b.dataset;
   if(d.rg){rgSheet();return}if(d.rgc){rgConnect();return}if(d.rgx){rgOff();return}if(d.rgg){rgGoal(+d.rgg)}},true);
+
+/* ---------- the ring follows the subha ----------
+   When the dhikr changes, or its count changes on the screen (a tap, −1, reset, next stage),
+   the ring is cleared, given the count shown on the screen (key 0x0276) and the dhikr's number as its goal (0x0260). */
+const rgB4=n=>[n>>>24&255,n>>>16&255,n>>>8&255,n&255];
+function rgShown(){const a=document.getElementById('sbNum'),o=document.getElementById('sbOf');if(!a)return null;
+  return{n:parseInt(a.textContent,10)||0,of:parseInt((o&&o.textContent||'').replace(/[^0-9]/g,''),10)||0}}
+function rgKey(){const v=rgShown();return v?sb().cur+':'+v.n+':'+v.of:null}
+const rgWait=ms=>new Promise(r=>setTimeout(r,ms));
+async function rgSync(){const v=rgShown();if(!v||!RG.on)return;RG.syncing=true;
+  try{await rgSend([2,0x6F,0,0]);await rgWait(150);
+    if(v.n>0){await rgSend([2,0x76,0,...rgB4(v.n)]);await rgWait(150)}
+    if(v.of>0&&v.of!==RG.goal){await rgSend([2,0x60,0,...rgB4(v.of)]);RG.goal=v.of}
+    RG.last=v.n;RG.cnt=v.n}catch(e){}
+  RG.syncing=false;rgPaint()}
+setInterval(()=>{if(!RG.on||RG.syncing||screen!=='subha')return;const k=rgKey();if(!k||k===RG.sk)return;
+  if(RG.pend!==k){RG.pend=k;RG.pt=Date.now();return}if(Date.now()-RG.pt<450)return;RG.sk=k;rgSync()},200);
 /* ---------- listening: lessons uploaded to the repo's audio/ folder ---------- */
 const AU_REPO='dridrissihafdi-ship-it/almurshid',AU_EXT=/\.(mp3|m4a|aac|ogg|oga|opus|wav)$/i;
 const SIRA_K='السيرة_النبوية_العطرة',QIY_K='يوم_القيامة',AQ_K='العقيدة_الأشعرية',auScr=()=>['audio','sira','qiyama'].includes(screen)||(screen==='series'&&serCur()&&serCur().kind!=='video'),
