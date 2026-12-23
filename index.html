@@ -3693,14 +3693,19 @@ function usIndex(){const R=[],tr=t=>LANG==='ar'?t:Tx(t);
   return R}
 const US_G=[['sec','الأقسام'],['path','مراحل الطريق'],['uy','العيوب'],['adh','الأذكار'],['dua','سنن الرسول ﷺ'],['qa','سؤال وجواب'],['au','الدروس والسلاسل']];
 function usResults(v){const words=qaNorm(v.trim()).split(/\s+/).filter(Boolean);if(!words.length)return `<p class="meta us-tip">${Tx('اكتب كلمة: الغضب، الصبح، التوبة، الكبر…')}</p>`;
-  if(!auCat&&typeof auLoad==='function'){try{auLoad().then(()=>{if(screen==='search'){const r=document.getElementById('usRes');if(r)r.innerHTML=usResults((document.getElementById('usQ')||{}).value||'');i18nApply(r)}})}catch(e){}}
+  /* the lessons catalogue is asked for once per visit: auLoad() resolves at once while a load is running, so asking on every result
+     re-rendered, asked again, and froze the phone from the second letter */
+  if(!auCat&&!usAuAsk&&typeof auLoad==='function'){usAuAsk=1;try{auLoad().then(()=>{if(auCat&&screen==='search'){usIx=null;const r=document.getElementById('usRes'),q=(document.getElementById('usQ')||{}).value||'';if(r&&q.trim()){r.innerHTML=usResults(q);i18nApply(r);qaMark(r,qaNorm(q.trim()).split(/\s+/).filter(Boolean))}}}).catch(()=>{})}catch(e){}}
   const hits={};let n=0;
-  usIndex().forEach(r=>{const hay=qaNorm(r[1]+' '+(r[5]||'')+' '+r[2]);if(!words.every(w=>hay.includes(w)))return;(hits[r[0]]=hits[r[0]]||[]).push(r);n++});
+  usIdx().forEach(r=>{if(!words.every(w=>r.h.includes(w)))return;(hits[r[0]]=hits[r[0]]||[]).push(r);n++});
   if(!n)return `<p class="meta">لا توجد نتيجة.</p>`;
   const cut=s=>{s=String(s).replace(/<[^>]+>/g,'');return s.length>110?s.slice(0,110)+'…':s};
   return US_G.filter(([k])=>hits[k]).map(([k,t])=>{const L=hits[k];return `<div class="sh us-h"><h2>${t}</h2><span dir="ltr">${L.length}</span></div><div class="box h2-more">${L.slice(0,8).map(r=>`<button class="h2-row us-r" ${r[3]}><span class="tx"><span${r[4]?' class="notr" dir="auto"':''}>${esc(cut(r[1]))}</span>${r[2]?`<small${r[4]&&k!=='dua'?'':''}>${esc(cut(r[2]))}</small>`:''}</span><svg class="h2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`).join('')}${L.length>8?`<p class="meta us-more"><span>و</span><span dir="ltr">${L.length-8}</span> <span>نتائج أخرى، زد كلمة لتضييق البحث</span></p>`:''}</div>`}).join('')}
-let usT=0;
-document.addEventListener('input',e=>{if(e.target.id!=='usQ')return;usQ=e.target.value;clearTimeout(usT);usT=setTimeout(()=>{const r=document.getElementById('usRes');if(r){r.innerHTML=usResults(usQ);i18nApply(r);if(usQ.trim())qaMark(r,qaNorm(usQ.trim()).split(/\s+/).filter(Boolean))}},200)});
+let usT=0,usAuAsk=0,usIx=null,usIxK='';
+/* the index and its normalised text, built once per language and catalogue, not on every letter */
+function usIdx(){const k=LANG+'|'+(auCat?auCat.length:0)+'|'+(QA.qa||[]).length;if(usIx&&usIxK===k)return usIx;
+  usIx=usIndex().map(r=>{r.h=qaNorm(r[1]+' '+(r[5]||'')+' '+r[2]);return r});usIxK=k;return usIx}
+document.addEventListener('input',e=>{if(e.target.id!=='usQ')return;usQ=e.target.value;clearTimeout(usT);usT=setTimeout(()=>{if(screen!=='search')return;const r=document.getElementById('usRes');if(r){r.innerHTML=usResults(usQ);i18nApply(r);if(usQ.trim())qaMark(r,qaNorm(usQ.trim()).split(/\s+/).filter(Boolean))}},200)});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.hint){hintOpen(d.hint);return}
   if(d.khnever){S.khAsk=false;save();sheetClose();miniToast(Tx('لن يُسأل بعد الصلاة. تعيده من صفحة الخشوع.'));return}
@@ -6359,7 +6364,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-23 02:09';
+const APP_VER='2026-12-23 16:03';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)));if(typeof errQueue==='function')errQueue(L[L.length-1])}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
