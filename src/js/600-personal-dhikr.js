@@ -80,3 +80,8 @@ function viewDhikrRun(){
 document.addEventListener('pointerdown',e=>{if(screen!=='dhikr_run'||!run||run.done)return;if(e.target.closest('button'))return;if(!e.target.closest('.dr,#app'))return;e.preventDefault();togglePause()});
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('dl-det'))dlOpen=e.target.open},true);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&run&&!run.done){if(!run.paused)tick();if(screen==='dhikr_run')keepAwake(true)}});
+/* in الأعمال, a tap on «الذكر الشخصي» starts the session (the tick box still marks it done); with no adhkar yet, it opens the list to add them */
+function dlGo(){if(dlList().some(d=>(d.text||'').trim()&&+d.min>0)){if(run&&!run.done)return go('dhikr_run');return startRun()}
+  try{amDlOpen=true}catch(x){}dlOpen=true;render();setTimeout(()=>{const el=document.querySelector('.dl-box,[data-dladd]');if(el)el.scrollIntoView({block:'center',behavior:'smooth'})},80)}
+document.addEventListener('click',e=>{const lb=e.target.closest('label.wird[for="w-dhikr"]');if(!lb||aDate||e.target.closest('input,button,a,select,textarea'))return;
+  e.preventDefault();e.stopPropagation();dlGo()},true);

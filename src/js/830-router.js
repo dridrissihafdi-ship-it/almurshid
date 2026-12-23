@@ -35,7 +35,7 @@ function render(){
   if(isMedia(screen)){const ph=document.getElementById('mqVideo');if(keepV&&ph&&keepV!==ph&&keepV.getAttribute('src')===ph.getAttribute('src'))ph.replaceWith(keepV);mqBind()}
   if(keepU){const ph=document.getElementById('umVideo');if(ph&&ph!==keepU)ph.replaceWith(keepU)}
   if(screen==='fiqh'||screen==='series'){const ph=document.getElementById('vdV');if(keepF&&ph&&keepF!==ph&&keepF.getAttribute('src')===ph.getAttribute('src'))ph.replaceWith(keepF);vdBind()}
-  if(screen==='dhikr_run')paintRun();if(screen==='amrad')amBind();if(typeof p3Bind==='function')p3Bind();if(screen==='subha'&&typeof rgAuto==='function')rgAuto();
+  if(screen==='dhikr_run')paintRun();if(screen==='amrad')amBind();if(typeof p3Bind==='function')p3Bind();
   auUi();try{sndUi()}catch(e){}
   if(typeof deedPulse==='function')deedPulse();
   const bd=document.getElementById('badge');if(bd)bd.hidden=!notifCount();

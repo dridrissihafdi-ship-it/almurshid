@@ -2752,24 +2752,17 @@ html[data-theme=light] .pm-all{border-color:rgba(0,0,0,.12);background:rgba(0,0,
 .p3-list{display:flex;gap:8px;overflow-x:auto;margin:10px 0}
 .p3-it{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit}
 .p3-it.on{border-color:var(--gold);color:var(--gold)}
-/* the dhikr ring */
-.rg-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.rg-b.on{color:#7fd17f;box-shadow:0 0 0 2px rgba(127,209,127,.55) inset}
-.rg-box{padding:4px 2px 10px}.rg-p{margin:0 0 14px;line-height:1.7}
-.rg-ul{margin:0 0 6px;padding-inline-start:20px;line-height:1.8}
-.rg-go{width:100%;margin:4px 0 10px}.rg-off{width:100%;margin-top:14px}
-.rg-st{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.rg-dot{width:9px;height:9px;border-radius:50%;background:#5cc85c;box-shadow:0 0 0 4px rgba(92,200,92,.18)}
-.rg-n{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.rg-n>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:4px}
-.rg-n b{font-size:24px}.rg-n small{color:var(--muted);font-size:12.5px}
-.rg-l{margin:6px 0;font-weight:600}.rg-q{display:flex;gap:8px;flex-wrap:wrap}
-.rg-a{display:inline-block;margin:6px 0 4px}.rg-ul li{margin-bottom:10px}
-.rg-live{display:inline-flex;align-items:center;gap:6px;margin:6px auto 0;padding:5px 12px;border-radius:999px;background:rgba(20,16,10,.55);border:1px solid rgba(127,209,127,.5);color:#d9f2d9;font-size:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.rg-live[hidden]{display:none}.rg-live svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
-.rg-live b{font-size:17px;min-width:2ch;text-align:center}.rg-live.bump b{animation:rgb .35s ease}
-@keyframes rgb{0%{transform:scale(1.35);color:#fff}100%{transform:scale(1)}}
-.rg-dbg{margin-top:12px;font-size:12.5px;color:var(--muted)}.rg-dbg pre{white-space:pre-wrap;font-size:11.5px;margin:6px 0 0;max-height:150px;overflow:auto}
+/* «أنجزتُها من قبل» and the partial answers of the assessment */
+.pri-w{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line)}
+.box.pri-w{border-top:0;padding-top:14px}
+.pri-q{margin:0 0 8px;font-size:12.5px;line-height:1.7}
+.pri-bs{display:flex;flex-wrap:wrap;gap:8px}
+.pri-b{background:none!important;border:1px solid var(--line)!important;color:var(--gold)!important}
+.pri-c{margin-top:8px}
+.tq-part{margin:12px 0}.tq-ph{margin:0 0 10px;font-weight:600}
+.tq-pr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.tq-pr select{min-width:64px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.tq-fixed{margin:10px 0}
 </style>
 
 </head>
@@ -3821,7 +3814,7 @@ function prepCard(){
   const hist=P.history&&P.history.length?`<details class="slips redo-h"><summary>سجل الإعادات (${String(P.history.length)})</summary><ol>${P.history.slice().reverse().map(h=>`<li><div class="sl-h"><b>${fmtD(h.date)}</b><span class="meta">بعد ${String(h.days)} يومًا</span></div></li>`).join('')}</ol></details>`:'';
   const ph=P.status==='done'?'done':P.status==='active'?'tathir':'idle';
   return `<div class="box organ prep"><div class="orow">${ring(n,ph)}<div class="info"><h3>المرحلة التمهيدية</h3><span class="pill p-${ph}">${P.status==='done'?'مكتملة':P.status==='active'?'قيد العمل':'لم تبدأ'}</span> <span class="meta">${P.status==='active'?'باقٍ '+String(30-n)+' يومًا':''}</span></div></div>
-   <p class="quote notr" dir="rtl" lang="ar">«عليك بطول الصمت وحسن الخلق، فوالذي نفسي بيده ما تجمّل الخلائق بمثلهما»</p>${meaning('hsamt')}<details class="prep-d" id="prepD"${prepOpen?' open':''}><summary>${P.status==='idle'?'الوصايا الثلاث وطريقة العمل':P.status==='active'?(prepDayDone(T)?'سجل اليوم ✓':'سجّل يومك'):'تفاصيل المرحلة'}</summary><div class="prep-in"><p class="prep-had">${PREP_HAD}</p>${body}${redo}${log}${hist}</div></details></div>`;
+   <p class="quote notr" dir="rtl" lang="ar">«عليك بطول الصمت وحسن الخلق، فوالذي نفسي بيده ما تجمّل الخلائق بمثلهما»</p>${meaning('hsamt')}<details class="prep-d" id="prepD"${prepOpen?' open':''}><summary>${P.status==='idle'?'الوصايا الثلاث وطريقة العمل':P.status==='active'?(prepDayDone(T)?'سجل اليوم ✓':'سجّل يومك'):'تفاصيل المرحلة'}</summary><div class="prep-in"><p class="prep-had">${PREP_HAD}</p>${body}${redo}${log}${hist}</div></details>${typeof priPrepBox==='function'?priPrepBox():''}</div>`;
 }
 function prepSet(id,v,note){const P=prepState(),DD=tzDate||TODAY,T=P.log[DD]||(P.log[DD]={});
   if(v===null){delete T[id];if(T.notes)delete T.notes[id]}else{T[id]=v;if(v==='fail'){(T.notes=T.notes||{})[id]=(note||'').trim()}else if(T.notes)delete T.notes[id]}
@@ -4054,10 +4047,10 @@ function viewSubha(){const B=sb(),i=B.cur,d=B.list[i]||{t:'',n:0},c=sbCount(i),s
    :sbEdit?`<div class="sbx-panel sbx-list">${B.list.map((x,q)=>`<div class="sb-row"><span class="notr" dir="rtl">${esc(x.t)}</span><small>${sbCount(q)} / ${x.n||'∞'}</small><button class="btn small" data-sbrz="${q}"${sbCount(q)?'':' disabled'}>إعادة</button><button class="btn small" data-sbup="${q}"${q?'':' disabled'} aria-label="تقديم">▲</button><button class="btn small dl-del" data-sbdel="${q}" aria-label="حذف"${B.list.length>1?'':' disabled'}>حذف</button></div>`).join('')}<div class="btns"><button class="btn small ok" data-sbedit="1">تمّ</button></div></div>`:'';
   return `<section class="tsb sbx ph${(stg-1)%3}${done?' done':''}" id="sbx">
    <div class="tsb-bg"><div class="tsb-kb"><img class="tsb-img" id="tsbImg" src="${tsbImg(stg===4?4:stg-1)}" alt="" style="transform:${tsbZoom(sbZoomK(d,c))}"></div><div class="tsb-dust">${dust}</div>${done?'<div class="tsb-glow"></div>':''}</div>
-   <div class="tsb-top"><button class="tsb-x" data-back="tools" aria-label="رجوع">✕</button><span class="tsb-src" id="sbTotL"><span>المجموع اليوم</span> <b id="sbTot">${sbTotal()}</b></span><button class="tsb-x" dir="ltr" data-sbundo="1" aria-label="تراجع واحدة"${c?'':' disabled'}>−1</button><button class="tsb-x" data-sbmore="1" aria-label="${esc(Tx('المزيد'))}">⋯</button>${typeof rgBtn==='function'?rgBtn():''}</div>
+   <div class="tsb-top"><button class="tsb-x" data-back="tools" aria-label="رجوع">✕</button><span class="tsb-src" id="sbTotL"><span>المجموع اليوم</span> <b id="sbTot">${sbTotal()}</b></span><button class="tsb-x" dir="ltr" data-sbundo="1" aria-label="تراجع واحدة"${c?'':' disabled'}>−1</button><button class="tsb-x" data-sbmore="1" aria-label="${esc(Tx('المزيد'))}">⋯</button></div>
    <div class="sbx-chips">${chips}</div>
    <div class="tsb-head"><h2 class="tsb-t sbx-t notr" lang="ar" dir="rtl">${esc(d.t)}</h2>
-    ${typeof rgLiveTag==='function'?rgLiveTag():''}<p class="tsb-c" dir="ltr"><strong id="sbNum">${c}</strong><small id="sbOf">${d.n?'/ '+d.n:''}</small><button class="sbx-rz" data-sbreset="1" aria-label="${esc(Tx('إعادة هذا الذكر من 0'))}"${c?'':' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button></p>
+    <p class="tsb-c" dir="ltr"><strong id="sbNum">${c}</strong><small id="sbOf">${d.n?'/ '+d.n:''}</small><button class="sbx-rz" data-sbreset="1" aria-label="${esc(Tx('إعادة هذا الذكر من 0'))}"${c?'':' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button></p>
     ${d.n?`<div class="tsb-seg sbx-seg"><i class="cur"><b id="sbBar" style="width:${Math.min(c/d.n,1)*100}%"></b></i></div>`:''}</div>
    <svg class="tsb-sc" viewBox="0 0 360 140" aria-hidden="true"><line class="tsb-th" x1="-20" y1="130" x2="${(-20+TSB_L*Math.cos(TSB_A)).toFixed(0)}" y2="${(130-TSB_L*Math.sin(TSB_A)).toFixed(0)}"/><g id="tsbBeads">${beads}</g></svg>
    ${panel}<div class="tsb-sp"></div>
@@ -4612,7 +4605,7 @@ function viewOrgan(){const g=ORGANS.find(x=>x.id===orgSel)||ORGANS[0],o=S.organs
   const full=activeOrgans().length>=MAX_ACTIVE&&o.phase==='idle';
   let card=organCard(g,true);
   if(full)card=card.replace(/<div class="btns"><button class="btn primary" data-start="[a-z]+">[^<]*<\/button><\/div>/,`<p class="meta tz-lim" style="margin:8px 0 0">تزكّي الآن جارحتين، وهذا أقصى ما يُجمع. أتمم إحداهما ثم ابدأ ${g.name}.</p>`);
-  return `<section><div class="box pad tz-steps">${steps}</div>${card}</section>`;
+  return `<section><div class="box pad tz-steps">${steps}</div>${card}${typeof priOrgBox==='function'?priOrgBox(g.id):''}</section>`;
 }
 /* ---------- daily self-review (muhasaba) ---------- */
 function mhState(){if(!S.muhasaba)S.muhasaba={};return S.muhasaba}
@@ -5006,7 +4999,7 @@ let prLateKey='';setInterval(()=>{try{if(screen!=='aamal'||document.activeElemen
 function setPrayer(k){const L=aLog();L.prayers=L.prayers||[];if(L.prayers.includes(k)&&L.masjid)L.masjid=L.masjid.filter(x=>x!==k);L.prayers=L.prayers.includes(k)?L.prayers.filter(x=>x!==k):[...L.prayers,k];
   applyWird('salat',L.prayers.length===FIVE.length,aDate)}
 function wirdList(items,L,late){late=late||[];
-  return `<div class="box">${items.map(a=>`<label class="wird${late.includes(a.id)?' late':''}" for="w-${a.id}"><input type="checkbox" id="w-${a.id}" data-wird="${a.id}" ${L.awrad.includes(a.id)?'checked':''}><span class="t">${a.t}<small>${a.s}</small>${!aDate&&(a.id==='sabah'||a.id==='masa')?`<button class="btn small read" data-adhkar="${a.id}">اقرأ ${a.id==='sabah'?'أذكار الصباح':'أذكار المساء'}</button>`:''}${!aDate&&a.id==='quran'?`<button class="btn small read" data-mshopen="1">اقرأ وردك من المصحف</button>`:''}${a.id==='salat'?prayerChips(L):''}${!aDate&&a.id==='dhikr'&&(S.marks.dhikrList||[]).length?`<button class="btn small read" data-dstart="1">ابدأ الذكر الشخصي</button>`:''}</span>${late.includes(a.id)?'<span class="tag miss">فاتك</span>':a.tag?`<span class="tag${a.tagOn?' on':''}">${a.tag}</span>`:''}</label>`).join('')}</div>`;
+  return `<div class="box">${items.map(a=>`<label class="wird${late.includes(a.id)?' late':''}" for="w-${a.id}"><input type="checkbox" id="w-${a.id}" data-wird="${a.id}" ${L.awrad.includes(a.id)?'checked':''}><span class="t">${a.t}<small>${a.s}</small>${!aDate&&(a.id==='sabah'||a.id==='masa')?`<button class="btn small read" data-adhkar="${a.id}">اقرأ ${a.id==='sabah'?'أذكار الصباح':'أذكار المساء'}</button>`:''}${!aDate&&a.id==='quran'?`<button class="btn small read" data-mshopen="1">اقرأ وردك من المصحف</button>`:''}${a.id==='salat'?prayerChips(L):''}${!aDate&&a.id==='dhikr'?((S.marks.dhikrList||[]).length?`<button class="btn small read" data-dstart="1">▶ ابدأ الذكر الشخصي</button>`:`<button class="btn small read" data-dlgo="1">+ أضف أذكارك لتبدأ</button>`):''}</span>${late.includes(a.id)?'<span class="tag miss">فاتك</span>':a.tag?`<span class="tag${a.tagOn?' on':''}">${a.tag}</span>`:''}</label>`).join('')}</div>`;
 }
 /* nafila prayers (Maliki): times from the day's prayer times, rak'as chosen by the user */
 function naflDefs(pt){const S_=s=>'<span>'+s+'</span>';return [
@@ -5752,7 +5745,7 @@ function trCard(id){const A=trS(id),N=trN(id),fin=A.done.length>=N,R=trSim(id),n
   const head=`<div class="tz-oh">${tzRing(n,'tathir')}<span class="tz-on"><b>${ttl}</b><small>${sub}</small></span></div>`;
   const rule=aq?'':`<p class="tr-rule notr" ${lsDir('AHD')}>${ahLv(ah,L-1)}</p>`;
   let body='';
-  if(!A.base)body=`<p class="meta" style="margin:8px 0">${aq?'لكل مستوى ثلاثون يومًا متتالية. ضع علامة كل يوم تحقّق فيه الشروط، فإن خرقت أحدها فتوقّف وابدأ العدّ من جديد، ويُسجَّل الخرق في «عمود الأخطاء».':'لكل درجة ثلاثون يومًا متتالية. ضع علامة كل يوم تحقّق فيه شرط الدرجة، فإن خرقته فتوقّف وابدأ العدّ من جديد، ويُسجَّل الخرق في «عمود الأخطاء».'}</p><div class="tz-btn2"><button class="btn ok" data-trstart="${id}">${aq?'ابدأ المستوى الأول':'ابدأ الدرجة الأولى'}</button></div>`;
+  if(!A.base)body=`<p class="meta" style="margin:8px 0">${aq?'لكل مستوى ثلاثون يومًا متتالية. ضع علامة كل يوم تحقّق فيه الشروط، فإن خرقت أحدها فتوقّف وابدأ العدّ من جديد، ويُسجَّل الخرق في «عمود الأخطاء».':'لكل درجة ثلاثون يومًا متتالية. ضع علامة كل يوم تحقّق فيه شرط الدرجة، فإن خرقته فتوقّف وابدأ العدّ من جديد، ويُسجَّل الخرق في «عمود الأخطاء».'}</p><div class="tz-btn2"><button class="btn ok" data-trstart="${id}">${L>1?(aq?'<span>ابدأ المستوى</span> '+L:'<span>ابدأ الدرجة</span> '+L):(aq?'ابدأ المستوى الأول':'ابدأ الدرجة الأولى')}</button></div>`;
   else if(R.complete)body=`<p class="logged" style="margin:8px 0"><span>${aq?'أتممت المستوى':'أتممت الدرجة'}</span> ${L} ✓</p><div class="tz-btn2"><button class="btn ok" data-trnext="${id}">${L<N?(aq?'انتقل إلى المستوى التالي':'انتقل إلى الدرجة التالية'):(aq?'أتممت المستويات العشرة':'أتممت درجات هذا العهد')}</button></div>`;
   else if(A.base>TODAY)body='';
   else if(t==='ok')body='<div class="logged">سُجّل اليوم: حقّقتُ الشروط ✓</div>';
@@ -5764,7 +5757,7 @@ function trCard(id){const A=trS(id),N=trN(id),fin=A.done.length>=N,R=trSim(id),n
   const slips=R.slips.length?`<details class="slips"><summary><span>عمود الأخطاء: مراجعة أسباب الخرق</span> (${R.slips.length})</summary><ol>${R.slips.slice().reverse().map(x=>`<li><div class="sl-h"><b>${fmtD(x.date)}</b><span class="meta"><span>بعد</span> ${x.day} ${x.day>10||x.day<3?'<span>يومًا</span>':'<span>أيام</span>'}</span></div><p>${x.reason?(x.auto?'<span>'+x.reason+'</span>':'<span class="notr" dir="auto">'+esc(x.reason)+'</span>'):'<span class="meta">لم يُدوَّن سبب</span>'}</p></li>`).join('')}</ol></details>`:'';
   const done=A.done.length?`<p class="meta" style="margin:8px 0 0"><span>${aq?'المستويات المكتملة':'الدرجات المكتملة'}:</span> ${A.done.map(x=>x.l).join('، ')}</p>`:'';
   const redo=A.base&&A.base<=TODAY?(trRedo===id?`<div class="confirm redo-c"><span><span>${U.redo}</span>: <span>ثلاثون يومًا متتالية تبدأ اليوم، ويُلغى ما سجّلته في هذه المحاولة.</span></span><div class="btns"><button class="btn ok" data-trredoyes="${id}">نعم، أعده</button><button class="btn" data-trredono="${id}">تراجع</button></div></div>`:`<div class="redo"><button class="btn small" data-trredo="${id}">${U.redo}</button></div>`):'';
-  return `<section class="tz-card${t==='ok'?' logged':''}">${head}${rule}${broke}${body}${att}${slips}${done}${redo}</section>`}
+  return `<section class="tz-card${t==='ok'?' logged':''}">${head}${rule}${broke}${body}${att}${slips}${done}${redo}${typeof priTrBox==='function'?priTrBox(id):''}</section>`}
 /* a past day in the date bar */
 function trPast(id){const A=trS(id),D=tzDate,U=trU(id);if(!A.base||D<A.base)return `<p class="muted" style="margin:10px 2px"><span>لم يكن هذا اليوم ضمن</span> <span>${U.u}</span> ${A.lvl}.</p>`;
   const h=A.hist[D],st=h?(h.v==='ok'?'<span class="tz-done">حقّقتُ الشروط ✓</span>':h.v==='miss'?'<span class="tz-bad">فائت</span>':'<span class="tz-bad">خرق</span>'):'<span class="tz-bad" style="color:var(--muted)">لم يُسجَّل</span>';
@@ -5787,6 +5780,36 @@ function trClick(d){const id=d.trstart||d.trok||d.trslip||d.trslipno||d.trslipye
   return false}
 let ahdSel=null;
 const ahdCur=()=>(AHD.find(a=>trS(a.id).done.length<a.lv.length)||AHD[0]).id;
+/* ---------- «أنجزتُها من قبل»: a seeker who crossed a stage before (with a murshid, or before the app)
+   fixes it as done, so the tazkiya continues from where he is instead of starting again ---------- */
+let tzPri=null;
+function priPrep(){const P=prepState();if(P.status==='done')return;P.status='done';P.doneAt=TODAY;P.prior=1;if(!P.start)P.start=addDays(TODAY,-30)}
+/* purified: like an organ taken out of «اليوم» after its purification; if it was being worked on, it stays in «اليوم» ready for illumination */
+const priCanT=o=>!!o&&!(o.phase==='done'||o.phase==='tanwir'||o.ready||o.parked);
+function priOrgT(id){const o=S.organs[id];if(!priCanT(o))return;const act=activeOrgans().some(g=>g.id===id);orgPark(o);o.prior=1;if(act){o.parked=false;orgSim(o)}}
+/* illuminated: thirty kept days of illumination ending yesterday, so the organ is complete */
+function priOrgN(id){const o=S.organs[id];if(!o||o.phase==='done')return;const s0=addDays(TODAY,-30);
+  o.base={d:s0,ph:'tanwir',slips:(o.slips||[]).slice(),resets:o.resets||0,at:o.attempt||1};o.hist={};
+  for(let d=s0;d<TODAY;d=addDays(d,1))o.hist[d]={v:'ok',f:'prior'};o.parked=false;o.prior=1;orgSim(o);o.today=null}
+/* a level of the mind, or a degree of a covenant: the current one is done, the next one waits to be started */
+function priTr(id){const A=trS(id),N=trN(id);if(A.done.length>=N)return;
+  A.done.push({l:A.lvl,d:addDays(TODAY,-1),pr:1});if(A.lvl<N)A.lvl++;A.base=null;A.hist={}}
+function priTrUpTo(id,n){const N=trN(id);n=Math.min(n,N);let g=0;while(trS(id).done.length<n&&g++<N)priTr(id)}
+function priBox(key,label,warn){
+  if(tzPri===key)return `<div class="confirm pri-c"><span>${warn}</span><div class="btns"><button class="btn ok" data-priyes="${key}">نعم، أنجزتها من قبل</button><button class="btn" data-prino="1">تراجع</button></div></div>`;
+  return `<button class="btn small pri-b" data-pri="${key}">${label}</button>`}
+const PRI_Q='<p class="meta pri-q">أنجزت هذه المرحلة من قبل، على يد مرشد أو قبل التطبيق؟ ثبّتها منجزةً، وواصل من حيث وصلت.</p>';
+function priPrepBox(){const P=prepState();if(P.status==='done'||tzDate)return '';
+  return `<div class="pri-w">${PRI_Q}${priBox('prep','أنجزتُ المرحلة التمهيدية من قبل','تُسجَّل المرحلة التمهيدية منجزة، وتنتقل إلى تزكية الجوارح.')}</div>`}
+function priOrgBox(id){const o=S.organs[id];if(!o||o.phase==='done'||tzDate)return '';
+  return `<div class="box pad pri-w">${PRI_Q}<div class="pri-bs">${priCanT(o)?priBox('ot:'+id,'أنجزتُ تطهيرها من قبل','يُسجَّل تطهير هذه الجارحة منجزًا، فتنتقل إلى تنويرها.'):''}${priBox('on:'+id,'أنجزتُ تطهيرها وتنويرها من قبل','تُسجَّل تزكية هذه الجارحة كاملة: التطهير والتنوير.')}</div></div>`}
+function priTrBox(id){const A=trS(id),N=trN(id);if(A.done.length>=N||tzDate)return '';const aq=id==='aql';
+  return `<div class="pri-w">${PRI_Q}${priBox('tr:'+id,aq?'أنجزتُ هذا المستوى من قبل':'أنجزتُ هذه الدرجة من قبل',aq?`<span>يُسجَّل المستوى</span> ${A.lvl} <span>منجزًا، وتنتقل إلى ما بعده.</span>`:`<span>تُسجَّل الدرجة</span> ${A.lvl} <span>منجزة، وتنتقل إلى ما بعدها.</span>`)}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pri],[data-priyes],[data-prino]');if(!b)return;e.stopPropagation();const d=b.dataset,y=SCR().scrollTop;
+  if(d.prino)tzPri=null;else if(d.pri)tzPri=d.pri;
+  else{const [k,id]=d.priyes.split(':');if(k==='prep')priPrep();else if(k==='ot')priOrgT(id);else if(k==='on')priOrgN(id);else if(k==='tr')priTr(id);
+    tzPri=null;save();try{pushSync()}catch(x){}}
+  render();SCR().scrollTo(0,y)},true);
 LESSONS.ikhlas={t:'الإخلاص',lead:'الْهَدَفُ مِنْ هَذِهِ الرِّحْلَةِ هُوَ إِرْضَاءُ اللَّهِ وَالْفَوْزُ فِي الْآخِرَةِ. وَمَنْ كَانَتْ لَهُ أَغْرَاضٌ أُخْرَى مِنَ الرِّحْلَةِ، كَأَنْ يَحْظَى بِاحْتِرَامِ النَّاسِ، أَوْ يَغْتَنِمَ أَمْوَالًا، أَوْ يُصْبِحَ مَشْهُورًا، فَقَدْ أَحْبَطَ رِحْلَتَهُ، وَفِي يَوْمِ الْحِسَابِ يُحَاسَبُ حِسَابًا شَدِيدًا بَدَلًا مِنْ أَنْ يُثَابَ عَلَى عَمَلِهِ.',
  go:[['ikhlas','ورقة الإخلاص'],['sirr','أعمال السر']],
  secs:[
@@ -6076,7 +6099,7 @@ function amNow(o,stK,items,isDone){const {L,pt,pr}=o,h=dH(),PN=Object.fromEntrie
   const x=items.find(i=>!isDone(i)&&AM_ST[i.id]===stK)||items.find(i=>!isDone(i)&&(AM_ST[i.id]||'all')==='all');
   if(!x)return `<div class="box amx-now ok"><p class="k"><i></i><span>الآن</span></p><h2>أحسنت</h2><p class="s">أتممت ما في هذا الوقت. ${nxt?'<span>التالي:</span> <span>صلاة</span> '+nxt[1]+' '+hm(pt[nxt[0]]):''}</p>${cd}</div>`;
   const nm=amName(x.id,pt),sub=x.k==='a'?(o.IT[x.id]||{}).s||'':'';
-  const btn=x.id==='sabah'||x.id==='masa'?`<button class="btn ok amx-cta" data-adhkar="${x.id}">ابدأ الآن ←</button>`:x.id==='quran'&&S.mushaf?`<button class="btn ok amx-cta" data-mshopen="1">افتح المصحف ←</button>`:x.k==='n'?`<button class="btn ok amx-cta" data-nafl="${x.id}" data-nfn="${Math.max(...(naflDefs(pt).find(z=>z.id===x.id)||{r:[2]}).r)}">أدّيتها ✓</button>`:`<button class="btn ok amx-cta" data-amck="w-${x.id}">أتممته ✓</button>`;
+  const btn=x.id==='sabah'||x.id==='masa'?`<button class="btn ok amx-cta" data-adhkar="${x.id}">ابدأ الآن ←</button>`:x.id==='quran'&&S.mushaf?`<button class="btn ok amx-cta" data-mshopen="1">افتح المصحف ←</button>`:x.id==='dhikr'?`<button class="btn ok amx-cta" data-dlgo="1">ابدأ الذكر ←</button>`:x.k==='n'?`<button class="btn ok amx-cta" data-nafl="${x.id}" data-nfn="${Math.max(...(naflDefs(pt).find(z=>z.id===x.id)||{r:[2]}).r)}">أدّيتها ✓</button>`:`<button class="btn ok amx-cta" data-amck="w-${x.id}">أتممته ✓</button>`;
   return `<div class="box amx-now"><p class="k"><i></i><span>الآن</span></p><h2>${nm}</h2>${sub?`<p class="s">${sub}</p>`:''}${btn}${cd}</div>`}
 /* small heads-up chips: tomorrow's sunnah fast, the white days coming */
 function amTips(){const t=[],h=dH(),pt=ptDay(),tw=(DOW+1)%7;
@@ -6336,7 +6359,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-17 23:26';
+const APP_VER='2026-12-23 02:09';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)));if(typeof errQueue==='function')errQueue(L[L.length-1])}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -7425,6 +7448,11 @@ function viewDhikrRun(){
 document.addEventListener('pointerdown',e=>{if(screen!=='dhikr_run'||!run||run.done)return;if(e.target.closest('button'))return;if(!e.target.closest('.dr,#app'))return;e.preventDefault();togglePause()});
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('dl-det'))dlOpen=e.target.open},true);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&run&&!run.done){if(!run.paused)tick();if(screen==='dhikr_run')keepAwake(true)}});
+/* in الأعمال, a tap on «الذكر الشخصي» starts the session (the tick box still marks it done); with no adhkar yet, it opens the list to add them */
+function dlGo(){if(dlList().some(d=>(d.text||'').trim()&&+d.min>0)){if(run&&!run.done)return go('dhikr_run');return startRun()}
+  try{amDlOpen=true}catch(x){}dlOpen=true;render();setTimeout(()=>{const el=document.querySelector('.dl-box,[data-dladd]');if(el)el.scrollIntoView({block:'center',behavior:'smooth'})},80)}
+document.addEventListener('click',e=>{const lb=e.target.closest('label.wird[for="w-dhikr"]');if(!lb||aDate||e.target.closest('input,button,a,select,textarea'))return;
+  e.preventDefault();e.stopPropagation();dlGo()},true);
 /* ---------- الخشوع: حضور القلب في الصلاة (قبل الصلاة وبعدها، لا أثناءها) ---------- */
 const KHD={"ar":{"lead":"الْمَقْصُودُ أَلَّا تَكُونَ الصَّلَاةُ مُجَرَّدَ حَرَكَاتٍ وَأَقْوَالٍ، بَلْ لِقَاءً يَحْضُرُ فِيهِ الْقَلْبُ مَعَ اللَّهِ. هَذِهِ الصَّفْحَةُ تَأْخُذُ بِيَدِكَ قَبْلَ الصَّلَاةِ وَبَعْدَهَا، وَلَا تَسْتَعْمِلُهَا أَثْنَاءَ الصَّلَاةِ.","ayah":"﴿قَدْ أَفْلَحَ الْمُؤْمِنُونَ ۝ الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ﴾","ayahSrc":"المؤمنون: 1-2","prep":[{"t":"ضَعْ هُمُومَكَ جَانِبًا","x":"أَنْتَ مُقْبِلٌ عَلَى مَلِكِ الْمُلُوكِ. كُلُّ مَا يَشْغَلُكَ الْآنَ سَيَبْقَى فِي مَكَانِهِ حَتَّى تَعُودَ، فَاتْرُكْهُ عِنْدَ بَابِ الصَّلَاةِ."},{"t":"تَذَكَّرْ مَنْ تُنَاجِي","x":"لَسْتَ تُؤَدِّي حَرَكَاتٍ، بَلْ تُنَاجِي رَبَّكَ. هُوَ يَسْمَعُكَ وَيَرَاكَ، وَيُقْبِلُ عَلَيْكَ مَا دُمْتَ مُقْبِلًا عَلَيْهِ.","q":"«إِذَا قَامَ أَحَدُكُمْ فِي صَلَاتِهِ فَإِنَّهُ يُنَاجِي رَبَّهُ»","src":"رواه البخاري"},{"t":"صَلِّ صَلَاةَ مُوَدِّعٍ","x":"صَلِّهَا كَأَنَّهَا آخِرُ صَلَاةٍ لَكَ فِي الدُّنْيَا، فَلَا تَدْرِي أَتُدْرِكُ الصَّلَاةَ الَّتِي بَعْدَهَا أَمْ لَا.","q":"«إِذَا قُمْتَ فِي صَلَاتِكَ فَصَلِّ صَلَاةَ مُوَدِّعٍ»","src":"رواه أحمد وابن ماجه"}],"rukn":[{"id":"takbir","n":"تَكْبِيرَةُ الْإِحْرَامِ","hal":"الدُّخُولُ عَلَى اللَّهِ وَتَرْكُ الدُّنْيَا خَلْفَكَ","dh":"اللَّهُ أَكْبَرُ","x":"حِينَ تَرْفَعُ يَدَيْكَ فَكَأَنَّكَ تُلْقِي الدُّنْيَا وَرَاءَ ظَهْرِكَ. اللَّهُ أَكْبَرُ مِنْ كُلِّ مَا يَشْغَلُكَ: مِنْ عَمَلِكَ وَهَمِّكَ وَخَوْفِكَ. فَإِذَا الْتَفَتَ قَلْبُكَ بَعْدَهَا إِلَى غَيْرِهِ، فَقَدْ صَارَ ذَلِكَ الشَّيْءُ أَكْبَرَ فِي قَلْبِكَ، فَارْجِعْ إِلَيْهِ.","q":"«مِفْتَاحُ الصَّلَاةِ الطُّهُورُ، وَتَحْرِيمُهَا التَّكْبِيرُ، وَتَحْلِيلُهَا التَّسْلِيمُ»","src":"رواه أبو داود والترمذي"},{"id":"qiyam","n":"الْقِيَامُ وَالْفَاتِحَةُ","hal":"الْوُقُوفُ بَيْنَ يَدَيْهِ بِسَكِينَةٍ","dh":"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","x":"قِفْ كَمَا يَقِفُ الْعَبْدُ بَيْنَ يَدَيْ مَوْلَاهُ: سَاكِنَ الْجَوَارِحِ، وَبَصَرُكَ فِي مَوْضِعِ سُجُودِكَ. وَالْفَاتِحَةُ لَيْسَتْ تِلَاوَةً فَقَطْ، بَلْ حِوَارٌ: أَنْتَ تَقُولُ، وَاللَّهُ يُجِيبُكَ آيَةً آيَةً.","q":"﴿وَقُومُوا لِلَّهِ قَانِتِينَ﴾","src":"البقرة: 238"},{"id":"ruku","n":"الرُّكُوعُ","hal":"التَّعْظِيمُ وَالْخُضُوعُ","dh":"سُبْحَانَ رَبِّيَ الْعَظِيمِ","x":"يَنْحَنِي ظَهْرُكَ تَعْظِيمًا لِلَّهِ، فَلْيَنْحَنِ مَعَهُ كِبْرُ نَفْسِكَ. اسْتَحْضِرْ عَظَمَةَ مَنْ تَرْكَعُ لَهُ، وَأَنَّ كُلَّ شَيْءٍ صَغِيرٌ أَمَامَهُ، وَنَفْسُكَ أَوَّلُهَا.","q":"«فَأَمَّا الرُّكُوعُ فَعَظِّمُوا فِيهِ الرَّبَّ»","src":"رواه مسلم"},{"id":"raf","n":"الرَّفْعُ مِنَ الرُّكُوعِ","hal":"الْيَقِينُ بِأَنَّ اللَّهَ يَسْمَعُكَ","dh":"سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ، رَبَّنَا وَلَكَ الْحَمْدُ","x":"حِينَ تَقُولُ: سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ، فَأَنْتَ تُعْلِنُ أَنَّ حَمْدَكَ مَسْمُوعٌ الْآنَ. فَاحْمَدْهُ حَمْدَ مَنْ يَعْلَمُ أَنَّ كَلَامَهُ يَصِلُ، وَأَنَّ الْمَلَائِكَةَ تَتَسَابَقُ إِلَى كِتَابَتِهِ.","q":"«رَأَيْتُ بِضْعَةً وَثَلَاثِينَ مَلَكًا يَبْتَدِرُونَهَا، أَيُّهُمْ يَكْتُبُهَا أَوَّلُ»","src":"رواه البخاري"},{"id":"sujud","n":"السُّجُودُ","hal":"الِافْتِقَارُ وَالتَّذَلُّلُ","dh":"سُبْحَانَ رَبِّيَ الْأَعْلَى","x":"تَضَعُ أَشْرَفَ مَا فِيكَ، وَجْهَكَ، عَلَى الْأَرْضِ، إِقْرَارًا بِعَجْزِكَ وَغِنَاهُ. هَذَا مَوْضِعُ الْقُرْبِ، فَأَلْقِ فِيهِ حَاجَاتِكَ، وَتُبْ مِنْ ذُنُوبِكَ، وَاطْلُبِ الْمَغْفِرَةَ.","q":"«أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ، فَأَكْثِرُوا الدُّعَاءَ»","src":"رواه مسلم"},{"id":"julus","n":"الْجِلْسَةُ بَيْنَ السَّجْدَتَيْنِ","hal":"وَقْفَةُ تَوْبَةٍ صَادِقَةٍ","dh":"رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي","x":"جِلْسَةٌ قَصِيرَةٌ بَيْنَ سَجْدَتَيْنِ، لَكِنَّهَا لَحْظَةُ تَوْبَةٍ. اطْلُبِ الْمَغْفِرَةَ كَمَنْ يَعْرِفُ ذَنْبَهُ، ثُمَّ عُدْ إِلَى السُّجُودِ وَقَدْ خَفَّ حَمْلُكَ.","q":"«كَانَ النَّبِيُّ ﷺ يَقُولُ بَيْنَ السَّجْدَتَيْنِ: رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي»","src":"رواه أبو داود وابن ماجه"},{"id":"tashahhud","n":"التَّشَهُّدُ","hal":"تَحِيَّةُ الْمَلِكِ وَتَجْدِيدُ الشَّهَادَةِ","dh":"أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ","x":"تَجْلِسُ جِلْسَةَ الْأَدَبِ، فَتُحَيِّي اللَّهَ بِأَطْيَبِ التَّحِيَّاتِ، وَتُسَلِّمُ عَلَى نَبِيِّهِ ﷺ وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، ثُمَّ تُجَدِّدُ شَهَادَةَ التَّوْحِيدِ الَّتِي تَعِيشُ لَهَا. وَاسْأَلِ اللَّهَ أَنْ يَجْعَلَكَ مِنْ أُولَئِكَ الصَّالِحِينَ حَقًّا.","q":"«فَإِنَّكُمْ إِذَا قُلْتُمْ ذَلِكَ أَصَابَ كُلَّ عَبْدٍ لِلَّهِ صَالِحٍ فِي السَّمَاءِ وَالْأَرْضِ»","src":"رواه البخاري ومسلم"},{"id":"taslim","n":"التَّسْلِيمُ","hal":"الْخُرُوجُ إِلَى النَّاسِ بِالسَّلَامِ","dh":"السَّلَامُ عَلَيْكُمْ","x":"كُنْتَ فِي حَضْرَةِ اللَّهِ، وَالْآنَ تَعُودُ إِلَى النَّاسِ. فَاخْرُجْ إِلَيْهِمْ بِالسَّلَامِ: لَا يَصِلْهُمْ مِنْكَ أَذًى، وَلْتَبْقَ ثَمَرَةُ الصَّلَاةِ فِي لِسَانِكَ وَيَدِكَ حَتَّى الصَّلَاةِ التَّالِيَةِ.","q":"﴿إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ﴾","src":"العنكبوت: 45"}],"fatQ":"«قَسَمْتُ الصَّلَاةَ بَيْنِي وَبَيْنَ عَبْدِي نِصْفَيْنِ، وَلِعَبْدِي مَا سَأَلَ»","fatSrc":"حديث قدسي، رواه مسلم","fatYou":"تقول","fatHe":"يقول الله","fat":[["الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","حَمِدَنِي عَبْدِي"],["الرَّحْمَٰنِ الرَّحِيمِ","أَثْنَى عَلَيَّ عَبْدِي"],["مَالِكِ يَوْمِ الدِّينِ","مَجَّدَنِي عَبْدِي"],["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","هَٰذَا بَيْنِي وَبَيْنَ عَبْدِي، وَلِعَبْدِي مَا سَأَلَ"],["اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ…","هَٰذَا لِعَبْدِي، وَلِعَبْدِي مَا سَأَلَ"]],"scale":["غَائِبٌ","شَارِدٌ","مُتَقَطِّعٌ","حَاضِرٌ","خَاشِعٌ"],"dist":[{"id":"work","t":"أَفْكَارُ الْعَمَلِ وَالدُّنْيَا","tip":"دَوِّنْ مَا يَشْغَلُكَ فِي وَرَقَةٍ قَبْلَ الْوُضُوءِ، فَإِذَا وَرَدَ فِي صَلَاتِكَ عَلِمْتَ أَنَّهُ مَحْفُوظٌ يَنْتَظِرُكَ."},{"id":"rush","t":"الِاسْتِعْجَالُ","tip":"زِدْ فِي الرُّكُوعِ وَالسُّجُودِ تَسْبِيحَةً عَلَى عَادَتِكَ، وَلَا تَنْتَقِلْ مِنْ رُكْنٍ حَتَّى تَطْمَئِنَّ فِيهِ."},{"id":"noise","t":"الضَّجِيجُ وَالْمَكَانُ","tip":"اخْتَرْ مَكَانًا هَادِئًا، وَاجْعَلْ بَصَرَكَ فِي مَوْضِعِ سُجُودِكَ، فَهُوَ يَجْمَعُ الْقَلْبَ."},{"id":"tired","t":"التَّعَبُ وَالنُّعَاسُ","tip":"لَا تُؤَخِّرِ الصَّلَاةَ إِلَى آخِرِ وَقْتِهَا وَأَنْتَ مُنْهَكٌ، وَصَلِّهَا فِي أَوَّلِ الْوَقْتِ مَا اسْتَطَعْتَ."},{"id":"phone","t":"الْهَاتِفُ","tip":"ضَعِ الْهَاتِفَ بَعِيدًا عَنْكَ عَلَى الْوَضْعِ الصَّامِتِ قَبْلَ أَنْ تُكَبِّرَ."},{"id":"meaning","t":"لَا أَفْهَمُ مَا أَقْرَأُ","tip":"تَعَلَّمْ مَعَانِيَ مَا تَقْرَؤُهُ عَادَةً، سُورَةً وَاحِدَةً كُلَّ أُسْبُوعٍ. بَرْنَامَجُ الْأَرْبَعِينَ يَوْمًا يُعِينُكَ عَلَى ذَلِكَ."},{"id":"none","t":"لَا شَيْءَ، الْحَمْدُ لِلَّهِ","tip":""}],"prog":[{"d":[1,7],"t":"الطُّمَأْنِينَةُ","x":"لَا خُشُوعَ مَعَ الْعَجَلَةِ. اجْعَلْ هَمَّكَ هَذَا الْأُسْبُوعَ أَنْ تَطْمَئِنَّ فِي كُلِّ رُكْنٍ حَتَّى يَسْتَقِرَّ كُلُّ عُضْوٍ فِي مَكَانِهِ.","q":"«ارْجِعْ فَصَلِّ، فَإِنَّكَ لَمْ تُصَلِّ»","src":"رواه البخاري ومسلم","do":["اسْكُتْ لَحْظَةً قَبْلَ تَكْبِيرَةِ الْإِحْرَامِ","زِدْ فِي الرُّكُوعِ وَالسُّجُودِ تَسْبِيحَةً عَلَى عَادَتِكَ","لَا تَنْتَقِلْ مِنْ رُكْنٍ حَتَّى تَسْتَقِرَّ فِيهِ"]},{"d":[8,14],"t":"الْفَاتِحَةُ آيَةً آيَةً","x":"تَقْرَأُ الْفَاتِحَةَ فِي يَوْمِكَ سَبْعَ عَشْرَةَ مَرَّةً عَلَى الْأَقَلِّ. قِفْ هَذَا الْأُسْبُوعَ بَعْدَ كُلِّ آيَةٍ وَقْفَةً قَصِيرَةً، وَاسْتَحْضِرْ جَوَابَ اللَّهِ لَكَ.","do":["اقْرَأْ بِطَاقَةَ الْقِيَامِ وَالْفَاتِحَةِ كُلَّ صَبَاحٍ","قِفْ عِنْدَ رَأْسِ كُلِّ آيَةٍ","اسْتَحْضِرْ بَعْدَ الْحَمْدِ: حَمِدَنِي عَبْدِي"]},{"d":[15,21],"t":"أَذْكَارُ الرُّكُوعِ وَالسُّجُودِ","x":"الْأَذْكَارُ الَّتِي تُكَرِّرُهَا كُلَّ يَوْمٍ لَهَا مَعَانٍ عَظِيمَةٌ. اجْعَلْهَا هَذَا الْأُسْبُوعَ كَلَامًا تَعْنِيهِ، لَا أَصْوَاتًا اعْتَدْتَهَا.","do":["تَأَمَّلْ مَعْنَى التَّسْبِيحِ قَبْلَ أَنْ تَقُولَهُ","قُلِ الذِّكْرَ بِبُطْءٍ كَأَنَّكَ تَقُولُهُ أَوَّلَ مَرَّةٍ","زِدْ فِي السُّجُودِ: سُبُّوحٌ قُدُّوسٌ رَبُّ الْمَلَائِكَةِ وَالرُّوحِ"]},{"d":[22,28],"t":"مَعَانِي السُّورِ الْقَصِيرَةِ","x":"أَكْثَرُ مَا تَقْرَؤُهُ بَعْدَ الْفَاتِحَةِ سُوَرٌ قَصِيرَةٌ تَحْفَظُهَا مُنْذُ صِغَرِكَ. تَعَلَّمْ مَعَانِيَهَا هَذَا الْأُسْبُوعَ، فَتَصِيرُ صَلَاتُكَ فَهْمًا لَا تَرْدِيدًا.","do":["اخْتَرْ سُورَةً تَقْرَؤُهَا كَثِيرًا، وَاقْرَأْ تَفْسِيرَهَا الْمُخْتَصَرَ","صَلِّ بِهَا وَأَنْتَ تَسْتَحْضِرُ مَعْنَاهَا","أَضِفْ سُورَةً أُخْرَى إِنِ اسْتَطَعْتَ"]},{"d":[29,35],"t":"الدُّعَاءُ فِي السُّجُودِ","x":"السُّجُودُ مَوْضِعُ الْقُرْبِ. لَا تَقُمْ هَذَا الْأُسْبُوعَ مِنْ سُجُودِكَ الْأَخِيرِ حَتَّى تَدْعُوَ بِحَاجَةٍ مِنْ حَاجَاتِكَ.","do":["هَيِّئْ قَبْلَ الصَّلَاةِ دُعَاءً وَاحِدًا تُرِيدُهُ","ادْعُ بِهِ فِي السُّجُودِ الْأَخِيرِ بِحُضُورٍ","لَا تَنْسَ الدُّعَاءَ بِالْمَغْفِرَةِ وَالثَّبَاتِ"]},{"d":[36,40],"t":"الصَّلَاةُ كَامِلَةٌ","x":"اجْمَعْ مَا تَعَلَّمْتَهُ: طُمَأْنِينَةٌ، وَفَهْمٌ، وَذِكْرٌ حَاضِرٌ، وَدُعَاءٌ صَادِقٌ. وَصَلِّ كُلَّ صَلَاةٍ كَأَنَّهَا لِقَاءٌ أَخِيرٌ.","do":["افْتَحْ «تَهَيَّأْ لِلِّقَاءِ» قَبْلَ كُلِّ صَلَاةٍ","سَجِّلْ حُضُورَكَ بَعْدَ كُلِّ صَلَاةٍ بِصِدْقٍ","انْظُرْ فِي مُنْحَنَى خُشُوعِكَ، وَاحْمَدِ اللَّهَ عَلَى مَا تُحْسِنُ"]}],"u":{"title":"الخشوع","tPrep":"تهيّأ","tArkan":"الأركان","tMine":"حضوري","tProg":"40 يومًا","prepH":"تهيّأ للقاء","prayer":"صلاة","next":"الصلاة القادمة","now":"دخل وقتها","pick":"اختر الصلاة","prepRukn":"رُكْنُ هَذِهِ الصَّلَاةِ","prepRuknX":"اجعل حضورك الأكبر فيه:","openRukn":"افتح بطاقة الركن","startStill":"ابدأ دقيقة السكون","still":"تنفّس بهدوء، وقل في قلبك: الله أكبر","ready":"أنا مستعد · أُبعد الهاتف","readyDone":"تقبّل الله صلاتك. بعد أن تصلّي، أشّرها في «الأعمال» وسجّل حضورك.","arkanLead":"اختر ركنًا لترى معناه وحال القلب فيه.","hal":"حال القلب","fatH":"حوار الفاتحة","rateH":"كيف كان حضور قلبك؟","after":"بعد","distH":"ما الذي شغلك؟","bestH":"في أي ركن حضر قلبك أكثر؟","save":"حفظ","skip":"لاحقًا","saved":"سُجّل حضورك ✓","tip":"نصيحة","askAfter":"اسألني عن حضوري كلما أشّرت صلاة في «الأعمال»","mineH":"حضورك في الأيام السبعة الأخيرة","avg":"متوسط الحضور","noData":"لم تسجّل حضورك بعد. كلما أشّرت صلاة في «الأعمال» سيسألك التطبيق: كيف كان حضورك؟ ويمكنك أن تسجّل من هنا أيضًا.","sumH":"خلاصة الأسبوع","mostDist":"أكثر ما يشتّتك","weakest":"أضعف صلواتك حضورًا","strongest":"أكثر ركن يحضر فيه قلبك","today":"صلوات اليوم","rateNow":"سجّل","edit":"عدّل","progH":"40 يومًا نحو الخشوع","progLead":"برنامج متدرّج: في كل مرحلة محور واحد تعمل عليه في صلواتك.","progStart":"ابدأ البرنامج اليوم","day":"اليوم","of":"من","stage":"المرحلة","days":"الأيام","progDone":"أتممت البرنامج، تقبّل الله منك. يمكنك أن تعيده متى شئت.","progRestart":"أعد البرنامج من البداية","practice":"عَمَلُكَ فِي هَذِهِ الْمَرْحَلَةِ","current":"الآن","pushT":"تهيّأ للقاء","pushS":"قبل كل صلاة بنحو 10 دقائق","remindNote":"يمكنك تفعيل تذكير «تهيّأ للقاء» قبل كل صلاة من «التذكيرات على الهاتف» في حسابك.","remindGo":"التذكيرات","khBtn":"تهيّأ","khLink":"الخشوع في الصلاة","khLinkS":"تهيّأ قبلها، وسجّل حضورك بعدها","muhLine":"حضورك في صلوات اليوم","open":"افتح"}}};
 const KL=()=>KHD[LANG]||KHD.ar,KA=KHD.ar,KU=k=>{const u=KL().u||{};return u[k]!=null?u[k]:KA.u[k]};
@@ -8350,7 +8378,7 @@ const TOPTABS=['aamal','tazkiya','quran'];
    1. Does he know what tazkiya is, and has he begun its stages?
       No  → what tazkiya is and its three stages (the limbs, the mind, the heart), then the preparatory stage is proposed.
       Yes → he ticks, for each of the seven limbs, purified (تطهير) and illuminated (تنوير); then where he is in the mind, then in the heart.
-   The result says what is done and where to begin. The path itself is only crossed by work, so nothing is marked by this. */
+   The result says what is done and where to begin, and what he has done is fixed in التزكية (505-tz-prior), so he continues from there. */
 const TQ_GEN={ayn:'العينين',udhun:'الأذنين',yad:'اليدين',qadam:'القدمين'},tqGen=g=>TQ_GEN[g.id]||g.name;
 const TQ_KL={t:'تطهير',n:'تنوير'};
 const TQ_LV=['لم تُطهَّر بعد','مطهّرة، تحتاج التنوير','مطهّرة ومنوّرة'];
@@ -8389,7 +8417,22 @@ function tqMind(k){const v=tqRun[k];
   return `<section class="uy tqy"><p class="meta uy-n"><span dir="ltr">${k==='aql'?2:3} / 3</span></p>
    <article class="box pad uy-q"><p class="uy-pre">${TZ_INFO[k][0]}</p><h3>${TQ_MIND[k][1]}</h3><p class="meta">${TZ_INFO[k][1]}</p></article>
    <div class="uy-as v">${TQ_ST3.map((a,j)=>`<button class="btn${v===j?' ok':''}" data-tqm="${k}" data-v="${j}">${a}</button>`).join('')}</div>
+   ${v===1?tqPart(k):''}
    <div class="btns"><button class="btn small" data-tqnext="${k==='aql'?'org':'aql'}">السابق</button><button class="btn small" data-tqquit="1">إيقاف</button></div></section>`}
+/* «begun, not finished»: how many levels of the mind, and how many degrees of each covenant, are done */
+function tqPart(k){const opt=(n,v)=>Array.from({length:n},(_,i)=>`<option value="${i}"${i===v?' selected':''}>${i}</option>`).join('');
+  const nx=k==='aql'?`<button class="btn ok" data-tqgo="qalb">التالي</button>`:`<button class="btn ok" data-tqfin="1">اعرض النتيجة</button>`;
+  if(k==='aql')return `<div class="box pad tq-part"><label class="tq-pr"><span>كم مستوى أتممت من المستويات العشرة؟</span><select data-tqlv="aql">${opt(10,tqRun.aqlN||0)}</select></label><p class="meta">تُثبَّت هذه المستويات منجزة، وتبدأ من المستوى الذي يليها.</p><div class="btns">${nx}</div></div>`;
+  const H=tqRun.ah||{};
+  return `<div class="box pad tq-part"><p class="tq-ph">كم درجة أتممت من كل عهد؟</p>${AHD.map(a=>`<label class="tq-pr"><span>${ahN(a)} <small dir="ltr">(${a.lv.length})</small></span><select data-tqah="${a.id}">${opt(a.lv.length,H[a.id]||0)}</select></label>`).join('')}<p class="meta">تُثبَّت هذه الدرجات منجزة، وتبدأ من الدرجة التي تليها.</p><div class="btns">${nx}</div></div>`}
+/* fix what the seeker has done in التزكية: never takes anything back */
+function tqApply(T){if(!tqV3(T)||typeof priOrgN!=='function')return;let any=false;
+  ORGANS.forEach(g=>{const l=tqLv(T.org[g.id]),o=S.organs[g.id];if(!o)return;if(l===2&&o.phase!=='done'){priOrgN(g.id);any=true}else if(l===1&&priCanT(o)){priOrgT(g.id);any=true}else if(l)any=true});
+  if(T.aql===2)priTrUpTo('aql',10);else if(T.aql===1&&T.aqlN)priTrUpTo('aql',T.aqlN);
+  AHD.forEach(a=>{if(T.qalb===2)priTrUpTo(a.id,a.lv.length);else if(T.qalb===1&&T.ah&&T.ah[a.id])priTrUpTo(a.id,T.ah[a.id])});
+  if(any||T.aql||T.qalb)priPrep();T.ap=1}
+function tqFinish(){S.tq={v:3,org:tqRun.org,aql:tqRun.aql||0,qalb:tqRun.qalb||0,aqlN:tqRun.aql===1?(tqRun.aqlN||0):0,ah:tqRun.qalb===1?(tqRun.ah||{}):{},at:TODAY,t:Date.now(),ms:Date.now()-tqRun.t};
+  tqApply(S.tq);tqRun=null;tqView=null;save();try{pushSync()}catch(x){}}
 function tqRes(){const T=S.tq,st=tqStart(T),pure=ORGANS.filter(g=>tqLv(T.org[g.id])>=1).length,lit=ORGANS.filter(g=>tqLv(T.org[g.id])===2).length;
   const row=g=>{const l=tqLv(T.org[g.id]);return `<div class="tq-r${st&&st.g&&st.g.id===g.id?' cur':''}"><div class="tq-rt"><b>${g.name}</b><span class="tq-l l${[0,2,3][l]}">${TQ_LV[l]}</span></div></div>`};
   const mrow=k=>{const v=T[k]||0;return `<div class="tq-r${st&&st.k===k?' cur':''}"><div class="tq-rt"><b>${TQ_MIND[k][0]}</b><span class="tq-l l${[0,2,3][v]}">${TQ_ST3[v]}</span></div></div>`};
@@ -8398,6 +8441,7 @@ function tqRes(){const T=S.tq,st=tqStart(T),pure=ORGANS.filter(g=>tqLv(T.org[g.i
   return `<section class="uy tqy"><p class="meta uy-note">هذه مرآة لحالك اليوم، وليست حكمًا عليك. الله أعلم بما في القلوب.</p>
    <div class="tq-sum"><div><b dir="ltr">${pure}/7</b><span>جوارح مطهّرة</span></div><div><b dir="ltr">${lit}/7</b><span>جوارح منوّرة</span></div></div>
    <div class="uy-hero"><b>${st?`<span>ابدأ من:</span> <span>${where}</span>`:'أتممت مراحل التزكية الثلاث'}</b><span>${st?(st.k==='org'?'ثلاثون يومًا لكل مرحلة: التطهير ثم التنوير.':'لكل مستوى ثلاثون يومًا متتالية.'):'فاثبت، واعرض حالك على مرشدك.'}</span></div>
+   ${T.ap?'<p class="logged tq-fixed">ثُبّت ما أنجزته في باب التزكية، فتواصل من حيث وصلت.</p>':''}
    ${st?`<div class="btns tq-go">${open}</div>`:''}
    <div class="sh" style="margin:16px 2px 8px"><h2>تزكية الجوارح</h2></div><div class="box pad tq-g">${ORGANS.map(row).join('')}</div>
    <div class="sh" style="margin:16px 2px 8px"><h2>العقل والقلب</h2></div><div class="box pad tq-g">${mrow('aql')}${mrow('qalb')}</div>
@@ -8410,23 +8454,29 @@ function tqCard(){const T=S.tq;if(S.demo)return '';
   if(!tqV3(T))return `<button class="box tq-inv" data-go="taqyim"><b>قيّم مستواك الروحي</b><small>أين أنت من التزكية؟ الجوارح، ثم العقل، ثم القلب</small><svg class="h2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`;
   const st=tqStart(T),lit=ORGANS.filter(g=>tqLv(T.org[g.id])===2).length,where=!st?'':st.k==='org'?(st.ph==='n'?'تنوير ':'تطهير ')+tqGen(st.g):TQ_MIND[st.k][0];
   return `<button class="box tq-inv" data-go="taqyim"><b>${st?`<span>مستواك: ابدأ من</span> <span>${where}</span>`:'أتممت مراحل التزكية الثلاث'}</b><small><span dir="ltr">${lit}/7</span> <span>جوارح مطهّرة ومنوّرة</span> · <span>آخر تقييم:</span> <span dir="ltr">${T.at}</span></small><svg class="h2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tqyes],[data-tqno],[data-tqbegin],[data-tqnext],[data-tqm],[data-tqquit],[data-go="taqyim"]');if(!b)return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tqyes],[data-tqno],[data-tqbegin],[data-tqnext],[data-tqm],[data-tqquit],[data-tqgo],[data-tqfin],[data-go="taqyim"]');if(!b)return;const d=b.dataset;
   if(d.go==='taqyim'){tqView=null;tqRun=null;return}
   e.stopPropagation();
   const top=()=>{render();SCR().scrollTo(0,0)};
-  if(d.tqyes){const T=tqV3(S.tq)?S.tq:null;tqRun={step:'org',org:JSON.parse(JSON.stringify(T?T.org:{})),aql:T?T.aql:null,qalb:T?T.qalb:null,t:Date.now()};tqView=null;return top()}
+  if(d.tqyes){const T=tqV3(S.tq)?S.tq:null;tqRun={step:'org',org:JSON.parse(JSON.stringify(T?T.org:{})),aql:T?T.aql:null,qalb:T?T.qalb:null,aqlN:T?T.aqlN||0:0,ah:T&&T.ah?Object.assign({},T.ah):{},t:Date.now()};tqView=null;return top()}
   if(d.tqno){S.tq={new:1,at:TODAY,t:Date.now()};tqView=null;save();return top()}
   if(d.tqbegin){const P=prepState();if(P.status==='idle'){P.status='active';P.start=TODAY;P.log={}}try{prepOpen=true}catch(x){}save();go('tazkiya');return}
   if(d.tqquit){tqRun=null;tqView=S.tq?null:'first';return top()}
   if(d.tqnext&&tqRun){tqRun.step=d.tqnext;return top()}
+  if(d.tqgo&&tqRun){tqRun.step=d.tqgo;return top()}
+  if(d.tqfin&&tqRun){tqFinish();return top()}
   if(d.tqm&&tqRun){tqRun[d.tqm]=+d.v;b.classList.add('ok');
+    if(+d.v===1){const y=SCR().scrollTop;render();SCR().scrollTo(0,y);return}
     if(d.tqm==='aql'){setTimeout(()=>{tqRun.step='qalb';top()},140);return}
-    S.tq={v:3,org:tqRun.org,aql:tqRun.aql||0,qalb:tqRun.qalb||0,at:TODAY,t:Date.now(),ms:Date.now()-tqRun.t};tqRun=null;tqView=null;save();setTimeout(top,140);return}
+    tqFinish();setTimeout(top,140);return}
 },true);
 /* the ticks: illuminated means purified first; un-purifying removes the illumination */
-document.addEventListener('change',e=>{const c=e.target.closest('[data-tqck]');if(!c||!tqRun)return;const id=c.dataset.tqck,k=c.dataset.k,O=tqRun.org[id]=tqRun.org[id]||{};
+document.addEventListener('change',e=>{const s=e.target.closest('[data-tqlv],[data-tqah]');if(s&&tqRun){if(s.dataset.tqlv)tqRun.aqlN=+s.value;else (tqRun.ah=tqRun.ah||{})[s.dataset.tqah]=+s.value;return}
+  const c=e.target.closest('[data-tqck]');if(!c||!tqRun)return;const id=c.dataset.tqck,k=c.dataset.k,O=tqRun.org[id]=tqRun.org[id]||{};
   O[k]=c.checked?1:0;if(k==='n'&&c.checked)O.t=1;if(k==='t'&&!c.checked)O.n=0;const y=SCR().scrollTop;render();SCR().scrollTo(0,y)});
 VIEWS.taqyim=viewTaqyim;
+/* an assessment made before this was fixed in التزكية: apply it once */
+try{if(tqV3(S.tq)&&!S.tq.ap&&!S.demo){tqApply(S.tq);save()}}catch(e){}
 /* ---------- «المطوّف»: tawaf and sa'i on one calm full screen ----------
    The seven circuits around the Ka'ba, the current one lit; one big button per circuit; the circuit's dhikr and meaning,
    read aloud on request. The phone's location only says whether you are at al-Masjid al-Haram: it never counts for you. */
@@ -9372,109 +9422,6 @@ function p3Click(d){
     setTimeout(()=>p3&&p3.rs(),300);return true}
   if(d.p3sel!==undefined){p3Sel=+d.p3sel;p3Stop();render();return true}
   return false}
-/* ---------- the dhikr ring (SR16 and the rings of the same family, app RWFit) ----------
-   Bluetooth LE: service A00A, the app writes to B002, the ring answers on B003.
-   Frame: AB | type (01 command, 11 answer, 21 push) | length (2) | CRC-16/ARC (2) | key (2) | flag | payload.
-   Each touch on the ring sends key 0x0253 with [0][time 4][count 4]: the subha moves with the finger.
-   What was counted while the app was closed stays in the ring, hour by hour (key 0x0517): shown as «today on the ring».
-   Bluetooth on the web: Chrome (Android, computer), Bluefy on iPhone, or Safari with a Web Bluetooth extension. */
-const RG={dev:null,wr:null,on:false,busy:false,bat:null,goal:null,last:null,today:null,buf:[]};
-const RG_SVC=0xa00a,RG_WR='0000b002-0000-1000-8000-00805f9b34fb',RG_NT='0000b003-0000-1000-8000-00805f9b34fb';
-/* Chrome gives navigator.bluetooth; on iPhone the WebBLE extension for Safari gives navigator.webble, the same API */
-/* the extension was first called WebBLE (navigator.webble), now beacio (navigator.beacio): the same Web Bluetooth API */
-const rgBT=()=>{const ok=x=>x&&typeof x.requestDevice==='function'?x:null;return ok(navigator.bluetooth)||ok(navigator.beacio)||ok(navigator.webble)};
-const rgIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const rgHome=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
-function rgCrc(d){let c=0;for(const b of d){c^=b;for(let i=0;i<8;i++)c=c&1?(c>>>1)^0xA001:c>>>1}return c}
-function rgFrame(type,body){const c=rgCrc(body),n=body.length;return new Uint8Array([0xAB,type,n>>8,n&255,c>>8,c&255,...body])}
-async function rgWrite(f){if(!RG.wr)return;try{await RG.wr.writeValueWithResponse(f)}catch(e){try{await RG.wr.writeValueWithoutResponse(f)}catch(e2){for(let i=0;i<f.length;i+=20)await RG.wr.writeValueWithoutResponse(f.slice(i,i+20))}}}
-const rgSend=body=>rgWrite(rgFrame(1,body));
-const u32=(p,i)=>((p[i]<<24)|(p[i+1]<<16)|(p[i+2]<<8)|p[i+3])>>>0;
-function rgNow(){const d=new Date();return[d.getFullYear()-2000,d.getMonth()+1,d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds()]}
-/* one whole frame from the ring */
-function rgOnFrame(f){const type=f[1],key=f[6]<<8|f[7],flag=f[8],p=f.slice(9);
-  if(type===1)rgWrite(rgFrame(0x11,[f[6],f[7],flag]));
-  if(key===0x0253&&p.length>=9){const c=u32(p,5);rgLive(c);return}
-  if(key===0x0203&&p.length){RG.bat=p[0];rgPaint();return}
-  if(key===0x0260&&p.length>=4){RG.goal=u32(p,0);rgPaint();return}
-  if(key===0x0517&&flag===0x10){/* hourly items: seconds since 2000 (local) + count; today's sum */
-    const t0=new Date();t0.setHours(0,0,0,0);const from=Math.round(t0.getTime()/1000-946684800-t0.getTimezoneOffset()*60);let s=0;
-    for(let i=0;i+8<=p.length;i+=8){if(u32(p,i)>=from)s+=u32(p,i+4)}RG.today=s;rgPaint()}}
-/* the bytes of a notification, whatever form the browser or the extension gives them in */
-function rgBytes(v){if(!v)return null;if(v instanceof ArrayBuffer)return new Uint8Array(v);if(ArrayBuffer.isView(v))return new Uint8Array(v.buffer,v.byteOffset,v.byteLength);
-  if(Array.isArray(v))return Uint8Array.from(v);if(typeof v==='string'&&/^[0-9a-f\s]+$/i.test(v)){const h=v.replace(/\s/g,'');return Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16))}return null}
-RG.log=[];RG.t=0;
-function rgOnNote(ev){const v=rgBytes((ev&&ev.target&&ev.target.value)||(ev&&ev.value)||(ev&&ev.detail&&(ev.detail.value||ev.detail))||(RG.nt&&RG.nt.value));if(!v||!v.length)return;
-  const now=Date.now();if(now-RG.t>1500&&v[0]===0xAB)RG.buf=[];RG.t=now;/* a stale half frame never blocks the next touch */
-  RG.log.unshift(Array.from(v,x=>x.toString(16).padStart(2,'0')).join(' '));RG.log.length=Math.min(RG.log.length,8);
-  const b=RG.buf;b.push(...v);
-  while(b.length>=6){const s=b.indexOf(0xAB);if(s<0){b.length=0;return}if(s>0)b.splice(0,s);if(b.length<6)return;
-    const n=b[2]<<8|b[3];if(n>600){b.shift();continue}if(b.length<6+n)return;const f=new Uint8Array(b.splice(0,6+n));
-    if(rgCrc(f.slice(6))===(f[4]<<8|f[5]))rgOnFrame(f);else b.unshift(...f.slice(1))}}
-/* the ring's own counter goes up by one for each touch: the subha takes the difference */
-function rgLive(c){const L=RG.last;RG.last=c;RG.cnt=c;/* each push is a touch: the first one after linking counts as one */let d=L==null?1:c-L;if(d<0)d=1;if(d<=0||d>50)return;
-  if(RG.today!=null)RG.today+=d;
-  for(let k=0;k<d;k++){if(screen==='subha')sbTick();else{const B=sb(),T=B.day[TODAY];T[B.cur]=(T[B.cur]||0)+1;save()}}
-  RG.sk=rgKey();rgPaint();rgLivePaint()}
-function rgLivePaint(){const e=document.getElementById('rgLive');if(!e)return;e.hidden=!RG.on;const b=e.querySelector('b');if(b)b.textContent=RG.cnt!=null?RG.cnt:'—';
-  e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}
-function rgLiveTag(){return '';`<span class="rg-live" id="rgLive"${RG.on?'':' hidden'}><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="7.5" ry="6.5"/><ellipse cx="12" cy="13.5" rx="4.6" ry="3.8"/></svg><span>${Tx('الخاتم')}</span> <b dir="ltr">${RG.cnt!=null?RG.cnt:'—'}</b></span>`}
-async function rgConnect(){const BT=rgBT();if(!BT){rgSheet();return}if(RG.busy)return;RG.busy=true;rgPaint();
-  try{const dev=await BT.requestDevice({filters:[{services:[RG_SVC]},{namePrefix:'SR'}],optionalServices:[RG_SVC]});
-    await rgOpen(dev);try{localStorage.setItem('murshid-ring',dev.name||'1')}catch(e){}}
-  catch(e){if(!/cancel/i.test(e.message||''))edToast(Tx('تعذّر الاتصال بالخاتم. أغلق التطبيقات الأخرى المتصلة به وحاول من جديد.'))}
-  RG.busy=false;rgPaint()}
-async function rgOpen(dev){RG.dev=dev;dev.addEventListener('gattserverdisconnected',()=>{RG.on=false;RG.wr=null;RG.last=null;rgPaint()});
-  const g=await dev.gatt.connect(),s=await g.getPrimaryService(RG_SVC);RG.wr=await s.getCharacteristic(RG_WR);
-  const nt=await s.getCharacteristic(RG_NT);RG.nt=nt;nt.addEventListener('characteristicvaluechanged',rgOnNote);await nt.startNotifications();
-  RG.syncing=true;RG.on=true;RG.buf=[];rgPaint();
-  /* set its clock, then ask: battery, goal, today's count */
-  RG.syncing=true;const q=[[2,1,0,...rgNow()],[2,3,0x10],[2,0x60,0x10],[5,0x17,0x10]];try{for(const b of q){await rgSend(b);await new Promise(r=>setTimeout(r,350))}}finally{RG.syncing=false}RG.sk=null}
-/* a ring already allowed comes back without the chooser where the browser allows it (Chrome) */
-async function rgAuto(){const BT=rgBT();if(RG.on||RG.busy||!BT||!BT.getDevices)return;let had='';try{had=localStorage.getItem('murshid-ring')}catch(e){}if(!had)return;
-  try{const L=await BT.getDevices();const d=L.find(x=>/^SR/i.test(x.name||'')||x.name===had);if(!d)return;RG.busy=true;await rgOpen(d)}catch(e){}RG.busy=false;rgPaint()}
-function rgOff(){try{RG.dev&&RG.dev.gatt.disconnect()}catch(e){}RG.on=false;rgPaint()}
-async function rgGoal(n){if(!RG.on)return;const a=[n>>>24&255,n>>>16&255,n>>>8&255,n&255];await rgSend([2,0x60,0,...a]);RG.goal=n;rgPaint();edToast(Tx('صار هدف الخاتم')+' '+n)}
-/* the small ring button on the subha, and its sheet */
-function rgBtn(){return `<button class="tsb-x rg-b${RG.on?' on':''}" data-rg="1" aria-label="${esc(Tx('الخاتم'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="7.5" ry="6.5"/><ellipse cx="12" cy="13.5" rx="4.6" ry="3.8"/><path d="M9.5 6.5 12 3.5l2.5 3"/></svg></button>`}
-function rgBody(){const BT=rgBT();
-  if(!BT&&rgIOS())return `<p class="rg-p">${Tx('Safari على الآيفون لا يتصل بالبلوتوث وحده. لربط الخاتم اختر طريقة:')}</p>
-    <ol class="rg-ul"><li><b>${Tx('إضافة beacio في Safari')} <span dir="ltr">(iOS 26)</span></b>: ${Tx('ثبّتها وفعّلها من Réglages ← Apps ← Safari ← Extensions، ثم في Safari اضغط زر الإضافات بجانب العنوان واسمح لـ beacio على هذا الموقع، وأعد فتح هذه النافذة.')}
-      <a class="btn small rg-a" href="https://apps.apple.com/app/id6761301368" target="_blank" rel="noopener">${Tx('beacio في App Store')}</a></li>
-     <li><b>${Tx('متصفح Bluefy')}</b>: ${Tx('افتح almurshidapp.com فيه.')} <a class="btn small rg-a" href="https://apps.apple.com/app/id1492822055" target="_blank" rel="noopener">${Tx('Bluefy في App Store')}</a></li></ol>
-    ${rgHome()?`<p class="meta">${Tx('أنت الآن في المرشد المفتوح من الشاشة الرئيسية، والإضافات لا تعمل هنا: افتح almurshidapp.com في Safari نفسه.')}</p>`:''}`;
-  if(!BT)return `<p class="rg-p">${Tx('هذا المتصفح لا يتصل بالبلوتوث، فلا يصل إلى الخاتم.')}</p>
-    <ul class="rg-ul"><li>${Tx('على أندرويد أو الحاسوب: افتح المرشد في Google Chrome.')}</li><li>${Tx('على الآيفون: افتح المرشد في Safari مع إضافة beacio، أو في متصفح Bluefy.')}</li></ul>`;
-  if(!RG.on)return `<p class="rg-p">${Tx('اربط خاتم التسبيح، فيتحرك عدّاد السبحة مع كل لمسة على الخاتم.')}</p>
-    <button class="btn ok rg-go" data-rgc="1"${RG.busy?' disabled':''}>${RG.busy?Tx('جارٍ الاتصال…'):Tx('اربط خاتمك')}</button>
-    <p class="meta">${Tx('أغلق تطبيق الخاتم (RWFit) قبل الربط، فالخاتم يقبل اتصالًا واحدًا.')}</p>`;
-  return `<div class="rg-st"><span class="rg-dot"></span><b>${esc(RG.dev&&RG.dev.name||'')}</b> · ${Tx('متصل')}${RG.bat!=null?` · <span dir="ltr">🔋 ${RG.bat}%</span>`:''}</div>
-   <div class="rg-n"><div><b dir="ltr">${RG.today!=null?RG.today:'—'}</b><small>${Tx('على الخاتم اليوم')}</small></div><div><b dir="ltr">${RG.goal!=null?RG.goal:'—'}</b><small>${Tx('هدف الخاتم')}</small></div></div>
-   <p class="rg-l">${Tx('هدف الخاتم')}</p><div class="rg-q">${[33,99,100,1000].map(n=>`<button class="btn small${RG.goal===n?' ok':''}" data-rgg="${n}" dir="ltr">${n}</button>`).join('')}</div>
-   <p class="meta">${Tx('كل لمسة على الخاتم تُحسب للذكر الظاهر في السبحة. وما سبّحته والتطبيق مغلق يبقى محفوظًا في الخاتم.')}</p>
-   <details class="rg-dbg"><summary>${Tx('ما يصل من الخاتم')}</summary><pre dir="ltr">${RG.log.length?RG.log.join('\n'):'—'}</pre></details>
-   <button class="btn rg-off" data-rgx="1">${Tx('قطع الاتصال')}</button>`}
-function rgSheet(){sheetOpen(`<div class="bs-top"><h2>${Tx('خاتم التسبيح')}</h2><button class="qa-ed" data-bsx="1">${Tx('إغلاق')}</button></div><div class="rg-box" id="rgBox">${rgBody()}</div>`)}
-function rgPaint(){const b=document.getElementById('rgBox');if(b)b.innerHTML=rgBody();rgLivePaint();document.querySelectorAll('.rg-b').forEach(x=>x.classList.toggle('on',RG.on))}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-rg],[data-rgc],[data-rgx],[data-rgg]');if(!b)return;e.stopPropagation();const d=b.dataset;
-  if(d.rg){rgSheet();return}if(d.rgc){rgConnect();return}if(d.rgx){rgOff();return}if(d.rgg){rgGoal(+d.rgg)}},true);
-
-/* ---------- the ring follows the subha ----------
-   When the dhikr changes, or its count changes on the screen (a tap, −1, reset, next stage),
-   the ring is cleared, given the count shown on the screen (key 0x0276) and the dhikr's number as its goal (0x0260). */
-const rgB4=n=>[n>>>24&255,n>>>16&255,n>>>8&255,n&255];
-function rgShown(){const a=document.getElementById('sbNum'),o=document.getElementById('sbOf');if(!a)return null;
-  return{n:parseInt(a.textContent,10)||0,of:parseInt((o&&o.textContent||'').replace(/[^0-9]/g,''),10)||0}}
-function rgKey(){const v=rgShown();return v?sb().cur+':'+v.n+':'+v.of:null}
-const rgWait=ms=>new Promise(r=>setTimeout(r,ms));
-async function rgSync(){const v=rgShown();if(!v||!RG.on)return;RG.syncing=true;
-  try{await rgSend([2,0x6F,0,0]);await rgWait(150);
-    if(v.n>0){await rgSend([2,0x76,0,...rgB4(v.n)]);await rgWait(150)}
-    if(v.of>0&&v.of!==RG.goal){await rgSend([2,0x60,0,...rgB4(v.of)]);RG.goal=v.of}
-    RG.last=v.n;RG.cnt=v.n}catch(e){}
-  RG.syncing=false;rgPaint()}
-setInterval(()=>{if(!RG.on||RG.syncing||screen!=='subha')return;const k=rgKey();if(!k||k===RG.sk)return;
-  if(RG.pend!==k){RG.pend=k;RG.pt=Date.now();return}if(Date.now()-RG.pt<450)return;RG.sk=k;rgSync()},200);
 /* ---------- listening: lessons uploaded to the repo's audio/ folder ---------- */
 const AU_REPO='dridrissihafdi-ship-it/almurshid',AU_EXT=/\.(mp3|m4a|aac|ogg|oga|opus|wav)$/i;
 const SIRA_K='السيرة_النبوية_العطرة',QIY_K='يوم_القيامة',AQ_K='العقيدة_الأشعرية',auScr=()=>['audio','sira','qiyama'].includes(screen)||(screen==='series'&&serCur()&&serCur().kind!=='video'),
@@ -9786,7 +9733,7 @@ function render(){
   if(isMedia(screen)){const ph=document.getElementById('mqVideo');if(keepV&&ph&&keepV!==ph&&keepV.getAttribute('src')===ph.getAttribute('src'))ph.replaceWith(keepV);mqBind()}
   if(keepU){const ph=document.getElementById('umVideo');if(ph&&ph!==keepU)ph.replaceWith(keepU)}
   if(screen==='fiqh'||screen==='series'){const ph=document.getElementById('vdV');if(keepF&&ph&&keepF!==ph&&keepF.getAttribute('src')===ph.getAttribute('src'))ph.replaceWith(keepF);vdBind()}
-  if(screen==='dhikr_run')paintRun();if(screen==='amrad')amBind();if(typeof p3Bind==='function')p3Bind();if(screen==='subha'&&typeof rgAuto==='function')rgAuto();
+  if(screen==='dhikr_run')paintRun();if(screen==='amrad')amBind();if(typeof p3Bind==='function')p3Bind();
   auUi();try{sndUi()}catch(e){}
   if(typeof deedPulse==='function')deedPulse();
   const bd=document.getElementById('badge');if(bd)bd.hidden=!notifCount();
@@ -10090,6 +10037,7 @@ document.addEventListener('click',e=>{
   if(d.adhsize){adhSize=Math.max(16,Math.min(30,adhSize+2*(+d.adhsize)));try{localStorage.setItem('murshid-adh-size',adhSize)}catch(x){};const y=SCR().scrollTop;render();SCR().scrollTo(0,y);return}
   if(d.adhreset){const k=screen.slice(4);dayLog().ad[k]=adhList(k).map(()=>0);save();return render()}
   if(d.adhconfirm!==undefined){const k=screen.slice(4);applyWird(k,d.adhconfirm==='1');const y=SCR().scrollTop;render();SCR().scrollTo(0,y);return}
+  if(d.dlgo){return dlGo()}
   if(d.dstart){if(run&&!run.done)return go('dhikr_run');return startRun()}
   if(d.dskip){run.i++;run.el=0;run.last=Date.now();run.paused=false;if(run.i>=run.list.length){run.done=true;run.i=run.list.length-1;run.el=run.list[run.i].ms;clearInterval(runTimer);soundEnd();keepAwake(false)}else soundStep();return render()}
   if(d.dend){stopRun();return go('aamal')}

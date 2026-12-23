@@ -228,6 +228,7 @@ document.addEventListener('click',e=>{
   if(d.adhsize){adhSize=Math.max(16,Math.min(30,adhSize+2*(+d.adhsize)));try{localStorage.setItem('murshid-adh-size',adhSize)}catch(x){};const y=SCR().scrollTop;render();SCR().scrollTo(0,y);return}
   if(d.adhreset){const k=screen.slice(4);dayLog().ad[k]=adhList(k).map(()=>0);save();return render()}
   if(d.adhconfirm!==undefined){const k=screen.slice(4);applyWird(k,d.adhconfirm==='1');const y=SCR().scrollTop;render();SCR().scrollTo(0,y);return}
+  if(d.dlgo){return dlGo()}
   if(d.dstart){if(run&&!run.done)return go('dhikr_run');return startRun()}
   if(d.dskip){run.i++;run.el=0;run.last=Date.now();run.paused=false;if(run.i>=run.list.length){run.done=true;run.i=run.list.length-1;run.el=run.list[run.i].ms;clearInterval(runTimer);soundEnd();keepAwake(false)}else soundStep();return render()}
   if(d.dend){stopRun();return go('aamal')}

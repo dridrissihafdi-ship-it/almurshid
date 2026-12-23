@@ -39,7 +39,7 @@ function amNow(o,stK,items,isDone){const {L,pt,pr}=o,h=dH(),PN=Object.fromEntrie
   const x=items.find(i=>!isDone(i)&&AM_ST[i.id]===stK)||items.find(i=>!isDone(i)&&(AM_ST[i.id]||'all')==='all');
   if(!x)return `<div class="box amx-now ok"><p class="k"><i></i><span>الآن</span></p><h2>أحسنت</h2><p class="s">أتممت ما في هذا الوقت. ${nxt?'<span>التالي:</span> <span>صلاة</span> '+nxt[1]+' '+hm(pt[nxt[0]]):''}</p>${cd}</div>`;
   const nm=amName(x.id,pt),sub=x.k==='a'?(o.IT[x.id]||{}).s||'':'';
-  const btn=x.id==='sabah'||x.id==='masa'?`<button class="btn ok amx-cta" data-adhkar="${x.id}">ابدأ الآن ←</button>`:x.id==='quran'&&S.mushaf?`<button class="btn ok amx-cta" data-mshopen="1">افتح المصحف ←</button>`:x.k==='n'?`<button class="btn ok amx-cta" data-nafl="${x.id}" data-nfn="${Math.max(...(naflDefs(pt).find(z=>z.id===x.id)||{r:[2]}).r)}">أدّيتها ✓</button>`:`<button class="btn ok amx-cta" data-amck="w-${x.id}">أتممته ✓</button>`;
+  const btn=x.id==='sabah'||x.id==='masa'?`<button class="btn ok amx-cta" data-adhkar="${x.id}">ابدأ الآن ←</button>`:x.id==='quran'&&S.mushaf?`<button class="btn ok amx-cta" data-mshopen="1">افتح المصحف ←</button>`:x.id==='dhikr'?`<button class="btn ok amx-cta" data-dlgo="1">ابدأ الذكر ←</button>`:x.k==='n'?`<button class="btn ok amx-cta" data-nafl="${x.id}" data-nfn="${Math.max(...(naflDefs(pt).find(z=>z.id===x.id)||{r:[2]}).r)}">أدّيتها ✓</button>`:`<button class="btn ok amx-cta" data-amck="w-${x.id}">أتممته ✓</button>`;
   return `<div class="box amx-now"><p class="k"><i></i><span>الآن</span></p><h2>${nm}</h2>${sub?`<p class="s">${sub}</p>`:''}${btn}${cd}</div>`}
 /* small heads-up chips: tomorrow's sunnah fast, the white days coming */
 function amTips(){const t=[],h=dH(),pt=ptDay(),tw=(DOW+1)%7;

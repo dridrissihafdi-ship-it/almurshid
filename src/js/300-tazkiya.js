@@ -80,5 +80,5 @@ function viewOrgan(){const g=ORGANS.find(x=>x.id===orgSel)||ORGANS[0],o=S.organs
   const full=activeOrgans().length>=MAX_ACTIVE&&o.phase==='idle';
   let card=organCard(g,true);
   if(full)card=card.replace(/<div class="btns"><button class="btn primary" data-start="[a-z]+">[^<]*<\/button><\/div>/,`<p class="meta tz-lim" style="margin:8px 0 0">تزكّي الآن جارحتين، وهذا أقصى ما يُجمع. أتمم إحداهما ثم ابدأ ${g.name}.</p>`);
-  return `<section><div class="box pad tz-steps">${steps}</div>${card}</section>`;
+  return `<section><div class="box pad tz-steps">${steps}</div>${card}${typeof priOrgBox==='function'?priOrgBox(g.id):''}</section>`;
 }
