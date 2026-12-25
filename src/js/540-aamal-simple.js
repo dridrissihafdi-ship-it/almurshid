@@ -12,7 +12,6 @@ function amMore(){const D=aDate||TODAY;
    ${r('data-go="khalwa"','<path d="M12 3a7 7 0 1 0 7 9 5.5 5.5 0 0 1-7-9z"/>','الخلوة والاعتكاف')}</div>`)}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.ammore){amMore();return}
-  if(d.htedit){htEdit();return}
   if(d.errcopy){try{navigator.clipboard.writeText(APP_VER+'\n'+(localStorage.getItem('murshid-err')||''));t.textContent=Tx('نُسخ ✓')}catch(x){}return}
   if(d.errclear){try{localStorage.removeItem('murshid-err')}catch(x){}return render()}
   if(d.pushno){S.pushAskNo=1;save();return render()}

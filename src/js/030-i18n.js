@@ -27,6 +27,10 @@ function Tx(s){if(LANG==='ar')return s;const i=LIDX[LANG];let k=deDigits(s.trim(
     if(f==='w')return g.split('، ').map(p=>{const t=Tx(p);return t!==p.trim()||!hasAr(t)?t:p.split(' ').map(Tx).join(' ')}).join(LANG==='ur'?'، ':', ');
     return g})}
   return k}
+/* Latin digits everywhere, also in what comes from outside (messages, edited texts); the Mushaf page keeps its own */
+const LAT_RX=/[٠-٩]/;
+function latDigits(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){const v=n.nodeValue;if(!LAT_RX.test(v))continue;const pe=n.parentElement;if(pe&&pe.closest('#mshPage,textarea,input,script,style'))continue;n.nodeValue=v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))}}
 const I18N_SKIP='.tq,.adh-t,.bas,.verse,.dr-text,.notr,input,textarea,script,style';
 function i18nApply(root){if(LANG==='ar'||!root)return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];let n;while(n=w.nextNode())nodes.push(n);

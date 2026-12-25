@@ -1,11 +1,11 @@
-/* ---------- «٣٦٠»: places of worship seen all around (equirectangular photos, drawn with WebGL) ----------
+/* ---------- «360»: places of worship seen all around (equirectangular photos, drawn with WebGL) ----------
    Each photo is a 2:1 equirectangular JPEG in p360/. A photo whose file is not on the site shows a short note. */
 const P360=[{id:'rawda',src:'p360/rawda.jpg?v=2',t:'الروضة الشريفة',s:'المحراب النبوي · المسجد النبوي، المدينة المنورة',cr:''},
  {id:'hujra',src:'p360/hujra.jpg',t:'المواجهة الشريفة',s:'أمام الحجرة النبوية · المسجد النبوي، المدينة المنورة',cr:''},
  {id:'minbar',src:'p360/minbar.jpg',t:'المنبر النبوي',s:'بين المنبر والأعمدة · المسجد النبوي، المدينة المنورة',cr:''}];
 let p3Sel=0,p3=null;
 function viewP360(){const P=P360[p3Sel]||P360[0];
-  return `<section class="p3"><div class="p3-v" id="p3v"><canvas id="p3cv" aria-label="صورة ٣٦٠ درجة: اسحب بإصبعك لتنظر حولك"></canvas>
+  return `<section class="p3"><div class="p3-v" id="p3v"><canvas id="p3cv" aria-label="صورة 360 درجة: اسحب بإصبعك لتنظر حولك"></canvas>
     <div class="p3-ld" id="p3ld"><i class="p3-sp"></i><span>جارٍ تحميل الصورة…</span></div>
     <div class="p3-bar"><button class="p3-b" data-p3gyro="1" id="p3gy" aria-label="حرّك هاتفك لتنظر"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3 9c-1 2-1 4 0 6M21 9c1 2 1 4 0 6"/></svg></button>
       <button class="p3-b" data-p3fs="1" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
@@ -19,7 +19,7 @@ gl_FragColor=texture2D(t,vec2(fract(.5+lon/6.2831853),.5-lat/3.1415927));}`;
 function p3Stop(){if(!p3)return;p3.dead=true;cancelAnimationFrame(p3.raf);removeEventListener('deviceorientation',p3.or);removeEventListener('resize',p3.rs);p3=null}
 function p3Bind(){const cv=document.getElementById('p3cv');if(!cv){p3Stop();return}if(p3&&p3.cv===cv)return;p3Stop();
   const gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:false})||cv.getContext('experimental-webgl');const ld=document.getElementById('p3ld');
-  if(!gl){ld.innerHTML='<span>هذا الجهاز لا يعرض صور ٣٦٠.</span>';return}
+  if(!gl){ld.innerHTML='<span>هذا الجهاز لا يعرض صور 360.</span>';return}
   const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s},pr=gl.createProgram();
   gl.attachShader(pr,sh(gl.VERTEX_SHADER,P3_VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,P3_FS));gl.linkProgram(pr);gl.useProgram(pr);
   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);

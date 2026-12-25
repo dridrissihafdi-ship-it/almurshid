@@ -1,4 +1,4 @@
-/* «٣٦٠» viewer */
+/* «360» viewer */
 .p3-v{position:relative;width:100%;aspect-ratio:4/5;max-height:72vh;border-radius:18px;overflow:hidden;background:#0b0f0d;box-shadow:0 6px 22px rgba(0,0,0,.25)}
 .p3-v canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
 .p3-v canvas:active{cursor:grabbing}

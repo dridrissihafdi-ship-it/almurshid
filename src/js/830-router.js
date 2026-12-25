@@ -18,13 +18,13 @@ function render(){
   if(screen==='admin'&&!isAdmin())screen='home';
   const keepV=isMedia(screen)?document.getElementById('mqVideo'):null,keepU=screen==='umrah'?document.getElementById('umVideo'):null,keepF=(screen==='fiqh'||screen==='series')?document.getElementById('vdV'):null;
   app.innerHTML=screen==='home'?viewHome():heroSub(screen)+`<main class="sheet">${scrBan(screen)}${VIEWS[screen]()}</main>`;
-  fzApply();
+  fzApply();latDigits(app);
   const navKey=tabOf(screen);document.documentElement.dataset.sky=skyKind();document.documentElement.dataset.pt=ptKind();document.documentElement.dataset.scr=screen;document.documentElement.dataset.ph=['home','roadmap','me'].includes(screen)?'1':'';
   document.querySelectorAll('[data-nav]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.nav===navKey)||b.dataset.nav===navKey&&b.setAttribute('aria-current','page'));
   /* the lit tab is the one you came from: the Quran opened from «الطريق» keeps «الطريق» lit */
   if(['home','roadmap','me'].includes(screen))navFrom=screen==='roadmap'?'tariq':screen;else if(screen==='rmap')navFrom='tariq';
   if(/^h_/.test(screen))navFrom='tariq'; // the sections (عبادات، التزكية، العلم) live in «الطريق»
-  document.querySelectorAll('[data-nav]').forEach(b=>{const k=SIMPLE()?(navFrom||tabS(screen)):['home','aamal','tazkiya','quran'].includes(navKey)?navKey:'more';if(b.dataset.nav===k)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  document.querySelectorAll('[data-nav]').forEach(b=>{const k=navFrom||tabS(screen);if(b.dataset.nav===k)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   const rtl=RTL(),nav=document.querySelector('nav.tabs');
   [app,nav].forEach(el=>{el.dir=rtl?'rtl':'ltr';el.lang=LANG});document.documentElement.lang=LANG;document.documentElement.dir=rtl?'rtl':'ltr';
   document.title=['المرشد','Al-Murshid','Al-Murshid','Al-Murshid','Аль-Муршид'][rtl?0:LIDX[LANG]+1];

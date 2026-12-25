@@ -20,8 +20,6 @@ document.addEventListener('click',e=>{
   if(ikhClick(d))return;
   if(khClick(d))return;
   if(rmClick(d,t))return;
-  if(d.qago){qaGo(d.qago);return}
-  if(d.qaedit){qaEditOpen();return}
   if(auClick(d))return;
   if(adClick(d))return;
   if(mineClick(d))return;
@@ -88,12 +86,7 @@ document.addEventListener('click',e=>{
   if(d.locban){S.locBan=TODAY;save();return render()}
   if(d.authlang){authLangOpen=true;return render()}
   if(d.lang){LANG=d.lang;S.lang=LANG;S.langPicked=1;authLangOpen=false;save();computeHijri();pushSync();if(LANG!=='ar'&&!I18N_ALL&&I18N_L!==LANG){i18nLoad().then(()=>render());return}return render()}
-  if(d.nav==='more'){moreOpen();return}
   if(d.nav==='tariq')return go('roadmap');
-  if(d.htadd!==undefined){htPick(+d.htadd);return}
-  if(d.htchg!==undefined){htPick(+d.htchg);return}
-  if(d.htdel!==undefined){htGet()[+d.htdel]=null;save();sheetClose();render();return}
-  if(d.htset!==undefined){const T=htGet(),i=+d.htset,j=T.indexOf(d.id);if(j>=0&&j!==i)T[j]=T[i];T[i]=d.id;save();sheetClose();render();return}
   if(d.vctry){vcTry(d.vctry);return}
   if(d.uimode){S.ui=d.uimode==='classic'?'classic':'';save();screen='home';NAVH.length=0;render();SCR().scrollTo({top:0});return}
   if(d.qm){S.qm=S.qm||{};const D=S.qm[TODAY]=S.qm[TODAY]||{},v=+d.qv;if(D[d.qm]===v)delete D[d.qm];else D[d.qm]=v;const ks=Object.keys(S.qm).sort();while(ks.length>60)delete S.qm[ks.shift()];save();
@@ -183,7 +176,7 @@ document.addEventListener('click',e=>{
   if(d.umseg||d.uptab||d.upa||d.upz||d.upzt||d.upt||d.upreset){if(upEvent(d)){const y=SCR().scrollTop;render();if(d.umseg||d.uptab){const c=document.querySelector('.um-seg');SCR().scrollTo({top:d.uptab&&c?c.getBoundingClientRect().top+SCR().scrollTop-20:0})}else SCR().scrollTo(0,y)}return}
   if(d.umstep!==undefined){S.umStep=+d.umstep;save();render();const c=document.querySelector('.um-dots');SCR().scrollTo({top:c?c.getBoundingClientRect().top+SCR().scrollTop-20:0});return}
   if(d.amslot){amOpen.has(d.amslot)?amOpen.delete(d.amslot):amOpen.add(d.amslot);const y=SCR().scrollTop;render();SCR().scrollTo(0,y);return}
-  if(d.ampickopen){if(SIMPLE()){setTimeout(amPickSheet,d.bsx!==undefined?260:0);return}amPickOpen=!amPickOpen;render();return}
+  if(d.ampickopen){setTimeout(amPickSheet,d.bsx!==undefined?260:0);return}
   if(d.ampickdone){amPickOpen=false;render();SCR().scrollTo(0,0);return}
   if(d.tzprep){tzPrepOpen=!tzPrepOpen;render();return}
   if(d.nafl){e.preventDefault();const L=aLog(),k=+d.nfn;L.nafl=L.nafl||{};if(L.nafl[d.nafl]===k)delete L.nafl[d.nafl];else L.nafl[d.nafl]=k;save();const y=SCR().scrollTop;render();SCR().scrollTo(0,y);return}

@@ -6,7 +6,7 @@ function tsSt(){S.tasmi=S.tasmi||{rw:'warsh',s:0,a1:1,a2:7,hide:true,hist:[]};co
 function tsLoad(rw){if(RWD[rw]||RWD[rw+'_p'])return;RWD[rw+'_p']=1;
   fetch('data/rw/'+rw+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{RWD[rw]=d;delete RWD[rw+'_p'];if(screen==='tasmi')render()}).catch(()=>{delete RWD[rw+'_p'];tsMsg='تعذّر تحميل نص الرواية. تحقق من الاتصال ثم أعد المحاولة.';if(screen==='tasmi')render()});
   if(!RWF[rw]&&window.FontFace){try{const f=new FontFace('KF_'+rw,`url(fonts/${rw}.woff2)`);RWF[rw]=f;f.load().then(x=>{document.fonts.add(x);if(screen==='tasmi')render()}).catch(()=>{})}catch(e){}}}
-const tsDig=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const tsDig=n=>String(n); // Latin digits everywhere in the app
 function tsAyat(){const t=tsSt(),D=RWD[t.rw];if(!D)return null;const A=D.s[t.s]||[],n=A.length;t.a1=Math.max(1,Math.min(n,t.a1|0||1));t.a2=Math.max(t.a1,Math.min(n,t.a2|0||t.a1));return {A,n}}
 function tsWords(){const t=tsSt(),X=tsAyat(),E=[];for(let a=t.a1;a<=t.a2;a++)X.A[a-1].split(/\s+/).forEach(w=>{const k=tsKey(w);if(k[0])E.push({w,k,a,st:0})});return E}
 const tsSay=w=>w.replace(/[ۖ-ۭ]/g,'');

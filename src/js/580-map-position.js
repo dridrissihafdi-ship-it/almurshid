@@ -49,21 +49,6 @@ function rmClick(d,t){if(d.rmme){const w=t.parentElement;w&&w.classList.toggle('
 let endLoaded=false;
 function endLoad(){if(endLoaded||!AUTH.user||!window.FB||!FB.getEndorse)return;endLoaded=true;
   FB.getEndorse(AUTH.user.uid).then(e=>{const v={};['g1','g2','g3','g4'].forEach(g=>{if(e&&e[g])v[g]=true});if(JSON.stringify(v)!==JSON.stringify(S.endorse||{})){S.endorse=v;save();if(['path','roadmap','home','ahdaf'].includes(screen))render()}}).catch(()=>{endLoaded=false})}
-function viewRoadmap(){const P=pathData();endLoad();setTimeout(()=>rmAnim(),90);
-  return `<section class="rm">
-   <div class="rm-img"><button class="rm-imgb" data-rmzoom="1" aria-label="${esc(Tx('تكبير الخريطة'))}"><img src="roadmap3-s.webp" alt="${esc(Tx('خريطة الطريق إلى رضا الله'))}" width="836" height="470" decoding="async"></button>${rmHot()}${rmLayer(P)}
-    <button class="rm-zm" data-rmzoom="1" aria-label="${esc(Tx('تكبير الخريطة'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8v6M8 11h6"/></svg><span>تكبير الخريطة</span></button>
-    <button class="rm-rh" data-rhplay="1" aria-label="${esc(Tx('شاهد رحلة السالك'))}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i><span>شاهد رحلة السالك</span></button></div>
-   ${rmCard(P,'rm-below')}${tqCard()}
-   ${pathPlanBox(P)}
-   <div class="sh sm-sh"><h2>زاد الطريق</h2></div>${smTiles(['h_ibadat','h_ruh','h_ilm','tools'])}
-   <details class="pth-all" id="pthAll"${pthOpen?' open':''}><summary><b>خطوات الطريق بالتفصيل</b><span>الشروط، والتزكية، والأهداف</span></summary>${pathSteps()}</details>${SIMPLE()?'<div hidden>':''}
-   <p class="meta rm-how rm-tap"><span class="rm-dot"></span><span>اضغط على أي محطة في الصورة لفتح درسها.</span></p>
-   <p class="meta rm-how">يبدأ السالك من جبل الشروط، ثم يعبر جسر التزكية مرحلةً مرحلة، حتى يبلغ جبل الأهداف.</p>
-   <ol class="rm-st">${RM.map((g,k)=>`<li class="box rm-g0 ${g.c}"><div class="rm-h"><span class="rm-n">${k+1}</span><span><b>${g.t}</b><small>${g.sub}</small></span></div>
-    <ol class="rm-it">${g.it.map((x,j)=>RM_GO[x]?`<li><button class="rm-lnk" data-go="${RM_GO[x].go}"><span class="rm-k">${j+1}</span><span class="rm-lt"><span>${x}</span><small>${RM_GO[x].s}</small></span>${RM_GO[x].r?'<svg class="rm-hp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.7-1 5.3-1 8 .8v13c-2.7-1.8-5.3-1.8-8-.8zM20 5.5c-2.7-1-5.3-1-8 .8v13c2.7-1.8 5.3-1.8 8-.8z"/></svg>':RM_GO[x].v?'<svg class="rm-hp" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5v5l4.2-2.5z" fill="currentColor"/></svg>':'<svg class="rm-hp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></svg>'}</button></li>`:`<li><span class="rm-k">${j+1}</span><span>${x}</span></li>`).join('')}</ol></li>`).join('')}</ol>
-  ${SIMPLE()?'</div>':''}
-  </section>`}
 function rmZoom(){const o=document.createElement('div');o.className='rm-full';o.innerHTML=`<div class="rm-sc"><div class="rm-fw"><img src="roadmap3.webp" alt="">${rmHot()}${rmLayer(pathData(),'zoom')}</div></div><button class="rm-x" aria-label="${esc(Tx('إغلاق'))}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><p class="rm-tip">${esc(Tx('اسحب لترى الخريطة كاملة'))}</p>`;
   document.body.appendChild(o);const sc=o.querySelector('.rm-sc'),im=sc.querySelector('img');
   const fit=()=>{sc.scrollLeft=sc.scrollWidth}; im.complete?requestAnimationFrame(fit):im.addEventListener('load',fit);

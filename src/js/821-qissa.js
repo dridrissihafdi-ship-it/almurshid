@@ -54,7 +54,7 @@ function viewQissa(){
     <div class="btns"><button class="btn ok" data-go="tawba">ابدأ بالتوبة</button><button class="btn" data-go="tazkiya">طريق التزكية</button></div></div>
   </section>`}
 VIEWS.qissa=viewQissa;TITLES.qissa='قصتنا بأكملها';VERSES.qissa='﴿وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ﴾';
-SMT.qissa='قصتنا بأكملها';IL_ALIAS.qissa='qs01';IL_IMG.add('qs01');if(!HUBS.h_ilm.includes('qissa'))HUBS.h_ilm.unshift('qissa');if(!HT_ALL.includes('qissa'))HT_ALL.push('qissa');
+SMT.qissa='قصتنا بأكملها';IL_ALIAS.qissa='qs01';IL_IMG.add('qs01');if(!HUBS.h_ilm.includes('qissa'))HUBS.h_ilm.unshift('qissa');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-qsage],[data-qsto]');if(!b||screen!=='qissa')return;e.preventDefault();
   if(b.dataset.qsage){S.qsAge=Math.max(7,Math.min(80,(+S.qsAge||30)+(+b.dataset.qsage)));save();const y=SCR().scrollTop;render();SCR().scrollTo(0,y);return}
   if(b.dataset.qsto){const el=document.getElementById('qs-'+b.dataset.qsto);if(el){const s=SCR();s.scrollTo({top:el.getBoundingClientRect().top-s.getBoundingClientRect().top+s.scrollTop-70,behavior:'smooth'})}}});

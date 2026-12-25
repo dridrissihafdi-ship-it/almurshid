@@ -4,7 +4,9 @@ const meOpen=new Set();
 const meG=(k,t,sub)=>`<details class="me-g" data-meg="${k}"${meOpen.has(k)?' open':''}><summary class="me-gs"><span class="me-gt"><b>${t}</b><small>${sub.map(x=>`<span>${x}</span>`).join(LANG==='ar'||LANG==='ur'?'، ':', ')}</small></span><svg class="me-gc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>`;
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('me-g'))d.open?meOpen.add(d.dataset.meg):meOpen.delete(d.dataset.meg)},true);
 /* «أنا»: where the seeker stands on the path, and the last level assessment */
-function meWhere(){let P;try{P=pathData()}catch(e){return ''}return `<div class="me-where">${rmCard(P,'rm-below me-rm')}${typeof tqCard==='function'?tqCard():''}</div>`}
+function meWhere(){let P;try{P=pathData()}catch(e){return ''}return `<div class="me-where">${rmCard(P,'rm-below me-rm')}${typeof tqCard==='function'&&meTqShow()?tqCard():''}</div>`}
+/* «قيّم مستواك» lives in «خطواتك الأولى» until it is done; «أنا» shows it once done (to see or redo it), or if that card was closed or is complete */
+function meTqShow(){return !!S.tq||S.fsHide||S.demo||typeof fsCard!=='function'||!fsCard()}
 function viewMe(){const u=AUTH.user,ex=S.amEx&&AMRAD.ar[S.amEx.id]?S.amEx:null,A=AMRAD[LANG]||AMRAD.ar;
   const row=(go,t,ic,extra)=>`<button class="h2-row me-row" ${go}><span class="h2-ri"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></span><span class="h2-rt"><b>${t}</b></span>${extra||''}<svg class="h2-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>`;
   const exc=ex?`<section class="box am-my"><div>${ilSvg(ex.id,'am-th')}</div><div><small>تمرينك هذا الأسبوع</small><b class="notr" ${LANG==='ar'||LANG==='ur'?'dir="rtl"':'dir="ltr"'}>${A[ex.id][4]}</b>${(ex.done||{})[TODAY]?'<span class="logged">فعلته اليوم ✓</span>':'<button class="btn ok small" data-amdone="1">فعلته اليوم</button>'}</div></section>`:'';
