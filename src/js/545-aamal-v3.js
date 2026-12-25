@@ -35,7 +35,8 @@ function amNow(o,stK,items,isDone){const {L,pt,pr}=o,h=dH(),PN=Object.fromEntrie
   const nxt=FIVE.find(([k])=>h<pt[k]),nT=nxt?pt[nxt[0]]:24+pt.fajr,mins=Math.max(0,Math.round((nT-h)*60)),left=mins>=60?`${Math.floor(mins/60)} <span>س</span> ${mins%60} <span>د</span>`:`${mins} <span>دقيقة</span>`;
   const cd=`<div class="amx-cd"><span>${nxt?'<span>يبقى على</span> '+nxt[1]:'<span>يبقى على الفجر</span>'}</span><b dir="auto">${left}</b></div>`;
   const curP=h<pt.fajr?null:FIVE.filter(([k])=>h>=pt[k]).map(f=>f[0]).pop(),due=curP&&!pr.includes(curP)?curP:null;
-  if(due)return `<div class="box amx-now"><p class="k"><i></i><span>الآن</span></p><h2><span>صلاة</span> ${PN[due]}</h2><p class="s"><span>دخل وقتها</span> ${hm(pt[due])}</p><button class="btn ok amx-cta" data-pray="${due}">صلّيتها ✓</button>${cd}</div>`;
+  const gone=due&&(due==='fajr'?h>=pt.sunrise:false);
+  if(due)return `<div class="box amx-now"><p class="k"><i></i><span>${gone?'هل صلّيتها؟':'الآن'}</span></p><h2><span>صلاة</span> ${PN[due]}</h2><p class="s">${gone?`<span>خرج وقتها عند الشروق</span> ${hm(pt.sunrise)}`:`<span>دخل وقتها</span> ${hm(pt[due])}`}</p><button class="btn ok amx-cta" data-pray="${due}">صلّيتها ✓</button>${cd}</div>`;
   const x=items.find(i=>!isDone(i)&&AM_ST[i.id]===stK)||items.find(i=>!isDone(i)&&(AM_ST[i.id]||'all')==='all');
   if(!x)return `<div class="box amx-now ok"><p class="k"><i></i><span>الآن</span></p><h2>أحسنت</h2><p class="s">أتممت ما في هذا الوقت. ${nxt?'<span>التالي:</span> <span>صلاة</span> '+nxt[1]+' '+hm(pt[nxt[0]]):''}</p>${cd}</div>`;
   const nm=amName(x.id,pt),sub=x.k==='a'?(o.IT[x.id]||{}).s||'':'';
@@ -72,7 +73,7 @@ function amSimple(o){const {L,past,D,P,awL,nfOn,lateAw,IT,pt,pr,late}=o,PN=Objec
   const ci=ST.findIndex(s=>s[0]===curK),all=[...it];
   const tl=ST.map((s,i)=>{const L2=byS[s[0]];if(!L2.length)return '';const dn=L2.filter(isDone).length,full=dn===L2.length,isAll=s[0]==='all';
     const st=past?'past':isAll?(full?'past':'cur'):s[0]===curK?'cur':i<ci?'past':'fu',def=past?!full:st==='cur',tk=(def?'-':'')+s[0],open=def?!amStOpen.has(tk):amStOpen.has(tk);
-    const n=`<span class="amx-n${st==='cur'&&!isAll&&!full?' now':''}">${full?'✓':isAll?'∞':st==='cur'?'<span>الآن</span>':i}</span>`,tm=s[2]!=null?`<small>${hm(s[2]%24)}</small>`:'';
+    const n=`<span class="amx-n${st==='cur'&&!isAll&&!full?' now':''}">${full?'✓':isAll?'∞':st==='cur'?'<i class="amx-nd" aria-label="الآن"></i>':i}</span>`,tm=s[2]!=null?`<small>${hm(s[2]%24)}</small>`:'';
     if(!open)return `<div class="amx-st2 ${st}${full?' full':''}">${n}<button class="amx-fold" data-amst="${tk}"><b>${s[1]}</b>${st==='fu'?`<span class="amx-nm">${tm} · ${L2.filter(x=>x.k!=='p').map(x=>'<span>'+amName(x.id,pt)+'</span>').slice(0,3).join(' · ')||'<span>الصلاة</span>'}</span>`:`<span class="amx-c${full?' ok':''}" dir="ltr">${full?'✓ ':''}${dn} / ${L2.length}</span>`}</button></div>`;
     return `<div class="amx-st2 ${st} open${full?' full':''}">${n}<section class="amx-open"><button class="amx-hd" data-amst="${tk}"><b>${s[1]}</b>${st==='cur'&&!isAll?'<span class="amx-now-t">الآن</span>':tm}<span class="amx-c" dir="ltr">${dn} / ${L2.length}</span></button>${L2.map(row).join('')}</section></div>`}).join('');
   const nowC=past?'':amNow(o,curK,all,isDone);

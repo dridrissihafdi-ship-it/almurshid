@@ -61,7 +61,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rmst],[dat
 /* «الطريق»: the provisions of the road, with the map in the middle */
 function viewRoadmapHub(){const P=pathData(),w=pathWhere(P),pc=pathPct(P);endLoad();
   const t=id=>`<button class="sm-tile" data-go="${id}">${ilSvg(id)}<span>${SMT[id]}</span></button>`;
-  return `<section class="rmh"><div class="sh sm-sh"><h2>زاد الطريق</h2></div><div class="sm-tiles rmh-t">${t('h_ibadat')}${t('h_ruh')}
+  return `<section class="rmh"><div class="sm-tiles rmh-t">
     <button class="sm-tile rmh-map" data-go="rmap"><span class="rmh-im"><img src="roadmap3-s.webp" alt="" width="836" height="470" loading="lazy" decoding="async"><i class="rmh-pc" dir="ltr">${pc}%</i></span>
      <span class="rmh-tx"><b>خريطة الطريق</b><small>${w?`<span>أنت هنا:</span> <span>${w.x.t}</span>`:'بلغت آخر الخريطة'}</small></span></button>
-    ${t('h_ilm')}${t('tools')}</div></section>`}
+    ${t('h_ibadat')}${t('h_ruh')}<span class="rmh-w">${t('h_ilm')}</span></div></section>`}

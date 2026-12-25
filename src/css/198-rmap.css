@@ -78,3 +78,7 @@
 .rmh-im img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;display:block}
 .rmh-pc{position:absolute;top:10px;inset-inline-start:10px;font-style:normal;font-weight:700;font-size:14px;padding:5px 10px;border-radius:14px;background:rgba(24,17,12,.75);color:#F3E3C0}
 .rmh-tx{display:grid;gap:3px;padding:12px 10px 14px}.rmh-tx b{font-size:17px}.rmh-tx small{font-weight:400;font-size:12.5px;color:var(--muted)}
+/* الطريق: the map, then «عبادات» and «التزكية» side by side, then «العلم والصحبة» across */
+.rmh{padding-top:6px}
+.rmh-w{display:contents}.rmh-w>.sm-tile{grid-column:1/-1}
+.rmh-w>.sm-tile img,.rmh-w>.sm-tile svg{max-height:150px;object-fit:cover}

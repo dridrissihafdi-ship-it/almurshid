@@ -15,7 +15,9 @@ const SMT={ramadan:'رمضان',bawwaba:'بوابة الحضور',tasbih:'الت
 const HUBS={h_quran:['quran','hifz'],h_ibadat:['aamal','ramadan','wudu','salat','umrah','bawwaba','mraqib','munajat'],h_ruh:['tazkiya','uyub'],
  h_ilm:['method','aqida','fiqh','majalis','sira','qiyama','qa','ask'],h_shurut:['aqida','fiqh','tawba','mujahada']};
 const IL_ALIAS={ramadan:'rm_qadr',bawwaba:'bw_bg',tasbih:'sla3',subha:'sla3',h_quran:'quran',h_ibadat:'salat',h_ruh:'tazkiya',h_ilm:'majalis',h_shurut:['c_aqida','m_climb'],ahdaf:['g4','m_mosque'],mraqib:'m_lamp',munajat:'m_heart',uyub:['uyub','amrad'],khalwa:['khalwa','taammulat'],nifaq:['nifaq','kadhib'],ghiba:'m_door',kadhib:'m_path',zann:'m_lamp',fudul:'m_tree',qiyama:'m_path',aqida:['c_aqida','m_tree'],fiqh:['c_fiqh','m_book'],tawba:'m_door',mujahada:'m_climb',hifz:'m_book',tasmi:'m_book'};
-const viewHub=k=>()=>`<section>${smTiles(HUBS[k],HUBS[k].length%2?'odd':'')}</section>`;
+/* «عبادات» also holds the seeker's tools, «التزكية» what helps on the way */
+const HUB_ROWS={h_ibadat:['أدوات العبادة',['quran','dhikrp','subha','qibla','duas','v360']],h_ruh:['عون على الطريق',['fatur']]};
+const viewHub=k=>()=>`<section>${smTiles(HUBS[k],HUBS[k].length%2?'odd':'')}${HUB_ROWS[k]?`<h3 class="sm-gh">${HUB_ROWS[k][0]}</h3>${toolsRows(HUB_ROWS[k][1])}`:''}</section>`;
 
 /* Today's four tiles: the user can change or remove each one (long press), and fill an empty place with "+" */
 const HT_ALL=['aamal','ramadan','quran','tazkiya','qa','hifz','khushu','wudu','salat','umrah','method','majalis','sira','qiyama','ask','tools','h_shurut','ahdaf','mraqib','munajat','h_ibadat','h_ruh','h_ilm','uyub','muhasaba'];

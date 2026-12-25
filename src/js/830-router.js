@@ -23,7 +23,7 @@ function render(){
   document.querySelectorAll('[data-nav]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.nav===navKey)||b.dataset.nav===navKey&&b.setAttribute('aria-current','page'));
   /* the lit tab is the one you came from: the Quran opened from «الطريق» keeps «الطريق» lit */
   if(['home','roadmap','me'].includes(screen))navFrom=screen==='roadmap'?'tariq':screen;else if(screen==='rmap')navFrom='tariq';
-  if(/^h_/.test(screen))navFrom='home';
+  if(/^h_/.test(screen))navFrom='tariq'; // the sections (عبادات، التزكية، العلم) live in «الطريق»
   document.querySelectorAll('[data-nav]').forEach(b=>{const k=SIMPLE()?(navFrom||tabS(screen)):['home','aamal','tazkiya','quran'].includes(navKey)?navKey:'more';if(b.dataset.nav===k)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   const rtl=RTL(),nav=document.querySelector('nav.tabs');
   [app,nav].forEach(el=>{el.dir=rtl?'rtl':'ltr';el.lang=LANG});document.documentElement.lang=LANG;document.documentElement.dir=rtl?'rtl':'ltr';
@@ -48,7 +48,7 @@ function go(s){if(s==='amrad')s='uyub';if(s==='khushu'){S.gTab=S.gTab||{};S.gTab
 const NAVH=[];let navBack=false,navRoute=null,navRestore=null,navBkAt=0;
 /* the page above each page (used by the back button and the swipe when there is no history,
    e.g. after the app reloaded itself): a page inside a section goes back to that section, never to «today» */
-const NAV_UP={tools:'roadmap',v360:'tools',dhikrp:'tools',quran:'tools',duas:'tools',fatur:'tools',qibla:'tools',subha:'tools',subhat:'tools',tasbih:'tools',mushaf:'quran',tasmi:'hifz',organ:'tazkiya',
+const NAV_UP={tools:'roadmap',v360:'h_ibadat',dhikrp:'h_ibadat',quran:'h_ibadat',duas:'h_ibadat',fatur:'h_ruh',qibla:'h_ibadat',subha:'h_ibadat',subhat:'h_ibadat',tasbih:'h_ibadat',mushaf:'quran',tasmi:'hifz',organ:'tazkiya',
  ikhub:'tazkiya',ikhlas:'ikhub',ikhl:'ikhub',sirr:'ikhub',adh_sabah:'aamal',adh_masa:'aamal',dhikr_run:'aamal',mutawwif:'umrah',
  profile:'me',about:'me',admin:'me',notif:'me',install:'me',muhasaba:'me',ruhi:'me',week:'me',taqyim:'me',audio:'me',search:'home',ahdaf:'roadmap',rmap:'roadmap',mail:'home',mailt:'mail',murshidi:'me',mrsd:'me',mrsds:'mrsd'};
 function parentOf(s){if(NAV_UP[s])return NAV_UP[s];

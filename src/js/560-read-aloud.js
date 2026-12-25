@@ -188,7 +188,7 @@ function viewProfile(){
    ${isAdmin()?'<div class="btns" style="justify-content:center;margin-top:16px"><button class="btn ok" data-go="admin">لوحة الإدارة</button></div>':''}`;
 }
 
-if(!S.marks)S.marks=S.demo?demoMarks():emptyMarks();
+S.marks=Object.assign(emptyMarks(),S.marks||(S.demo?demoMarks():{})); /* a partial marks object (older version, cloud merge) must not stop the app from opening */
 S.marks.dhikr.forEach(t=>syncWird('dhikr',true,ds(new Date(t))));
 Object.values(S.log).forEach(L=>{if(!L.prayers&&L.awrad&&L.awrad.includes('salat'))L.prayers=['fajr','dhuhr','asr','maghrib','isha']});
 S.marks.quran.forEach(t=>syncWird('quran',true,ds(new Date(t))));['sabah','masa'].forEach(k=>Object.keys(S.marks[k]).forEach(d=>syncWird(k,true,d)));

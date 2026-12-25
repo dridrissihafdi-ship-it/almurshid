@@ -961,3 +961,10 @@ html[data-scr=subhat] nav.tabs{display:none}
 .tq-ol{display:grid;gap:4px}.tq-or{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}.tq-or+.tq-or{border-top:1px solid var(--card-line)}
 .tq-cks{display:flex;gap:8px}.tq-ck{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--card-line);cursor:pointer;font-size:14px;user-select:none}
 .tq-ck input{width:18px;height:18px;margin:0;accent-color:var(--gold)}.tq-ck.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+/* the tree card: the label and its number never touch */
+.tr-m{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+/* the current station: a dot in its circle */
+.amx-nd{display:block;width:9px;height:9px;border-radius:50%;background:currentColor}
+/* the home title never wraps under its buttons */
+.h2-brand h1{white-space:nowrap}
+html[dir=ltr] .h2-brand h1{font-size:clamp(24px,7vw,34px)}
