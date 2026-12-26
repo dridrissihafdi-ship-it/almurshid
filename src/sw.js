@@ -13,7 +13,9 @@ const CORE=n=>n<2;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{const req=SHELL.map(u=>new Request(u,{cache:'reload'}));
   await c.addAll(req.filter((_,i)=>CORE(i)));
   await Promise.all(req.filter((_,i)=>!CORE(i)).map(r=>fetch(r).then(res=>{if(res.ok)return c.put(r,res)}).catch(()=>{})))}).then(cacheLibs).then(cacheMedia).then(()=>cacheBooks('ar')).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>![CACHE,LIB,MEDIA,QURAN,IMG,AUD,BOOKS].includes(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(cacheLibs))});
+/* an update must not lose the reader's language: its files move from the old copy to the new one before the old is deleted */
+async function keepLang(old){try{const n=await caches.open(CACHE);for(const k of old){const c=await caches.open(k);for(const r of await c.keys())if(/\/(i18n|ltr|l10n)\/[a-z]+\.json/.test(r.url)&&!(await n.match(r))){const res=await c.match(r);if(res)await n.put(r,res)}}}catch(x){}}
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(async ks=>{const old=ks.filter(k=>![CACHE,LIB,MEDIA,QURAN,IMG,AUD,BOOKS].includes(k));await keepLang(old.filter(k=>k.startsWith('murshid-')));return Promise.all(old.map(k=>caches.delete(k)))}).then(()=>self.clients.claim()).then(cacheLibs))});
 /* a saved sound or film answered by parts, as players ask for them */
 async function rangeOf(r,res){const range=r.headers.get('range');if(!range||res.status!==200)return res;
   const buf=await res.blob(),m=/bytes=(\d*)-(\d*)/.exec(range)||[],st=+m[1]||0,en=m[2]?Math.min(+m[2],buf.size-1):buf.size-1;
