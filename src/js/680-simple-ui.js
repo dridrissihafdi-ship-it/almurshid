@@ -15,7 +15,7 @@ const HUBS={h_quran:['quran','hifz'],h_ibadat:['aamal','ramadan','wudu','salat',
  h_ilm:['method','aqida','fiqh','majalis','sira','qiyama','qa','ask'],h_shurut:['aqida','fiqh','tawba','mujahada']};
 const IL_ALIAS={ramadan:'rm_qadr',bawwaba:'bw_bg',tasbih:'sla3',subha:'sla3',h_quran:'quran',h_ibadat:'salat',h_ruh:'tazkiya',h_ilm:'majalis',h_shurut:['c_aqida','m_climb'],ahdaf:['g4','m_mosque'],mraqib:'m_lamp',munajat:'m_heart',uyub:['uyub','amrad'],khalwa:['khalwa','taammulat'],nifaq:['nifaq','kadhib'],ghiba:'m_door',kadhib:'m_path',zann:'m_lamp',fudul:'m_tree',qiyama:'m_path',aqida:['c_aqida','m_tree'],fiqh:['c_fiqh','m_book'],tawba:'m_door',mujahada:'m_climb',hifz:'m_book',tasmi:'m_book'};
 /* «عبادات» also holds the seeker's tools, «التزكية» what helps on the way */
-const HUB_ROWS={h_ibadat:['أدوات العبادة',['quran','adh_sabah','adh_masa','dhikrp','subha','qibla','duas','v360']],h_ruh:['عون على الطريق',['fatur']]};
+const HUB_ROWS={h_ibadat:['أدوات العبادة',['quran','adhkar','dhikrp','subha','qibla','duas','v360']],h_ruh:['عون على الطريق',['fatur']]};
 const viewHub=k=>()=>`<section>${smTiles(HUBS[k],HUBS[k].length%2?'odd':'')}${HUB_ROWS[k]?`<h3 class="sm-gh">${HUB_ROWS[k][0]}</h3>${toolsRows(HUB_ROWS[k][1])}`:''}</section>`;
 
 const smGroup=(t,ids)=>`<h3 class="sm-gh">${t}</h3>${smTiles(ids,ids.length===3?'c3':'')}`;
