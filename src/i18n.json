@@ -1,4 +1,5 @@
 {
+"360":["360°","360°","360°","360°","360°"],
 "أنت هنا":["You are here","Vous êtes ici","Estás aquí","Вы здесь","آپ یہاں ہیں"],
 "بلغت قمة جبل الأهداف":["You have reached the summit of the mountain of goals","Vous avez atteint le sommet de la montagne des objectifs","Has llegado a la cumbre de la montaña de los objetivos","Вы достигли вершины горы целей","آپ اہداف کے پہاڑ کی چوٹی پر پہنچ گئے"],
 "جدّد عهدك هنا:":["Renew your commitment here:","Renouvelez votre engagement ici :","Renueva tu compromiso aquí:","Обновите здесь своё обязательство:","یہاں اپنا عہد تازہ کریں:"],
@@ -4790,7 +4791,6 @@
 "التوبة: 36":["At-Tawbah: 36","At-Tawba : 36","At-Tawba: 36","Ат-Тауба: 36","التوبہ: 36"],
 "اجتناب المعاصي فيها أشدّ":["Avoiding sins in them all the more","Éviter les péchés encore plus durant ces mois","Evitar aún más los pecados en ellos","Особенно сторониться грехов","ان میں گناہوں سے اور زیادہ بچنا"],
 "الإكثار من العمل الصالح":["Doing many good deeds","Multiplier les bonnes œuvres","Hacer muchas buenas obras","Больше благих дел","کثرت سے نیک عمل"],
-"360":["360°","360°","360°","360°","360°"],
 "الروضة الشريفة من كل الجهات":["The Noble Rawdah from every side","La noble Rawda sous tous les angles","La noble Rawda desde todos los lados","Благородная Рауда со всех сторон","روضۂ شریفہ ہر طرف سے"],
 "«ما بين بيتي ومنبري روضة من رياض الجنة»":["«Between my house and my pulpit is a garden of the gardens of Paradise»","«Entre ma maison et ma chaire se trouve un jardin des jardins du Paradis»","«Entre mi casa y mi púlpito hay un jardín de los jardines del Paraíso»","«Между моим домом и моим минбаром — сад из садов Рая»","«میرے گھر اور میرے منبر کے درمیان جنت کے باغوں میں سے ایک باغ ہے»"],
 "جارٍ تحميل الصورة…":["Loading the picture…","Chargement de l’image…","Cargando la imagen…","Загрузка изображения…","تصویر لوڈ ہو رہی ہے…"],
@@ -4869,5 +4869,7 @@
 "هل صلّيتها؟":["Did you pray it?","L'avez-vous priée ?","¿La rezaste?","Вы её совершили?","کیا آپ نے یہ نماز پڑھ لی؟"],
 "خرج وقتها عند الشروق":["Its time ended at sunrise","Son temps a pris fin au lever du soleil","Su tiempo terminó con la salida del sol","Её время закончилось с восходом","اس کا وقت طلوعِ آفتاب پر ختم ہو گیا"],
 "أدوات العبادة":["Tools for worship","Outils pour l'adoration","Herramientas para la adoración","Инструменты для поклонения","عبادت کے اوزار"],
-"عون على الطريق":["Help on the way","Une aide sur la voie","Ayuda en el camino","Помощь на пути","راستے میں مدد"]
+"عون على الطريق":["Help on the way","Une aide sur la voie","Ayuda en el camino","Помощь на пути","راستے میں مدد"],
+"تُقرأ بعد صلاة الصبح":["Read after the dawn prayer","À lire après la prière de l'aube","Se recitan después de la oración del alba","Читаются после утренней молитвы","فجر کی نماز کے بعد پڑھے جاتے ہیں"],
+"تُقرأ بعد صلاة العصر":["Read after the afternoon prayer","À lire après la prière de l'après-midi","Se recitan después de la oración de la tarde","Читаются после послеполуденной молитвы","عصر کی نماز کے بعد پڑھے جاتے ہیں"]
 }
