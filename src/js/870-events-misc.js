@@ -1,7 +1,7 @@
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.pweye){const i=document.getElementById(d.pweye);if(i){const on=i.type==='password';i.type=on?'text':'password';t.setAttribute('aria-pressed',String(on));t.setAttribute('aria-label',Tx(on?'إخفاء كلمة المرور':'إظهار كلمة المرور'));t.classList.toggle('on',on)}return}
-  if(d.guest){lsSet('murshid-guest','1');AUTH.state='local';AUTH.err='';render();return}
-  if(d.toauth){try{localStorage.removeItem('murshid-guest')}catch(x){}AUTH.mode=d.toauth;AUTH.err='';AUTH.state=window.FB?'out':'local';render();SCR().scrollTo(0,0);return}});
+  if(d.guest){AUTH.wantIn=0;lsSet('murshid-guest','1');AUTH.state='local';AUTH.err='';render();return}
+  if(d.toauth){AUTH.wantIn=1;try{localStorage.removeItem('murshid-guest')}catch(x){}AUTH.mode=d.toauth;AUTH.err='';AUTH.state=window.FB?'out':'local';render();SCR().scrollTo(0,0);return}});
 document.addEventListener('change',e=>{
   if(e.target.dataset&&e.target.dataset.trstartd){const v=e.target.value;if(v&&v<=TODAY){trSetStart(e.target.dataset.trstartd,v);render()}return}
   if(e.target.dataset&&e.target.dataset.orgstart){const o=S.organs[e.target.dataset.orgstart],v=e.target.value;if(v&&v<=TODAY){orgSetStart(o,v);save();render()}return}

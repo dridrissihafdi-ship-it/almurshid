@@ -3159,7 +3159,9 @@ async function onAuthUser(u){
   const was=AUTH.state==='in';
   AUTH.user=u;AUTH.busy=false;
   if(!u){if(was){try{localStorage.removeItem(KEY);localStorage.removeItem(OWNER)}catch(e){}location.reload();return}
-    AUTH.state=lsGet('murshid-guest')?'local':'out';return render()}
+    /* App Store 5.1.1(v): no registration before using the app. Without an account the app simply opens;
+       the sign-in screen appears only when the seeker asks for it («أنا» ← الحساب) */
+    if(AUTH.wantIn){AUTH.state='out'}else{AUTH.state='local';lsSet('murshid-guest','1')}return render()}
   try{localStorage.removeItem('murshid-guest')}catch(e){}
   const owner=lsGet(OWNER),nm=(u.displayName||pendingName||'').trim();
   let cloud=null,offline=false;
@@ -6359,7 +6361,7 @@ function viewNotif(){const it=notifItems();let mj='',an='',ib='';try{mj=majCard(
   <button class="am-mkl nt-am" data-go="aamal"><b>ما بقي من أعمال يومك</b><span>في صفحة الأعمال</span></button>
   ${isStandalone()?`<button class="btn notif-cta" data-go="profile" data-openacc="push">فعّل التذكيرات على هاتفك</button>`:`<button class="btn ok notif-cta" data-go="install">ثبّت التطبيق لتصلك التذكيرات على هاتفك</button>`}</section>`;
 }
-const APP_VER='2026-12-27 19:28';
+const APP_VER='2027-01-02 17:26';
 function errLog(m){try{const L=JSON.parse(localStorage.getItem('murshid-err')||'[]');L.push({t:new Date().toISOString().slice(0,16),v:APP_VER,s:typeof screen==='string'?screen:'',m:String(m).slice(0,300)});localStorage.setItem('murshid-err',JSON.stringify(L.slice(-30)));if(typeof errQueue==='function')errQueue(L[L.length-1])}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&(e.reason.code||e.reason.message))||e.reason)));
@@ -10199,8 +10201,8 @@ async function qaShare(i){const [q]=qaT(i),url=location.origin+location.pathname
 function miniToast(t){let el=document.getElementById('mtoast');if(!el){el=document.createElement('div');el.id='mtoast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(miniToast.t);miniToast.t=setTimeout(()=>el.classList.remove('on'),2600)}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.pweye){const i=document.getElementById(d.pweye);if(i){const on=i.type==='password';i.type=on?'text':'password';t.setAttribute('aria-pressed',String(on));t.setAttribute('aria-label',Tx(on?'إخفاء كلمة المرور':'إظهار كلمة المرور'));t.classList.toggle('on',on)}return}
-  if(d.guest){lsSet('murshid-guest','1');AUTH.state='local';AUTH.err='';render();return}
-  if(d.toauth){try{localStorage.removeItem('murshid-guest')}catch(x){}AUTH.mode=d.toauth;AUTH.err='';AUTH.state=window.FB?'out':'local';render();SCR().scrollTo(0,0);return}});
+  if(d.guest){AUTH.wantIn=0;lsSet('murshid-guest','1');AUTH.state='local';AUTH.err='';render();return}
+  if(d.toauth){AUTH.wantIn=1;try{localStorage.removeItem('murshid-guest')}catch(x){}AUTH.mode=d.toauth;AUTH.err='';AUTH.state=window.FB?'out':'local';render();SCR().scrollTo(0,0);return}});
 document.addEventListener('change',e=>{
   if(e.target.dataset&&e.target.dataset.trstartd){const v=e.target.value;if(v&&v<=TODAY){trSetStart(e.target.dataset.trstartd,v);render()}return}
   if(e.target.dataset&&e.target.dataset.orgstart){const o=S.organs[e.target.dataset.orgstart],v=e.target.value;if(v&&v<=TODAY){orgSetStart(o,v);save();render()}return}

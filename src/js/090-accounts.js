@@ -99,7 +99,9 @@ async function onAuthUser(u){
   const was=AUTH.state==='in';
   AUTH.user=u;AUTH.busy=false;
   if(!u){if(was){try{localStorage.removeItem(KEY);localStorage.removeItem(OWNER)}catch(e){}location.reload();return}
-    AUTH.state=lsGet('murshid-guest')?'local':'out';return render()}
+    /* App Store 5.1.1(v): no registration before using the app. Without an account the app simply opens;
+       the sign-in screen appears only when the seeker asks for it («أنا» ← الحساب) */
+    if(AUTH.wantIn){AUTH.state='out'}else{AUTH.state='local';lsSet('murshid-guest','1')}return render()}
   try{localStorage.removeItem('murshid-guest')}catch(e){}
   const owner=lsGet(OWNER),nm=(u.displayName||pendingName||'').trim();
   let cloud=null,offline=false;
